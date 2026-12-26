@@ -757,24 +757,30 @@ Kale bakımsız. Ambar defterinde kaput var, ambarda yok. Kızılkilise yaylası
 [eğer: islahat_1914 = red] Karşı tarafta, Tiflis'te Ermeni gönüllü taburları talim ediyor. Islahatı reddettiğimiz ay yazılmaya başlamışlardı.
 [eğer: ordu_raporu = dogru] Çorlu'dan sonra Üçüncü Ordu da gerçek rakamını yolladı: kaputu olan nefer, olmayanın yarısı.
 [eğer: ordu_raporu = suslu] Üçüncü Ordu'nun raporu "noksan yoktur" diyor. Altındaki imza düzgün, mürekkebi taze.
+[eğer: samsun_yolu = sose] Vaktiyle ücretli ameleye yaptırdığınız Samsun–Sivas şosesi yerinde duruyor. Karadeniz açık kaldıkça sandıklar oradan iki hafta erken varıyor.
+[eğer: samsun_yolu = angarya] Angaryayla yaptırdığınız Samsun yolunun taşı çoktan gitti. Köylüden kazma istenince hâlâ o hasadı anlatıyor.
 💬 hasan_izzet: "Bana top değil, çarık verin. Bu ordu Rus'tan önce geceyle dövüşecek."
 💬 [eğer: koltuk = cemiyet] enver: "Taarruz edecek ordu kaleye gömülmez. Kaput arkadan yetişir."
 💬 [eğer: koltuk = cemiyet] cemal: "Erzurum düşerse bir vilayet gider. Boğaz düşerse biz gideriz."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 154|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 154]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 64|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 64]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 22|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 22]] · [[Bir Yedek Subayın Anıları (Faik Tonguç)#p. 32|Tonguç, *Bir Yedek Subayın Anıları*, p. 32]] · [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 107|Hafız Hakkı Paşa, *Sarıkamış Günlüğü*, p. 107]]
 1. **Kaput, çarık, çadır; ambarlar hemen dağıtılsın.**
    `ordu o3 ikmal +12; ordu o3 moral +8; dogu_ikmal +8; eger (demiryolu = anadolu): {dogu_ikmal +6}; hazine -10; olgu dogu_hazirlik = kaput`
+   `eger (samsun_yolu = sose): {dogu_ikmal +5; ordu o3 ikmal +6}`
    → Bursa'da dokunan kaputlar kasımdan önce yola çıktı. Bir alay kumandanı ambarın kilidini baltayla kırdırıp zabıt tuttu; cezası affedildi.
    ◦ iz: Eldeki parayı Üçüncü Ordu'nun kaputuna ve çarığına verdiniz.
 2. **Kale ve Erzincan–Erzurum yolu.**
    `dogu_ikmal +12; cephe kafkas +8; ordu o3 ikmal +4; eger (demiryolu = anadolu): {ordu o3 ikmal +6}; hazine -10; asayis erzurum +3; olgu dogu_hazirlik = kale`
+   `eger (samsun_yolu = sose): {dogu_ikmal +5; ordu o3 ikmal +6}`
    → Amele taburları yolu ekim sonuna yetiştirdi. Yolun taşını kıranlar arasında Ermeni ve Rum köylüler vardı, yevmiyeleri kasıma kadar ödendi.
    ◦ iz: Eldeki parayı Erzurum kalesine ve yoluna verdiniz.
 3. **Bit ve su: hastane, etüv, sıcak yemek.**
    `ordu o3 ikmal +5; asayis erzurum +4; guven turk +3; guven ermeni +2; hazine -8; olgu dogu_hazirlik = hastane`
+   `eger (samsun_yolu = sose): {dogu_ikmal +5; ordu o3 ikmal +6}`
    → Erzurum'da medrese hastaneye çevrildi, etüv kazanı Trabzon'dan kağnıyla geldi. Ordu doktorları koğuşta ilk kez sabun buldu.
    ◦ iz: Eldeki parayı Erzurum'da hastaneye ve etüve verdiniz.
 4. **Önce Boğaz.** (tarihî)
    `cephe canakkale +12; ordu o1 ikmal +5; ordu o3 ikmal -6; hazine -8; olgu dogu_hazirlik = yok`
+   `eger (samsun_yolu = sose): {dogu_ikmal +5; ordu o3 ikmal +6}`
    → Yeni mayın hattı Erenköy koyuna yakın döküldü. Erzurum'a "bahara kadar idare ediniz" yazıldı. Kış orada kasımda başlar.
    ◦ iz: Eldeki parayı Çanakkale'ye verdiniz, Erzurum'u bahara bıraktınız.
 ? Tarihte: Üçüncü Ordu kışa kaputsuz girdi; Ocak 1915'te Hafız Hakkı ambarda dağıtılmamış kaputlar buldu. [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 107|Hafız Hakkı Paşa, *Sarıkamış Günlüğü*, p. 107]]

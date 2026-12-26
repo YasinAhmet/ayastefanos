@@ -1237,6 +1237,12 @@
    "etki": "borc -5; hazine +2"
   },
   {
+   "id": "y_tek_hazine",
+   "ad": "Tek bütçe: saray emlaki hazineye geçti",
+   "kosul": "yil >= 1909 & yil < 1914 & mesrutiyet = acik",
+   "etki": "hazine +4"
+  },
+  {
    "id": "y_harp_yili",
    "ad": "Harp yılı",
    "kosul": "harp.buyuk = suruyor",

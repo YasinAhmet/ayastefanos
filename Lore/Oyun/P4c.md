@@ -76,6 +76,8 @@ Masada iki harita var: birinde ok işaretleri Sofya'ya bakıyor, ötekinde siper
 [eğer: ordu.o2.guc < 30] Kadrolar yerinde, sıralar seyrek. Bölük yoklaması kırk isimden sonra bitiyor.
 [eğer: hazine < 15] Kasada harbin ilk haftasının ekmek parası yok. Levazım, un tüccarına makbuz veriyor; tüccar makbuzu değil anahtarlarını saklıyor.
 [eğer: hat_93 = balkan] Kırkkilise'deki karargâhın duvarında 93'ün geçit krokileri asılı. O gün de sayıca azdık.
+[eğer: berlin_subaylari = gitti | hoca] Seferberlik cetveli bu defa tutuyor. Onu, sizin Berlin'e gönderdiğiniz yüzbaşıların talebeleri yazdı.
+[eğer: berlin_subaylari = surgun] Tren cetveli yapmayı Berlin'de öğrenen yüzbaşıları çöle tayin etmiştiniz. İstasyonlarda bugün o cetvel aranıyor.
 💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Hazır ordu bekletilmez. Kırkkilise'den çıkalım, ilk hafta bizim olsun."
 💬 hochwachter: "Seferberlik bitene kadar yer verin. Bulgar hızlı gelecek ve çabuk yorulacak."
 💬 [eğer: (rumeli_ikmal < 45) & kisi.mahmud_sevket != oldu] mahmud_sevket: "Ordu var, yol yok. Üç günden fazla ilerlerse ekmeği yetişmez."
@@ -84,18 +86,21 @@ Masada iki harita var: birinde ok işaretleri Sofya'ya bakıyor, ötekinde siper
    `ordu o2 kumandan = abdullah_pasa; ordu o2 moral +5; ordu o2 ikmal +5; ordu o5 moral -8; mesruiyet -3; iliski AL +3`
    `harp balkan basla; cephe trakya +10; cephe makedonya +5`
    `eger (rumeli_ikmal >= 45): ordu o2 ikmal +10`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
    → Bulgar kolları siperlere üç gün çarptı. Garp Ordusu yardım istedi; cevap "tutununuz" oldu.
    ◦ iz: Şark Ordusu'nu Goltz'un planıyla savunmada tuttunuz.
 2. **İlk hafta taarruz edin.**
    `cephe trakya +8; ordu o2 ikmal -12; kisi nazim_pasa tutum +8`
    `harp balkan basla; cephe trakya +10; cephe makedonya +5`
    `eger (rumeli_ikmal >= 45): ordu o2 ikmal +10`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
    → Süvari sınırı geçti. Fırın arabaları iki gün geride, çamurda kaldı.
    ◦ iz: Harbin ilk haftasında Trakya'dan taarruz ettirdiniz.
 3. **Önce Garp Ordusu: Sırp'ı Kumanova'da kırın.**
    `ordu o5 guc +10; ordu o2 guc -8; cephe makedonya +10`
    `harp balkan basla; cephe trakya +10; cephe makedonya +5`
    `eger (rumeli_ikmal >= 45): ordu o2 ikmal +10`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
    → Bataryalar Üsküp istasyonunda indirildi. Edirne'de Şükrü Paşa giden topların numaralarını deftere yazdı.
    ◦ iz: Trakya'nın toplarını Garp Ordusu'na verdiniz.
 
@@ -112,6 +117,8 @@ Karadağ, Sırbistan, Bulgaristan, Yunanistan. Dört harp ilanı, on gün. Şark
 [eğer: hazine < 15] Kasada harbin ilk haftasının ekmek parası yok. Levazım, un tüccarına makbuz veriyor; tüccar makbuzu değil anahtarlarını saklıyor.
 [eğer: hat_93 = ayastefanos] Çorlu köylüleri sabahtan arabalarını yüklüyor. Kimse emir vermedi; 93'te emir beklemişlerdi.
 [eğer: hat_93 = balkan & dogu_rumeli = bulgar] 93'te tuttuğunuz geçitler bugün Bulgar ordusunun gerisinde. Övündüğünüz siperler karşı tarafta kaldı.
+[eğer: berlin_subaylari = gitti | hoca] Seferberlik cetveli bu defa tutuyor. Onu, sizin Berlin'e gönderdiğiniz yüzbaşıların talebeleri yazdı.
+[eğer: berlin_subaylari = surgun] Tren cetveli yapmayı Berlin'de öğrenen yüzbaşıları çöle tayin etmiştiniz. İstasyonlarda bugün o cetvel aranıyor.
 💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Bekleyen ordu bozulur. Hududa yürüyelim, Sofya'da görüşürüz."
 💬 hochwachter: "Derhal taarruz yapılabilecek en büyük hatadır. Çorlu'ya, gerekirse Çatalca'ya çekilip toplanın."
 💬 [eğer: (harp.trablus = suruyor) & kisi.mahmud_sevket != oldu] mahmud_sevket: "En iyi kurmaylarımız çölde. Haritayı okuyacak adam arıyorum."
@@ -121,6 +128,7 @@ Karadağ, Sırbistan, Bulgaristan, Yunanistan. Dört harp ilanı, on gün. Şark
    `harp balkan basla; cephe trakya -10; cephe makedonya -10`
    `eger (makedonya = ates): cephe makedonya -10`
    `eger (arnavutluk = isyan): ordu o5 ikmal -10`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
    → Bando çaldı, kolordular Kırkkilise'ye yürüdü. Sahra fırınları Hadımköy'de vagon bekliyor.
    ◦ iz: Toplanması bitmemiş orduyu hududa yürüttünüz.
 2. **Yer verin; Çorlu–Midye hattında toplanın.**
@@ -128,6 +136,7 @@ Karadağ, Sırbistan, Bulgaristan, Yunanistan. Dört harp ilanı, on gün. Şark
    `harp balkan basla; cephe trakya -10; cephe makedonya -10`
    `eger (makedonya = ates): cephe makedonya -10`
    `eger (arnavutluk = isyan): ordu o5 ikmal -10`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
    → Edirne çemberde kaldı. Babıâli yokuşunda ilk kez "korkaklar" diye bağırıldı; ordu ise yemeğini yedi.
    ◦ iz: Trakya'yı harpsiz bırakıp orduyu Çorlu'da topladınız.
 3. **Makedonya'yı feda edin, iki orduyu Trakya'da birleştirin.**
@@ -135,6 +144,7 @@ Karadağ, Sırbistan, Bulgaristan, Yunanistan. Dört harp ilanı, on gün. Şark
    `harp balkan basla; cephe trakya -10; cephe makedonya -10`
    `eger (makedonya = ates): cephe makedonya -10`
    `eger (arnavutluk = isyan): ordu o5 ikmal -10`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
    → Selanik garında son asker treni kalkarken esnaf kepenk indirdi. Kimse mendil sallamadı.
    ◦ iz: Makedonya'yı boşaltıp orduyu Trakya'ya çektiniz.
 ? Tarihte: Ordu toplanmadan ileri sürüldü; Rumeli'nin yazgısı iki haftada belli oldu. [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 54|Akşin, *Kısa Türkiye Tarihi*, loc. 54]]

@@ -757,15 +757,18 @@ Yetki maddesini Harbiye'de o yazdırmış olabilir. Kâğıdın üstünde yalnı
 [eğer: kisi.mustafa_kemal.tutum >= 60] Paşa size ilk defa evrak istemeden geldi ve doğruyu söyledi: "Anadolu'da kalacağım."
 [eğer: kisi.mustafa_kemal.tutum < 40] 1917'de gönderdiği raporun cevabını hâlâ almadığını, veda ederken gülümseyerek söyledi.
 [eğer: anadolu = devlet] Valiler zaten sizden gizli talimat alıyor. Paşa hazır bir ağın başına gidecek.
+[eğer: samsun_yolu = sose] Samsun'dan içeri giden şose kırk yıl önce sizin paranızla yapıldı. Paşa'nın köhne otomobili o köprülerden geçecek; beşi hâlâ sağlam.
 💬 damat_ferit: "Uzaklaşsın. Şişli'deki paşa, Samsun'daki paşadan tehlikelidir."
 💬 rauf: "Ona yetki verin. Neye kullanacağını sormayın, sorarsanız söyler."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 90|Akşin, *Kısa Türkiye Tarihi*, loc. 90]] · *Türk kaynağı* · [[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 12|Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 12]] · *İngiliz kaynağı*
 1. **Geniş yetkiyle mühürleyin.** (tarihî)
    `kisi mustafa_kemal = gorevde; kisi mustafa_kemal tutum +8; olgu anadolu = direnis; asayis trabzon +5; sira amasya_1919 +1ay`
+   `eger (samsun_yolu = sose): {asayis sivas +5; mesruiyet +2}`
    → Bandırma vapuru 16 Mayıs'ta kalktı. Kız Kulesi önünde kaçak eşya arandı; aranan şeyin sandıkta olmadığını yolcular biliyordu.
    ◦ iz: Mustafa Kemal'i geniş yetkiyle Samsun'a gönderdiniz.
 2. **Yetkiyle birlikte gizli bir emir verin: devletin adına örgütlesin.**
    `kisi mustafa_kemal = gorevde; kisi mustafa_kemal tutum +20; olgu anadolu = devlet; iliski IN -6; hazine -5; sira amasya_1919 +1ay`
+   `eger (samsun_yolu = sose): {asayis sivas +5; mesruiyet +2}`
    → Emrin tek nüshası yazıldı. Paşa okudu, katladı, "Bunu yakmayacağım," dedi.
    ◦ iz: Mustafa Kemal'e Anadolu'yu devlet adına örgütlemesi için gizli emir verdiniz.
 3. **Göndermeyin; yerine Nurettin Paşa gitsin.**

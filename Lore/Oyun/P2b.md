@@ -452,19 +452,24 @@ Piskopos Ormanyan valiye gitti: "Arayın. Yalnız ben de yanınızda olayım, ka
 Çarşıda ölenlerin aileleri bir istida yolladı. Sekiz Ermeni ailesi ve iki Müslüman ailesi aynı kâğıda mühür basmış; kâğıdı Ormanyan yazmış, müftü de okumuş. İstedikleri, kimin ateş ettiğinin söylenmesi.
 
 Vali "ortalık yatıştı" diyor. Dükkânların yarısı kapalı. Gençlerden bazıları Rusya'ya geçmiş.
+[eğer: erzurum_hastanesi = sehir] Vurulanların çoğu, herkese açtırdığınız hastanede aynı koğuşta yattı. On aile orada tanıştı, istidayı da koğuşun penceresinde yazdılar.
+[eğer: erzurum_hastanesi = asker] Yaralı çarşı esnafı hastanenin kapısından çevrildi. Nöbetçi emri göstermiş: yalnız askere. Altında sizin imzanız var.
 💬 ormanyan: "Bana bir isim verin, cemaatime götüreyim. İsim gelmezse onlar kendileri bir isim koyacak."
 💬 yusuf_riza: "Her ölü için tahkikat açarsak asker tetiğe dokunmaz olur, Efendimiz."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 193|Gürün, *The Armenian File*, p. 193]]
 1. **Tahkikat açın, on aileye de maaş bağlayın.**
    `guven ermeni +6; guven turk +3; hazine -3; asayis erzurum +5; ordu o4 moral -4; kisi ormanyan tutum +8`
+   `eger (erzurum_hastanesi = sehir): {guven ermeni +4; asayis erzurum +4}; eger (erzurum_hastanesi = asker): {guven ermeni -3}`
    → Bir çavuş ve iki çarşı kabadayısı mahkûm oldu. On aile maaşı aynı gün, aynı gişeden aldı. Kışlada çavuşun yatağını üç hafta boş tuttular.
    ◦ iz: Erzurum'da ölenlerin hesabını sordurdunuz.
 2. **Valiyi değiştirin, tahkikat açmayın.**
    `asayis erzurum +2; guven ermeni -3; iliski IN +3`
+   `eger (erzurum_hastanesi = sehir): {guven ermeni +4; asayis erzurum +4}; eger (erzurum_hastanesi = asker): {guven ermeni -3}`
    → Yeni vali çarşıyı gezdi, herkesle selamlaştı. İstidayı sordular. "Benden evveldi" dedi.
    ◦ iz: Erzurum'un istidasına vali değiştirerek cevap verdiniz.
 3. **İstidayı geri yollayın.**
    `guven ermeni -8; guven turk -2; asayis erzurum -5; kisi ormanyan tutum -12`
+   `eger (erzurum_hastanesi = sehir): {guven ermeni +4; asayis erzurum +4}; eger (erzurum_hastanesi = asker): {guven ermeni -3}`
    → Kâğıt Erzurum'a mührü bozulmadan döndü. Ormanyan onu kilisede okumadı; okusa ne olacağını biliyordu.
    ◦ iz: Erzurum'da ölenlerin istidasını okumadan geri yolladınız.
 
@@ -828,20 +833,24 @@ Zeki Paşa'nın telgrafı aynı gün geldi: Erzurum'a top hâlâ öküzle gidiyo
 [eğer: demiryolu = yok] Dört yıl önce imzalamadığınız kâğıdı da yanında getirmiş. Konya'yı isterken Ankara'yı da borcunuza yazıyor.
 [eğer: demiryolu = ortak] Şirkette üç ortak üç yön söylüyor. Alman Konya, İngiliz İskenderun, Fransız Suriye diyor. Karar size kaldı.
 [eğer: (mesrutiyet = acik | mesrutiyet = kisitli) & elviye != osmanli] Kars muhacirlerinin mebusu yazdı: "Rus treniyle hududa gelir, biz öküzle."
+[eğer: samsun_yolu = sose | angarya] Telgrafın altında bir teşekkür var: Samsun'dan Sivas'a açtırdığınız yol olmasa o topların yarısı hâlâ iskelede paslanırdı.
 💬 zeki_pasa: "Harp çıkarsa Erzurum'a bir ay yaya yürürüm. Konya'da düşman yok, Efendimiz."
 💬 maliye_nazir: "Konya'nın buğdayı teminatı öder. Sivas'ın karı yalnız teminatı büyütür."
 💬 goltz: "Doğuya ray istiyorsanız bugün isteyin. Rus yarın buna para vererek engel olur."
 > Kaynak: [[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 136|Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 136]] · [[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 137|Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 137]] · [[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 143|Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 143]]
 1. **Eskişehir–Konya koluna imtiyaz verin.** (tarihî)
    `eger (demiryolu = yok): {olgu demiryolu = alman}; guney_ikmal +10; iliski AL +8; borc +4; sanayi +2; kisi zeki_pasa tutum -5`
+   `eger (samsun_yolu = sose): {dogu_ikmal +4; sanayi +2}`
    → Konya'ya ölçü zincirleri gitti. Ankara garı son durak oldu; doğu duvarının arkasında öküz arabaları bekliyor.
    ◦ iz: Demiryolunu Erzurum yerine Konya'ya çevirdiniz.
 2. **Teminatı büyütün, hattı Kayseri ve Sivas'a zorlayın.**
    `olgu demiryolu = anadolu; dogu_ikmal +14; borc +10; iliski AL -4; iliski RU -10; kisi zeki_pasa tutum +8`
+   `eger (samsun_yolu = sose): {dogu_ikmal +4; sanayi +2}`
    → Kaulla rakamı görünce taşın o kadar da sert olmadığını söyledi. Petersburg, Karadeniz'e hat yapılmamasını isteyen ilk notasını hazırlıyor.
    ◦ iz: Demiryolunu Sivas'a doğru sürdürdünüz.
 3. **Konya'yı verin, ama hat boyunu muhacire ayırın.**
    `eger (demiryolu = yok): {olgu demiryolu = alman}; guney_ikmal +8; olgu muhacir = iskan; hazine -5; guven turk +6; asayis konya +4; iliski AL +3`
+   `eger (samsun_yolu = sose): {dogu_ikmal +4; sanayi +2}`
    → Her istasyonun iki yanına onar köy yeri çizildi. İlk evler rayın artan traversiyle çatıldı.
    ◦ iz: Konya hattının iki yanına muhacir yerleştirdiniz.
 ? Tarihte: Hat 1892 sonunda Ankara'ya vardı; Şubat 1893'te Konya kolu imtiyazı verildi ([[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 136|Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 136]]).

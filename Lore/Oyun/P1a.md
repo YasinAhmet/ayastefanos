@@ -176,16 +176,20 @@ Sadrazam Mahmud Nedim Paşa rakamları size sözle anlattı. "Biraz sıkışığ
 [eğer: sec.butce_1873 = 1] Listenin başında 1873 istikrazı var: iki zırhlı, bir köşk.
 [eğer: sec.butce_1873 = 4] 1873'te almadığınız borç bu listede yok. Yine de liste iki sayfa.
 [eğer: sec.anadolu_kitligi = 2] Ertelediğiniz öşür gelir hanesinde boş duruyor.
+[eğer: galata_senedi = kapandi] Gizlice kapattırdığınız Galata senetleri bu listede yok. Bunu üç kişi biliyor; üçüncüsü, maaşını o ay geç alan memur.
+[eğer: galata_senedi = uzadi] Dalgalı borcun en kısa satırı, faiziyle uzattırdığınız senet. Rakam altı ayda bir kendi kendine büyüyor.
 💬 galata_bankeri: "Üç ay daha çeviririz. Faizi biraz oynar. Üç ay sonra da Allah kerim."
 💬 banka_muduru: "Defteri görmeden tek kuruş vermem. Görürsem on yıla yayarım. Merakım kaba gelebilir, faizim gelmez."
 💬 midhat: "Size rakamı söylemekten korkan bir sadrazamınız var. Mührü elinden alın, o zaman herkes doğru toplama yapar."
 > Kaynak: [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 36|Bülent Durgun, *Balkan Harbi'nde Ulaştırma*, p. 36]] · [[19. Yüzyılda Osmanlı Ekonomisi (Tevfik Güran)#p. 347|Tevfik Güran, *19. Yüzyılda Osmanlı Ekonomisi*, p. 347]] · *Türk kaynakları; Durgun 1874 için gelirin %80'ini, Güran 1875/76 için %62,7'sini verir, hesap yöntemleri farklıdır*
 1. **Galata'dan üç ay daha yenileyin.** (tarihî)
    `hazine +10; borc +10; kisi galata_bankeri tutum +6; kisi mahmud_nedim tutum +5`
+   `eger (galata_senedi = uzadi): {borc +4}`
    → Senetler yeni tarihle imzalandı. Galata bir ziyafet verdi. Faiz, ziyafetin masrafını da içeriyordu.
    ◦ iz: Galata'nın dalgalı borcunu üç ay daha çevirdiniz.
 2. **Osmanlı Bankası'na defteri açın, borcu uzun vadeye çevirin.**
    `borc -10; iliski FR +5; iliski IN +5; mesruiyet -5; kisi mahmud_nedim tutum -10; kisi galata_bankeri tutum -5`
+   `eger (galata_senedi = kapandi): {borc -3; itibar +4}`
    → İki yabancı muhasip Maliye'de altı hafta oturdu. Kâtipler defterleri taşırken yüzlerini duvara döndü. Londra ilk kez gerçek rakamı gördü.
    ◦ iz: Osmanlı Bankası'na bütçe defterini açtınız.
 3. **Mahmud Nedim hesabı yazsın, sonra mührü bıraksın.**
@@ -230,20 +234,25 @@ Kasım taksidi yok. Bunu bu kez gazeteden önce alacaklı biliyor, çünkü deft
 
 Kıtlık ve Hersek geliri yedi. Tartışılan şey ödenip ödenmeyeceği değil; kimin önce feragat edeceği.
 [eğer: sec.butce_1873 = 1] Temsilcilerden biri iki yıl önceki istikrazın dökümünü çıkardı. Zırhlının yanına bir soru işareti koymuş.
+[eğer: galata_senedi = kapandi] Galata'nın küçük bankerleri bugün kapınızda değil. Senetlerini vadesinden önce siz kapatmıştınız; hükûmeti çarşıda savunan birkaç ses onlarınki.
+[eğer: galata_senedi = uzadi] Uzattırdığınız Galata senedinin vadesi de bu haftaya düştü. Banker eski nüshayla yenisini yan yana koydu; ikisini de istiyor.
 💬 banka_muduru: "Bana güvendiniz, onları ben çağırdım. Yarıya razı olurlar; yeter ki yarıyı görsünler."
 💬 mahmud_nedim: "Memleketin gelirini ecnebiyle bir masada bölüşen padişah görülmedi. Kapıyı gösterin, yarısını ilan edin."
 💬 valide_sultan: "Kesecekseniz elçinin yemeğinden kesin. Sarayın mutfağından kaç kişi doyuyor, bilir misiniz?"
 > Kaynak: [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 36|Bülent Durgun, *Balkan Harbi'nde Ulaştırma*, p. 36]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 37|Bülent Durgun, *Balkan Harbi'nde Ulaştırma*, p. 37]] · *Türk kaynağı; masa başındaki uzlaşma tasarımdır, dayanağı 1881'de gerçekten kurulan düzendir*
 1. **Reisi Osmanlı, üyeleri alacaklı bir komisyon kurun.**
    `olgu iflas = anlasmali; itibar -4; mesruiyet -4; hazine +5; kisi mahmud_nedim tutum -6; sira tahvil_sahipleri +4ay`
+   `eger (galata_senedi = kapandi): {itibar +4}; eger (galata_senedi = uzadi): {hazine -4}`
    → Beş yıllık takvim imzalandı. Komisyonun reisi fesli, muhasibi şapkalı. Kupon yarım ödendi; gişenin camı akşama sağlam çıktı.
    ◦ iz: İflası alacaklılarla aynı masada karşıladınız.
 2. **Anlaşın, ama önce saraydan ve zırhlıdan kesin.**
    `olgu iflas = ic_kesinti; donanma -5; hazine +8; kisi abdulaziz tutum -10; kisi hobart tutum -6; iliski IN +4; sira tahvil_sahipleri +4ay`
+   `eger (galata_senedi = kapandi): {itibar +4}; eger (galata_senedi = uzadi): {hazine -4}`
    → Mabeynin arabaları yarıya indi. Tezgâhtaki gemi alıcısına bırakıldı. Temsilciler takvimi, sarayın kestiği kalemleri okuduktan sonra imzaladı.
    ◦ iz: İflasta önce sarayın ve donanmanın giderini kestiniz.
 3. **Masadan kalkın, yarısını ilan edin.**
    `olgu iflas = tek_tarafli; hazine +10; itibar -12; iliski IN -18; iliski FR -10; sira tahvil_sahipleri +4ay`
+   `eger (galata_senedi = kapandi): {itibar +4}; eger (galata_senedi = uzadi): {hazine -4}`
    → Temsilciler ilanı otelin gazetesinde okudu. Biri defterden aldığı bütün rakamları Londra'da yayımladı. Osmanlı Bankası müdürü artık yazılı konuşuyor.
    ◦ iz: Alacaklıyla masadayken faizi tek taraflı yarıya indirdiniz.
 
@@ -253,20 +262,25 @@ Kıtlık ve Hersek geliri yedi. Tartışılan şey ödenip ödenmeyeceği değil
 Defterdeki borç, Avrupa'nın sandığından az. Yetmedi. Kıtlıkta gelmeyen öşür ile Hersek'e giden taburların parası, sonbahar taksidini yine yedi. Maliye bu kez "iflas" demiyor; ilan müsveddesinde "tehir" yazıyor.
 
 Londra'da kupon bekleyen küçük tasarruf sahipleri iki kelimenin farkını bilmez. Bankerler bilir, onlar sakin. İlanın altına ne yazacağınız, gelecek yıllarda kapınızı kimin çalacağını belirleyecek.
+[eğer: galata_senedi = kapandi] Galata'nın küçük bankerleri bugün kapınızda değil. Senetlerini vadesinden önce siz kapatmıştınız; hükûmeti çarşıda savunan birkaç ses onlarınki.
+[eğer: galata_senedi = uzadi] Uzattırdığınız Galata senedinin vadesi de bu haftaya düştü. Banker eski nüshayla yenisini yan yana koydu; ikisini de istiyor.
 💬 [eğer: sec.butce_1873 = 4] galata_bankeri: "Vaktiyle benden borç almadınız, ben de size kızdım. İtiraf edeyim, bugün bu sayede konuşabiliyoruz."
 💬 [eğer: kisi.mahmud_nedim != bosta] mahmud_nedim: "Tehir uzun söz. Yarısını kesin, öbür yarısı için bir kâğıt verin. Halk iki günde unutur."
 💬 huseyin_avni: "Taburun maaşı üç aydır verilmedi. Paris'e özür yazarken bunu da bir köşeye yazın."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 25|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 25]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 37|Bülent Durgun, *Balkan Harbi'nde Ulaştırma*, p. 37]] · *Türk kaynakları; hafif iflas tasarımdır*
 1. **Ödemeyi erteleyin, saray ve tezgâh giderini kapatın.**
    `olgu iflas = ic_kesinti; itibar -4; hazine +8; donanma -5; kisi abdulaziz tutum -8; ordu o5 moral +4; sira tahvil_sahipleri +4ay`
+   `eger (galata_senedi = kapandi): {itibar +4}; eger (galata_senedi = uzadi): {hazine -4}`
    → İlan küçük harflerle çıktı. Sarayın boyacıları işi yarım bırakıp gitti. Hersek'teki taburlar iki aylık maaşını aldı.
    ◦ iz: Borcu erteleyip önce sarayın giderini kestiniz.
 2. **Alacaklılarla bir takvim yapın.**
    `olgu iflas = anlasmali; itibar +3; iliski IN +5; iliski FR +5; mesruiyet -5; sira tahvil_sahipleri +4ay`
+   `eger (galata_senedi = kapandi): {itibar +4}; eger (galata_senedi = uzadi): {hazine -4}`
    → Takvim dört sayfa tuttu. Son sayfada tuz ve damga gelirinin adı geçiyor. Şeyhülislam o satırı parmağıyla gösterdi, bir şey demedi.
    ◦ iz: Borcu alacaklılarla bir takvime bağladınız.
 3. **Yarısını tek taraflı kesin.**
    `olgu iflas = tek_tarafli; hazine +12; itibar -10; iliski IN -8; iliski FR -6; sira tahvil_sahipleri +4ay`
+   `eger (galata_senedi = kapandi): {itibar +4}; eger (galata_senedi = uzadi): {hazine -4}`
    → Kesinti borcun küçüklüğüne bakmadı. Londra gazeteleri "ödeyebilirdi" diye yazdı. Bu, ödeyememekten ağır geldi.
    ◦ iz: Ödeyebilecekken faizi yarıya indirdiniz.
 
@@ -282,20 +296,25 @@ O tahvilleri büyük bankalardan çok küçük tasarruf sahipleri almıştı. İ
 [eğer: kisi.mahmud_nedim != bosta] Kâğıdın altında Mahmud Nedim Paşa'nın parafı var; Rus elçisi onu sizden önce okumuş.
 [eğer: sec.dalgali_borc = 3] Mahmud Nedim'in giderayak yazdığı yirmi sayfa da dosyada. On ikinci sayfada bugünün tarihi duruyor; şubatta altıncı sayfadan öteye geçilmemiş.
 [eğer: sec.hidiv_fermani = 1] Kahire'nin tahvili bu sabah sizinkinden pahalıya satıldı. Borç alma iznini ona 1873'te siz vermiştiniz.
+[eğer: galata_senedi = kapandi] Galata'nın küçük bankerleri bugün kapınızda değil. Senetlerini vadesinden önce siz kapatmıştınız; hükûmeti çarşıda savunan birkaç ses onlarınki.
+[eğer: galata_senedi = uzadi] Uzattırdığınız Galata senedinin vadesi de bu haftaya düştü. Banker eski nüshayla yenisini yan yana koydu; ikisini de istiyor.
 💬 [eğer: kisi.mahmud_nedim != bosta] mahmud_nedim: "Yarısını veren batmış sayılmaz. İlan edelim, gürültüsü bir hafta sürer."
 💬 banka_muduru: "Önce alacaklıyı çağırın. Haberi gazeteden alan adam artık para konuşmaz, intikam konuşur."
 💬 valide_sultan: "Saray tahsisatına dokunulmasın. Padişahın sofrası küçülürse düşman büyür."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 25|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 25]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 37|Bülent Durgun, *Balkan Harbi'nde Ulaştırma*, p. 37]] · *Türk kaynakları; ilan 6 Ekim 1875*
 1. **Yarısı nakit, yarısı tahvil. İlan edin.** (tarihî)
    `olgu iflas = tek_tarafli; hazine +10; itibar -18; iliski IN -10; iliski FR -10; sira tahvil_sahipleri +4ay; eger (hazine < 10): hazine +8; kisi galata_bankeri tutum +5`
+   `eger (galata_senedi = kapandi): {itibar +4}; eger (galata_senedi = uzadi): {hazine -4}`
    → Haber Londra borsasına öğleden önce ulaştı. Osmanlı tahvili bir günde çöktü. Gazeteler artık sizden söz ederken "barbar" kelimesini kullanıyor.
    ◦ iz: 1875 iflasını tek taraflı ilan ettiniz.
 2. **Alacaklı temsilcisini çağırın, geliri birlikte bölüşün.**
    `olgu iflas = anlasmali; hazine +4; itibar -5; mesruiyet -10; iliski IN +3; kisi mahmud_nedim tutum -6; sira tahvil_sahipleri +4ay; eger (hazine < 10): hazine +8; kisi galata_bankeri tutum +5`
+   `eger (galata_senedi = kapandi): {itibar +4}; eger (galata_senedi = uzadi): {hazine -4}`
    → İki temsilci Sirkeci'ye indi. Kahvelerde "memleket hacizli" deniyor. Tahvil düştü, sonra durdu.
    ◦ iz: İflasta alacaklının temsilcisini İstanbul'a çağırdınız.
 3. **Faizi kısın, ama önce sarayı ve tezgâhları kapatın.**
    `olgu iflas = ic_kesinti; donanma -10; hazine +10; itibar -5; kisi abdulaziz tutum -10; kisi hobart tutum -6; sira tahvil_sahipleri +4ay; eger (hazine < 10): hazine +8; kisi galata_bankeri tutum +5`
+   `eger (galata_senedi = kapandi): {itibar +4}; eger (galata_senedi = uzadi): {hazine -4}`
    → Köşk inşaatının kerestesi rıhtımda satıldı. Tersane işçisi kapı önünde maaşını istedi. İlanın yanında kesilen gider de basıldı; Paris'te ilk kez biri satırları saydı.
    ◦ iz: İflasta faturayı önce saraya ve tersaneye kestiniz.
 ? Tarihte: Faiz yarıya indirildi, ertesi yıl ödeme bütünüyle durdu ([[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 37|Bülent Durgun, *Balkan Harbi'nde Ulaştırma*, p. 37]]); tasarruf sahiplerinin geliri yarıya düştü ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 25|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 25]]).

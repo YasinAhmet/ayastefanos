@@ -354,19 +354,25 @@ Hastalık karla birlikte indi. Erzincan'dan ve Trabzon'dan aynı tel geliyor: ha
 Hafız Hakkı Paşa sıcak yemek emretti, hastaları ayırdı, bulduğu kaputu dağıttı. Dün gece kendisi de öksürüyordu.
 [eğer: sarikamis = felaket] Dağdan dönenler hastalığı köylere taşıdı. Yol üstündeki her evde bir asker yatıyor.
 [eğer: dogu_hazirlik = hastane] Yazın kurdurduğunuz etüv çalışıyor. O hastanenin ölü defteri ötekilerin üçte biri kadar.
+[eğer: erzurum_hastanesi = asker] Erzurum'da 93'ten sonra askere kurduğunuz kırk yatak bugün dört yüz. Ordu hastasını yatırabildiği tek yerin temelini siz atmıştınız.
+[eğer: erzurum_hastanesi = sehir] Erzurum'da 93'ten sonra herkese açtırdığınız hastane kapısını yine kapatmadı. Asker, muhacir, Ermeni fırıncı aynı kazandan içiyor.
+[eğer: sec.gir_erzurum_hastane = 3] Erzurum'da hastane için ayrılmış bir arsa var. 93'ten kalan ilaç sandıkları orada donup çatlamıştı; kimse bir daha sandık yollamadı.
 💬 hafiz_hakki: "Kışı atlattık Beyefendi. Bizi bit yiyor."
 💬 [eğer: kisi.enver != surgun] enver: "Tabur yirmi kişiye düştü. Bana er lazım, hekim raporu değil."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 81|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 81]] · [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 104|Hafız Hakkı Paşa, *Hafız Hakkı Paşa'nın Sarıkamış Günlüğü*, p. 104]] · [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 107|Hafız Hakkı Paşa, *Hafız Hakkı Paşa'nın Sarıkamış Günlüğü*, p. 107]] · *Alman kaynağı, Türk kaynağı*
 1. **Menzili kapatın, köyleri ayırın, etüv kurun.**
    `ordu o3 ikmal -4; ordu o3 moral +6; nufus turk -20 @dogu olum; asayis erzurum +3; hazine -8; eger (dogu_hazirlik != hastane): {kisi hafiz_hakki = oldu}`
+   `eger (erzurum_hastanesi = asker): {ordu o3 guc +5}; eger (erzurum_hastanesi = sehir): {ordu o3 guc +3; asayis erzurum +4; guven turk +3}`
    → Yolun iki ucuna sarı bayrak dikildi. Ölü yirmi bine yakın; her hafta bir öncekinden az.
    ◦ iz: Tifüse karşı doğu menzilini kapattınız.
 2. **Orduyu Liman'a teklif edin.**
    `kisi liman tutum -5; kisi hafiz_hakki = oldu; nufus turk -45 @dogu olum; kisi enver tutum -5`
+   `eger (erzurum_hastanesi = asker): {ordu o3 guc +5}; eger (erzurum_hastanesi = sehir): {ordu o3 guc +3; asayis erzurum +4; guven turk +3}`
    → Liman nazikçe reddetti ve üç hekim yolladı. Cevap gelene kadar iki hafta geçti; Hafız Hakkı da öldü.
    ◦ iz: Hasta orduyu Liman'a teklif edip iki hafta kaybettiniz.
 3. **Boşalan saflara acemi erleri yollayın.** (tarihî)
    `ordu o3 guc +8; kisi hafiz_hakki = oldu; nufus turk -60 @dogu olum; asayis sivas -6`
+   `eger (erzurum_hastanesi = asker): {ordu o3 guc +5}; eger (erzurum_hastanesi = sehir): {ordu o3 guc +3; asayis erzurum +4; guven turk +3}`
    → Yirmi bin acemi aynı kışlalara, aynı battaniyelere girdi. Hastalık Sivas yolundan batıya yürüyor.
    ◦ iz: Tifüslü kışlalara yirmi bin acemi er yolladınız.
 ? Tarihte: Hafız Hakkı Paşa hastalıktan öldü, orduya yirmi bin acemi gönderildi ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 81|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 81]]).

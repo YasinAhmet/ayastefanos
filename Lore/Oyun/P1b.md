@@ -89,20 +89,26 @@ Bunun da faturası var.
 İki kıştır asker besleniyor, Bursa'dan Kastamonu'ya kadar tarlalar kadınlara kaldı. Şimdi herkes aynı şeyi soruyor: bu harbi kim yönetecek?
 [eğer: bulgar_1876 = kiyim] Çarın beyannamesi Pazarcık'ın adıyla başlıyor. O iki satırlık izni 1876 nisanında siz vermiştiniz.
 [eğer: bulgar_1876 = af] Çarın beyannamesi Bulgar köylerini anıyor, ama köy adı veremiyor. Midhat'ın affından sonra elinde liste kalmamış.
+[eğer: kars_tabya = tas] Kars'ın raporu ötekilerden kısa: karşı sırttaki dört taş tabya dolu, topları yağlı. Onları barışta, herkes sırası mı derken siz yaptırmıştınız.
+[eğer: kars_tabya = ambar] Kars'ın raporu ötekilerden kısa: siper kazılı, ambarda altı aylık buğday var. Barışta taş yerine ekmek istemiştiniz.
+[eğer: sec.gir_kars = 3] Kars'ın karşı sırtı boş. Bir mühendis yüzbaşının krokisi hâlâ dolapta; üstünde sizin "şimdilik kalsın" yazınız var.
 💬 redif_pasa: "Raporlar Yıldız'a gelsin. Harbi bir masadan görmek lazım; o masa sizinki olsun."
 💬 abdulkerim_nadir: "Tuna'da bekler, kalelere yaslanır, onları yorarız. Yalnız bana her gün telgraf çekilmesin."
 💬 [eğer: mesrutiyet = acik] ahmed_vefik: "Heyet harp encümeni ister. Para bizden çıkacaksa hesap da bize gelsin, diyorlar."
 > Kaynak: [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 18|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 18]] video dökümüne göre Yıldız'daki kurul, 37.000'i aşan telgraf, 490.000 asker, bir ay önce yazılmış plan · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 54|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 54]] Yalman: padişah kumandanların birleşmesinden çekinirdi · [[The Armenian File (Kâmuran Gürün)#p. 121|Kâmuran Gürün, *The Armenian File*, p. 121]] Gürün: Ermeni mebuslar ilanı alkışladı · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 641|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 641]] Mantran ilanı 19 Nisan'a koyar
 1. **Yıldız'da bir Meclis-i Askerî kurun; emirler buradan çıksın.** (tarihî)
    `harp rus93 basla; olgu kumanda_93 = yildiz; mesruiyet +4; kisi redif_pasa tutum +10; ordu o2 moral -4; ordu o3 moral -4; eger ((sec.ignatiyev_ultimatomu = 2 | sec.ignatiyev_ultimatomu = 3) & rumeli_ikmal >= 45): ordu o2 guc +8; ordu o7 guc +4; hazine -8; eger (sec.londra_protokolu = 2 | sec.tersane_konferansi = 4): iliski IN +10; cephe tuna +5; ordu o2 guc -4; eger (hazine < 20): hazine +5; ordu o7 moral +5`
+   `eger (kars_tabya = tas): {cephe kafkas93 +8}; eger (kars_tabya = ambar): {dogu_ikmal +6; ordu o3 ikmal +6}; eger (tuna_teli = asker | tuna_teli = koy): {ordu o2 ikmal +4}`
    → Telgrafhane geceleri de açık. İlk hafta Şumnu'ya birbirini tutmayan üç emir gitti, üçü de sizin adınızla.
    ◦ iz: 93 Harbi'ni Yıldız'dan telgrafla yönettiniz.
 2. **Serdar-ı Ekrem'e tam yetki verin; saraya haftada bir rapor yeter.**
    `harp rus93 basla; olgu kumanda_93 = serdar; ordu o2 moral +8; kisi abdulkerim_nadir tutum +12; subay -4; mesruiyet -4; eger ((sec.ignatiyev_ultimatomu = 2 | sec.ignatiyev_ultimatomu = 3) & rumeli_ikmal >= 45): ordu o2 guc +8; ordu o7 guc +4; hazine -8; eger (sec.londra_protokolu = 2 | sec.tersane_konferansi = 4): iliski IN +10; cephe tuna +5; ordu o2 guc -4; eger (hazine < 20): hazine +5; ordu o7 moral +5`
+   `eger (kars_tabya = tas): {cephe kafkas93 +8}; eger (kars_tabya = ambar): {dogu_ikmal +6; ordu o3 ikmal +6}; eger (tuna_teli = asker | tuna_teli = koy): {ordu o2 ikmal +4}`
    → Abdülkerim Nadir haritayı topladı, Şumnu'ya gitti. Yıldız'da haberleri artık gazeteden önce değil, gazeteyle birlikte okuyorsunuz.
    ◦ iz: Harbi tek bir serdara bıraktınız.
 3. **Harbi kabine ile Meclis encümeni yürütsün.** [koşul: mesrutiyet = acik]
    `harp rus93 basla; olgu kumanda_93 = meclis; itibar +5; rumeli_ikmal +5; guven ermeni +5; kisi redif_pasa tutum -18; ordu o2 moral -3; eger ((sec.ignatiyev_ultimatomu = 2 | sec.ignatiyev_ultimatomu = 3) & rumeli_ikmal >= 45): ordu o2 guc +8; ordu o7 guc +4; hazine -8; eger (sec.londra_protokolu = 2 | sec.tersane_konferansi = 4): iliski IN +10; cephe tuna +5; ordu o2 guc -4; eger (hazine < 20): hazine +5; ordu o7 moral +5`
+   `eger (kars_tabya = tas): {cephe kafkas93 +8}; eger (kars_tabya = ambar): {dogu_ikmal +6; ordu o3 ikmal +6}; eger (tuna_teli = asker | tuna_teli = koy): {ordu o2 ikmal +4}`
    → Sarıklı, fesli, şapkalı on iki adam un ve kaput hesabına oturdu. Kumandanlar artık kürsüden de korkuyor.
    ◦ iz: Harbi kabineye ve Meclis encümenine bıraktınız.
 ? Tarihte: Harp kararları Yıldız'daki kurulda toplandı, cepheler telgrafla yönetildi; ordular birbirini beklerken Tuna aşıldı ([[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 18|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 18]]).
@@ -115,20 +121,26 @@ Bekleyişin size de zararı var. Terhis yarım başlamıştı; Konya redifi köy
 [eğer: bulgar_1876 = kiyim] Çarın beyannamesi Pazarcık'ın adıyla başlıyor. O iki satırlık izni 1876 nisanında siz vermiştiniz.
 [eğer: bulgar_1876 = af] Çarın beyannamesi Bulgar köylerini anıyor, ama köy adı veremiyor. Midhat'ın affından sonra elinde liste kalmamış.
 [eğer: hazine < 10] Hazinede harbin ilk haftasına yetecek para yok. Mebuslar iane defterini kendi adlarıyla açtı.
+[eğer: kars_tabya = tas] Kars'ın raporu ötekilerden kısa: karşı sırttaki dört taş tabya dolu, topları yağlı. Onları barışta, herkes sırası mı derken siz yaptırmıştınız.
+[eğer: kars_tabya = ambar] Kars'ın raporu ötekilerden kısa: siper kazılı, ambarda altı aylık buğday var. Barışta taş yerine ekmek istemiştiniz.
+[eğer: sec.gir_kars = 3] Kars'ın karşı sırtı boş. Bir mühendis yüzbaşının krokisi hâlâ dolapta; üstünde sizin "şimdilik kalsın" yazınız var.
 💬 redif_pasa: "Raporlar Yıldız'a gelsin. Harbi bir masadan görmek lazım; o masa sizinki olsun."
 💬 abdulkerim_nadir: "Tuna'da bekler, kalelere yaslanır, onları yorarız. Yalnız bana her gün telgraf çekilmesin."
 💬 [eğer: mesrutiyet = acik] ahmed_vefik: "Heyet harp encümeni ister. Para bizden çıkacaksa hesap da bize gelsin, diyorlar."
 > Kaynak: [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 18|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 18]] video dökümüne göre Yıldız'daki kurul, 37.000'i aşan telgraf, 490.000 asker, bir ay önce yazılmış plan · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 54|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 54]] Yalman: padişah kumandanların birleşmesinden çekinirdi · [[The Armenian File (Kâmuran Gürün)#p. 121|Kâmuran Gürün, *The Armenian File*, p. 121]] Gürün: Ermeni mebuslar ilanı alkışladı · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 641|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 641]] Mantran ilanı 19 Nisan'a koyar
 1. **Yıldız'da bir Meclis-i Askerî kurun; emirler buradan çıksın.** (tarihî)
    `harp rus93 basla; olgu kumanda_93 = yildiz; mesruiyet +4; kisi redif_pasa tutum +10; ordu o2 moral -4; ordu o3 moral -4; eger ((sec.ignatiyev_ultimatomu = 2 | sec.ignatiyev_ultimatomu = 3) & rumeli_ikmal >= 45): ordu o2 guc +8; ordu o7 guc +4; hazine -8; eger (sec.londra_protokolu = 2 | sec.tersane_konferansi = 4): iliski IN +10; cephe tuna +5; ordu o2 guc -4; eger (hazine < 20): hazine +5; ordu o7 moral +5`
+   `eger (kars_tabya = tas): {cephe kafkas93 +8}; eger (kars_tabya = ambar): {dogu_ikmal +6; ordu o3 ikmal +6}; eger (tuna_teli = asker | tuna_teli = koy): {ordu o2 ikmal +4}`
    → Telgrafhane geceleri de açık. İlk hafta Şumnu'ya birbirini tutmayan üç emir gitti, üçü de sizin adınızla.
    ◦ iz: 93 Harbi'ni Yıldız'dan telgrafla yönettiniz.
 2. **Serdar-ı Ekrem'e tam yetki verin; saraya haftada bir rapor yeter.**
    `harp rus93 basla; olgu kumanda_93 = serdar; ordu o2 moral +8; kisi abdulkerim_nadir tutum +12; subay -4; mesruiyet -4; eger ((sec.ignatiyev_ultimatomu = 2 | sec.ignatiyev_ultimatomu = 3) & rumeli_ikmal >= 45): ordu o2 guc +8; ordu o7 guc +4; hazine -8; eger (sec.londra_protokolu = 2 | sec.tersane_konferansi = 4): iliski IN +10; cephe tuna +5; ordu o2 guc -4; eger (hazine < 20): hazine +5; ordu o7 moral +5`
+   `eger (kars_tabya = tas): {cephe kafkas93 +8}; eger (kars_tabya = ambar): {dogu_ikmal +6; ordu o3 ikmal +6}; eger (tuna_teli = asker | tuna_teli = koy): {ordu o2 ikmal +4}`
    → Abdülkerim Nadir haritayı topladı, Şumnu'ya gitti. Yıldız'da haberleri artık gazeteden önce değil, gazeteyle birlikte okuyorsunuz.
    ◦ iz: Harbi tek bir serdara bıraktınız.
 3. **Harbi kabine ile Meclis encümeni yürütsün.** [koşul: mesrutiyet = acik]
    `harp rus93 basla; olgu kumanda_93 = meclis; itibar +5; rumeli_ikmal +5; guven ermeni +5; kisi redif_pasa tutum -18; ordu o2 moral -3; eger ((sec.ignatiyev_ultimatomu = 2 | sec.ignatiyev_ultimatomu = 3) & rumeli_ikmal >= 45): ordu o2 guc +8; ordu o7 guc +4; hazine -8; eger (sec.londra_protokolu = 2 | sec.tersane_konferansi = 4): iliski IN +10; cephe tuna +5; ordu o2 guc -4; eger (hazine < 20): hazine +5; ordu o7 moral +5`
+   `eger (kars_tabya = tas): {cephe kafkas93 +8}; eger (kars_tabya = ambar): {dogu_ikmal +6; ordu o3 ikmal +6}; eger (tuna_teli = asker | tuna_teli = koy): {ordu o2 ikmal +4}`
    → Sarıklı, fesli, şapkalı on iki adam un ve kaput hesabına oturdu. Kumandanlar artık kürsüden de korkuyor.
    ◦ iz: Harbi kabineye ve Meclis encümenine bıraktınız.
 ? Tarihte: Harp kararları Yıldız'daki kurulda toplandı, cepheler telgrafla yönetildi; ordular birbirini beklerken Tuna aşıldı ([[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 18|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 18]]).
@@ -141,20 +153,26 @@ Bekleyişin size de zararı var. Terhis yarım başlamıştı; Konya redifi köy
 [eğer: rumeli_ikmal < 35] Balkan geçitlerinin ambarlarından üçü boş rapor edildi; dördüncüsünden cevap yok.
 [eğer: bulgar_1876 = kiyim] Çarın beyannamesi Pazarcık'ın adıyla başlıyor. O iki satırlık izni 1876 nisanında siz vermiştiniz.
 [eğer: bulgar_1876 = af] Çarın beyannamesi Bulgar köylerini anıyor, ama köy adı veremiyor. Midhat'ın affından sonra elinde liste kalmamış.
+[eğer: kars_tabya = tas] Kars'ın raporu ötekilerden kısa: karşı sırttaki dört taş tabya dolu, topları yağlı. Onları barışta, herkes sırası mı derken siz yaptırmıştınız.
+[eğer: kars_tabya = ambar] Kars'ın raporu ötekilerden kısa: siper kazılı, ambarda altı aylık buğday var. Barışta taş yerine ekmek istemiştiniz.
+[eğer: sec.gir_kars = 3] Kars'ın karşı sırtı boş. Bir mühendis yüzbaşının krokisi hâlâ dolapta; üstünde sizin "şimdilik kalsın" yazınız var.
 💬 redif_pasa: "Raporlar Yıldız'a gelsin. Harbi bir masadan görmek lazım; o masa sizinki olsun."
 💬 abdulkerim_nadir: "Tuna'da bekler, kalelere yaslanır, onları yorarız. Yalnız bana her gün telgraf çekilmesin."
 💬 [eğer: mesrutiyet = acik] ahmed_vefik: "Heyet harp encümeni ister. Para bizden çıkacaksa hesap da bize gelsin, diyorlar."
 > Kaynak: [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 18|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 18]] video dökümüne göre Yıldız'daki kurul, 37.000'i aşan telgraf, 490.000 asker, bir ay önce yazılmış plan · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 54|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 54]] Yalman: padişah kumandanların birleşmesinden çekinirdi · [[The Armenian File (Kâmuran Gürün)#p. 121|Kâmuran Gürün, *The Armenian File*, p. 121]] Gürün: Ermeni mebuslar ilanı alkışladı · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 641|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 641]] Mantran ilanı 19 Nisan'a koyar
 1. **Yıldız'da bir Meclis-i Askerî kurun; emirler buradan çıksın.** (tarihî)
    `harp rus93 basla; olgu kumanda_93 = yildiz; mesruiyet +4; kisi redif_pasa tutum +10; ordu o2 moral -4; ordu o3 moral -4; eger ((sec.ignatiyev_ultimatomu = 2 | sec.ignatiyev_ultimatomu = 3) & rumeli_ikmal >= 45): ordu o2 guc +8; ordu o7 guc +4; hazine -8; eger (sec.londra_protokolu = 2 | sec.tersane_konferansi = 4): iliski IN +10; cephe tuna +5; ordu o2 guc -4; eger (hazine < 20): hazine +5; ordu o7 moral +5`
+   `eger (kars_tabya = tas): {cephe kafkas93 +8}; eger (kars_tabya = ambar): {dogu_ikmal +6; ordu o3 ikmal +6}; eger (tuna_teli = asker | tuna_teli = koy): {ordu o2 ikmal +4}`
    → Telgrafhane geceleri de açık. İlk hafta Şumnu'ya birbirini tutmayan üç emir gitti, üçü de sizin adınızla.
    ◦ iz: 93 Harbi'ni Yıldız'dan telgrafla yönettiniz.
 2. **Serdar-ı Ekrem'e tam yetki verin; saraya haftada bir rapor yeter.**
    `harp rus93 basla; olgu kumanda_93 = serdar; ordu o2 moral +8; kisi abdulkerim_nadir tutum +12; subay -4; mesruiyet -4; eger ((sec.ignatiyev_ultimatomu = 2 | sec.ignatiyev_ultimatomu = 3) & rumeli_ikmal >= 45): ordu o2 guc +8; ordu o7 guc +4; hazine -8; eger (sec.londra_protokolu = 2 | sec.tersane_konferansi = 4): iliski IN +10; cephe tuna +5; ordu o2 guc -4; eger (hazine < 20): hazine +5; ordu o7 moral +5`
+   `eger (kars_tabya = tas): {cephe kafkas93 +8}; eger (kars_tabya = ambar): {dogu_ikmal +6; ordu o3 ikmal +6}; eger (tuna_teli = asker | tuna_teli = koy): {ordu o2 ikmal +4}`
    → Abdülkerim Nadir haritayı topladı, Şumnu'ya gitti. Yıldız'da haberleri artık gazeteden önce değil, gazeteyle birlikte okuyorsunuz.
    ◦ iz: Harbi tek bir serdara bıraktınız.
 3. **Harbi kabine ile Meclis encümeni yürütsün.** [koşul: mesrutiyet = acik]
    `harp rus93 basla; olgu kumanda_93 = meclis; itibar +5; rumeli_ikmal +5; guven ermeni +5; kisi redif_pasa tutum -18; ordu o2 moral -3; eger ((sec.ignatiyev_ultimatomu = 2 | sec.ignatiyev_ultimatomu = 3) & rumeli_ikmal >= 45): ordu o2 guc +8; ordu o7 guc +4; hazine -8; eger (sec.londra_protokolu = 2 | sec.tersane_konferansi = 4): iliski IN +10; cephe tuna +5; ordu o2 guc -4; eger (hazine < 20): hazine +5; ordu o7 moral +5`
+   `eger (kars_tabya = tas): {cephe kafkas93 +8}; eger (kars_tabya = ambar): {dogu_ikmal +6; ordu o3 ikmal +6}; eger (tuna_teli = asker | tuna_teli = koy): {ordu o2 ikmal +4}`
    → Sarıklı, fesli, şapkalı on iki adam un ve kaput hesabına oturdu. Kumandanlar artık kürsüden de korkuyor.
    ◦ iz: Harbi kabineye ve Meclis encümenine bıraktınız.
 ? Tarihte: Harp kararları Yıldız'daki kurulda toplandı, cepheler telgrafla yönetildi; ordular birbirini beklerken Tuna aşıldı ([[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 18|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 18]]).
@@ -166,24 +184,29 @@ Maliye Nazırı iki sütun yazmış: gelir ve harp. İkinci sütun birincinin ik
 [eğer: iflas = anlasmali] Londra'da bir banker yine de cevap yazmış. 1875'teki anlaşmayı unutmamış, gümrük defterini soruyor.
 [eğer: sec.hidiv_fermani = 3] Hıdiv'in 1873 fermanında bir sefer kuvveti maddesi var; İskenderiye'de vapurlar bekliyor.
 [eğer: iflas = ic_kesinti] Osmanlı Bankası'nın müdürü 1875'te sattırdığınız saray kerestesini hatırlattı: "Önce kendinden kesene Londra küçük bir kapı açar."
+[eğer: galata_senedi = kapandi] Galata'dan küçük ama nakit bir teklif var: senedini gününden önce kapattığınız banker, orduya bir aylık un parası veriyor. Makbuz istemedi.
 💬 galata_bankeri: "Kaimeyi basınız. Altını da bizden alırsınız, elbette o günün fiyatıyla."
 💬 [eğer: mesrutiyet = acik] mebus_erzurum: "Köylüden bilezik istenecekse konaktan da istensin. Makbuzunu da verelim."
 💬 saffet_pasa: "Hıdiv her taburun hesabını tutar. Harp bitince getirir."
 > Kaynak: [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 395|Zafer Toprak, *Türkiye'de Milli İktisat*, p. 395]] harple 13 milyon liralık yeni kaime, toplam 16 milyon · [[19. Yüzyılda Osmanlı Ekonomisi (Tevfik Güran)#p. 342|Tevfik Güran, *19. Yüzyılda Osmanlı Ekonomisi*, p. 342]] 1877/78'de gelir giderin yüzde 43,4'ü · [[Plevne'de Bir Avustralyalı (Charles S. Ryan)#p. 66|Charles S. Ryan, *Plevne'de Bir Avustralyalı*, p. 66]] Vidin'de Mısır askeri. İane vergisi ve Londra istikrazı tasarımdır.
 1. **Kaimeyi basın.** (tarihî)
    `hazine +20; mesruiyet -4; ordu o7 moral -4; borc +4; sira kaime_kuyrugu +5ay`
+   `eger (galata_senedi = kapandi): {hazine +5; rumeli_ikmal +3}`
    → Matbaa üç vardiya çalıştı. Ordunun maaşı vaktinde çıktı; çarşıda bakkal kâğıdı ışığa tutup iki kere bakıyor.
    ◦ iz: Harbin parasını kaime basarak buldunuz.
 2. **Servet vergisi ve iane; herkese makbuzla.**
    `hazine +10; mesruiyet +4; kisi galata_bankeri tutum -10; guven rum +3; eger (mesrutiyet = acik): mesruiyet +5; eger (sec.anadolu_kitligi = 1): dogu_ikmal -5`
+   `eger (galata_senedi = kapandi): {hazine +5; rumeli_ikmal +3}`
    → Defterlerin ilk sayfalarında konakların adı var. Kıtlıktan yeni çıkmış köyler makbuzu aldı, katırını da verdi.
    ◦ iz: Harbin parasını makbuzlu servet vergisiyle topladınız.
 3. **Hıdiv'den para ve bir tümen isteyin.** [koşul: kisi.hidiv_ismail.tutum >= 50 | sec.hidiv_fermani = 3]
    `ordu o7 guc +8; hazine +5; kisi hidiv_ismail tutum -5; itibar -4`
+   `eger (galata_senedi = kapandi): {hazine +5; rumeli_ikmal +3}`
    → Mısır taburları Vidin'e beyaz tozluklarla girdi. Hıdiv'in kâtibi her sandığın faturasını yanında getirdi.
    ◦ iz: Harpte Hıdiv'den tümen ve para aldınız.
 4. **Londra'da gümrük karşılığı küçük bir istikraz yapın.** [koşul: iflas = anlasmali | iflas = ic_kesinti | sec.tersane_konferansi = 2]
    `hazine +12; borc +10; iliski IN +5; rumeli_ikmal +4`
+   `eger (galata_senedi = kapandi): {hazine +5; rumeli_ikmal +3}`
    → Para Woolwich'ten alınan fişekle birlikte geldi. Gümrükte bir İngiliz muhasebeci oturuyor.
    ◦ iz: Gümrüğü rehin verip Londra'dan harp borcu aldınız.
 ? Tarihte: Harp boyunca toplam 16 milyon liralık kaime basıldı; Ayastefanos günlerinde altın lira 350 kuruşa çıktı ([[Türkiye'de Milli İktisat (Zafer Toprak)#p. 395|Zafer Toprak, *Türkiye'de Milli İktisat*, p. 395]]).
@@ -214,9 +237,12 @@ Galata bütün hafta altın topladı. Maliye üç yol yazmış, yanlarına bedel
 ### 1877-06 · Ziştovi'de ateş
 `id: tuna_gecisi` · `tur: harekat` · `yer: tuna` · `iplik: rumeli` · `cephe: tuna`
 `kosul: hat.tuna >= 5`
-Ruslar iki gün Niğbolu'yu dövdü, gece sessizce Ziştovi'nin karşısına indi. 26 Haziran'da ilk kayıklar suya girdi. O kıyıyı yedi ihtiyat taburu gözlüyordu; karakollardan hiçbirinde telgraf yoktu. Haberi Şumnu'ya at götürdü.
+Ruslar iki gün Niğbolu'yu dövdü, gece sessizce Ziştovi'nin karşısına indi. 26 Haziran'da ilk kayıklar suya girdi. O kıyıyı yedi ihtiyat taburu gözlüyordu.
 [eğer: sec.hobart_meselesi = 2] Rusçuk'ta Hobart'ın sığ gambotları istim üstünde. Üç yıl önce Tuna filosuna para vermeseydiniz bugün orada olmazlardı.
 [eğer: kumanda_93 = yildiz] Osman Paşa'nın yürüyüş izni isteyen telgrafı Yıldız'da iki gündür sırada bekliyor.
+[eğer: tuna_teli = yok] Karakollardan hiçbirinde telgraf yoktu. Haberi Şumnu'ya at götürdü; at yorulunca haber de yoruldu.
+[eğer: tuna_teli = asker] Çektirdiğiniz tel haberi on dakikada Şumnu'ya verdi. Sonra üç yerden kesildi; askerin tarlasını çiğnediği köylü, direkleri Rus'a kendi göstermiş.
+[eğer: tuna_teli = koy] Barışta çektirdiğiniz tel haberi on dakikada Şumnu'ya verdi. Son cümleyi maaşlı köy bekçisi yazdı: "Kayıkları sayıyorum, otuz bir."
 💬 abdulkerim_nadir: "Aldatmaca bu. Asıl geçiş Silistre'den olacak; kalelerden adam çekmem."
 💬 osman_pasa: "Vidin'de kırk taburla oturuyorum. İzin verin, köprü bitmeden orada olayım."
 > Kaynak: [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 18|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 18]] video dökümü: aldatma bombardımanı, yedi tabur, telgrafsız karakollar · [[Plevne'de Bir Avustralyalı (Charles S. Ryan)#p. 94|Charles S. Ryan, *Plevne'de Bir Avustralyalı*, p. 94]] Ryan: erken yürüyüşe izin verilse Niğbolu kurtulabilirdi · [[Hobart Paşa'nın Anıları (Augustus C. Hobart-Hampden)#p. 168|Augustus C. Hobart-Hampden, *Hobart Paşa'nın Anıları*, p. 168]] zırhlıları nehre sokma fikrinin reddi
@@ -232,6 +258,10 @@ Ruslar iki gün Niğbolu'yu dövdü, gece sessizce Ziştovi'nin karşısına ind
    `cephe tuna +10; kisi hobart tutum +10; donanma -8`
    → İki gambot battı, köprünün ortası da onlarla gitti. Rus ağırlıkları haftalarca Eflak çamurunda kaldı.
    ◦ iz: Tuna'daki Rus köprüsünü nehir filosuyla vurdunuz.
+4. **Telin verdiği saatle ihtiyatı kıyıya indirin.** [koşul: tuna_teli = asker | tuna_teli = koy]
+   `cephe tuna +12; ordu o2 guc -6; ordu o2 moral +6; eger (tuna_teli = koy): {cephe tuna +5}`
+   → İlk üç kayık kıyıya boş vardı. Dördüncüsü dönmek istedi. Ruslar bir hafta sonra daha yukarıdan geçti, o hafta kalelere yetti.
+   ◦ iz: Tuna telinin haberiyle Ziştovi kıyısına yetiştiniz.
 ? Tarihte: Ruslar haziran sonunda Ziştovi'den geçti; Niğbolu'da binlerce asker esir düştü ([[Plevne'de Bir Avustralyalı (Charles S. Ryan)#p. 94|Charles S. Ryan, *Plevne'de Bir Avustralyalı*, p. 94]]).
 
 ### 1877-07 · Bir filo, üç kıyı
@@ -266,16 +296,20 @@ Osman Paşa'nın adını duymayan kalmadı. Kendisi Plevne adlı bir kasabada du
 [eğer: hat.tuna >= 5] Asıl Rus ordusu hâlâ ırmağın kıyısında tutuluyor. Plevne'ye gelen, geceleyin sızan sağ koldu; arkası gelirse bütün hat yandan açılır.
 [eğer: hat.tuna <= 2] Kasaba artık Rus hatlarının içinde bir ada. Buradan çekilecek yol da, buraya un getirecek yol da aynı ince şerit.
 [eğer: ordu.o7.guc < 20] Paşanın cetvelindeki tabur adları duruyor, karşılarındaki sayılar küçülmüş. Bazı bölükleri çavuşlar idare ediyor.
+[eğer: tuna_teli = koy] Köylüye ücretle beklettiğiniz tel, Rus hattının arkasında üç hafta daha konuştu. İkinci hücumun saatini Plevne'ye o tel verdi.
+[eğer: sec.gir_tuna_telgraf = 0 & hat.tuna <= 3] Plevne'nin yerini İstanbul haritada iki gün aradı. Kaleleri birbirine bağlayacak telin keşif kâğıdı harpten önce masanıza gelmişti.
 💬 osman_pasa: "Toprak ucuz, tüfek hızlı. Bana ekmek yollayın, burada kış da geçiririm."
 💬 suleyman_pasa: "Kuşatılan ordu acıkır. Osman Paşa geçitlere çekilsin, hattı Balkan'da birlikte kapatalım."
 💬 redif_pasa: "Avrupa bu kasabanın adını öğrendi. Şimdi çıkarsak kaçtı derler."
 > Kaynak: [[Zabit ve Kumandan ile Hasbihal (Mustafa Kemal)#p. 95|Mustafa Kemal, *Zabit ve Kumandan ile Hasbihal*, p. 95]] elverişsiz mevzide, saldıranın dörtte biri kadar kuvvetle savunma · [[Plevne'de Bir Avustralyalı (Charles S. Ryan)#p. 178|Charles S. Ryan, *Plevne'de Bir Avustralyalı*, p. 178]] tabyalar, tüfek ateşi, hastanenin hali · [[Hobart Paşa'nın Anıları (Augustus C. Hobart-Hampden)#p. 257|Augustus C. Hobart-Hampden, *Hobart Paşa'nın Anıları*, p. 257]] öteki kumandanlar Osman Paşa'nın planına katılmadı
 1. **Plevne'de kalsın, tabyayı büyütsün.** (tarihî)
    `kisi osman_pasa tutum +10; ordu o7 moral +18; itibar +10; ordu o7 ikmal -10; cephe tuna +10; ordu o7 yer = tuna`
+   `eger (tuna_teli = koy): {cephe tuna +5; ordu o7 moral +3}`
    → Paris'te şapka satanlar Plevne modeli çıkardı. Kasabada un arabası sayılıyor.
    ◦ iz: Osman Paşa'yı Plevne'de tuttunuz.
 2. **Kalsın; ama Lofça ve Sofya yoluna da garnizon koysun.**
    `ordu o7 ikmal +10; ordu o7 guc -8; itibar +4; cephe tuna +5; ordu o7 yer = tuna`
+   `eger (tuna_teli = koy): {cephe tuna +5; ordu o7 moral +3}`
    → Siperler seyreldi, yol açık kaldı. Osman Paşa her garnizon için bir tabya eksilttiğini yazdı.
    ◦ iz: Plevne'nin gerisindeki yola garnizon koydurdunuz.
 3. **Rus kolları toplanmadan Balkan geçitlerine çekilsin.**
@@ -335,24 +369,29 @@ Ağustos güneşinde su, aşağıdaki dereden kırbayla taşınıyor. İki kuman
 
 ### 1877-11 · Melikof'un çadırları söküldü
 `id: kars_tutuldu` · `tur: zorunlu` · `yer: kars` · `iplik: dogu` · `yuva: kars_1877` · `alternatif`
-`kosul: hat.kafkas93 >= 2 & (dogu_ikmal >= 40 | sec.donanmanin_isi = 2)`
+`kosul: hat.kafkas93 >= 2 & (dogu_ikmal >= 40 | sec.donanmanin_isi = 2 | kars_tabya = tas)`
 İlk kar Kars platosuna gece düştü. Sabah nöbetçiler Rus çadırlarının söküldüğünü gördü; General Melikof ağır toplarını Gümrü'ye geri çekiyordu. Kale açılmadı.
 [eğer: sec.donanmanin_isi = 2] Batum'a taşıttığınız un Ardahan üzerinden buraya da ulaştı. Muhtar Paşa raporuna gemilerin adını yazmış.
 [eğer: dogu_ikmal >= 40] Yol boyundaki ambarlar boşalmadan kış geldi. Kervancılar parasını kasımda aldı.
 Paşanın elinde yorulmuş ama ayakta bir ordu var. Rumeli ise adam istiyor.
+[eğer: kars_tabya = tas] Rus topu karşı sırta çıkamadı; harpten önce yaptırdığınız dört tabya oradaydı. Şehrin fırını kuşatma boyunca bir gün bile sönmedi.
+[eğer: kars_tabya = ambar] İki kilitli ambarın buğdayı kasıma yetti. Melikof'un kendi askeri yarım tayına inmişti.
 💬 ahmed_muhtar: "Beni burada bırakın. İlkbaharda masaya Kars'ın anahtarını ben getireyim."
 💬 suleyman_pasa: "Kafkas'ta karı bekleyen tabur bana Balkan'da lazım."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 145|Kâmuran Gürün, *The Armenian File*, p. 145]] 1877 doğu muharebeleri ve Kars'ın gerçek düşüşü; bu sürüm Muhtar Paşa'nın yazın kazandığı muharebelere dayanan tasarımdır
 1. **Muhtar Paşa'yı Gazi ilan edin; ordu Kars'ta kışlasın.**
    `kisi ahmed_muhtar tutum +20; ordu o3 moral +10; ordu o3 yer = kars; mesruiyet +6; cephe tuna -4; ordu o3 ikmal -6`
+   `eger (kars_tabya = tas | kars_tabya = ambar): {ordu o3 guc +5; itibar +3}`
    → Berat kaleye kızakla gitti. Şehirde bir haftalık ekmek askerden, helva eşraftan çıktı. Balkan'dan istenen üç tümenin yerine Yıldız'a bir özür telgrafı gitti.
    ◦ iz: Kars'ı tuttunuz, Muhtar Paşa'yı Gazi ilan ettiniz.
 2. **Kalede garnizon bırakın, fazlasını Rumeli'ye yollayın.**
    `ordu o3 guc -10; ordu o5 guc +10; cephe kafkas93 -5; kisi ahmed_muhtar tutum -8`
+   `eger (kars_tabya = tas | kars_tabya = ambar): {ordu o3 guc +5; itibar +3}`
    → Taburlar Trabzon'dan vapura bindi. Karadeniz fırtınalıydı, üç gemi Sinop'ta bekledi.
    ◦ iz: Kars'ı kurtaran orduyu Rumeli'ye böldünüz.
 3. **Kışın Ardahan'a yürüyün.**
    `ordu o3 guc -10; cephe kafkas93 +12; iliski RU -5; itibar +5`
+   `eger (kars_tabya = tas | kars_tabya = ambar): {ordu o3 guc +5; itibar +3}`
    → Ardahan'a girildi. Dönüş yolunda donanların listesi muharebede ölenlerinkinden uzun.
    ◦ iz: Kars'ın önünü açmak için kışın Ardahan'a yürüdünüz.
 
@@ -362,20 +401,27 @@ Muhtar Paşa yaz boyunca Zivin'de, Gedikler'de, Yahniler'de kazandı; her zaferd
 [eğer: dogu_ikmal < 30] Erzurum yolunda toplar öküzle çekiliyor. At kalmadı.
 [eğer: sec.anadolu_kitligi = 1] Kıtlık yılında topladığınız öşür deveyi de götürmüştü; cepheye fişek taşıyacak kervan bulunamadı.
 [eğer: sec.donanmanin_isi = 1] Batum yazın gemi istemişti. O gemiler Süleyman Paşa'yı taşıyordu.
+[eğer: kars_tabya = tas] Dört taş tabya sabaha kadar dayandı. Kale onarılmamış eski kapıdan açıldı; tabyadakiler teslim emrini şehirden duydu ve topların kamalarını kuyuya attı.
+[eğer: kars_tabya = ambar] Ambarda iki aylık buğday daha vardı. Kale açlıktan değil, merdivenden düştü. O buğdayı şimdi Ruslar yiyor.
+[eğer: sec.gir_kars = 3] Rus topları karşı sırttan ateş etti. Oraya tabya isteyen yüzbaşının krokisini dolaba siz koydurmuştunuz; kendisi o gece o sırtın altında öldü.
+[eğer: sec.kars_kisi = 1] Kıtlık kışında askerin ambarını şehre açmıştınız. Bu defa mahalleler hendeğe kendi geldi; listeyi yine imam ile papaz tuttu.
 💬 ahmed_muhtar: "Erzurum'u tutarım. Yeter ki beni İstanbul'a çağırıp yerimi boş bırakmayın."
 💬 redif_pasa: "Paşa Rumeli'ye gelsin. Doğuda kaybedilecek ne kaldı?"
 💬 patrik_nerses: "Kars'tan Erzurum'a kaçanların yarısı bizden. Yolda onları kim koruyacak, bana bunu söyleyin."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 145|Kâmuran Gürün, *The Armenian File*, p. 145]] muharebe tarihleri, Kars 18 Kasım; Erzurum sona dek dayandı, Batum mütarekeyle açıldı · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 642|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 642]] Mantran 14 Kasım der. Nerses'in sözü tasarımdır.
 1. **Erzurum'a çekilin, şehri tutun.** (tarihî)
    `il kars ~RU; ordu o3 yer = erzurum; ordu o3 guc -8; kisi ahmed_muhtar tutum +5; sira erzurum_kisi +1ay`
+   `eger (kars_tabya = tas): {ordu o3 guc +6; iliski RU -3}; eger (sec.kars_kisi = 1): {ordu o3 moral +6; guven ermeni +3}`
    → Deveboynu'nda bir gece daha dövüşüldü. Muhtar Paşa sabah Erzurum kapısından atının yularını tutarak girdi.
    ◦ iz: Kars düşünce Erzurum'da durdunuz.
 2. **Dışarıdaki kaleler son mermiye kadar dövüşsün, siz orduyu kurtarın.**
    `il kars ~RU; ordu o3 yer = erzurum; ordu o3 guc -3; mesruiyet -5; cephe kafkas93 +5; sira erzurum_kisi +1ay`
+   `eger (kars_tabya = tas): {ordu o3 guc +6; iliski RU -3}; eger (sec.kars_kisi = 1): {ordu o3 moral +6; guven ermeni +3}`
    → İç kale dokuz gün daha ateş etti. Garnizon esir gitti, ordu bu dokuz günde yolu aldı.
    ◦ iz: Kars garnizonunu orduyu kurtarmak için geride bıraktınız.
 3. **Batum'daki kuvveti Erzurum'a çekin.**
    `il kars ~RU; il batum ~RU; ordu o3 yer = erzurum; ordu o3 guc +5; sira erzurum_kisi +1ay`
+   `eger (kars_tabya = tas): {ordu o3 guc +6; iliski RU -3}; eger (sec.kars_kisi = 1): {ordu o3 moral +6; guven ermeni +3}`
    → Batum'dan son tabur çıkarken iskele kahvecisi dükkânını kilitledi, anahtarı yanına aldı.
    ◦ iz: Erzurum için Batum'u boşalttınız.
 ? Tarihte: Kars 18 Kasım 1877'de düştü; Erzurum mütarekeye kadar dayandı ([[The Armenian File (Kâmuran Gürün)#p. 145|Kâmuran Gürün, *The Armenian File*, p. 145]]).
@@ -506,6 +552,7 @@ Kasabada yürüyemeyen yaralılar da kaldı. Hekimlerden ikisi onların yanında
 [eğer: sec.londra_protokolu = 3 | sec.ignatiyev_ultimatomu = 3] Belgrad yerinde duruyor. Niş garnizonunu Edirne'ye çekebilecek kadar eliniz serbest.
 [eğer: !(sec.londra_protokolu = 3 | sec.ignatiyev_ultimatomu = 3)] Üç gün sonra Sırbistan da harbe girdi. Niş'ten yardım isteyen telgrafın ucu kesik geldi.
 Balkan'ın güneyinde dağınık taburlar var, önlerinde açık yol.
+[eğer: edirne_ambari = ordu | dolu] Edirne'deki han hâlâ dolu. Orada toplanacak ordunun hiç değilse ekmeği hazır; onu harpten önce siz koydurmuştunuz.
 💬 suleyman_pasa: "Kalanı bana verin. Hepsini, tek emirle. Edirne'de durdururum."
 💬 redif_pasa: "Bir paşanın eline bu kadar tabur geçmesin. Mayıs 1876'yı hatırlayın."
 💬 nafia_zabiti: "Çatalca'da göl ile deniz arası dar. Bana yirmi bin kürek verin, konuşmayı kesin."
@@ -516,6 +563,7 @@ Balkan'ın güneyinde dağınık taburlar var, önlerinde açık yol.
    ◦ iz: Plevne düşünce orduyu Süleyman Paşa'ya vermeyip dağıttınız.
 2. **Kalanı Süleyman Paşa'ya verin, Edirne'de toplasın.**
    `olgu plevne = dustu; kisi osman_pasa = bosta; ordu o7 guc -30; ordu o5 guc +8; ordu o5 yer = edirne; cephe tuna -6; mesruiyet -4; kisi suleyman_pasa tutum +12`
+   `eger (edirne_ambari = ordu | edirne_ambari = dolu): {ordu o5 ikmal +10; cephe tuna +5}`
    → Paşa altmış taburu Meriç kıyısına dizdi. Askerleri onun adıyla bağırıyor, bunu Yıldız'a da yazdılar.
    ◦ iz: Plevne'den sonra orduyu Süleyman Paşa'nın elinde topladınız.
 3. **Rumeli'yi bırakın, Çatalca'yı kazın.**
@@ -581,20 +629,24 @@ Ruslar Filibe'yi geçti, Edirne'nin önünde durdu. Şehirde medrese talebesi, Y
 [eğer: sec.plevne_dustu = 2] Süleyman Paşa altmış taburuyla Meriç'te. Onu görevde tutmanız bugün şehrin duvarı oldu.
 [eğer: plevne = huruc] Vid'den çıkan taburlar tabyaların en açık yerini istedi.
 [eğer: plevne = tuttu] Plevne'nin düşmediği haberi şehirde duvarlara asıldı. Rus karargâhı arkasındaki o kasaba yüzünden daha ileri gitmek istemiyor.
+[eğer: edirne_ambari = ordu | dolu | iane] Hendeği kazanlar hanın ekmeğini yiyor. O ambarı doldurduğunuz yıl vali "kuzeyden ne gelirse" diye yazmıştı.
 💬 saffet_pasa: "Edirne düşmeden imzalanan mütareke ile düştükten sonraki arasında bir vilayet var."
 💬 [eğer: ordu.o5.guc < 30 & ordu.o2.guc < 40] nafia_zabiti: "Siperi kazdım, içini dolduracak alay gelmedi. Selimiye'nin talebesine tüfek tutmayı öğretiyorum."
 💬 [eğer: ordu.o5.guc >= 30 | ordu.o2.guc >= 40] nafia_zabiti: "Şehri iki hafta tutarım. Üçüncü hafta için ekmek de fişek de yok."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 642|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 642]] gerçekte Edirne 20 Ocak'ta düştü, ateşkes 31 Ocak · [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 19|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 19]] video dökümü: Ruslar teklifi kabul edip ilerlemeyi sürdürdü. Edirne savunması tasarımdır.
 1. **İmzalayın.**
    `harp rus93 dur; olgu hat_93 = edirne; mesruiyet -3; nufus turk -8% @tuna olum; nufus turk +270 @anadolu goc; nufus bulgar -3% @tuna olum`
+   `eger (edirne_ambari = ordu | edirne_ambari = dolu | edirne_ambari = iane): {ordu o5 guc +4; mesruiyet +3}`
    → Rus karargâhı şehrin batısındaki bir çiftliğe yerleşti. Selimiye'de cuma namazı kılındı, dışarıda iki ordunun nöbetçisi durdu.
    ◦ iz: Mütarekeyi Edirne önünde imzaladınız.
 2. **İmzalayın ve İngiliz filosunu Marmara'ya çağırın.**
    `harp rus93 dur; olgu hat_93 = edirne; iliski IN +10; iliski RU -10; nufus turk -8% @tuna olum; nufus turk +270 @anadolu goc; nufus bulgar -3% @tuna olum`
+   `eger (edirne_ambari = ordu | edirne_ambari = dolu | edirne_ambari = iane): {ordu o5 guc +4; mesruiyet +3}`
    → Zırhlılar Adalar önünde demirledi. Edirne'deki Rus generali haritada kıyıyı parmağıyla ölçtü ve yerinde kaldı.
    ◦ iz: Edirne'de imza atarken İngiliz filosunu çağırdınız.
 3. **Hattı tutun, on beş gün pazarlık edin.** [koşul: ordu.o5.guc >= 30 | ordu.o2.guc >= 40]
    `harp rus93 dur; olgu hat_93 = edirne; ordu o2 guc -8; ordu o5 guc -5; mesruiyet +10; itibar +6; nufus turk -9% @tuna olum; nufus turk +280 @anadolu goc; nufus bulgar -3% @tuna olum; eger (hat.tuna = 2): olgu hat_93 = balkan`
+   `eger (edirne_ambari = ordu | edirne_ambari = dolu | edirne_ambari = iane): {ordu o5 guc +4; mesruiyet +3}`
    → On beşinci gün Ruslar haritadan bir ırmak geri çekildi. O ırmak için iki bin kişi gömüldü.
    ◦ iz: Edirne önünde on beş gün dövüşerek pazarlık ettiniz.
 
@@ -605,6 +657,7 @@ Sofya 3 Ocak'ta, Edirne 20 Ocak'ta gitti. Edirne garnizonu cephaneliği havaya u
 [eğer: sec.plevne_dustu = 1] Aralıkta parça parça çektiğiniz taburlar Sirkeci'de iniyor. Hiçbirinin kumandanı ötekinin yerini bilmiyor.
 [eğer: ermeni_askeri = soz] Patrikhane'den kısa bir tezkere geldi: asker verme kararı bozuldu. Aralıkta silahı ertelemiştiniz, artık isteyen kalmadı.
 [eğer: ermeni_askeri = tabur] Selimiye'den çıkan karma tabur Çatalca'da. Nöbet parolasını iki dilde veriyorlar; Rus öncüsü bir gece bunu karşı taraf sanıp geri dönmüş.
+[eğer: (kars_tabya = tas | kars_tabya = ambar) & tutan.kars = OS] Grandük'ün kâğıdında doğu için bırakılan satır boş. Kars'ı alamadılar; o sırta ve o ambara harcadığınız para bugün pazarlıkta duruyor.
 💬 [eğer: ordu.o5.guc < 30 & ordu.o2.guc < 40] redif_pasa: "Çatalca'da siper var, içine koyacak adam yok. Zaptiyeyi ve tulumbacıları yazdım; dört gün eder."
 💬 [eğer: ordu.o5.guc >= 30 | ordu.o2.guc >= 40] redif_pasa: "Çatalca'da bir hafta tutunuruz. Bir hafta, masada bir şehir eder."
 💬 saffet_pasa: "Bir hafta sonra imzalayacak şehir bulamayabiliriz efendimiz."
@@ -612,14 +665,17 @@ Sofya 3 Ocak'ta, Edirne 20 Ocak'ta gitti. Edirne garnizonu cephaneliği havaya u
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 642|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 642]] Sofya, Edirne ve 31 Ocak ateşkesi · [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 19|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 19]] Rusların teklifi kabul edip ilerlemesi · [[Bir Amerikan Diplomatının İstanbul Anıları (Samuel S. Cox)#p. 740|Samuel S. Cox, *Bir Amerikan Diplomatının İstanbul Anıları*, p. 740]] 700.000 Müslümanın mülkünden ayrılması, 300.000 Bulgarın evini terki · [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 18|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 18]] 400.000 Müslüman ölüsü (dökümün kendisi tartışmalı der) · [[The Armenian File (Kâmuran Gürün)#p. 121|Kâmuran Gürün, *The Armenian File*, p. 121]] Ermeni kararının geri alınışı
 1. **İmzalayın.** (tarihî)
    `harp rus93 dur; olgu hat_93 = ayastefanos; mesruiyet -5; nufus turk -12% @tuna olum; nufus turk -8% @dogu_rumeli olum; nufus turk +400 @anadolu goc; nufus bulgar -4% @tuna olum; eger (ermeni_askeri = soz & plevne = dustu): guven ermeni -8`
+   `eger ((kars_tabya = tas | kars_tabya = ambar) & tutan.kars = OS): {itibar +5; iliski RU -3}`
    → Murahhaslar 31 Ocak gecesi imzaladı. Rus öncüleri ertesi hafta Marmara'yı gördü, bazıları çizmesini suya soktu.
    ◦ iz: Ruslar payitahtın kapısına gelince mütarekeyi imzaladınız.
 2. **İmzalayın ve İngiliz filosunu Marmara'ya çağırın.**
    `harp rus93 dur; olgu hat_93 = ayastefanos; iliski IN +10; iliski RU -10; itibar +4; nufus turk -12% @tuna olum; nufus turk -8% @dogu_rumeli olum; nufus turk +400 @anadolu goc; nufus bulgar -4% @tuna olum; eger (ermeni_askeri = soz & plevne = dustu): guven ermeni -8`
+   `eger ((kars_tabya = tas | kars_tabya = ambar) & tutan.kars = OS): {itibar +5; iliski RU -3}`
    → Filo Boğaz'dan izinli geçti. Grandük de aynı gün karargâhını Yeşilköy'e, denizin kıyısına indirdi.
    ◦ iz: Mütareke gecesi İngiliz filosunu Marmara'ya çağırdınız.
 3. **Hattı tutun, on beş gün pazarlık edin.** [koşul: ordu.o5.guc >= 30 | ordu.o2.guc >= 40]
    `harp rus93 dur; olgu hat_93 = ayastefanos; ordu o2 guc -10; mesruiyet +8; nufus turk -13% @tuna olum; nufus turk -8% @dogu_rumeli olum; nufus turk +400 @anadolu goc; nufus bulgar -4% @tuna olum; eger (ermeni_askeri = soz & plevne = dustu): guven ermeni -8; eger (sec.plevne_dustu = 3): olgu hat_93 = edirne; itibar +8`
+   `eger ((kars_tabya = tas | kars_tabya = ambar) & tutan.kars = OS): {itibar +5; iliski RU -3}`
    → Çatalca'da iki gece top sesi duyuldu. İstanbul'da damlara çıkanlar şimşek sandı, sonra saymaya başladı.
    ◦ iz: Payitahtın önünde on beş gün daha dayandınız.
 ? Tarihte: Ateşkes 31 Ocak 1878'de Edirne'de imzalandı; Ruslar şubatta Ayastefanos'a yerleşti ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 642|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 642]]).
@@ -634,20 +690,27 @@ Açık vagonlardan insan indiriliyor. Bazısı kalkmıyor; onları ayrı arabaya
 [eğer: hat_93 = edirne] Edirne'nin siperleri tuttuğu için trenler hâlâ oradan kalkıyor; son katar her gün son olduğunu söylüyor, ertesi gün yine geliyor.
 [eğer: bulgar_1876 = kiyim] Pazarcık'tan gelen bir Müslüman aile, iki yıl önce komşu köyü yakanların şimdi aynı vagonda oturduğunu anlattı. Köylerini o günün hesabı için yakmışlar.
 [eğer: erzurum_kafilesi = yolda] Erzurum'dan kara çıkarılan kafilenin haberi buraya da ulaştı. Kadınlar arabadan inmeden önce nereye götürüldüklerini soruyor.
+[eğer: edirne_ambari = dolu | iane] Edirne'den geçen her katara un ve battaniye verilmiş. Hangi felaket için diye sorulan ambar buydu; kapısını harpten önce siz açtırmıştınız.
+[eğer: edirne_ambari = acildi] Edirne'deki hanın kazanları 1875'ten beri tanıdık. Müslüman da Bulgar da oraya yol sormadan gidiyor; buğdayın üçte biri duruyordu, bu hafta bitti.
+[eğer: edirne_ambari = ordu] Edirne'deki hanın buğdayını orduya ayırmıştınız. Çekilen asker onu Rus gelmeden yaktı. Kafileler dumanın başında ısınmış.
+[eğer: sec.gir_edirne_ambar = 3] Edirne valisi harpten önce boş bir han için buğday istemişti. Han şimdi dolu; buğdayla değil.
 💬 sehremini: "Şehirden çıksınlar, nereye olursa. Bir hafta sonra hastalık Beyoğlu'nda olur."
 💬 imam_muhacir: "Bizi dağıtmayın. Köyüm burada, defterde. Bir dere gösterin, gidip kuralım."
 💬 redif_pasa: "Delikanlıları bana verin, tabur olsunlar. Aileleri de hududa; toprağı canla beklerler."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 674|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 674]] en büyük dalga ve Muhacirin Komisyonu (Mantran komisyonu olgu sayar; oyunda tarihî yol geç ve parçalı iskândır) · [[Plevne'de Bir Avustralyalı (Charles S. Ryan)#p. 317|Charles S. Ryan, *Plevne'de Bir Avustralyalı*, p. 317]] İngiliz yardımı, şehre dolan hasta ve açlar · [[İstanbul'da Ramazan (François Georgeon)#p. 81|François Georgeon, *İstanbul'da Ramazan*, p. 81]] fitrenin muhacire toplanması · [[19. Yüzyılda Osmanlı Ekonomisi (Tevfik Güran)#p. 111|Tevfik Güran, *19. Yüzyılda Osmanlı Ekonomisi*, p. 111]] iskânda hane başına toprak ve sermaye. İmam ile şehremininin sözleri tasarımdır.
 1. **Camileri açın, iane toplayın; iskânı vilayetlere bırakın.** (tarihî)
    `olgu muhacir = basibos; iliski IN +5; hazine -5; nufus turk -2% @istanbul olum; asayis hudavendigar -8`
+   `eger (edirne_ambari = dolu | edirne_ambari = iane | edirne_ambari = acildi): {hazine +4; guven turk +4; nufus turk +15 @istanbul goc}; eger (edirne_ambari = ordu): {guven turk -4}`
    → İngiliz hanımları çorba dağıttı. Bursa ovasında boş sanılan tarlaların sahipleri çıktı, sopalar da.
    ◦ iz: Rumeli muhacirlerini vilayetlerin insafına bıraktınız.
 2. **Komisyon kurun: köy köy, tren boyuna, toprak ve tohumla.**
    `olgu muhacir = iskan; hazine -10; borc +5; sanayi +5; asayis hudavendigar +4; guven turk +8; eger (sec.harp_akcesi = 1): hazine -6`
+   `eger (edirne_ambari = dolu | edirne_ambari = iane | edirne_ambari = acildi): {hazine +4; guven turk +4; nufus turk +15 @istanbul goc}; eger (edirne_ambari = ordu): {guven turk -4}`
    → İmamın köyü Eskişehir yakınında bir dere buldu. Eski adını yeni tabelaya yazdılar.
    ◦ iz: Muhacirleri köy köy, toprak vererek yerleştirdiniz.
 3. **Gençler tabura, aileler yeni sınır boyuna.**
    `olgu muhacir = sinir; ordu o5 guc +10; mesruiyet +4; guven bulgar -10; guven ermeni -8; asayis erzurum -4`
+   `eger (edirne_ambari = dolu | edirne_ambari = iane | edirne_ambari = acildi): {hazine +4; guven turk +4; nufus turk +15 @istanbul goc}; eger (edirne_ambari = ordu): {guven turk -4}`
    → Yeni köyler hududun iki kilometre gerisinde kuruldu. Komşu köy o gece kapısına kol demiri taktı.
    ◦ iz: Muhacirleri sınır boylarına yerleştirdiniz.
 ? Tarihte: 1876–79 arasında imparatorluğun en büyük göç dalgası yaşandı; 1878'de bir Muhacirin Komisyonu kuruldu ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 674|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 674]]).
@@ -864,6 +927,7 @@ Büyük Bulgaristan yine bölünecek; Viyana komşusunda öyle bir devlet isteme
 [eğer: !sec.bulgar_ayaklanmasi = 1 & sec.bulgar_ayaklanmasi >= 2] 1876'da başıbozuğu salmamıştınız. Bu yüzden Müslüman kurbanların defteri sonuna kadar okundu.
 [eğer: tutan.kars = OS] Kars sizde. Ruslar tek kurşun atmadan almak istiyor.
 [eğer: hat_93 = edirne] Rusların Edirne'de durmuş olması unutulmadı; haritacılar Trakya'yı boyarken kalemi kaldırıyor.
+[eğer: kars_tabya = tas & tutan.kars != OS] Rus murahhası Kars'ı isterken sizin dört tabyanızın planını masaya açtı: "Buraya bu kadar taş döken devlet, buradan geçileceğini biliyordu."
 💬 karatodori: "Makedonya'yı kurtarabilirim. Batum'u da isterseniz ikisini tehlikeye atarım."
 💬 ahmed_muhtar: "Üç sancak giderse Erzurum'un kapısı kalmaz. Yirmi yıl sonra bunu konuşursunuz."
 💬 salisbury: "Balkan'ın güneyinde bir Rus limanı görmeyeceğiz. Gerisi Majestelerinin tercihi."
@@ -874,6 +938,7 @@ Büyük Bulgaristan yine bölünecek; Viyana komşusunda öyle bir devlet isteme
    ◦ iz: Berlin'de Makedonya için İngiltere'nin arkasında durdunuz.
 2. **Bütün gücü doğuya yığın; Kars olmazsa Batum.**
    `baris berlin; iliski RU -10; kisi salisbury tutum -5; dogu_ikmal +4; kisi ahmed_muhtar tutum +10; sira dogu_sozu +1ay; sira berlin_teslimleri +2ay`
+   `eger (kars_tabya = tas | kars_tabya = ambar): {itibar +4; dogu_ikmal +4}`
    → Batum haritada küçük bir nokta; üstünde üç gün konuşuldu. Rumeli maddeleri aceleye geldi.
    ◦ iz: Berlin'de ağırlığınızı doğu sancaklarına verdiniz.
 3. **Viyana'yla ayrı oturun: Bosna süreli idareye, oy Rumeli'de.**

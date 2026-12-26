@@ -443,16 +443,19 @@ Avrupa iki tarafa da itidal tavsiye ediyor. Seferberlik için istenen redif tren
 [eğer: hat_93 = balkan] Alasonya'daki yaşlı çavuşlar 1878'de Balkan geçitlerini tutan taburlardan. Yeni erler onlara harbin nasıl kazanıldığını soruyor.
 [eğer: hazine < 10] Kasada bir haftalık ekmek parası var. Harbiye, un ile kömürü borç senediyle topluyor.
 [eğer: ordu.o2.guc < 25] Tepelerdeki bölüklerin yarısı kâğıt üstünde. Edhem Paşa boş çadırları ateş yaktırıp dolu gösteriyor.
+[eğer: berlin_subaylari = gitti | hoca] Redif trenleri ilk defa saatinde geliyor. Cetveli yapan miralay, vaktiyle Berlin'e gönderdiğiniz yüzbaşılardan; büyüklerine itiraz etmeyi de öğrenmiş, dinlemişler.
 💬 edhem_pasa: "Üç haftada Yenişehir'deyim. Yeter ki geri çağıran telgraf dördüncü haftaya kalsın."
 💬 tevfik_pasa: "Kazandığımızı masada geri isterler. Harpten önce masayı düşünelim."
 💬 osman_pasa: "Ben bu sarayda yirmi yıldır misafirim. Cepheye misafir gitmem efendimiz."
 > Kaynak: [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 26|Hochwächter, *Balkan Savaşı Günlüğü*, p. 26]] · *Alman subay gözüyle* · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 121|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 121]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 701|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 701]] · [[Enver (Murat Bardakçı)#p. 69|Bardakçı, *Enver*, p. 69]]
 1. **Harbi kabul edin; serdar Edhem Paşa.** (tarihî)
    `harp yunan97 basla; ordu o2 kumandan = edhem_pasa; ordu o2 moral +5; iliski YU -20`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {cephe teselya +8; ordu o2 ikmal +5}`
    → Emir gece yarısı Alasonya'ya varıyor. Edhem Paşa saatine bakıyor, haritayı katlıyor.
    ◦ iz: Yunanistan'la harbi Edhem Paşa'ya verdiniz.
 2. **Serdar Gazi Osman Paşa olsun.** [koşul: plevne = tuttu | plevne = huruc]
    `harp yunan97 basla; kisi osman_pasa = gorevde; ordu o2 kumandan = osman_pasa; ordu o2 moral +12; subay +4; mesruiyet -4; iliski YU -20; sira muzaffer_pasa +7ay`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {cephe teselya +8; ordu o2 ikmal +5}`
    → Sirkeci'de tren kalkarken "Plevne" diye bağırıyorlar. Kimse "padişah" diye bağırmıyor. Tahsin Paşa bunu da not ediyor.
    ◦ iz: Gazi Osman Paşa'yı Yunan harbine serdar yaptınız.
 3. **Harbe girmeyin; çeteleri sınırda durdurun, Girit'i devletlerle bağlayın.**
@@ -461,6 +464,7 @@ Avrupa iki tarafa da itidal tavsiye ediyor. Seferberlik için istenen redif tren
    ◦ iz: Yunan çetelerine harple cevap vermediniz.
 4. **Önce denizden: abluka, karada savunma.** [koşul: donanma_hal != halic]
    `harp yunan97 basla; ordu o2 kumandan = edhem_pasa; ordu o2 moral -3; donanma -5; asayis girit +6; iliski YU -20; iliski IN -4`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {cephe teselya +8; ordu o2 ikmal +5}`
    → Edhem Paşa tepede bekliyor, gemiler Pire'nin önünde. Atina'nın harbe dayanma süresi un ambarlarıyla ölçülüyor.
    ◦ iz: Yunan harbini önce denizden açtınız.
 ? Tarihte: Harp yaklaşık üç haftada kazanıldı; Hochwächter kumandanların emirleri geç uyguladığını yazar ([[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 26|Hochwächter, *Balkan Savaşı Günlüğü*, p. 26]]).

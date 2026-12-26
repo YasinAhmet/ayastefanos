@@ -13,6 +13,7 @@ Bu hafta bir dağıtım cetveli yazılacak. İlk satırdaki ordu talime çıkar,
 [eğer: silah = dagitildi] Mavzerleri vaktinde dağıtmıştınız; taburda tüfek var, depoda fişek var. İkisini birbirine kimse göndermemiş.
 [eğer: prizren = silahli] Defterin sonunda 1878'den kalma bir çıkış kaydı duruyor: Prizren'e verilen tüfekler. Karşısındaki iade sütunu boş.
 [eğer: harp_1897 = yenilgi] Memur, 1897'de Teselya'ya geç kalan sevkiyatın makbuzunu da saklamış. Harp o makbuzdan önce bitmişti.
+[eğer: koltuk = cemiyet & mart_31 = hareket] Nisanda payitahta yürüyen gönüllüler de tüfek istiyor. Cetvelde "gönüllü" diye bir satır yok; kulüp satırı kendi elyazısıyla eklemiş.
 [eğer: koltuk = saray] Hünkârım, anahtarın ikincisi Yıldız'da. Depocu onu istemeye cesaret edemedi, bana söyledi.
 [eğer: koltuk = ahrar] Kabineniz bütçeden kısacağını söylemişti. Bu sandıkların parası ödenmiş; kısılacak yeri yalnız sevk masrafı.
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Depodaki tüfek düşmanın sayımında görünür, bizimkinde görünmez. Açın."
@@ -36,7 +37,7 @@ Bu hafta bir dağıtım cetveli yazılacak. İlk satırdaki ordu talime çıkar,
 ### 1909-06 · Kurada dört din
 `id: asker_1909` · `tur: zorunlu` · `yer: istanbul` · `iplik: verilen_soz`
 Askerlik kanunu masada: Rum, Ermeni, Bulgar ve Yahudi gençler de kuraya girecek. Yıllardır eşitlik isteyen herkes alkışladı, sonra herkes oğlunun yaşını hesapladı.
-Patrikhaneler ayrı bölük, ayrı kazan ve papaz istiyor. Kışlanın imamı da bir şey soruyor: hücumda ne diye bağrılacak?
+Patrikhaneler ayrı bölük, ayrı kazan ve papaz istiyor. Kışlanın imamı da bir şey soruyor: hücumda ne diye bağırılacak?
 [eğer: ermeni_askeri = tabur] 93 Harbi'nde kurduğunuz karma taburun defteri Harbiye'de duruyor. Yoklama iki dilde alınmış, kayıp listesi tek dilde.
 [eğer: ermeni_askeri = bedel] 93 Harbi'nden beri Ermenilerden asker yerine para alıyorsunuz. Maliye'de bu kalemin kendi masası, kendi memuru, memurun da kanuna itirazı var.
 [eğer: ermeni_askeri = soz] 93 Harbi'nde gönüllü gelen Ermenileri övüp silahsız göndermiştiniz. Patrikhane o teşekkür yazısını çerçeveletmiş; delege çerçeveyle geldi.
@@ -80,7 +81,7 @@ Kimse ölmedi. Yüzbaşı ne yapacağını soruyor; tabur imamı "ayırın", bö
    → Edirne yolunda iki köprü yapıldı, ikisi de sağlam. Kürekler yeni, üniformalar düğmesiz. Harbiye'de bir memur bu usulü "ileride lazım olur" dosyasına koydu.
    ◦ iz: Gayrimüslim erlerin tüfeğini alıp eline kürek verdiniz.
 3. **Kışlaya papaz ve haham tayin edin, kazan bir kalsın.**
-   `hazine -4; guven ermeni +5; guven rum +5; guven yahudi +3; mesruiyet -4; ordu o2 moral +3; kisi seyhulislam tutum -6`
+   `hazine -4; guven ermeni +5; guven rum +5; guven yahudi +3; mesruiyet -4; ordu o2 moral +3; kisi mesihat tutum -6`
    → Sabah talimi üç duayla başlıyor, on dakika geç bitiyor. Tabur kumandanı on dakikayı istirahattan kesti; buna üç cemaat birlikte itiraz etti.
    ◦ iz: Kışlaya papaz ve haham tayin ettiniz.
 
@@ -95,6 +96,7 @@ Ertesi sabah boykot cemiyeti ilan astı: Yunanlıdan mal alınmayacak, dükkân�
 [eğer: harp_1897 = bos_zafer] 1897'nin redifleri de geldi. Biri kürsüye çıkıp Teselya'da aldığı ve geri verdiği köylerin adını saydı; marştan uzun sürdü.
 [eğer: harp_1897 = yenilgi] Kürsüye 1897'den kalma, kolsuz bir çavuş çağırdılar. "Marş güzel," dedi, "biz de söyleyerek gitmiştik."
 [eğer: bosna_kaydi = bayrak | bosna_kaydi = sureli] Bosna için yazdırdığınız kaydı hatırlayan bir Hariciye kâtibi, Girit için de aynı cümleyi istiyor.
+[eğer: koltuk = cemiyet] Boykot cemiyetinin odası kulübün alt katında. Kapıları ayrı, merdiveni bir.
 [eğer: koltuk = saray] Hünkârım, mitingde adınız da anıldı; boykot cemiyetinin adından sonra.
 [eğer: koltuk = ahrar] Londra sefirimiz, "Sokağı siz susturun, adayı biz konuşalım," diyen bir İngiliz'in sözünü nakletti. İngiliz imzalamamış.
 💬 kara_kemal: "Hamal da mavnacı da hazır. Bir hafta derseniz bir hafta, bir yıl derseniz bir yıl; başlatmak kolay."
@@ -173,7 +175,7 @@ Kumandan takvim yaprağını koparıp zarfa koymuş. Otuz günün dokuzu telgraf
 [eğer: hicaz_hatti = iane] Hicaz hattının iane defterini tutan kâtip, Yemen için de bir defter açılıp açılmayacağını sordu.
 [eğer: silah = depoda | silah = hassa] Kumandanın istediği tüfekler var; istediği yerde değil.
 [eğer: koltuk = saray] Hünkârım, İmam hutbede adınızı okutmayı geçen cuma bıraktı. Telgrafçı bunu dipnota yazmış.
-[eğer: koltuk = cemiyet] Kulübün Türkiye haritasında Yemen'in ucu çerçevenin dışında kalmış. Kimse çerçeveyi büyütmeyi teklif etmedi.
+[eğer: koltuk = cemiyet] Kulübün duvar haritasında Yemen'in ucu çerçevenin dışında kalmış. Kimse çerçeveyi büyütmeyi teklif etmedi.
 [eğer: koltuk = ahrar] Vilayetlere yetki vermek sizin programınız. İmam o programın bir nüshasını istetti, Arapçasını.
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Yemen'e giden taburu Rumeli defterinden silerim. Siz de siliniz, yoksa 'var' sanırsınız."
 💬 goltz: "Bir ay mühlet veren adam pazarlık istiyordur. Hücum edecek olan mühlet vermez."
@@ -203,6 +205,7 @@ Tatil-i Eşgal kanunu kamu işinde sendikayı yasaklıyor. Tütün kamu işi mid
 [eğer: devrim_1908 = ilan | devrim_1908 = onden] İki yıl önce hürriyet mitinginde en önde bu işçiler yürümüştü. Pankartı saklamışlar, arkasına on saati yazmışlar.
 [eğer: devrim_1908 = bastirildi] Zabıta kâğıdı asanı bulamadı. Dört dil bilen bir adam aranıyor; Selanik'te kırk bin tane var.
 [eğer: koltuk = cemiyet] Yoklama defterindeki numaraların bir kısmı Cemiyet'in kendi defterinde de kayıtlı.
+[eğer: koltuk = ahrar] Programınızda "serbest teşebbüs" yazıyor. Depocu da işçi de o kelimenin kendisi için yazıldığını söylüyor.
 [eğer: koltuk = saray] Hünkârım, vali bunu hanedana karşı bir hareket diye yazmış. Kâğıtta hanedanın adı yok, ekmeğin fiyatı var.
 💬 hahambasi: "Benim cemaatimde hamal da var, depo sahibi de. Cumartesi aynı sırada otururlar, pazar birbirlerini görmezler."
 💬 [eğer: kisi.cavid != surgun] cavid: "Sermaye ürkek kuştur, doğru. Amele de aç kuştur. İkisini aynı dala konduran bir kanun yazın."
@@ -234,20 +237,20 @@ Kapıda bekleyen babalar cübbeye değil, kura defterine bakıyor. Cuma günü b
 [eğer: koltuk = saray] Hünkârım, softalar dilekçeyi Yıldız'a getirdi. Otuz yıldır başları sıkışınca bildikleri kapı orası.
 [eğer: koltuk = cemiyet] Kürsüde Cemiyet'in dinsizliği konuşuluyor. Kulüp, cuma namazına hangi nazırın gideceğini kurayla belirledi.
 [eğer: koltuk = ahrar] Yeni fırka sizinle görüşmek istiyor; muhalefetteyken müttefikinizdiler, şimdi alacaklılar.
-💬 seyhulislam: "İmtihan olsun. Yalnız sual kâğıdını kışla yazmasın, cevabı da kışla okumasın."
+💬 mesihat: "İmtihan olsun. Yalnız sual kâğıdını kışla yazmasın, cevabı da kışla okumasın."
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Medresede otuz yaşında talebe gördüm. Sakalı imtihandan kaçacak kadar uzamış."
 💬 [eğer: kisi.ahmed_riza != surgun] ahmed_riza: "Muafiyet bir ilim meselesi değil, bir kura meselesidir. Herkes gibi çeksinler."
 > Kaynak: [[İstanbul'da Ramazan (François Georgeon)#p. 153|Georgeon, *İstanbul'da Ramazan*, p. 153]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 49|Akşin, *Kısa Türkiye Tarihi*, loc. 49]] · Soru kâğıdı kurgudur.
 1. **İmtihan sürsün; geçemeyen kışlaya.** (tarihî)
-   `olgu medrese = imtihan; ordu o1 guc +5; ordu o2 guc +2; mesruiyet -6; guven turk -4; kisi seyhulislam tutum -8; kisi mahmud_sevket tutum +4`
+   `olgu medrese = imtihan; ordu o1 guc +5; ordu o2 guc +2; mesruiyet -6; guven turk -4; kisi mesihat tutum -8; kisi mahmud_sevket tutum +4`
    → Kışlaya giden softalar ilk hafta bölüğe mektup yazmayı öğretti. Mektupların yarısı memlekete, yarısı yeni fırkaya gitti.
    ◦ iz: İmtihanı geçemeyen medrese talebesini askere aldınız.
 2. **Programı birlikte yazın: medreseye hesap, coğrafya, hıfzıssıhha.**
-   `olgu medrese = fen; olgu mektepler = acik; hazine -6; guven arap +5; guven kurt +3; kisi seyhulislam tutum +8; ordu o1 guc -3; kisi ahmed_riza tutum -4`
+   `olgu medrese = fen; olgu mektepler = acik; hazine -6; guven arap +5; guven kurt +3; kisi mesihat tutum +8; ordu o1 guc -3; kisi ahmed_riza tutum -4`
    → İlk coğrafya dersinde haritayı yanlış astılar; hoca düzeltmedi, "Kıble doğru" dedi. Bahara iki medresede öğrenciler suyun neden kaynatıldığını biliyor.
    ◦ iz: Medreselere hesap, coğrafya ve sağlık dersi koydunuz.
 3. **Muafiyeti geri verin; cuma huzurla geçsin.**
-   `olgu medrese = muaf; mesruiyet +7; kisi seyhulislam tutum +6; ordu o1 guc -4; ordu o1 moral -4; kisi mahmud_sevket tutum -8; kisi ahmed_riza tutum -8`
+   `olgu medrese = muaf; mesruiyet +7; kisi mesihat tutum +6; ordu o1 guc -4; ordu o1 moral -4; kisi mahmud_sevket tutum -8; kisi ahmed_riza tutum -8`
    → Fatih'te lokma döküldü. Ertesi hafta medreselere kayıt üç kat arttı; yeni talebenin çoğu yirmi yaşında ve okumaya yeni merak sarmış.
    ◦ iz: Medrese talebesine askerlik muafiyetini geri verdiniz.
 ? Tarihte: İmtihanı geçemeyen talebe askerlikten muaf sayılmadı ve bu, Cemiyet'e yöneltilen dinsizlik suçlamalarını besledi ([[İstanbul'da Ramazan (François Georgeon)#p. 153|Georgeon, *İstanbul'da Ramazan*, p. 153]]).
@@ -314,6 +317,7 @@ Kolera Aydın hattında istasyon istasyon ilerliyor. Kuyucak'tan Germencik'e kad
 [eğer: medrese = muaf | medrese = imtihan] Nazilli vaizi, karantinayı Frenk icadı diye anlattı. Cemaat eve gitti, su içti.
 [eğer: amele = dernek] Demiryolcuların derneği istasyon kuyularına nöbetçi koymuş. Kuyunun başında dört dilde bir kâğıt: İçme.
 [eğer: amele = yasak] Geçen kış mühürlediğiniz dernek sandıklarında hastalık parası vardı. Hat işçileri mührün kırılması için dilekçe vermiş.
+[eğer: amele = hakem] Selanik'te kurduğunuz hakem heyetinin kadısı buraya çağrıldı; kordon nöbetlerini bölüştürdü, ilk nöbeti kendine yazdı.
 [eğer: hicaz_hatti = iane | hicaz_hatti = yarim] Hac mevsimi de geliyor. Şam garında bekleyen hacılar aynı küpten içecek; oradaki memur, küpün fotoğrafını göndermiş.
 [eğer: guven.rum < 35] Rum mahallesi hastasını saklıyor. "Haber verirsek dükkânı da kapatırlar," diyorlar.
 [eğer: koltuk = saray] Hünkârım, kordon için gelen kâğıtta "asayiş berkemal" yazılı. Asayişin sayısı var: bu hafta elli bir.
@@ -322,7 +326,7 @@ Kolera Aydın hattında istasyon istasyon ilerliyor. Kuyucak'tan Germencik'e kad
 💬 maliye_nazir: "İncirin parası üç vilayetin maaşı. Kırk gün kapatırsanız maaşı da kırk gün kapatırız."
 > Kaynak: [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 385|Akşin, *100. Yılında Jön Türk Devrimi*, p. 385]] · İstasyon şefi ve sayılar kurgudur.
 1. **Tren işlesin; duraklarda muayene ve kireç.** (tarihî)
-   `hazine +3; asayis aydin -5; mesruiyet -4; kisi sihhiye_muduru tutum -6; iliski IN +3; ordu o1 guc -2; nufus turk -1% @aydin olum`
+   `hazine +3; asayis aydin -5; mesruiyet -4; kisi sihhiye_muduru tutum -6; iliski IN +3; ordu o1 guc -2; nufus turk -2 @aydin olum; nufus rum -1 @aydin olum`
    → İncir vaktinde gitti. Muayene vagon penceresinden yapılıyor: gülümseyen geçiyor. Bir sonraki yaz aynı istasyonlar aynı tarifeyle yeniden açıldı.
    ◦ iz: Kolera varken Aydın hattını işletmeye devam ettiniz.
 2. **Hattı kırk gün kapatın; incirin bedelini hazine ödesin.**
@@ -345,6 +349,7 @@ Harbiye bir sefer cetveli hazırladı. Dürziler dağa çekilmiş, buğday ovada
 [eğer: yemen = isyan] Altı tabur Yemen'de. Harbiye cetveldeki o satırları silmemiş, üstüne "yolda" yazmış.
 [eğer: sec.kosova_1910 = 1] Baharda Kosova'da topladığınız tüfeklerin haberi Havran'a kadar gelmiş. Dürzi reisi en eski tüfeğini kapıya asmış: "Bunu alın, gidin."
 [eğer: sec.kosova_1910 = 2] Arnavut'a kendi mektebini verdiğinizi Şam eşrafı gazeteden okudu. Havran'ın dilini soran çıktı.
+[eğer: koltuk = cemiyet] Kulüpte "merkeziyet" kelimesi alkışlanıyor. Havran'a gidecek taburun kumandanı alkışlayanların arasında değil.
 [eğer: koltuk = saray] Hünkârım, vali yine "asayiş berkemal" telgrafı çekti. Konsoloslar aynı gün başka telgraf çekti.
 [eğer: koltuk = ahrar] Yerinden idareyi savunanlar bakıyor: Yer işte burası.
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Bir dağ yoklamadan kaçarsa öteki dağ da kaçar. Sami Paşa'ya otuz tabur verin, yılbaşına kadar bitsin."

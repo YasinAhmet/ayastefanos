@@ -413,12 +413,14 @@ Borç inecek, altı gelir yedi kişilik bir kurula geçecek. Kitaplar imzanın a
 İki yüz seksen milyon, yüz on altı milyona inecek. Alacaklıların İstanbul'a getirdiği teklifin iyi yarısı bu. Öteki yarısı şöyle: tuz, içki, pul, balık, ipek ve tütün geliri yedi kişilik bir kurula geçecek. Kurulun kendi memuru, kendi kasası, kendi kapısı olacak.
 [eğer: iflas = tek_tarafli] 1875'te faizi bir gecede yarıya indirdiğinizi kimse unutmadı. Bu yüzden söz istemiyorlar, tahsildar istiyorlar.
 [eğer: sec.tunus = 2] Fransız murahhası size bakıp başını eğdi. Tunus'ta sustuğunuzu biliyor, bugün sertleşmeyecek.
+[eğer: galata_senedi = uzadi] Galata bankerleri listenin en başına yazılmak istiyor. Haklılar da: senetleri hem en kısa, hem faizi iki kez yazılmış olan.
 💬 maliye_nazir: "Nefes alırız, Efendimiz. Boğazımızdaki elin kimin olduğunu sonra konuşuruz."
 💬 said_pasa: "Bu, devlet içinde devlettir. Hiç olmazsa başkanı bizden olsun."
 💬 galata_bankeri: "İstanbul'da bundan sonra kimse kapınızı gece çalmaz. Biz gündüz geliriz."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 665|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 665]] (imza Kasım) · [[Enver (Murat Bardakçı)#p. 65|Bardakçı, *Enver*, p. 65]] (20 Aralık 1881) · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 37|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 37]]
 1. **Kararnameyi imzalayın.** (tarihî)
    `olgu borc_idare = duyun; borc -22; hazine +8; itibar +6; iliski FR +5; guven turk -3`
+   `eger (galata_senedi = uzadi): {borc +3}`
    → Kurul kendi binasını tuttu, tahsildarları vilayetlere dağıldı. İlk yılın sonunda defterleri sizinkinden düzgündü. Genç memurlar oraya geçmek için sıra bekliyor.
    ◦ iz: Muharrem Kararnamesi'yle altı geliri Düyun-ı Umumiye'ye verdiniz.
 2. **Kurulun başkanı Osmanlı olsun, tahsildar Maliye'nin kalsın.** [koşul: iflas = anlasmali | iflas = ic_kesinti | mesrutiyet != tatil | iliski.FR >= 10]
@@ -427,6 +429,7 @@ Borç inecek, altı gelir yedi kişilik bir kurula geçecek. Kitaplar imzanın a
    ◦ iz: Borç idaresinin başkanlığını Osmanlı'da tuttunuz.
 3. **Tütünü masadan çekin, kalanını verin.**
    `olgu borc_idare = duyun; olgu tutun = devlet; borc -14; hazine +3; iliski FR -5`
+   `eger (galata_senedi = uzadi): {borc +3}`
    → Beş gelir kurula gitti. Tütün Maliye'de kaldı; bankerler o akşam Beyoğlu'nda tütün içip onu konuştu.
    ◦ iz: Alacaklılara beş gelir verdiniz, tütünü ayırdınız.
 4. **İmzalamayın.**
@@ -639,24 +642,30 @@ Fransa subay vermedi, Almanya verdi. Şimdi bu adama ne kadar kapı açacağın�
 [eğer: hat_93 = ayastefanos] Rus ordusu Ayastefanos'a kadar bu evrakın arasından yürüyerek geldi.
 [eğer: mesrutiyet = acik | mesrutiyet = kisitli] Mebuslar tüfek ihalesinin Berlin'e gidip gitmeyeceğini şimdiden soruyor.
 [eğer: ilk_emir = ordu] Harpten sonraki ilk emriniz ordu ve mektep içindi. Miralay o iradenin suretini çerçeveli buldu; altındaki sınıfın sobası yoktu.
+[eğer: berlin_subaylari = hoca] Miralay koridorda kendisiyle Almanca konuşan bir hoca buldu: Berlin'e gönderip mektebe verdiğiniz yüzbaşılardan. Tahtadaki kroki onunmuş.
+[eğer: berlin_subaylari = surgun] Berlin'de okuttuğunuz yüzbaşıları adlarıyla sordu. Yemen ve Fizan denince defterini kapattı.
 💬 goltz: "Zabitleriniz cesur ve okuryazar. Ancak hiçbiri bir tümeni arazide görmemiş. Bana arazi verin."
 💬 yusuf_riza: "Manevra dedikleri, dolu tüfekle otuz bin adamın İstanbul civarında yürümesidir."
 💬 osman_pasa: "Plevne'de bize kazmayı Prusyalı öğretmedi. Mektebi ben kurayım, onlar hesap dersi versin."
 > Kaynak: [[Mahşerin İki Gemisi - Part II (Video transcript)#loc. 14|Mahşerin İki Gemisi II, *video, ikincil*, loc. 14]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 82|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 82]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 62|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 62]]
 1. **Raporlarını dosyalayın, mektepte ders versin.** (tarihî)
    `olgu ordu_reformu = kagitta; kisi goltz tutum -5; iliski AL +8; ordu +3; subay +4`
+   `eger (berlin_subaylari = hoca | berlin_subaylari = gitti): {subay +4; ordu o2 moral +3}; eger (berlin_subaylari = surgun): {kisi goltz tutum -6}`
    → Rapor Yıldız'da on birinci dolaba konuldu. Miralay derse girdi, yüz yirmi talebe ayağa kalktı. Tatbikatı sınıfta, kurşun askerlerle yaptırdı.
    ◦ iz: Goltz'un raporlarını rafa kaldırıp yalnız ders vermesine izin verdiniz.
 2. **Mektebi ona teslim edin.**
    `olgu ordu_reformu = mektep; iliski AL +12; ordu +6; subay +10; kisi goltz tutum +10; kisi osman_pasa tutum -5`
+   `eger (berlin_subaylari = hoca | berlin_subaylari = gitti): {subay +4; ordu o2 moral +3}; eger (berlin_subaylari = surgun): {kisi goltz tutum -6}`
    → Sınavda paşazadeler de çavuş oğulları da aynı kâğıdı aldı. İlk sırayı Manastırlı bir demircinin oğlu kazandı. Mezunlar kendilerine "mektepli" diyor; ötekilere ne dediklerini söylemiyorlar.
    ◦ iz: Harbiye'yi Goltz'a teslim edip mektepli bir subay kuşağı yetiştirdiniz.
 3. **Mektep, manevra, depo: hepsini açın.** [koşul: hazine >= 15]
    `olgu ordu_reformu = tam; hazine -15; ordu +12; subay +8; ordu o2 guc +6; ordu o4 guc +4; kisi goltz tutum +20; iliski AL +10; sira manevra_jurnali +7ay; eger (istihbarat = jurnal): mesruiyet -8`
+   `eger (berlin_subaylari = hoca | berlin_subaylari = gitti): {subay +4; ordu o2 moral +3}; eger (berlin_subaylari = surgun): {kisi goltz tutum -6}`
    → Çatalca'da depo, Erzurum'da redif anbarı, Harbiye'de kurmay sınıfı aynı yaz açıldı. Goltz haritanın üstüne eğildi, kırmızı ve mavi iki kalem istedi. Güz için bir manevra tarihi verdi.
    ◦ iz: Goltz'un bütün programını uyguladınız: mektep, manevra, depo.
 4. **Kurmay sınıfını Osman Paşa kursun, Almanlar öğretmen kalsın.** [koşul: plevne = tuttu | plevne = huruc | hat_93 = balkan]
    `olgu ordu_reformu = mektep; kisi osman_pasa tutum +15; kisi goltz tutum -4; iliski AL +3; subay +4; ordu +5; ordu o2 moral +4`
+   `eger (berlin_subaylari = hoca | berlin_subaylari = gitti): {subay +4; ordu o2 moral +3}; eger (berlin_subaylari = surgun): {kisi goltz tutum -6}`
    → İlk ders sınıfta yapılmadı. Osman Paşa talebeyi bir bayıra çıkardı, ellerine kazma verdi. Goltz da ceketini çıkarıp kazdı.
    ◦ iz: Kurmay mektebini Almanlara değil, Gazi Osman Paşa'ya kurdurdunuz.
 ? Tarihte: Goltz mektepte ders verdi, teklifleri uygulanmadı; ama 1908'in subayları onun sınıfından geçti ([[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 62|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 62]]).
