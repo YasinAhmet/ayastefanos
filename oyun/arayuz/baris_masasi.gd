@@ -301,6 +301,11 @@ func _belge_kur() -> Control:
 	var alt := Tema.yatay(12)
 	_ozet = Tema.etiket("", 17, Tema.MUREKKEP_SOLUK, "italik", true)
 	alt.add_child(_ozet)
+	var on := Tema.dugme("Önerilen dağılım", "kagit", 18)
+	on.custom_minimum_size = Vector2(180, 56)
+	on.tooltip_text = "Kozu önce en çok il kurtaran maddelere harcar. Sonra dilediğinizi değiştirebilirsiniz."
+	on.pressed.connect(_oner)
+	alt.add_child(on)
 	_imza = Tema.dugme("Mührü basın", "muhur", 23)
 	_imza.custom_minimum_size = Vector2(200, 56)
 	_imza.pressed.connect(_imzala)
@@ -520,6 +525,7 @@ func _karar(mid: String, karar: String) -> void:
 	if _bitti:
 		return
 	var eski := _kalan()
+	_not.add_theme_color_override("font_color", Tema.KIRMIZI_ACIK)
 	var oldu: bool = bool(oyun.baris.karar(mid, karar))
 	_m = _masa()
 	if not oldu:
@@ -532,6 +538,76 @@ func _karar(mid: String, karar: String) -> void:
 	_koz_sayi.add_theme_color_override("font_color", Tema.PIRINC_ACIK if acik >= 0 else Tema.KIRMIZI_ACIK)
 	if acik < 0:
 		Tema.titre(_not)
+	Ses.cal(self, "kalem")
+	Tema.say(_koz_sayi, eski, _kalan())
+	Tema.cubuk_ayarla(_koz_cubuk, _kalan())
+	_maddeleri_ciz.call_deferred()
+
+
+# ------------------------------------------------------------------ önerilen dağılım
+## Karardan sonra bu maddenin illerinden kaçı bizde kalır.
+func _bizde(m: Dictionary, alan: String) -> int:
+	var son := {}
+	for i: Variant in _illeri(m):
+		son[str(i)] = str(_onizleme.sahip.get(str(i), "OS"))
+	for e: Variant in _etkiler(str(m.get("id", "")), alan):
+		if str((e as Dictionary).get("t", "")) == "il":
+			son[str((e as Dictionary).get("id", ""))] = str((e as Dictionary).get("v", ""))
+	return son.values().count("OS")
+
+
+## Kararın kaynak ve güven toplamı; toprağı olmayan maddede reddin kârlı olup olmadığını söyler.
+func _deger(mid: String, alan: String) -> float:
+	var t := 0.0
+	for e: Variant in _etkiler(mid, alan):
+		var s: Dictionary = e
+		if s.get("d") is float or s.get("d") is int:
+			if str(s.get("t", "")) == "guven":
+				t += float(s["d"])
+			elif str(s.get("t", "")) == "kaynak":
+				t += -float(s["d"]) if str(s.get("id", "")) == "borc" else float(s["d"])
+	return t
+
+
+## Kozu ısrar/koz oranına göre dağıtır: önce il kurtaran maddeler, artanı reddi kârlı ötekiler.
+func _oner() -> void:
+	if _bitti:
+		return
+	var eski := _kalan()
+	var israr := {}
+	var b: Variant = ((oyun.veri as Dictionary).get("barislar", {}) as Dictionary).get(id, {})
+	if b is Dictionary:
+		for h: Variant in (b as Dictionary).get("maddeler", []):
+			if h is Dictionary and ((h as Dictionary).get("israr") is float or (h as Dictionary).get("israr") is int):
+				israr[str((h as Dictionary).get("id", ""))] = float((h as Dictionary)["israr"])
+	var adaylar: Array = []
+	for v: Variant in _m.get("maddeler", []):
+		var m: Dictionary = v
+		var mid := str(m.get("id", ""))
+		oyun.baris.karar(mid, "kabul")
+		var kabul := _bizde(m, "etki")
+		var ret_il := _bizde(m, "ret_etki") - kabul
+		var yum_il := _bizde(m, "yumusak_etki") - kabul
+		if ret_il <= 0 and _deger(mid, "ret_etki") <= _deger(mid, "etki"):
+			continue
+		var bedel := int(m.get("bedel_ret", 0))
+		var oran := float(israr.get(mid, bedel)) / maxf(1.0, float(bedel)) * (1.0 + maxi(ret_il, 0))
+		var sira := 2 if ret_il > 0 else (1 if not (m.get("iller", []) as Array).is_empty() else 0)
+		adaylar.append({"id": mid, "sira": sira, "il": ret_il, "yum_il": yum_il, "oran": oran, "ret": bedel, "yum": int(m.get("bedel_yumusat", -1))})
+	adaylar.sort_custom(func(x: Dictionary, y: Dictionary) -> bool:
+		if int(x["sira"]) != int(y["sira"]):
+			return int(x["sira"]) > int(y["sira"])
+		return float(x["oran"]) > float(y["oran"]))
+	var kalan := int(_m.get("koz", 0))
+	for a: Dictionary in adaylar:
+		if int(a["ret"]) <= kalan and oyun.baris.karar(str(a["id"]), "reddet"):
+			kalan -= int(a["ret"])
+		elif int(a["yum"]) >= 0 and int(a["yum"]) <= kalan and (int(a["il"]) <= 0 or int(a["yum_il"]) > 0) and oyun.baris.karar(str(a["id"]), "yumusat"):
+			kalan -= int(a["yum"])
+	_m = _masa()
+	_not.add_theme_color_override("font_color", Tema.PIRINC_ACIK)
+	_not.text = "Öneri yazıldı. İstediğiniz maddeyi değiştirebilirsiniz."
+	_koz_sayi.add_theme_color_override("font_color", Tema.PIRINC_ACIK)
 	Ses.cal(self, "kalem")
 	Tema.say(_koz_sayi, eski, _kalan())
 	Tema.cubuk_ayarla(_koz_cubuk, _kalan())

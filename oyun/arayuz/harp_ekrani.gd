@@ -9,6 +9,7 @@ const Tema := preload("res://oyun/arayuz/tema.gd")
 const Ses := preload("res://oyun/arayuz/ses.gd")
 const Harita := preload("res://oyun/arayuz/harita.gd")
 const AYAR := "user://ipucu.cfg"
+const MUHUR_YAZI := Color("fbeedb")   ## kırmızı mühür düğmesinin üstündeki yazı
 const DURUSLAR := [
 	["tut", "Hattı tut", "Mevzide kal. Kayıp azdır; düşman yıpranır, ama hat kendiliğinden ilerlemez."],
 	["taarruz", "Taarruz", "Bir sonraki durağa yürü. Kayıp ağırdır; ikmal ve moral yüksekse hat ilerler."],
@@ -36,6 +37,9 @@ var _hat: HatCizimi
 var _harita_kap: Control
 var _kucuk: Control          ## seçili cephenin canlı haritası
 var _mesgul := false
+var _kapandi := false
+## Kurmaya bırakılan harpler: anahtar -> o harpte oyuncuya bir kez sorulmuş harekâtlar. Harp bitince silinir.
+static var _kurmayda: Dictionary = {}
 var _huner: Dictionary = {}   # kişi -> {t, s, i}: taarruz, savunma, ikmal hüneri
 
 
@@ -303,10 +307,62 @@ func kur(p_oyun: Object, p_harita: Control = null) -> void:
 	Tema.belir(self, 0.3)
 	if not _ipucu_goruldu("harp"):
 		_ipucu.call_deferred(0)
+	elif _kurmayda.has(_anahtar()):
+		_kurmay_dene.call_deferred()
 
 
 func _kapat() -> void:
+	if _kapandi:
+		return
+	_kapandi = true
 	kapandi.emit()
+
+
+# ------------------------------------------------------------------ kurmay
+func _anahtar() -> String:
+	return "%d:%s" % [oyun.get_instance_id(), harp_id]
+
+
+func _oneri(cephe: String) -> String:
+	return str(oyun.harp.akilli_durus(cephe)) if cephe != "" and oyun.harp.has_method("akilli_durus") else ""
+
+
+## Bütün açık cephelere kurmayın duruşunu verir ve turu oynatır.
+func _kurmaya_birak() -> void:
+	if _mesgul:
+		return
+	for c: Variant in _cepheler():
+		var d := _oneri(str(c))
+		if d != "" and not bool(_cephe(str(c)).get("bitti", false)):
+			oyun.harp.emir(str(c), d)
+	_tur_oyna()
+
+
+func _kurmay_ayarla(acik: bool) -> void:
+	if acik:
+		_kurmayda[_anahtar()] = []
+		_soyle("Sonraki safhaları kurmay yürütür; harekâtları size sorar.")
+	else:
+		_kurmayda.erase(_anahtar())
+		_soyle("Komuta yine sizde.")
+
+
+## Harp kurmaydaysa turu kendiliğinden oynatır; sorulmamış bir harekât varsa önce oyuncuya sorar.
+func _kurmay_dene() -> void:
+	if _mesgul or _kapandi or not _kurmayda.has(_anahtar()):
+		return
+	var sorulan: Array = _kurmayda[_anahtar()]
+	for c: Variant in _cepheler():
+		for h: Variant in _cephe(str(c)).get("harekatlar", []):
+			var hid := str((h as Dictionary).get("id", "")) if h is Dictionary else str(h)
+			if hid != "" and not sorulan.has(hid):
+				sorulan.append(hid)
+				secili = str(c)
+				_tazele()
+				_soyle("Kurmay bu harekâtı size soruyor.")
+				_harekat_ac(hid)
+				return
+	_kurmaya_birak()
 
 
 func _cepheler() -> Array:
@@ -499,15 +555,16 @@ func _orta_ciz() -> void:
 	# duruş ve ikmal
 	var emir := Tema.yatay(10)
 	var durus := str(c.get("durus", "tut"))
+	var oneri := "" if bitti else _oneri(secili)
 	for x: Array in DURUSLAR:
 		var kod := str(x[0])
 		var b := Tema.dugme("", "muhur" if kod == durus else "pirinc", 19)
-		b.custom_minimum_size = Vector2(236, 62)
+		b.custom_minimum_size = Vector2(236, 70)
 		var bi := Tema.dikey(0)
-		bi.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 5)
+		bi.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 2)
 		bi.alignment = BoxContainer.ALIGNMENT_CENTER
 		bi.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var ba := Tema.etiket(("● " if kod == durus else "") + str(x[1]), 19, Tema.ACIK, "kalin")
+		var ba := Tema.etiket(("● " if kod == durus else "") + str(x[1]), 19, MUHUR_YAZI if kod == durus else Tema.ACIK, "kalin")
 		ba.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		bi.add_child(ba)
 		b.add_child(bi)
@@ -516,10 +573,16 @@ func _orta_ciz() -> void:
 			var on_t: Variant = oyun.harp.call("tahmin", secili, kod)
 			if on_t is Dictionary:
 				var oy := str((on_t as Dictionary).get("yon", "tutunma"))
-				var bs := Tema.etiket("%s · kayıp %s" % [_yon_ad(oy), binlik((on_t as Dictionary).get("kayip_biz", 0))], 15, Tema.ACIK if kod == durus else _yon_renk(oy))
+				var bs := Tema.etiket("%s · kayıp %s" % [_yon_ad(oy), binlik((on_t as Dictionary).get("kayip_biz", 0))], 15, MUHUR_YAZI if kod == durus else _yon_renk(oy))
 				bs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				bi.add_child(bs)
 				b.tooltip_text += "\n\nTahmin: %s\nKayıp: biz %s, onlar %s" % [str((on_t as Dictionary).get("metin", "")), binlik((on_t as Dictionary).get("kayip_biz", 0)), binlik((on_t as Dictionary).get("kayip_dusman", 0))]
+		if kod == oneri:
+			b.tooltip_text += "\n\nKurmayın tavsiyesi budur."
+			var rz := Tema.etiket("✦ kurmayın tavsiyesi", 13, MUHUR_YAZI if kod == durus else Tema.PIRINC_ACIK, "italik")
+			rz.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			bi.add_child(rz)
+			bi.move_child(rz, 0)
 		b.disabled = bitti
 		b.pressed.connect(func() -> void:
 			oyun.harp.emir(secili, kod)
@@ -682,16 +745,41 @@ func _alt_ciz() -> void:
 	kay.add_child(sira)
 	_alt.add_child(kay)
 	var sag := Tema.dikey(6)
-	sag.custom_minimum_size.x = 290
+	sag.custom_minimum_size.x = 490
 	_not = Tema.etiket("", 15, Tema.PIRINC_ACIK, "italik", true)
 	_not.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sag.add_child(_not)
 	_muhurle = Tema.dugme("Emirleri mühürle ▸", "muhur", 23)
-	_muhurle.custom_minimum_size = Vector2(290, 62)
+	_muhurle.custom_minimum_size = Vector2(280, 56)
 	_muhurle.tooltip_text = "Emirler gider, harbin bir safhası oynanır."
 	_muhurle.pressed.connect(_tur_oyna)
-	sag.add_child(_muhurle)
+	var ds := Tema.yatay(10)
+	var km := Tema.dugme("Kurmaya bırak ▸", "pirinc", 19)
+	km.custom_minimum_size = Vector2(200, 56)
+	km.tooltip_text = "Kurmay her cepheye kendi tavsiye ettiği duruşu verir ve safha oynanır."
+	km.pressed.connect(_kurmaya_birak)
+	ds.add_child(km)
+	ds.add_child(_muhurle)
+	sag.add_child(ds)
+	var ck := CheckBox.new()
+	ck.text = "Harbi sonuna kadar kurmaya bırak"
+	ck.tooltip_text = "Sonraki safhalar kendiliğinden oynanır. Harekât kararları yine size sorulur."
+	ck.add_theme_font_size_override("font_size", 15)
+	ck.add_theme_icon_override("unchecked", _kutu_resmi(false))
+	ck.add_theme_icon_override("checked", _kutu_resmi(true))
+	ck.set_pressed_no_signal(_kurmayda.has(_anahtar()))
+	ck.toggled.connect(_kurmay_ayarla)
+	sag.add_child(ck)
 	_alt.add_child(sag)
+
+
+static func _kutu_resmi(dolu: bool) -> ImageTexture:
+	var g := Image.create_empty(18, 18, false, Image.FORMAT_RGBA8)
+	g.fill(Tema.PIRINC_ACIK)
+	g.fill_rect(Rect2i(2, 2, 14, 14), Color.TRANSPARENT)
+	if dolu:
+		g.fill_rect(Rect2i(5, 5, 8, 8), Tema.PIRINC_ACIK)
+	return ImageTexture.create_from_image(g)
 
 
 func _ordu_tik(id: String) -> void:
@@ -894,7 +982,9 @@ func _harekat_ac(id: String) -> void:
 		b.pressed.connect(_harekat_karar.bind(v, id, int(se.get("i", 0))))
 		v.add_child(b)
 	var kap := Tema.dugme("Kararı beklet", "kagit", 16)
-	kap.pressed.connect(_pencere_kapat.bind(v))
+	kap.pressed.connect(func() -> void:
+		_pencere_kapat(v)
+		_kurmay_dene())
 	v.add_child(kap)
 
 
@@ -912,7 +1002,9 @@ func _harekat_karar(v: VBoxContainer, id: String, i: int) -> void:
 		_pencere_kapat(v)
 		if (oyun.harp.suren() as Array).has(harp_id):
 			_tazele()
+			_kurmay_dene()
 		else:
+			_kurmayda.erase(_anahtar())
 			_kapat())
 	v.add_child(b)
 
@@ -929,6 +1021,9 @@ func _tur_oyna() -> void:
 		once[str(c)] = HatCizimi.hedef(_cephe(str(c)))
 	var rapor: Array = oyun.harp.tur()
 	var devam: bool = (oyun.harp.suren() as Array).has(harp_id)
+	var oto: bool = _kurmayda.has(_anahtar())
+	if not devam:
+		_kurmayda.erase(_anahtar())
 	var v := _pencere(1040, "rapor")
 	v.add_child(Tema.baslik("Cephelerden telgraf", 28, Tema.MUREKKEP))
 	v.add_child(Tema.ayrac(true))
@@ -974,7 +1069,7 @@ func _tur_oyna() -> void:
 		p.add_child(Tema.ayrac(true))
 		liste.add_child(p)
 		Tema.belir(p, 0.35, gec)
-		gec += 0.55
+		gec += 0.15 if oto else 0.55
 	if rapor.is_empty():
 		liste.add_child(Tema.etiket("Cephelerde değişiklik yok.", 19, Tema.MUREKKEP_SOLUK))
 	var alt := Tema.yatay(14)
@@ -982,6 +1077,17 @@ func _tur_oyna() -> void:
 	var b := Tema.dugme("Devam ▸" if devam else "Silahlar sustu ▸", "muhur", 21)
 	b.custom_minimum_size = Vector2(210, 52)
 	b.pressed.connect(_kapat)
+	if oto and devam:   # kurmayda: rapor kısa görünür ve geçer
+		var gt := create_tween()
+		gt.tween_interval(gec + 2.4)
+		gt.tween_callback(_kapat)
+		var al := Tema.dugme("Komutayı geri al", "kagit", 17)
+		al.pressed.connect(func() -> void:
+			_kurmayda.erase(_anahtar())
+			gt.kill()
+			al.disabled = true
+			al.text = "Komuta sizde")
+		alt.add_child(al)
 	alt.add_child(b)
 	v.add_child(alt)
 	b.grab_focus()

@@ -13,6 +13,9 @@ const Ses := preload("res://oyun/arayuz/ses.gd")
 const Evrak := preload("res://oyun/arayuz/evrak.gd")
 const KOLTUK := {"saray": "Saray", "cemiyet": "İttihat ve Terakki", "ahrar": "Ahrar", "mutareke": "Mütareke"}
 
+const YIGIN_EN := 272.0
+const YIGIN_AZAMI := 5       ## dosya + teşebbüs, toplam satır
+
 var oyun: RefCounted
 var harita: Control
 var _tarih: Label
@@ -102,12 +105,12 @@ func _serit() -> void:
 
 
 func _yigin_yap() -> void:
-	_yigin_kap = Tema.panel("ince", 10)
+	_yigin_kap = Tema.panel("ince", 9)
 	_yigin_kap.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	_yigin_kap.position = Vector2(18, 92)
-	_yigin_kap.custom_minimum_size = Vector2(290, 0)
+	_yigin_kap.custom_minimum_size = Vector2(YIGIN_EN + 18.0, 0)
 	add_child(_yigin_kap)
-	_yigin = Tema.dikey(5)
+	_yigin = Tema.dikey(4)
 	_yigin_kap.add_child(_yigin)
 
 
@@ -187,31 +190,69 @@ func _yigin_yenile() -> void:
 	_yigin_ozet = ozet
 	Tema.temizle(_yigin)
 	_yigin_kap.visible = not satir.is_empty() or not gir.is_empty()
+	# süresi en az kalan dosya üstte
+	var kalan_ay := func(e: Dictionary) -> int:
+		var k := int(akis.call("kalan_ay", str(e["id"])))
+		return k if k >= 0 else 999
+	satir.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return int(kalan_ay.call(x)) < int(kalan_ay.call(y)))
+	var dosya_n := mini(satir.size(), YIGIN_AZAMI if gir.is_empty() else YIGIN_AZAMI - mini(gir.size(), 2))
+	var gir_n := mini(gir.size(), YIGIN_AZAMI - dosya_n)
 	if not satir.is_empty():
-		_yigin.add_child(Tema.etiket("Masadaki dosyalar", 16, Tema.PIRINC, "kalin"))
-	for e: Dictionary in satir.slice(0, 5):
-		var alt := ""
-		var kalan := int(akis.call("kalan_ay", str(e["id"])))
-		if kalan >= 0:
-			alt = "  ·  %d ay" % kalan if kalan > 0 else "  ·  son ay"
-		_yigin.add_child(_dosya(str(e["baslik"]) + alt, str(e["id"]), "kagit"))
+		_yigin.add_child(_yigin_basi("Masadaki dosyalar", satir.size(), dosya_n))
+	for e: Dictionary in satir.slice(0, dosya_n):
+		var kalan := int(kalan_ay.call(e))
+		_yigin.add_child(_dosya(str(e["baslik"]), str(e["id"]), "kagit", "" if kalan == 999 else ("%d ay" % kalan if kalan > 0 else "son ay")))
 	if not gir.is_empty():
-		_yigin.add_child(Tema.etiket("Elinizdeki teşebbüsler", 16, Tema.PIRINC, "kalin"))
-	for a: Variant in gir.slice(0, 6):
+		_yigin.add_child(_yigin_basi("Elinizdeki teşebbüsler", gir.size(), gir_n))
+	for a: Variant in gir.slice(0, gir_n):
 		var e: Dictionary = a if a is Dictionary else Evrak.olay_bul(oyun, str(a))
 		if not e.is_empty():
-			_yigin.add_child(_dosya(str(e["baslik"]), str(e["id"]), "pirinc"))
-	if gir.size() > 6:
-		_yigin.add_child(Tema.etiket("… ve %d teşebbüs daha: haritada illere bakın." % (gir.size() - 6), 14, Tema.SOLUK, "italik", true))
+			_yigin.add_child(_dosya(str(e["baslik"]), str(e["id"]), "pirinc", _yer_adi(e)))
+	if gir.size() > gir_n:
+		_yigin.add_child(Tema.etiket("Ötekiler için haritada illere bakın.", 14, Tema.SOLUK, "italik", true))
 	_yigin_kap.reset_size.call_deferred()
 
 
-func _dosya(ad: String, id: String, tur: String) -> Button:
-	var b := Tema.dugme(ad, tur, 16)
+## "Masadaki dosyalar" ya da, hepsi sığmadıysa, "Masadaki dosyalar  3/7".
+func _yigin_basi(ad: String, hepsi: int, gorunen: int) -> Label:
+	return Tema.etiket(ad if hepsi <= gorunen else "%s  %d/%d" % [ad, gorunen, hepsi], 15, Tema.PIRINC, "kalin")
+
+
+func _yer_adi(e: Dictionary) -> String:
+	if e.get("yer") == null or str(e["yer"]) == "":
+		return ""
+	var yer := str(e["yer"])
+	var y: Variant = ((oyun.get("veri") as Dictionary).get("yerler", {}) as Dictionary).get(yer)
+	if y is Dictionary:
+		for k: String in ["ad", "name"]:
+			if str((y as Dictionary).get(k, "")) != "":
+				return str((y as Dictionary)[k]).get_slice(" (", 0)
+	return Evrak.il_adi(oyun, yer).get_slice(" (", 0)
+
+
+## Yığındaki tek satır: solda ad, sağda küçük yazıyla yer ya da kalan süre.
+func _dosya(ad: String, id: String, tur: String, yan := "") -> Button:
+	var b := Tema.dugme(Evrak.tirnak(ad), tur, 15)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.custom_minimum_size = Vector2(270, 0)
+	b.custom_minimum_size = Vector2(YIGIN_EN, 0)
 	b.focus_mode = Control.FOCUS_NONE
+	var pay := 10.0
+	if yan != "":
+		var l := Tema.etiket(yan, 13, Tema.KIRMIZI if tur == "kagit" else Tema.SOLUK, "italik")
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		b.add_child(l)
+		l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		l.offset_right = -10.0
+		pay = Tema.yazi("italik").get_string_size(yan, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 20.0
+	for hal: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var st: StyleBox = b.get_theme_stylebox(hal)
+		st.content_margin_left = 10
+		st.content_margin_right = pay
+		st.content_margin_top = 5
+		st.content_margin_bottom = 5
 	b.pressed.connect(func() -> void: dosya_acildi.emit(id))
 	return b
 
@@ -220,11 +261,11 @@ func haber(t: String) -> void:
 	if t.strip_edges() == "" or (not _haberler.is_empty() and _haberler[_haberler.size() - 1] == t):
 		return
 	_haberler.append(t)
-	var z := Tema.zengin(Evrak.tirnak(Evrak.bb(oyun, t)), 16, Tema.ACIK)
+	var z := Tema.zengin(Evrak.tirnak(Evrak.bb(oyun, t)), 15, Tema.ACIK)
 	z.custom_minimum_size = Vector2(410, 0)
 	_haber.add_child(z)
 	Tema.belir(z, 0.5)
-	while _haber.get_child_count() > 4:
+	while _haber.get_child_count() > 3:
 		var c := _haber.get_child(0)
 		_haber.remove_child(c)
 		c.queue_free()

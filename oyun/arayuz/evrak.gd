@@ -19,7 +19,7 @@ const DURUM_AD := {"gorevde": "görevde", "bosta": "boşta", "surgun": "sürgün
 const EK_OZEL := ["Trablus", "Balkan", "Boğaz", "Makedonya", "Derne", "Harbiye", "Galiçya", "Çatalca", "Taba", "Şark", "Köprüköy", "Hamidiye",
 	"Zeytun", "Filistin", "Boğazlıyan", "Samsun–Sivas", "Deveboynu", "Muharrem", "Kızıldeniz", "Tıbbiye", "Sanasaryan", "Yenişehir", "Vardar",
 	"Karadeniz", "Adalar", "Mabeyn", "Kırım", "İğneada", "İngiliz–Rus", "Midye–Enez", "Dedeağaç", "Havran", "Yıldırım", "Port"]
-const ACIKLAMA := "[i]Seçeneğin üstünde durun: kabaca nereye götüreceği yazar.[/i]"
+const CUNKU_AZAMI := 2      ## bir evrakta en çok bu kadar "◂ Çünkü" satırı
 static var yazi_ek := 0     ## ayarlar: 0 olağan, 2 büyük
 const KOLTUK_AD := {"saray": "Saray", "cemiyet": "Cemiyet", "ahrar": "Ahrar", "mutareke": "Mütareke hükûmeti"}
 
@@ -34,7 +34,7 @@ var ertelenebilir := false  # masadaki dosya: karar vermeden kapatılabilir
 var _govde: VBoxContainer
 var _alt: VBoxContainer
 var _kaydir: ScrollContainer
-var _ipucu: RichTextLabel
+var _izinli: Dictionary = {}  # iz → true: bu evrakta gösterilecek nedenler (en yeniler)
 var _dugmeler: Array[Button] = []
 var _satirlar: Array[Control] = []
 var _tarih_kutu: Control
@@ -352,12 +352,13 @@ static func il_adi(o: RefCounted, id: String) -> String:
 	return str(_il_ad.get(id, id.capitalize()))
 
 
-## Etkilerden kaba yön: "Hazine ferahlar · İtibar sarsılır". Kesin sayı verilmez.
-static func ipucu_yaz(o: RefCounted, etkiler: Array) -> String:
+## Etkilerden kaba yön, parça parça: "Hazine ▲▲", "İtibar ▼". Kesin sayı verilmez.
+static func ipucu_yaz(o: RefCounted, etkiler: Array) -> PackedStringArray:
 	var par: PackedStringArray = []
 	var veri: Dictionary = o.get("veri")
 	var derin := false
 	var devam := false
+	var fark := {}   # ad → [toplam, ters, kaynak mı]
 	for e: Dictionary in etkiler:
 		var t := str(e.get("t", ""))
 		var id := str(e.get("id", ""))
@@ -378,7 +379,7 @@ static func ipucu_yaz(o: RefCounted, etkiler: Array) -> String:
 			"asayis":
 				ad = il_adi(o, id) + " asayişi" if _il_ad.has(id) else "Asayiş"
 			"cephe":
-				ad = "Cephe"
+				ad = str((o.get("durum") as RefCounted).call("cephe_adi", id)) + " cephesi"
 			"ordu":
 				ad = str(((veri.get("ordular", {}) as Dictionary).get(id, {}) as Dictionary).get("ad", "Ordu"))
 			"kisi":
@@ -388,7 +389,7 @@ static func ipucu_yaz(o: RefCounted, etkiler: Array) -> String:
 			"il":
 				par.append("%s el değiştirir" % il_adi(o, id))
 			"harp":
-				par.append("[color=#%s]Harp[/color]" % Tema.KIRMIZI.to_html(false))
+				par.append("[color=#%s]Harp[/color]" % Tema.KIRMIZI.to_html(false) if str(e.get("v", "")) == "basla" else "Ateşkes")
 			"baris":
 				par.append("Barış masası")
 			"olgu":
@@ -399,25 +400,31 @@ static func ipucu_yaz(o: RefCounted, etkiler: Array) -> String:
 				derin = true
 		if ad != "" and e.get("d") != null:
 			var d := float(e["d"])
-			if absf(d) < 0.5:
-				continue
-			if ad.contains(" ") and ad.length() < 26:
-				ad = ad.replace(" ", "\u00a0")
-			var ok := ("↑" if d > 0.0 else "↓").repeat(1 if absf(d) <= 5.0 else (2 if absf(d) <= 12.0 else 3))
-			par.append("[color=#%s]%s\u00a0%s[/color]" % [Tema.fark_rengi(d, ters, false).to_html(false), ad, ok])
+			var top: Array = fark.get(ad, [0.0, ters, t == "kaynak"])   # aynı ad bir kez yazılır
+			top[0] = float(top[0]) + d
+			fark[ad] = top
+	var once: PackedStringArray = []   # kaynaklar başa: satır kısalırsa en önemlisi kalsın
+	var sonra: PackedStringArray = []
+	for ad: String in fark:
+		var d := float(fark[ad][0])
+		if absf(d) < 0.5:
+			continue
+		var ok := ("▲" if d > 0.0 else "▼").repeat(1 if absf(d) <= 5.0 else (2 if absf(d) <= 12.0 else 3))
+		var q := "[color=#%s]%s\u00a0%s[/color]" % [Tema.fark_rengi(d, bool(fark[ad][1]), false).to_html(false), ad.replace(" ", "\u00a0") if ad.length() < 26 else ad, ok]
+		if bool(fark[ad][2]):
+			once.append(q)
+		else:
+			sonra.append(q)
+	par = once + par + sonra
 	var tek: PackedStringArray = []
 	for t: String in par:
 		if not tek.has(t):
 			tek.append(t)
-	par = tek
-	if par.size() > 6:
-		par = par.slice(0, 6)
-		par.append("…")
 	if devam:
-		par.append("[i]arkası gelir[/i]")
+		tek.append("[i]arkası gelir[/i]")
 	elif derin:
-		par.append("[i]izi kalır[/i]")
-	return "   ".join(par)
+		tek.append("[i]izi kalır[/i]")
+	return tek
 
 
 ## Bir koşulun okuduğu yolları değiştiren izler → "◂ Çünkü…" satırları (yinelenmeden).
@@ -433,11 +440,30 @@ func _cunku(k: Variant, gorulen: Dictionary) -> Array[String]:
 	var durum: RefCounted = oyun.get("durum")
 	for n: Dictionary in durum.call("nedenler", k):
 		var iz := str(n.get("iz", "")).strip_edges()
-		if iz == "" or gorulen.has(iz):
+		if iz == "" or gorulen.has(iz) or not _izinli.has(iz):
 			continue
 		gorulen[iz] = true
 		out.append(cunku_yaz(n))
 	return out
+
+
+## Bu evrakın bütün nedenlerinden en yeni CUNKU_AZAMI tanesini seçer.
+func _cunku_sec(akis: RefCounted, durum: RefCounted) -> void:
+	var aday: Array = (akis.call("olay_nedenleri", olay_id) as Array).duplicate()
+	for alan: String in ["metin", "gorus", "secenek"]:
+		for p: Dictionary in olay.get(alan, []):
+			if p.get("k") != null and (alan == "secenek" or str(durum.call("metin", p)).strip_edges() != ""):
+				aday.append_array(durum.call("nedenler", p["k"]))
+	var tek := {}
+	for n: Dictionary in aday:
+		var iz := str(n.get("iz", "")).strip_edges()
+		if iz != "":
+			tek[iz] = maxi(int(tek.get(iz, 0)), int(n.get("no", 0)))
+	var sira: Array = tek.keys()
+	sira.sort_custom(func(a: String, b: String) -> bool: return int(tek[a]) > int(tek[b]))
+	_izinli.clear()
+	for iz: String in sira.slice(0, CUNKU_AZAMI):
+		_izinli[iz] = true
 
 
 ## 1876 → "1876'da"
@@ -479,7 +505,7 @@ func _yap() -> void:
 	belge = Tema.belge(tur, 30)
 	belge.modulate.a = 0.0
 	add_child(belge)
-	var v := Tema.dikey(8)
+	var v := Tema.dikey(6)
 	belge.add_child(v)
 
 	_tur = tur
@@ -494,23 +520,24 @@ func _yap() -> void:
 		al.horizontal_alignment = bas.horizontal_alignment
 		v.add_child(al)
 
-	_govde = Tema.dikey(11)
+	_govde = Tema.dikey(6)
 	_govde.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var pay := MarginContainer.new()
 	pay.add_theme_constant_override("margin_right", 16)
 	pay.add_theme_constant_override("margin_top", 2)
-	pay.add_theme_constant_override("margin_bottom", 6)
+	pay.add_theme_constant_override("margin_bottom", 2)
 	pay.add_child(_govde)
 	_kaydir = Tema.kaydirma(pay)
 	v.add_child(_kaydir)
 
 	var gorulen := {}
 	var akis: RefCounted = oyun.get("akis")
-	for n: Dictionary in (akis.call("olay_nedenleri", olay_id) as Array).slice(0, 3):
+	_cunku_sec(akis, durum)
+	for n: Dictionary in (akis.call("olay_nedenleri", olay_id) as Array):
 		var iz := str(n.get("iz", "")).strip_edges()
-		if iz != "" and not gorulen.has(iz):
+		if _izinli.has(iz) and not gorulen.has(iz):
 			gorulen[iz] = true
-			_govde.add_child(Tema.zengin(cunku_yaz(n), 17))
+			_govde.add_child(Tema.zengin(cunku_yaz(n), 16))
 	_fotograf()
 	var boy := _boy if tur != "telgraf" else _boy - 2
 	var metinler: Array = olay.get("metin", [])
@@ -519,7 +546,7 @@ func _yap() -> void:
 		if t.strip_edges() == "":
 			continue
 		_govde.add_child(_baglantili(bb(oyun, t), boy, "daktilo" if tur == "telgraf" else "govde"))
-		for s: String in _cunku(p.get("k"), gorulen).slice(0, 2):
+		for s: String in _cunku(p.get("k"), gorulen):
 			_govde.add_child(Tema.zengin(s, 16))
 	var gor: Array = olay.get("gorus", [])
 	if not gor.is_empty():
@@ -531,7 +558,7 @@ func _yap() -> void:
 		_govde.add_child(_danisman(g, t, gorulen))
 
 	v.add_child(_asagi_yap())
-	_alt = Tema.dikey(7)
+	_alt = Tema.dikey(5)
 	v.add_child(_alt)
 	_secenekleri_yaz(gorulen)
 
@@ -542,7 +569,7 @@ func _punto(durum: RefCounted) -> int:
 	for k: String in ["metin", "gorus"]:
 		for p: Dictionary in olay.get(k, []):
 			n += str(durum.call("metin", p)).length() + (70 if k == "gorus" else 0)
-	return 20 if n < 800 else (19 if n < 1150 else 18)
+	return 20 if n < 600 else (19 if n < 850 else (18 if n < 1100 else 17))
 
 
 ## Her belge türünün kendi anteti vardır.
@@ -677,23 +704,24 @@ func _baglantili(t: String, boy: int, tur := "govde") -> RichTextLabel:
 
 func _danisman(g: Dictionary, t: String, gorulen: Dictionary) -> Control:
 	var id := str(g.get("kisi", ""))
-	var h := Tema.yatay(12)
-	h.add_child(Tema.portre(kisi_gorseli(oyun, id), kisi_adi(oyun, id), Vector2(66, 82)))
-	var v := Tema.dikey(1)
+	var h := Tema.yatay(10)
+	var po := Tema.portre(kisi_gorseli(oyun, id), kisi_adi(oyun, id), Vector2(48, 58))
+	po.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	h.add_child(po)
+	var v := Tema.dikey(0)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(v)
-	var ust := Tema.yatay(8)
-	ust.add_child(Tema.etiket(kisi_adi(oyun, id), 17, Tema.MUREKKEP, "kalin"))
+	var bas := "[b]%s[/b]" % kisi_adi(oyun, id)
 	var durum: RefCounted = oyun.get("durum")
 	var tt: Variant = durum.call("deger", "kisi.%s.tutum" % id)
-	if tt is int or tt is float:
+	if (tt is int or tt is float) and float(tt) > 0.0:
 		var tf := float(tt)
 		var soz := "size bağlı" if tf >= 70.0 else ("güveniyor" if tf >= 55.0 else ("mesafeli" if tf >= 35.0 else "size küskün"))
-		if tf > 0.0:
-			ust.add_child(Tema.etiket(soz, 15, Tema.YESIL if tf >= 55.0 else (Tema.MUREKKEP_SOLUK if tf >= 35.0 else Tema.KIRMIZI), "italik"))
-	v.add_child(ust)
-	v.add_child(_baglantili("“%s”" % bb(oyun, t).trim_prefix("“").trim_suffix("”").trim_prefix("\"").trim_suffix("\""), maxi(17, _boy - 1), "italik"))
-	for s: String in _cunku(g.get("k"), gorulen).slice(0, 1):
+		var renk := Tema.YESIL if tf >= 55.0 else (Tema.MUREKKEP_SOLUK if tf >= 35.0 else Tema.KIRMIZI)
+		bas += "  [font_size=14][color=#%s]%s[/color][/font_size]" % [renk.to_html(false), soz]
+	v.add_child(_baglantili("%s  “%s”" % [bas, bb(oyun, t).trim_prefix("“").trim_suffix("”").trim_prefix("\"").trim_suffix("\"")], maxi(17, _boy - 1), "italik"))
+	for s: String in _cunku(g.get("k"), gorulen):
 		v.add_child(Tema.zengin(s, 15))
 	return h
 
@@ -706,42 +734,53 @@ func _secenekleri_yaz(gorulen: Dictionary) -> void:
 	for s: Dictionary in liste:
 		var i := int(s.get("i", no))
 		no += 1
-		var sat := Tema.dikey(1)
+		var sat := Tema.dikey(0)
 		var acik := bool(s.get("acik", true))
 		var b := Tema.dugme("%d.  %s" % [no, tirnak(_sade(str(s.get("ad", ""))))], "secenek", 18 + yazi_ek)
 		b.disabled = not acik
 		b.focus_mode = Control.FOCUS_ALL
+		for hal: String in ["normal", "hover", "pressed", "disabled"]:
+			var st: StyleBox = b.get_theme_stylebox(hal)
+			st.content_margin_top = 5
+			st.content_margin_bottom = 5
 		sat.add_child(b)
 		var hs: Dictionary = ham[i] if i < ham.size() else {}
-		var etki: Array = hs.get("etki", [])
 		if acik:
-			var ip := ipucu_yaz(oyun, etki)
-			if bool(s.get("borca", false)):
-				ip += "   [color=#%s]bedeli borca yazılır[/color]" % Tema.KIRMIZI.to_html(false)
-			var goster := func() -> void: _ipucu.text = ip if ip != "" else "[i]Sonucu kestirilemiyor.[/i]"
-			b.mouse_entered.connect(goster)
-			b.focus_entered.connect(goster)
-			b.mouse_exited.connect(func() -> void: _ipucu.text = _varsayilan())
+			sat.add_child(_yon_satiri(s, hs.get("etki", []), b))
 			b.pressed.connect(_sec.bind(i, b))
-			for c: String in _cunku(hs.get("k"), gorulen).slice(0, 1):
+			for c: String in _cunku(hs.get("k"), gorulen):
 				sat.add_child(Tema.zengin("     " + c, 15))
 		else:
 			_kilit_yaz(b, sat, str(s.get("kilit_nedeni", "")).strip_edges())
 		_dugmeler.append(b)
 		_satirlar.append(sat)
 		_alt.add_child(sat)
-	_ipucu = Tema.zengin(_varsayilan(), 15, Tema.MUREKKEP_SOLUK)
-	_ipucu.fit_content = false
-	_ipucu.custom_minimum_size = Vector2(0, 42)
-	_ipucu.clip_contents = true
-	_alt.add_child(_ipucu)
 	if liste.is_empty():
 		bitti = true
 		_alt.add_child(_devam_dugmesi())
 
 
-func _varsayilan() -> String:
-	return ACIKLAMA
+## Seçeneğin altındaki tek satır: "Hazine ▼▼ · Meşruiyet ▲" (borçta renkler ters). Sığmayanı düğmenin balonunda yazar.
+func _yon_satiri(s: Dictionary, etki: Array, b: Button) -> Control:
+	var par := ipucu_yaz(oyun, etki)
+	if bool(s.get("borca", false)):
+		var caresiz := str(s.get("ipucu", "")).begins_with("Başka çare yok")
+		par.insert(0, "[color=#%s]%s[/color]" % [Tema.KIRMIZI.to_html(false), "başka çare yok, bedeli borca" if caresiz else "bedeli borca yazılır"])
+	var out: PackedStringArray = []
+	var uzunluk := 0
+	for q: String in par:
+		uzunluk += _sade(q).length() + 3
+		if uzunluk > 98:
+			out.append("…")
+			b.tooltip_text = _sade(" · ".join(par))
+			break
+		out.append(q)
+	var r := Tema.zengin(" · ".join(out) if not out.is_empty() else "[i]sonucu kestirilemiyor[/i]", 15, Tema.MUREKKEP_SOLUK)
+	var m := MarginContainer.new()
+	m.add_theme_constant_override("margin_left", 36)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.add_child(r)
+	return m
 
 
 ## Kapalı yol: nedeninin en açık parçası ve onu doğuran karar tek satırda; tamamı imlecin altında.
@@ -773,7 +812,7 @@ static func _sade(t: String) -> String:
 
 
 static func eni(ekran_eni: float) -> float:
-	return clampf(ekran_eni * 0.47, 620.0, 780.0) + yazi_ek * 15.0
+	return clampf(ekran_eni * 0.505, 620.0, 840.0) + yazi_ek * 15.0
 
 
 ## Kısa evrak kısa kâğıda yazılır; sonuç yazılınca kâğıt yumuşakça boyunu değiştirir.
@@ -782,7 +821,7 @@ func _yerles(akarak := false) -> void:
 		return
 	var en := eni(size.x)
 	var ust := 86.0
-	var azami := size.y - ust - 20.0
+	var azami := size.y - ust - 10.0
 	if not akarak:
 		belge.size = Vector2(en, azami)
 	if not _kapaniyor and belge.rotation == 0.0:

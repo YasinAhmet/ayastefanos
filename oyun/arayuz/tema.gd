@@ -14,24 +14,24 @@ extends RefCounted
 ##   Tema.belir(n) / kaybol(n) / sagdan_gel(n) / muhur_bas(n) / say(label, 10, 25) / titre(n) / nabiz(n)
 
 # ---------------------------------------------------------------- palet
-const ZEMIN := Color("17110d")        ## en koyu masa
-const CEVIZ := Color("2b1f16")        ## koyu panel
-const CEVIZ_ACIK := Color("40301f")
-const PIRINC := Color("c8a15c")       ## çerçeve, vurgu
-const PIRINC_ACIK := Color("ecd08e")
-const PIRINC_KOYU := Color("7d5f2f")
-const ACIK := Color("f0e5cc")         ## koyu zeminde yazı
-const SOLUK := Color("b3a284")        ## koyu zeminde ikincil yazı
+const ZEMIN := Color("d8c8a3")        ## en koyu masa
+const CEVIZ := Color("eee3c9")        ## koyu panel
+const CEVIZ_ACIK := Color("e2d2ad")
+const PIRINC := Color("5f4a30")       ## çerçeve, vurgu
+const PIRINC_ACIK := Color("84261d")
+const PIRINC_KOYU := Color("8d7550")
+const ACIK := Color("2a1e14")         ## koyu zeminde yazı
+const SOLUK := Color("6b5840")        ## koyu zeminde ikincil yazı
 const KAGIT := Color("ecdfc2")
 const KAGIT_KOYU := Color("d3c09a")
 const MUREKKEP := Color("2a1e14")     ## kâğıtta yazı
 const MUREKKEP_SOLUK := Color("6d5a43")
 const KIRMIZI := Color("9c2f27")      ## mühür, tehlike
-const KIRMIZI_ACIK := Color("d6675a")
+const KIRMIZI_ACIK := Color("a93528")
 const YESIL := Color("5d7d46")
-const YESIL_ACIK := Color("9dbb7b")
+const YESIL_ACIK := Color("4c6b36")
 const MAVI := Color("3f5f78")
-const MAVI_ACIK := Color("8fb0c6")
+const MAVI_ACIK := Color("3f6480")
 const MOR := Color("75609a")          ## alternatif tarih
 const GOLGE := Color(0.05, 0.03, 0.02, 0.55)
 const PERDE := Color(0.05, 0.035, 0.025, 0.72)  ## açılır ekranın arkasındaki karartma
@@ -67,9 +67,9 @@ const BOY_BASLIK := 30
 const _YAZI_YOL := "res://oyun/gorsel/yazi/"
 const _DOKU_YOL := "res://oyun/gorsel/doku/"
 const _YAZI := {
-	"govde": "EBGaramond_500Medium.ttf", "kalin": "EBGaramond_700Bold.ttf",
-	"italik": "EBGaramond_500Medium_Italic.ttf", "kalin_italik": "EBGaramond_700Bold_Italic.ttf",
-	"baslik": "PlayfairDisplay_700Bold.ttf", "gazete": "PlayfairDisplay_900Black.ttf",
+	"govde": "OldStandard-Regular.ttf", "kalin": "OldStandard-Bold.ttf",
+	"italik": "OldStandard-Italic.ttf", "kalin_italik": "OldStandard-Italic.ttf",
+	"baslik": "OldStandard-Bold.ttf", "gazete": "PlayfairDisplay_900Black.ttf",
 	"daktilo": "CourierPrime_400Regular.ttf", "daktilo_kalin": "CourierPrime_700Bold.ttf",
 	"simge": "DejaVuSans.ttf",
 }
@@ -124,6 +124,11 @@ static func yazi(tur := "govde") -> Font:
 		f = s
 	elif tur != "simge" and FileAccess.file_exists(_YAZI_YOL + "DejaVuSans.ttf"):
 		f.fallbacks = [yazi("simge")]   # ok, köşe işareti gibi simgeler
+	if tur in ["govde", "italik", "kalin_italik"] and f is FontFile:
+		var v := FontVariation.new()   # ince dizgi harfleri ekranda okunaklı dursun
+		v.base_font = f
+		v.variation_embolden = 0.55 if tur == "kalin_italik" else 0.28
+		f = v
 	_yazilar[tur] = f
 	return f
 
@@ -173,7 +178,7 @@ static func bos_stil(ic := 0) -> StyleBoxEmpty:
 static func dokulu(ad: String, ic := 28, kenar := 112, tasma := 48) -> StyleBox:
 	var t := doku(ad)
 	if t == null:
-		var yedek := duz(CEVIZ if ad in ["mesin", "ceviz"] else KAGIT, PIRINC_KOYU, 2, ic)
+		var yedek := duz(CEVIZ if ad in ["mesin", "ceviz"] else KAGIT, PIRINC_KOYU, 0, ic)
 		yedek.shadow_color = GOLGE
 		yedek.shadow_size = 10
 		return yedek
@@ -195,12 +200,12 @@ static func panel_stili(tur := "ceviz", ic := 14) -> StyleBox:
 		"kagit":
 			return dokulu("belge_rapor", maxi(ic, 18))
 		"ince":
-			return duz(Color(CEVIZ, 0.94), Color(PIRINC, 0.45), 2, ic)
+			return duz(Color(CEVIZ, 0.97), Color(PIRINC, 0.55), 0, ic)
 		"saydam":
-			return duz(Color(ZEMIN, 0.72), Color.TRANSPARENT, 3, ic)
-	var s := duz(CEVIZ, PIRINC_KOYU, 3, ic)
+			return duz(Color(CEVIZ, 0.93), Color(PIRINC, 0.5), 0, ic)
+	var s := duz(CEVIZ, PIRINC, 0, ic, 2)
 	s.shadow_color = GOLGE
-	s.shadow_size = 8
+	s.shadow_size = 6
 	return s
 
 
@@ -288,14 +293,14 @@ static func dugme_giydir(b: Button, tur := "pirinc", boy := BOY) -> void:
 	var cerceve := PIRINC_KOYU
 	var ust := PIRINC
 	var renk := ACIK
-	var kose := 3
+	var kose := 0
 	match tur:
 		"kagit":
 			zemin = Color("e2d1ab"); cerceve = Color("8d7550"); ust = KIRMIZI; renk = MUREKKEP
 		"secenek":
 			zemin = Color(1.0, 0.97, 0.88, 0.42); cerceve = Color("a68f68"); ust = KIRMIZI; renk = MUREKKEP
 		"muhur":
-			zemin = KIRMIZI; cerceve = Color("5e1813"); ust = PIRINC_ACIK; renk = Color("fbeedb"); kose = 4
+			zemin = KIRMIZI; cerceve = Color("5e1813"); ust = PIRINC_ACIK; renk = Color("fbeedb"); kose = 0
 		"sade":
 			zemin = Color(PIRINC, 0.0); cerceve = Color.TRANSPARENT; ust = Color(PIRINC, 0.35); renk = SOLUK
 	var n := duz(zemin, cerceve, kose, 8)
@@ -351,8 +356,8 @@ static func cubuk(deger: float, azami := 100.0, renk := PIRINC, yukseklik := 8) 
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	c.mouse_filter = Control.MOUSE_FILTER_PASS
-	var a := duz(Color(0, 0, 0, 0.38), Color(PIRINC_KOYU, 0.6), 2, 0)
-	var b := duz(renk, renk.lightened(0.25), 2, 0)
+	var a := duz(Color(0.25, 0.17, 0.1, 0.2), Color(PIRINC_KOYU, 0.6), 0, 0)
+	var b := duz(renk, renk.darkened(0.2), 0, 0)
 	b.border_width_left = 0
 	b.border_width_right = 0
 	b.border_width_bottom = 0

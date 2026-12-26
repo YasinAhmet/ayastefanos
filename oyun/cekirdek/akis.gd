@@ -158,7 +158,7 @@ func _ipucu(s: Dictionary, borca: bool) -> String:
 
 func _ipucu_topla(etkiler: Array, p: PackedStringArray, belki: bool) -> void:
 	for e: Variant in etkiler:
-		if not (e is Dictionary) or p.size() >= 7: continue
+		if not (e is Dictionary) or p.size() >= 6: continue
 		var id: String = str(e.get("id", ""))
 		var s: String = ""
 		match str(e.get("t", "")):
@@ -170,6 +170,15 @@ func _ipucu_topla(etkiler: Array, p: PackedStringArray, belki: bool) -> void:
 			"baris": s = "barış masası"
 			"il": s = oyun.durum.il_adi(id) + " el değiştirir"
 			"sira": s = "arkası gelecek"
+			"asayis": s = oyun.durum.il_adi(id) + " asayişi " + _ok(e.get("d", 0))
+			"ordu":
+				if str(e.get("alan", "")) in ["guc", "moral", "ikmal"] and e.has("d"): s = oyun.durum.yol_adi("ordu.%s.%s" % [id, e.alan]).replace(": ", " ") + " " + _ok(e.d)
+			"kisi":
+				var kisi_ad: String = str((oyun.veri.get("kisiler", {}).get(id, {}) as Dictionary).get("ad", id))
+				if str(e.get("alan", "durum")) == "tutum": s = kisi_ad + " " + _ok(e.get("d", 0))
+				else: s = kisi_ad + ": " + str({"surgun": "sürgün", "gorevde": "görevde", "bosta": "görevden alınır", "oldu": "ölür"}.get(str(e.get("v", "")), ""))
+			"nufus": s = "can kaybı" if str(e.get("tur", "")) == "olum" else "göç"
+			"olgu": s = "izi kalır"
 			"eger": _ipucu_topla(e.get("etki", []), p, true)
 		if s != "":
 			if belki: s = "belki " + s
