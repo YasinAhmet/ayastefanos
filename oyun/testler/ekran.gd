@@ -1,7 +1,7 @@
 extends SceneTree
 ## Her ekranı açıp PNG yazar.
 ##   EKRAN=1 plan/kosu/godot.sh --path . --resolution 1600x900 -s res://oyun/testler/ekran.gd -- <klasör> [ad,ad…] [veri.json]
-## Adlar: menu yeni masa il evrak ipucu sonuc tarihte sozluk harp baris gazete defter payitaht son uzun. Boşsa hepsi. Tek başına `canli`: klavyeyle uçtan uca oynar.
+## Adlar: menu yeni masa il evrak ipucu sonuc tarihte sozluk harp baris gazete defter payitaht son uzun. Boşsa hepsi. Tek başına `canli` ya da `canli1908`: arayüzden sona kadar oynar.
 ## Oyunu gerçek arayüzle değil çekirdekle ileri sarar; ekranı ana.gd açar.
 
 var ana: Control
@@ -44,6 +44,7 @@ func _cek(ad: String, sn := 1.0) -> void:
 func _tus(k: Key) -> void:
 	var e := InputEventKey.new()
 	e.keycode = k
+	e.physical_keycode = k
 	e.pressed = true
 	root.push_input(e)
 	await process_frame
@@ -55,45 +56,79 @@ func _kapat() -> void:
 	await _bekle(0.1)
 
 
-## Arayüzü bir oyuncu gibi klavyeyle oynar; 60 sn'de nereye vardığını ve takılıp takılmadığını yazar.
-func _canli() -> void:
+func _dugme(n: Node, basi: String) -> Button:
+	var b := n as Button
+	if b != null and b.text.contains(basi) and b.is_visible_in_tree() and not b.disabled:
+		return b
+	for c: Node in n.get_children():
+		var r := _dugme(c, basi)
+		if r != null:
+			return r
+	return null
+
+
+## Arayüzü bir oyuncu gibi oynar (evrak klavyeyle, harp ve masa ekrandaki düğmelerle): `canli[yıl]`, ör. canli1908.
+## Zaman 10 kat hızlı akar; nereye vardığını ve takılıp takılmadığını yazar.
+func _canli(yil: int) -> void:
 	ana.set("elle", false)
 	(load("res://oyun/arayuz/menu.gd") as GDScript).set("hiz", 12.0)
-	ana.call("yeni", 1873, 11)
+	Engine.time_scale = 10.0
+	Engine.max_fps = 30
+	ana.call("yeni", yil, 11)
 	var oyun: RefCounted = ana.get("oyun")
 	var durum: RefCounted = oyun.get("durum")
 	var son := ""
 	var ayni := 0
+	var say := {}
+	var sinir: int = int(OS.get_environment("CANLI_SN")) if OS.has_environment("CANLI_SN") else 140
 	var bas := Time.get_ticks_msec()
-	for i in 400:
-		if Time.get_ticks_msec() - bas > 55000:
-			break
-		await _bekle(0.3)
+	var i := 0
+	while Time.get_ticks_msec() - bas < sinir * 1000:
+		i += 1
+		await _bekle(0.5)
 		var ad := str(ana.get("ekran_adi"))
+		var e: Node = ana.get("ekran")
+		if e == null:
+			continue
+		var ks: int = ((durum.get("d") as Dictionary)["kayit"] as Array).size()
 		if ad == "evrak":
 			await _tus(KEY_1 + (i % 3) as Key)
 			await _tus(KEY_SPACE)
-		elif ad == "harp":
-			(oyun.get("harp") as RefCounted).call("tur")
-			ana.call("_ekran_kapandi")
-		elif ad == "masa":
-			(oyun.get("baris") as RefCounted).call("imzala")
-			ana.call("_ekran_kapandi")
-		elif ad != "":
-			if ad == "son":
-				await _bekle(1.0)
-				print("canlı: SONA vardı")
-				break
-			ana.call("_ekran_kapandi")
-		var iz := "%s/%s %s" % [durum.call("deger", "yil"), durum.call("deger", "ay"), ad]
-		ayni = ayni + 1 if iz == son else 0
-		if ayni == 25:
-			print("canlı: TAKILDI ", iz)
+		elif ad == "harp" or ad == "masa":
+			for t: String in (["Atla", "Devam", "Silahlar", "Emirleri mühürle", "Silahlar", "Haritaya", "Atla"] if ad == "harp" else ["Atla", "Mührü", "Devam", "Kabul"]):
+				var b := _dugme(e, t)
+				if b != null:
+					b.pressed.emit()
+					break
+			if ayni == 12:
+				await _tus(KEY_SPACE)
+				await _tus(KEY_ENTER)
+		elif ad == "gazete":
+			await _tus(KEY_SPACE)
+		elif ad == "son":
+			await _bekle(5.0)
+			for t: String in ["Harita", "Nasıl geldik", "Geride kalanlar", "Kayıplar"]:
+				var b := _dugme(e, t)
+				if b != null:
+					b.pressed.emit()
+				await _bekle(12.0)
+				await _cek("son_%s_%d" % [t.left(5).strip_edges(), yil], 1.0)
+			var mb := _dugme(e, "Menüye")
+			if mb != null:
+				mb.pressed.emit()
+			await _bekle(2.0)
+			print("canlı: SONA vardı; menü açıldı: ", ana.get("menu") != null)
 			break
-		if iz != son:
-			print("canlı: ", iz)
+		say[ad] = int(say.get(ad, 0)) + 1
+		var iz := "%s/%s %s %d" % [durum.call("deger", "yil"), durum.call("deger", "ay"), ad, ks]
+		ayni = ayni + 1 if iz == son else 0
+		if ayni == 40:
+			print("canlı: TAKILDI ", iz)
+			var g := root.get_texture().get_image()
+			g.save_png(out.path_join("takildi_%d.png" % yil))
+			break
 		son = iz
-	print("canlı: ", son, " · karar ", ((durum.get("d") as Dictionary)["kayit"] as Array).size())
+	print("canlı: ", son, " · ekranlar ", say, " · sn ", (Time.get_ticks_msec() - bas) / 1000)
 	quit()
 
 
@@ -101,9 +136,12 @@ func _kos() -> void:
 	await _bekle(0.3)
 	if OS.get_cmdline_user_args().size() > 2:
 		(ana.get("oyun") as RefCounted).call("yukle", OS.get_cmdline_user_args()[2])
-	if "canli" in istenen:
-		await _canli()
-		return
+	for ad: String in istenen:
+		if ad.begins_with("canli"):
+			var yl := ad.trim_prefix("canli")
+			istenen = []
+			await _canli(int(yl) if yl != "" else 1873)
+			return
 	await _cek("menu")
 	if _ister("yeni"):
 		(ana.get("menu") as Control).call("_yeni")

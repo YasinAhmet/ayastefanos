@@ -985,7 +985,7 @@ Haydarpaşa'daki kömür ya Batum vapurlarına ya Halep trenlerine yeter. Suriye
 💬 [eğer: tutan.selanik != OS] ahmed_izzet: "Selanik yarılırsa İstanbul'un önünde jandarmadan başka kimse yok. İkiniz de batıya bakmıyorsunuz."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 354|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 354]] (Kafkasya'daki altı tümen ve Filistin'e gitmeyen asker) · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 355|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 355]] (Halep ve Şam'da kömürsüzlük) · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 83|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 83]] (güney cephesinin zayıflaması)
 1. **Bakü'ye.** (tarihî)
-   `eger (rus_1917 = ayri): iliski RU -20; eger (rus_1917 = ayri): itibar -8; olgu rus_1917 = ileri; ordu o3 yer = kafkasya; cephe filistin -15; iliski AL -10; kisi enver tutum +12; sira baku_1918 +3ay; eger (sec.bern_1918 = 3): ordu o3 guc +4`
+   `eger (rus_1917 = ayri): iliski RU -20; eger (rus_1917 = ayri): {itibar -8}; olgu rus_1917 = ileri; ordu o3 yer = kafkasya; cephe filistin -15; iliski AL -10; kisi enver tutum +12; sira baku_1918 +3ay; eger (sec.bern_1918 = 3): ordu o3 guc +4`
    → Vapurlar Batum'a akşam vardı. Nuri Paşa'nın İslam Ordusu dağ yoluna girdiğinde Liman Paşa'nın teli hâlâ cevapsızdı.
    ◦ iz: Son altı tümeni ve kömürü Bakü'ye harcadınız.
 2. **Nablus'a.**

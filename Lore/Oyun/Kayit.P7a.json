@@ -1,0 +1,267 @@
+{
+ "galata_senedi": {
+  "ad": "Galata'nın kısa senetleri",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "kapandi": "Gizlice kapatıldı",
+   "uzadi": "Faiziyle uzatıldı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "kars_tabya": {
+  "ad": "Kars'ın karşı sırtı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "tas": "Dört taş tabya",
+   "ambar": "Siper ve dolu ambar"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "tuna_teli": {
+  "ad": "Tuna boyunun teli",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "asker": "Asker bekliyor",
+   "koy": "Köylü bekliyor"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "edirne_ambari": {
+  "ad": "Edirne'nin felaket ambarı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "dolu": "Hazineden dolduruldu",
+   "iane": "İaneyle dolduruldu",
+   "acildi": "Açlara açıldı",
+   "ordu": "Orduya ayrıldı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "erzurum_hastanesi": {
+  "ad": "Erzurum hastanesi",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "sehir": "Herkese açık",
+   "asker": "Yalnız askere"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "berlin_subaylari": {
+  "ad": "Berlin'e giden yüzbaşılar",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "gitti": "On ikisi gitti",
+   "secme": "Kefilli dördü gitti",
+   "hoca": "Harbiye'de hoca",
+   "surgun": "Çöle tayin edildi"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "samsun_yolu": {
+  "ad": "Samsun–Sivas yolu",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "sose": "Ücretli şose",
+   "angarya": "Angarya yolu"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "sofya_gozu": {
+  "ad": "Sofya'daki adamımız",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "tuccar": "Gerçek tüccar",
+   "casus": "Kılık değiştirmiş subay",
+   "yandi": "Açığa çıkarıldı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "rumeli_mektebi": {
+  "ad": "Rumeli mektepleri",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "karma": "Her dil okutuluyor",
+   "turkce": "Yalnız Türkçe"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "hicaz_kuyusu": {
+  "ad": "Hac yolunun kuyuları",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "vakif": "Asker bekliyor",
+   "seyh": "Maaşlı şeyhler bekliyor"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "dogu_heyeti": {
+  "ad": "Doğuya giden karma heyet",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "yetkili": "Mahkeme yetkisiyle gitti",
+   "dinleyen": "Yalnız dinledi",
+   "hukum": "Adlar yargılandı",
+   "sulh": "Mal iade, adlar kapalı",
+   "yakildi": "Rapor yakıldı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "yetim_evi": {
+  "ad": "Sivas'ın yetimleri",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "cemaat": "Kendi cemaatinde",
+   "devlet": "Devlet yetimhanesinde",
+   "misyoner": "Misyonerlerde"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "sunusi_elcisi": {
+  "ad": "Sünusi'ye giden elçi",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "hediye": "Ferman ve hilatle",
+   "silah": "Gizli tüfekle",
+   "terk": "Şeyh yalnız bırakıldı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "eksarh_fermani": {
+  "ad": "Eksarhın beratları",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "berat": "Verildi",
+   "saat": "Kilise saatle paylaşıldı",
+   "oyala": "İki taraf oyalandı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "fener_sozu": {
+  "ad": "Fener'le konuşma",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "imtiyaz": "İmtiyazlar teyit edildi",
+   "liste": "Öğretmen listesi istendi"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "hassa_kesesi": {
+  "ad": "Padişahın kendi kesesi",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "maas": "Zabit maaşına",
+   "hayir": "Hayır işlerine"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "yemen_elcisi": {
+  "ad": "İmam'a giden elçi",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "sofra": "Kadı meselesini konuştu",
+   "rehine": "Rehine istedi"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ },
+ "selanik_dinleme": {
+  "ad": "Selanik'in arka odası",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "hafiye": "Hafiye sokuldu",
+   "temas": "Ağızları arandı",
+   "dagildi": "Zabitler dağıtıldı",
+   "soz": "Meclis sözü verildi"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ],
+  "tarihi": "yok"
+ }
+}

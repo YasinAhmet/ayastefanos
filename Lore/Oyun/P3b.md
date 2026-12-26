@@ -241,7 +241,7 @@ Bastıracak askeriniz var. Hangi köyün komitaya ekmek verdiğini, hangisinin z
 ? Tarihte: İsyan üç ay kadar sürdü ve sertlikle bastırıldı; yanan köyler Avrupa'nın yeni programına gerekçe oldu ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]]).
 
 ### 1903-08 · Nüzhetiye Karakolu
-`id: rus_konsolosu` · `tur: zorunlu` · `iplik: subay` · `yer: manastir`
+`id: rus_konsolosu` · `tur: zorunlu` · `iplik: subay` · `yer: manastir` · `yuva: konsolos_1903`
 Manastır'daki Rus konsolosu Rostkofski, karakol önünde kendisine selam vermeyen jandarma Halim'e kırbaçla yürüdü. Halim ateş etti. Konsolos öldü.
 Divan-ı harp kuruldu. Rus tercüman mahkeme salonunda ayakta, idam istiyor. Zabıt kâtibi Yüzbaşı Enver kanunu açıp okudu: azamî ceza on beş yıl kürek. Petersburg'un gemileri Karadeniz'de.
 [eğer: plevne = huruc | plevne = tuttu] Halim'in babası Osman Paşa'yla Plevne'deymiş. Kışlada bunu herkes biliyor.
@@ -591,7 +591,7 @@ Hıdiv, Sina'da bir hudut çizilmesini istiyor: El-Ariş'ten Akabe'ye düz bir h
    → Nahl kalesine Şam'dan kaymakam gitti. Hıdiv cevabını iki ay geciktirdi, sonra tebrik yolladı.
    ◦ iz: Sina'yı Hıdivden alıp merkeze bağladınız.
 3. **Akabe'yi serbest liman yapın, kolu birlikte döşeyin.**
-   `iliski IN +4; guney_ikmal +5; eger (hicaz_hatti = yarim): olgu hicaz_hatti = iane; hazine -4; guven arap +3`
+   `iliski IN +4; guney_ikmal +5; eger (hicaz_hatti = yarim): {olgu hicaz_hatti = iane}; hazine -4; guven arap +3`
    → Mısır pamuğunun parası rayın traversine gitti. Akabe'de ilk vinç ağustosta indirildi.
    ◦ iz: Akabe kolunu Hıdivle birlikte döşediniz.
 
@@ -669,7 +669,7 @@ Dilekçede Ermeni esnafın da imzası var.
    → Beyler sancaklarını teslim etti, silahlarını eksik saydı. Çarşı üç gün açık kaldı.
    ◦ iz: Erzurum'un isteğiyle aşiret alaylarını dağıttınız.
 4. **Vilayet meclisi toplayın, vergiyi onlar paylaştırsın.**
-   `mesruiyet +6; guven ermeni +6; hazine -4; eger (mesrutiyet = tatil | mesrutiyet = yok): olgu mesrutiyet = kisitli; guven kurt -6; asayis erzurum +4`
+   `mesruiyet +6; guven ermeni +6; hazine -4; eger (mesrutiyet = tatil | mesrutiyet = yok): {olgu mesrutiyet = kisitli}; guven kurt -6; asayis erzurum +4`
    → Kasap, müftü ve Ermeni kuyumcu aynı deftere eğildi. Van ve Sivas aynı defterden istedi.
    ◦ iz: Vergiyi Erzurum'da toplanan bir meclise paylaştırdınız.
 ? Tarihte: Asker yürümeyi reddetti, şehir haftalarca ayaklananların elinde kaldı ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 712|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 712]]).
@@ -724,7 +724,7 @@ Selanik postanesinden bazı mektuplar açılmadan geçiyor. Hepsi aynı kâtibin
    → Tren kalkarken peronda kimse yoktu; bu, istasyon memuruna tuhaf geldi. Söz artık Manastır'daki yüzbaşılarda.
    ◦ iz: Talat'ı Selanik'ten Anadolu'ya sürdünüz.
 3. **İstanbul Posta Nezareti'ne müdür yapın.**
-   `kisi talat = gorevde; kisi talat tutum +15; eger (cemiyet = temas): mesruiyet +4; kisi nazim_bey tutum -6; subay -3`
+   `kisi talat = gorevde; kisi talat tutum +15; eger (cemiyet = temas): {mesruiyet +4}; kisi nazim_bey tutum -6; subay -3`
    → Teklifi iki gün düşündü, elinde bir bavulla geldi. Yıldız ona soruyor, o da kimden duyduğunu söylemiyor.
    ◦ iz: Talat'ı sürmek yerine İstanbul'da müdür yaptınız.
 ? Tarihte: Hilmi Paşa sürgünü önledi, Talat 1907'de memuriyetten çıkarıldı ([[Talat Paşa'nın Anıları (Talat Paşa)#p. 11|Talat Paşa, *Anılar*, p. 11]]; [[Talât Paşa'nın Evrak-ı Metrukesi (Murat Bardakçı)#p. 143|Bardakçı, *Talât Paşa'nın Evrak-ı Metrukesi*, p. 143]]).

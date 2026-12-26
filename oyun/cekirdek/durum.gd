@@ -497,7 +497,8 @@ func son_neden(yol: String) -> Dictionary:
 func _sorumlu(k: Variant, deger_: bool, cikti: Array) -> void:
 	if not (k is Dictionary) or (k as Dictionary).is_empty(): return
 	match k.get("op", ""):
-		"cmp": cikti.append([k, deger_])
+		"cmp":
+			if not (k as Dictionary).get("sessiz", false): cikti.append([k, deger_])
 		"not":
 			var ic: Variant = k.a
 			if ic is Array: ic = ic[0] if not ic.is_empty() else null

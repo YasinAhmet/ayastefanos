@@ -149,7 +149,7 @@ Altı devletin Halep konsolosları aracılık teklif etti. Şartları kısa: sil
    → Beş komiteci Mersin'den vapura biniyor, elçilik kavasları eşlik ediyor. Komiteler dersi aldı: devleti konuşturmak için önce sefiri konuşturacaksın.
    ◦ iz: Zeytun'u konsolosların aracılığıyla çözdünüz.
 2. **Kasabayı topla alın.**
-   `ordu o5 guc -8; nufus ermeni -6 @halep olum; guven ermeni -12; iliski IN -12; iliski FR -10; eger (dogu_1895 != katliam): olgu dogu_1895 = mudahale; asayis halep -6`
+   `ordu o5 guc -8; nufus ermeni -6 @halep olum; guven ermeni -12; iliski IN -12; iliski FR -10; eger (dogu_1895 != katliam): {olgu dogu_1895 = mudahale}; asayis halep -6`
    → Kışla geri alındı, duvarları yok. Esir subayların bir kısmı kendi topumuzun altında kaldı. İskenderun açığında yabancı zırhlılar demirliyor.
    ◦ iz: Zeytun'u topla aldınız.
 3. **Konsolosları bekletin; Patrik'le Zeytun eşrafını siz çağırın.** [koşul: guven.ermeni >= 30]
@@ -250,7 +250,7 @@ Bankanın içinde yüzden fazla memur mahsur. Sokağa atılan bir kâğıtta ken
 💬 tahsin_pasa: "Halk galeyanda efendimiz. Sokağı kendi hâline bırakmak daha ihtiyatlı olur."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 223|Gürün, *The Armenian File*, p. 223]] · [[The Armenian File (Kâmuran Gürün)#p. 224|Gürün, *The Armenian File*, p. 224]] · *Batı kaynaklarında 4.000–6.000 ölü* · [[The Armenian File (Kâmuran Gürün)#p. 225|Gürün, *The Armenian File*, p. 225]] · *Türk tarafı bu rakama itiraz eder, 300 Müslümanın tutuklandığını yazar* · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 696|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 696]]
 1. **Militanlara Marsilya yolunu verin; sokağa asker üçüncü gün çıksın.** (tarihî)
-   `nufus ermeni -3% @istanbul olum; nufus ermeni -4% @istanbul goc; guven ermeni -12; iliski IN -10; asayis istanbul -10; eger (dogu_1895 = onlendi): olgu dogu_1895 = katliam; sira fevkalade_mahkeme +1ay`
+   `nufus ermeni -3% @istanbul olum; nufus ermeni -4% @istanbul goc; guven ermeni -12; iliski IN -10; asayis istanbul -10; eger (dogu_1895 = onlendi): {olgu dogu_1895 = katliam}; sira fevkalade_mahkeme +1ay`
    → On yedi kişi Vincent'ın yatıyla rıhtımdan ayrılıyor. Bombayı atanlar Marsilya'da; bedeli Kasımpaşa'nın hamalları ödüyor. Batı kaynakları dört ile altı bin ölü yazıyor, siz bu sayıyı reddediyorsunuz. Arabalar iki gün mezarlığa gidip geliyor.
    ◦ iz: Banka baskınından sonra sokağı üç gün askersiz bıraktınız.
 2. **Militanlara Marsilya yolu; aynı saatte Galata'ya nizamiye. Sopalıya da silah doğrultun.**
@@ -258,7 +258,7 @@ Bankanın içinde yüzden fazla memur mahsur. Sokağa atılan bir kâğıtta ken
    → Bir yüzbaşı Karaköy köprüsünde "geri" diye bağırıyor ve bu kez geri gidiyorlar. Ertesi sabah kaldırımda yığınla sopa var. Softalar sizin için ağır sözler ediyor.
    ◦ iz: Banka baskınının gecesi Ermeni mahallelerini askere korutturdunuz.
 3. **Binayı basın.**
-   `iliski FR -20; iliski IN -20; hazine -12; borc +6; nufus ermeni -4% @istanbul olum; guven ermeni -14; eger (dogu_1895 = onlendi): olgu dogu_1895 = katliam; sira fevkalade_mahkeme +1ay`
+   `iliski FR -20; iliski IN -20; hazine -12; borc +6; nufus ermeni -4% @istanbul olum; guven ermeni -14; eger (dogu_1895 = onlendi): {olgu dogu_1895 = katliam}; sira fevkalade_mahkeme +1ay`
    → Alt kat çöküyor. Veznedarlar, militanlar, askerler aynı molozun altında. İntikam mahallelere taşıyor. Londra ve Paris'te kredi kapısı iki yıl için kapanıyor.
    ◦ iz: Osmanlı Bankası'nı askerle bastınız.
 ? Tarihte: Vincent ve Rus sefaretinden Maksimof araya girdi, 17 kişi Marsilya'ya gönderildi; misillemede binlerce Ermeni öldürüldü, sayı tartışmalıdır ([[The Armenian File (Kâmuran Gürün)#p. 224|Gürün, *The Armenian File*, p. 224]], [[The Armenian File (Kâmuran Gürün)#p. 225|Gürün, *The Armenian File*, p. 225]], [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 696|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 696]]).
@@ -456,7 +456,7 @@ Avrupa iki tarafa da itidal tavsiye ediyor. Seferberlik için istenen redif tren
    → Sirkeci'de tren kalkarken "Plevne" diye bağırıyorlar. Kimse "padişah" diye bağırmıyor. Tahsin Paşa bunu da not ediyor.
    ◦ iz: Gazi Osman Paşa'yı Yunan harbine serdar yaptınız.
 3. **Harbe girmeyin; çeteleri sınırda durdurun, Girit'i devletlerle bağlayın.**
-   `olgu harp_1897 = yok; eger (girit = osmanli): olgu girit = ozerk; il girit ~YU; iliski YU +6; iliski IN +8; ordu o2 moral -8; subay -6; mesruiyet -8; sira girit_muhaciri +8ay`
+   `olgu harp_1897 = yok; eger (girit = osmanli): {olgu girit = ozerk; il girit ~YU}; iliski YU +6; iliski IN +8; ordu o2 moral -8; subay -6; mesruiyet -8; sira girit_muhaciri +8ay`
    → Taburlar tepelerden iniyor. Bir çavuş süngüsünü çıkarırken "bu da mı oldu" diyor. Avrupa gazeteleri soğukkanlılığınızı övüyor; kendi gazeteleriniz bir şey yazmıyor.
    ◦ iz: Yunan çetelerine harple cevap vermediniz.
 4. **Önce denizden: abluka, karada savunma.** [koşul: donanma_hal != halic]
@@ -660,7 +660,7 @@ Yıldız'ın bahçesinde misafir için bir köşk büyütüldü. Duvarcılar ça
 💬 kamil: "İki alıcı varken bir alıcıya mal satılmaz."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 698|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 698]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 702|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 702]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 32|Akşin, *Kısa Türkiye Tarihi*, loc. 32]]
 1. **Bağdat hattını ilkece Almanlara verin.** (tarihî)
-   `olgu demiryolu = alman; eger (dogu_1895 = katliam | dogu_1895 = yok): iliski AL +15; eger (dogu_1895 = onlendi | dogu_1895 = mudahale): iliski AL +8; iliski IN -8; kisi damad_mahmud tutum -20; kisi marschall tutum +10; sira hat_boyu +16ay`
+   `olgu demiryolu = alman; eger (dogu_1895 = katliam | dogu_1895 = yok): iliski AL +15; eger (dogu_1895 = onlendi | dogu_1895 = mudahale): {iliski AL +8}; iliski IN -8; kisi damad_mahmud tutum -20; kisi marschall tutum +10; sira hat_boyu +16ay`
    → Kayzer size bir çeşme vaat ediyor, siz ona bir kıta. Damad Mahmud Paşa ziyafetten erken kalkıyor.
    ◦ iz: Bağdat hattını Almanlara söz verdiniz.
 2. **İngilizleri de yarışa sokun: İskenderun–Basra teklifini açın.**
@@ -758,11 +758,11 @@ Serasker haritayı serdi. Sivas ile Erzurum arasında parmağını gezdirdi, son
 💬 maliye_nazir: "Vazgeçtiğimiz hattın zaten parası yok. Olmayan malı satıyoruz."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 703|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 703]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 35|Childs, *Trablusgarp Savaşı*, p. 35]]
 1. **Hakkı Ruslara tanıyın.** (tarihî)
-   `dogu_ikmal -10; iliski RU +12; iliski IN -3; eger (demiryolu = anadolu): olgu demiryolu = yok; subay -3`
+   `dogu_ikmal -10; iliski RU +12; iliski IN -3; eger (demiryolu = anadolu): {olgu demiryolu = yok}; subay -3`
    → Sefir kâğıdı katlayıp cebine koyuyor. Erzurum haritasında demiryolu için çizilen kurşun kalem çizgi silinmiyor, yalnız unutuluyor.
    ◦ iz: Erzurum'a ray döşememe sözünü Ruslara verdiniz.
 2. **Reddedin; Ankara–Sivas–Erzurum'u devlet döşesin.**
-   `olgu demiryolu = anadolu; dogu_ikmal +12; hazine -10; iliski RU -15; iliski AL -6; eger (elviye = rus): borc +12; eger (elviye != rus): borc +8; subay +4`
+   `olgu demiryolu = anadolu; dogu_ikmal +12; hazine -10; iliski RU -15; iliski AL -6; eger (elviye = rus): borc +12; eger (elviye != rus): {borc +8}; subay +4`
    → İlk traversler Ankara'da istifleniyor. Para her kış bitiyor, her bahar yeniden bulunuyor. Rus ataşesi Sivas'ta kira ile oturacak ev arıyor.
    ◦ iz: Rus vetosuna rağmen Erzurum demiryoluna başladınız.
 3. **Sözü sözlü verin, kâğıdı oyalayın.**

@@ -434,7 +434,7 @@ Piskopos Ormanyan valiye gitti: "Arayın. Yalnız ben de yanınızda olayım, ka
 💬 ormanyan: "Bir mabede asker girerse içinde ne bulduğunu kimse sormaz. Asker girdi, derler. Şehir yanar."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 192|Gürün, *The Armenian File*, p. 192]] · [[The Armenian File (Kâmuran Gürün)#p. 193|Gürün, *The Armenian File*, p. 193]]
 1. **Arayın; cemaatin tepkisini vali idare etsin.** (tarihî)
-   `eger (dogu_siyaseti = jandarma): asayis erzurum -6; eger (dogu_siyaseti != jandarma): asayis erzurum -12; guven ermeni -10; iliski IN -6; guven turk -3; sira erzurum_mezarlik +2ay`
+   `eger (dogu_siyaseti = jandarma): asayis erzurum -6; eger (dogu_siyaseti != jandarma): {asayis erzurum -12}; guven ermeni -10; iliski IN -6; guven turk -3; sira erzurum_mezarlik +2ay`
    → Mahzenden örs, eğe ve çocuk önlükleri çıktı; silah yok. Ertesi gün çarşıda kan döküldü. Osmanlı kaydı sekiz Ermeni, iki Müslüman ölü yazdı. İngiliz konsolosu on iki Ermeni dedi, Hınçak'ın anlatısı yüzü aştı.
    ◦ iz: Sanasaryan Mektebi'ni askerle arattınız.
 2. **Sessizce arayın; yanınızda piskopos ve bir konsolos olsun.**
@@ -833,7 +833,7 @@ Zeki Paşa'nın telgrafı aynı gün geldi: Erzurum'a top hâlâ öküzle gidiyo
 💬 goltz: "Doğuya ray istiyorsanız bugün isteyin. Rus yarın buna para vererek engel olur."
 > Kaynak: [[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 136|Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 136]] · [[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 137|Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 137]] · [[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 143|Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 143]]
 1. **Eskişehir–Konya koluna imtiyaz verin.** (tarihî)
-   `eger (demiryolu = yok): olgu demiryolu = alman; guney_ikmal +10; iliski AL +8; borc +4; sanayi +2; kisi zeki_pasa tutum -5`
+   `eger (demiryolu = yok): {olgu demiryolu = alman}; guney_ikmal +10; iliski AL +8; borc +4; sanayi +2; kisi zeki_pasa tutum -5`
    → Konya'ya ölçü zincirleri gitti. Ankara garı son durak oldu; doğu duvarının arkasında öküz arabaları bekliyor.
    ◦ iz: Demiryolunu Erzurum yerine Konya'ya çevirdiniz.
 2. **Teminatı büyütün, hattı Kayseri ve Sivas'a zorlayın.**
@@ -841,7 +841,7 @@ Zeki Paşa'nın telgrafı aynı gün geldi: Erzurum'a top hâlâ öküzle gidiyo
    → Kaulla rakamı görünce taşın o kadar da sert olmadığını söyledi. Petersburg, Karadeniz'e hat yapılmamasını isteyen ilk notasını hazırlıyor.
    ◦ iz: Demiryolunu Sivas'a doğru sürdürdünüz.
 3. **Konya'yı verin, ama hat boyunu muhacire ayırın.**
-   `eger (demiryolu = yok): olgu demiryolu = alman; guney_ikmal +8; olgu muhacir = iskan; hazine -5; guven turk +6; asayis konya +4; iliski AL +3`
+   `eger (demiryolu = yok): {olgu demiryolu = alman}; guney_ikmal +8; olgu muhacir = iskan; hazine -5; guven turk +6; asayis konya +4; iliski AL +3`
    → Her istasyonun iki yanına onar köy yeri çizildi. İlk evler rayın artan traversiyle çatıldı.
    ◦ iz: Konya hattının iki yanına muhacir yerleştirdiniz.
 ? Tarihte: Hat 1892 sonunda Ankara'ya vardı; Şubat 1893'te Konya kolu imtiyazı verildi ([[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 136|Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 136]]).

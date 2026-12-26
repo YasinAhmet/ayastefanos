@@ -768,7 +768,7 @@ Bir madde konuşuluyor yalnız. 113'üncü, hükümdara sakıncalı gördüğü 
 ? Tarihte: Metin 113. maddesiyle ilan edildi; Midhat Paşa o maddeye dayanılarak sürüldü ([[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 254|İlber Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 254]]).
 
 ### 1876-12 · "Gündeme geçelim"
-`id: tersane_konferansi` · `tur: zorunlu` · `yer: istanbul` · `iplik: rumeli`
+`id: tersane_konferansi` · `tur: zorunlu` · `yer: istanbul` · `iplik: rumeli` · `yuva: tersane`
 Altı devletin murahhasları Haliç'e bakan salonda oturuyor. Kendi aralarında konuşup bitirmişler; size kararı okuyorlar. Bosna-Hersek'e özerklik. Bulgaristan'a iki eyalet, ikisi de özerk. Hepsinin başına uluslararası bir denetim. Kâğıdın sonunda küçük bir not var: Reddedilirse elçiler İstanbul'dan ayrılacak. Rusya'nın sonra ne yapacağını kimse yazmamış, herkes söylüyor.
 [eğer: sec.kanun_saray != 3 & sec.kanun_esasi != 3] Toplar atılınca Saffet Paşa anayasayı anlattı. Bir sessizlik oldu. General İgnatiyev, "Gündeme geçelim" dedi.
 [eğer: sec.kanun_saray = 3 | sec.kanun_esasi = 3] Saffet Paşa ilan edilmiş bir anayasa gösteremedi. İgnatiyev nezaketen bekledi ve gündeme geçti.

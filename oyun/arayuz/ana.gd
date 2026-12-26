@@ -402,8 +402,9 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		KEY_ESCAPE:
 			menu_ac(true)
 		KEY_SPACE:
-			if ekran == null:
-				durdur()
+			if ekran != null:
+				return   # boşluk açık ekranındır
+			durdur()
 		KEY_D:
 			ekran_ac("defter")
 		KEY_P:

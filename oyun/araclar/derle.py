@@ -1615,6 +1615,11 @@ def yaz(yol, temel, T, olaylar, kopuk):
         if "etki" in x:
             x["etki"] = suz(x["etki"])
         x["gorsel"] = gorsel_yolu(e["gorsel"] or ESLESME.get(e["id"]))
+        ham_k = json.dumps([e.get("kosul"), [g["k"] for g in e["gorus"]]], ensure_ascii=False)
+        for g in x["gorus"]:   # ölmüş ya da sürgündeki danışman konuşmaz (yazar kisi.X koşulunu kendisi okuyorsa karışma)
+            if g["kisi"] in K.kisiler and f"kisi.{g['kisi']}" not in ham_k:
+                sus = [{"op": "cmp", "c": "!=", "sol": f"kisi.{g['kisi']}", "sag": d, "sessiz": True} for d in ("oldu", "surgun")]
+                g["k"] = {"op": "and", "a": ([g["k"]] if g["k"] else []) + sus}
         cikan.append(x)
     v = {"surum": 3, "kaynaklar": temel.get("kaynaklar", []), "olgular": K.olgular}
     for k in ("devletler", "iller", "yerler", "nufus"):

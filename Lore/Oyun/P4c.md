@@ -44,7 +44,7 @@ Dışarıda kalan devletin elçisi her sabah kapıda. Bir şey istemiyor, yalnı
    `ordu o5 yer = uskup; ordu o5 moral +8; ordu o7 ikmal -10; guven arnavut -5`
    `harp balkan basla`
    `eger (sec.balkan_kapi = 1): cephe trakya +40`
-   `eger (sec.balkan_kapi = 2): donanma +5; rumeli_ikmal +10; ordu o5 guc +10`
+   `eger (sec.balkan_kapi = 2): {donanma +5}; rumeli_ikmal +10; ordu o5 guc +10`
    → Garp Ordusu tek yumruk oldu. Yanya ve İşkodra kumandanlarına "başınızın çaresine bakın" manasında bir telgraf çekildi.
    ◦ iz: Garp Ordusu'nu Üsküp'te topladınız, Yanya ile İşkodra'yı yalnız bıraktınız.
 2. **Trakya'dan iki kolordu kaydırın.**
@@ -53,14 +53,14 @@ Dışarıda kalan devletin elçisi her sabah kapıda. Bir şey istemiyor, yalnı
    `eger (sec.balkan_kapi != 1): iliski YU -6`
    `harp balkan basla`
    `eger (sec.balkan_kapi = 1): cephe trakya +40`
-   `eger (sec.balkan_kapi = 2): donanma +5; rumeli_ikmal +10; ordu o5 guc +10`
+   `eger (sec.balkan_kapi = 2): {donanma +5}; rumeli_ikmal +10; ordu o5 guc +10`
    → Trenler batıya döndü. Dışarıda kalan komşunun ataşesi, boşalan kışlaları tek tek saydı.
    ◦ iz: Trakya'nın iki kolordusunu Vardar'a kaydırdınız.
 3. **Kosova'yı Arnavut taburlarına emanet edin.** [koşul: arnavutluk != isyan]
    `olgu arnavutluk = ozerk; guven arnavut +8; cephe makedonya +10`
    `harp balkan basla`
    `eger (sec.balkan_kapi = 1): cephe trakya +40`
-   `eger (sec.balkan_kapi = 2): donanma +5; rumeli_ikmal +10; ordu o5 guc +10`
+   `eger (sec.balkan_kapi = 2): {donanma +5}; rumeli_ikmal +10; ordu o5 guc +10`
    → Beyler tüfekleri makbuz karşılığı aldı. Makbuzda iade tarihi yok.
    ◦ iz: Kosova'nın savunmasını ve tüfeklerini Arnavut beylerine verdiniz.
 
@@ -336,7 +336,7 @@ Bulgar da aç. Topunu öküzle çekiyor, demiryolu arkasında kaldı. Sofya'dan 
 1. **Hattı tutun; iki kanadı donanma dövsün.** (tarihî)
    `donanma -2`
    `eger (ordu.o2.guc >= 20): cephe trakya +15`
-   `eger (ordu.o2.guc < 20): il tekfurdagi ~BU; cephe trakya -4`
+   `eger (ordu.o2.guc < 20): {il tekfurdagi ~BU}; cephe trakya -4`
    → Zırhlılar iki denizden ateş açtı. Üçüncü günün akşamı Bulgar topları sustu, ertesi hafta mütareke konuşuldu.
    ◦ iz: Çatalca hattını donanma ateşiyle tuttunuz.
 2. **Püskürtünce peşlerinden gidin.** [koşul: ordu.o2.ikmal >= 40]
@@ -845,6 +845,7 @@ Bir sonraki kavganın Balkanlar'da çıkacağını elçilerin hepsi söylüyor. 
 ### 1913-07 · Müttefikler birbirine girince
 `id: ikinci_balkan` · `tur: zorunlu` · `yer: edirne` · `iplik: tabur` · `gorsel: KingFerdinand I Portrait.jpg` · `yuva: temmuz_1913`
 Bulgaristan ganimeti paylaşamadı, eski dostlarına saldırdı ve üç haftada yenildi. Romen süvarisi Sofya yolunda. Trakya'da Bulgar askeri kalmadı; köylüler boş karakolların kiremidini söküyor.
+[eğer: tutan.edirne != OS & balkan_sonuc = beraberlik] Edirne'yi siperde değil Londra'da, masada bıraktınız. Ordu dağılmadı, şehre iki günlük yerde duruyor.
 [eğer: tutan.edirne != OS] Edirne'nin kapısında nöbetçi yok. Londra ise Midye–Enez'i geçerseniz İstanbul'u da kaybedeceğinizi söylüyor.
 [eğer: tutan.edirne = OS] Edirne zaten bizde. Bugünkü soru Meriç'in öte yakası.
 [eğer: sec.edirne_kurtarma = 3] Şubatta kaleyi verip garnizonu kurtarmıştınız. Yürüyecek ordunun yarısı o garnizon.
@@ -855,13 +856,15 @@ Bulgaristan ganimeti paylaşamadı, eski dostlarına saldırdı ve üç haftada 
 > Kaynak: [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 66|Cemal Paşa, *Hatıralar*, p. 66]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 67|Cemal Paşa, *Hatıralar*, p. 67]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 68|Cemal Paşa, *Hatıralar*, p. 68]] · [[Enver (Murat Bardakçı)#p. 120|Bardakçı, *Enver*, p. 120]] · [[Enver (Murat Bardakçı)#p. 121|Bardakçı, *Enver*, p. 121]]
 1. **Reji'nin süresini uzatıp avansı alın, Edirne'ye yürüyün.** (tarihî)
    `kisi enver tutum +15; iliski IN -8; iliski FR -4; iliski RU +2; hazine +12; mesruiyet +12; sira garbi_haber +1ay`
-   `eger (tutan.edirne = BU): olgu balkan_sonuc = edirne; il edirne OS`
+   `eger (tutan.edirne = BU & balkan_sonuc = bozgun): olgu balkan_sonuc = edirne`
+   `eger (tutan.edirne = BU): il edirne OS`
    `eger (tutun = devlet | tutun = milli | tutun = reji_sinirli): olgu tutun = reji`
    → Enver Bey süvariyle geceleyin girdi, zafer telgrafını kumandanlıktan önce gazetelere çekti. Tütün on beş yıl daha Reji'nin.
    ◦ iz: Reji'den avans alıp Edirne'ye yürüdünüz.
 2. **Avans istemeyin; halktan ve ambardan toplayıp yürüyün.** [koşul: ordu.o2.guc >= 25]
    `ordu o2 ikmal -12; guven turk +8; hazine -6; mesruiyet +10; kisi enver tutum +8; iliski IN -8; kisi weyl tutum -10; sira garbi_haber +1ay`
-   `eger (tutan.edirne = BU): olgu balkan_sonuc = edirne; il edirne OS`
+   `eger (tutan.edirne = BU & balkan_sonuc = bozgun): olgu balkan_sonuc = edirne`
+   `eger (tutan.edirne = BU): il edirne OS`
    `eger (tutun = reji): olgu tutun = reji_sinirli`
    → Çorlu'da asker, köylünün ekmeğiyle yürüdü. Mösyö Weyl'in çantası Pera Palas'ta kapalı kaldı.
    ◦ iz: Reji'nin avansını geri çevirip halkın ianesiyle Edirne'ye yürüdünüz.
@@ -871,14 +874,15 @@ Bulgaristan ganimeti paylaşamadı, eski dostlarına saldırdı ve üç haftada 
    ◦ iz: Boşalan Edirne'ye yürümeyip Londra'nın çizgisinde durdunuz.
 4. **Bulgar'a el uzatın: Edirne'yi versin, arkasını biz tutalım.** [koşul: iliski.BU >= 5]
    `iliski BU +20; iliski YU -8; iliski SR -6; ordu o2 moral +4; mesruiyet +6; kisi fethi tutum +6`
-   `eger (tutan.edirne = BU): olgu balkan_sonuc = edirne; il edirne OS`
+   `eger (tutan.edirne = BU & balkan_sonuc = bozgun): olgu balkan_sonuc = edirne`
+   `eger (tutan.edirne = BU): il edirne OS`
    → Anahtar bir Bulgar albayının elinden, yemek masasında alındı. Atina ataşesini geri çağırdı.
    ◦ iz: Yenilen Bulgaristan'a el uzatıp Edirne'yi anlaşmayla geri aldınız.
 ? Tarihte: Nazırların çoğu karşıydı; Reji'nin avansı alındı, ordu 22 Temmuz'da boşaltılmış Edirne'ye girdi. [[Enver (Murat Bardakçı)#p. 120|Bardakçı, *Enver*, p. 120]]
 
 ### 1913-08 · Anahtarı geri isteyenler
 `id: garbi_haber` · `tur: tepki` · `yer: edirne` · `iplik: soz` · `gorsel: Edirne view Üç Şerefeli Mosque.jpg`
-`kosul: balkan_sonuc = edirne & tutan.edirne = OS`
+`kosul: (balkan_sonuc = edirne | sec.ikinci_balkan = 1 | sec.ikinci_balkan = 2 | sec.ikinci_balkan = 4) & tutan.edirne = OS`
 Edirne'ye ordu girdikten bir hafta sonra ahali girdi. Kış boyunca İstanbul camilerinde yatanlar anahtarlarını getirmiş. Bazı kapılar açılıyor; bazılarının arkasında başka bir aile var, o da yazın nereden kaçtıysa oradan gelmiş.
 Bulgar köylerinden kaçmayıp kalanlar da kapılarını içeriden sürgüledi. Geçen kış o köylerden kimin ne yaptığını herkes biliyor, ya da bildiğini söylüyor.
 [eğer: muhacir = iskan] İskân komisyonunun defteri burada işe yaradı. Kimin evi kimin, iki sütunda yazılı.
@@ -903,7 +907,7 @@ Bulgar köylerinden kaçmayıp kalanlar da kapılarını içeriden sürgüledi. 
 
 ### 1913-08 · Meriç'in öte yakası
 `id: garbi_trakya` · `tur: zorunlu` · `yer: gumulcine` · `iplik: soz` · `gorsel: Balkan Wars Boundaries.jpg`
-`kosul: balkan_sonuc = edirne & tutan.edirne = OS`
+`kosul: (balkan_sonuc = edirne | sec.ikinci_balkan = 1 | sec.ikinci_balkan = 2 | sec.ikinci_balkan = 4) & tutan.edirne = OS`
 Hükûmet devletlere "Meriç'i geçmeyeceğiz" diye söz verdi. Süleyman Askerî Bey hükûmet değil, geçti. Gümülcine'de belediye reisinin başkanlığında bir geçici hükûmet ilan edildi. Ahalinin büyük çoğunluğu Müslüman; bayrakları var, kaymakamları eski kaymakamlar.
 İstanbul'da Bulgar heyeti bekliyor. General Savof iki kaza için gelmediğini söylüyor. Bir dahaki harpte yan yana durmayı konuşmak istiyor.
 [eğer: tutan.gumulcine = OS] Gümülcine barışta bizde kaldı. Geçici hükûmet orada da kuruldu; bu kez size karşı da müstakil.
@@ -940,6 +944,6 @@ Prens Sabahaddin'in hususî kâtibi Satvet Lütfi'nin hükûmeti devirmek için 
 
 ### 1913-09 · İstanbul'da barış
 `id: h_istanbul_1913` · `tur: haber` · `yer: istanbul` · `iplik: soz`
-`kosul: balkan_sonuc = edirne & tutan.edirne = OS & harp.balkan != suruyor`
+`kosul: (balkan_sonuc = edirne | sec.ikinci_balkan = 1 | sec.ikinci_balkan = 2 | sec.ikinci_balkan = 4) & tutan.edirne = OS & harp.balkan != suruyor`
 Bulgar heyetiyle İstanbul'da barış imzalandı. Edirne garında iki bayrak yan yana asıldı, akşam yalnız biri indirildi.
 > Kaynak: [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 71|Cemal Paşa, *Hatıralar*, p. 71]]

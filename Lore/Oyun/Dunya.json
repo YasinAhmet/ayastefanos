@@ -1054,25 +1054,25 @@
    "id": "y_faiz3",
    "ad": "Kupon için yeni borç alındı",
    "kosul": "borc >= 65 & hazine < 20",
-   "etki": "borc +2; itibar -1"
+   "etki": "borc +1; itibar -1"
   },
   {
    "id": "y_duyun",
    "ad": "Düyun-u Umumiye tuz, pul ve ipeği topladı",
    "kosul": "borc_idare = duyun",
-   "etki": "hazine -2; borc -3; itibar +1"
+   "etki": "hazine -2; borc -2"
   },
   {
    "id": "y_yerli_borc",
    "ad": "Borç komisyonu taksiti bizim defterden ödedi",
    "kosul": "borc_idare = yerli",
-   "etki": "hazine -1; borc -2; mesruiyet +1"
+   "etki": "hazine -1; borc -1; mesruiyet +1"
   },
   {
    "id": "y_sert_borc",
    "ad": "Yabancı komiserler gümrüğe oturdu",
    "kosul": "borc_idare = sert",
-   "etki": "hazine -4; borc -4; mesruiyet -2"
+   "etki": "hazine -4; borc -3; mesruiyet -2"
   },
   {
    "id": "y_iflas_itibar",
@@ -1095,8 +1095,8 @@
   {
    "id": "y_ordu_maassiz",
    "ad": "Maaşı gecikmiş subay",
-   "kosul": "hazine < 15",
-   "etki": "ordu -2; subay -3"
+   "kosul": "hazine < 12",
+   "etki": "ordu -1; subay -3"
   },
   {
    "id": "y_don_denizde",
@@ -1137,7 +1137,7 @@
   {
    "id": "y_ordu_kohne",
    "ad": "Talimsiz geçen yıl",
-   "kosul": "ordu_reformu = kagitta & yil < 1909",
+   "kosul": "ordu_reformu = kagitta & yil < 1909 & ordu >= 32",
    "etki": "ordu -1"
   },
   {
@@ -1234,13 +1234,13 @@
    "id": "y_harp_yili",
    "ad": "Harp yılı",
    "kosul": "harp.buyuk = suruyor",
-   "etki": "hazine -4; borc +4; mesruiyet -2; sanayi -1"
+   "etki": "hazine -3; borc +3; mesruiyet -1; sanayi -1"
   },
   {
    "id": "y_harp_yili_i",
    "ad": "Harp yılı, müttefik avansıyla",
    "kosul": "harp.itilaf = suruyor",
-   "etki": "hazine -2; borc +4; mesruiyet -1"
+   "etki": "hazine -2; borc +3; mesruiyet -1"
   },
   {
    "id": "y_tarafsiz_ticaret",
@@ -1307,6 +1307,84 @@
    "ad": "Asayiş yerine geliyor: aydin",
    "kosul": "asayis.aydin < 25",
    "etki": "asayis aydin +5"
+  },
+  {
+   "id": "y_kura",
+   "ad": "Kura neferi kışlaya girdi",
+   "kosul": "ordu < 40",
+   "etki": "ordu +2"
+  },
+  {
+   "id": "y_redif",
+   "ad": "Redif defteri tamamlandı",
+   "kosul": "ordu < 28 & hazine >= 12",
+   "etki": "ordu +2; hazine -1"
+  },
+  {
+   "id": "y_ordu_yipranma",
+   "ad": "Kadro eskidi, terhis geldi",
+   "kosul": "ordu > 60",
+   "etki": "ordu -1"
+  },
+  {
+   "id": "y_itibar_unutulur",
+   "ad": "Elçilikler dünkü jesti unuttu",
+   "kosul": "itibar > 58",
+   "etki": "itibar -2"
+  },
+  {
+   "id": "y_itibar_unutulur2",
+   "ad": "Avrupa'nın alkışı kısa sürer",
+   "kosul": "itibar > 70",
+   "etki": "itibar -3"
+  },
+  {
+   "id": "y_itibar_toparlar",
+   "ad": "Hariciye yeni elçiler yolladı",
+   "kosul": "itibar < 30",
+   "etki": "itibar +2"
+  },
+  {
+   "id": "y_mesruiyet_doner",
+   "ad": "Bayram alayı ve cuma selamlığı",
+   "kosul": "mesruiyet < 35",
+   "etki": "mesruiyet +2"
+  },
+  {
+   "id": "y_mesruiyet_doner2",
+   "ad": "Muhalefet yoruldu, dilekçeler azaldı",
+   "kosul": "mesruiyet < 22",
+   "etki": "mesruiyet +2"
+  },
+  {
+   "id": "y_mesruiyet_asinir",
+   "ad": "Alışılan hükûmet eskir",
+   "kosul": "mesruiyet > 65",
+   "etki": "mesruiyet -2"
+  },
+  {
+   "id": "y_istikraz",
+   "ad": "Bankalar küçük bir istikraz açtı",
+   "kosul": "borc < 30 & yil < 1914",
+   "etki": "borc +2; hazine +2"
+  },
+  {
+   "id": "y_borc_takas",
+   "ad": "Alacaklılar tahvili indirimle değiştirdi",
+   "kosul": "borc > 70",
+   "etki": "borc -3"
+  },
+  {
+   "id": "y_hazine_tasarruf",
+   "ad": "Daireler maaşı kıstı, açık kapandı",
+   "kosul": "hazine < 25",
+   "etki": "hazine +2"
+  },
+  {
+   "id": "y_hazine_israf",
+   "ad": "Dolu hazine isteyeni çoğalttı",
+   "kosul": "hazine > 60",
+   "etki": "hazine -3"
   },
   {
    "id": "y_dip_hazine",

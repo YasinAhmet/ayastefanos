@@ -958,7 +958,7 @@ Tunuslu Hayreddin Paşa kapıda bekliyor. Elinde dört yılın hesabını tutan 
 💬 [eğer: sec.harp_akcesi = 1] galata_bankeri: "Çarşıda dolaşan kâğıdı yakın. Külünü görmeden size kimse altın getirmez."
 > Kaynak: [[Sultanın Paşaları (Olivier Bouquet)#p. 94|Olivier Bouquet, *Sultanın Paşaları*, p. 94]] 210.000 km² ve 5,5 milyon uyruk; Hayreddin'in Kasım 1878'de sadareti · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 645|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 645]] harbin bilançosu · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 29|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 29]] Midhat'ın affı ve Suriye valiliği · [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 395|Zafer Toprak, *Türkiye'de Milli İktisat*, p. 395]] kaimenin toplanıp yakılması · [[Enver (Murat Bardakçı)#p. 69|Murat Bardakçı, *Enver*, p. 69]] Osman Paşa'nın mabeyn müşirliği. Danışman sözleri tasarımdır.
 1. **Hayreddin'i sadrazam yapın, ama karar Yıldız'da toplansın.** (tarihî)
-   `kisi hayreddin = gorevde; mesruiyet +4; olgu ilk_emir = yildiz; subay +3; itibar -4; kisi hayreddin tutum -8; eger (midhat = surgun): kisi midhat = gorevde; kisi midhat tutum +8; guven arap +3`
+   `kisi hayreddin = gorevde; mesruiyet +4; olgu ilk_emir = yildiz; subay +3; itibar -4; kisi hayreddin tutum -8; eger (midhat = surgun): {kisi midhat = gorevde; kisi midhat tutum +8}; guven arap +3`
    → Paşa mührü aldı, odasına geçti. Yarım saat sonra ilk tezkere Yıldız'dan geldi, cevabı da içindeydi.
    ◦ iz: Harpten sonra kararı Yıldız'da topladınız.
 2. **Hayreddin'e hesap soran bir kabine verin.**
