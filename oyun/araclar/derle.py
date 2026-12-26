@@ -1191,10 +1191,11 @@ def agirlik_yaz(cikan):
     esik = {t: sorted((agr[o["id"]] for o in cikan if o["tur"] == t), reverse=True) or [0] for t in ("zorunlu", "tepki")}
     esik = {t: L[min(len(L) - 1, int(len(L) * AGIR_PAY))] for t, L in esik.items()}
     for o in cikan:
-        o["agir"] = o["tur"] not in esik or agr[o["id"]] > esik[o["tur"]] or o["id"] == "onsoz"
+        o["agir"] = o["tur"] not in esik or agr[o["id"]] > esik[o["tur"]] or o["id"] in AGIR_EK
 
 
 AGIR_PAY = 0.45   # özlü tempoda masaya gelen zorunlu/tepki payı
+AGIR_EK = {"onsoz", "butce_1873", "vatan_piyesi"}   # puanı düşük olsa da oyuncuya bırakılanlar: ilk yılın kararları
 
 
 def portre_sec(kid, x):
