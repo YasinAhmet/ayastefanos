@@ -445,6 +445,38 @@ static func kaydirma(icerik: Control) -> ScrollContainer:
 	return s
 
 
+static var _portreler: Dictionary = {}
+## Gravür çizgileri küçük boyda karıncalanmasın: yüze kırpar, tam boya Lanczos ile indirir, saklar.
+static func portre_doku(yol: String, boyut: Vector2) -> Texture2D:
+	var an := "%s|%d|%d" % [yol, int(boyut.x), int(boyut.y)]
+	if _portreler.has(an):
+		return _portreler[an]
+	var t := resim(yol)
+	if t == null:
+		return null
+	var img := t.get_image()
+	if img == null or img.is_empty():
+		return t
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGB8)
+	var w := float(img.get_width())
+	var h := float(img.get_height())
+	var oran := boyut.x / maxf(boyut.y, 1.0)
+	var gen := w * (0.72 if yol.contains("/portre/") and boyut.x < 150.0 else 0.98)
+	var yuk := minf(gen / oran, h * 0.98)
+	gen = minf(gen, yuk * oran)
+	var ust := h * 0.09 if yol.contains("/portre/") else 0.0
+	ust = minf(ust, h - yuk)
+	img = img.get_region(Rect2i(int((w - gen) / 2.0), int(ust), int(gen), int(yuk)))
+	var hedef := boyut * 2.0
+	if gen > hedef.x:
+		img.resize(int(hedef.x), int(hedef.y), Image.INTERPOLATE_LANCZOS)
+	img.generate_mipmaps()
+	_portreler[an] = ImageTexture.create_from_image(img)
+	return _portreler[an]
+
+
 ## Pirinç çerçeveli portre; yol bulunamazsa baş harf gösterir.
 static func portre(yol: String, ad := "", boyut := Vector2(72, 90)) -> Control:
 	var p := PanelContainer.new()
@@ -453,10 +485,11 @@ static func portre(yol: String, ad := "", boyut := Vector2(72, 90)) -> Control:
 	p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	p.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	p.add_theme_stylebox_override("panel", duz(CEVIZ_ACIK, PIRINC_KOYU, 2, 3, 2))
-	var t := resim(yol)
+	var t := portre_doku(yol, boyut)
 	if t != null:
 		var r := TextureRect.new()
 		r.texture = t
+		r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		r.mouse_filter = Control.MOUSE_FILTER_IGNORE

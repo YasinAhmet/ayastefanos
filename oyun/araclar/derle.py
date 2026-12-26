@@ -1654,7 +1654,12 @@ def yaz(yol, temel, T, olaylar, kopuk):
     govde = " ".join(m["t"] for e in cikan for m in e["metin"] + e["gorus"]) + " " + " ".join(s["sonuc"] for e in cikan for s in e["secenek"])
     kucukler = set(re.findall(r"(?<![\w’'])[a-zçğıöşüâîû]+", govde))
     ilk = {re.match(r"[\"“'‘]*([\w-]+)", s["iz"])[1] for e in cikan for s in e["secenek"] if s.get("iz") and re.match(r"[\"“'‘]*([\w-]+)", s["iz"])}
-    v["ozel"] = sorted(w for w in ilk if tr_kucuk(w) not in kucukler)
+    ad_kaynak = [x.get("ad", "") for h in (kisiler, v["devletler"], v["yerler"]) for x in h.values() if isinstance(x, dict)] + \
+        [x.get("name", "") for h in (v["devletler"], v["yerler"]) for x in h.values() if isinstance(x, dict)] + [x.get("ad", "") for x in v["iller"]] + list(SOZLUK_REF)
+    adlar = {w for t in ad_kaynak for w in re.findall(r"[A-ZÇĞİÖŞÜÂÎÛ][\w-]{2,}", t or "")} - {"Paşa", "Bey", "Sultan", "Harbiye", "Ordu", "Nazırı"}
+    onek = {w[:4] for w in kucukler if len(w) >= 4}
+    ozel_mi = lambda w: w in adlar or (len(w) > 4 and any(w.startswith(a) and len(w) - len(a) <= 4 for a in adlar if len(a) > 3)) or w[0].isdigit()
+    v["ozel"] = sorted(w for w in ilk if ozel_mi(w) or (tr_kucuk(w) not in kucukler and tr_kucuk(w)[:4] not in onek))
     v["gazete"] = temizle(T["Gazete"]) or {"adlar": [], "mansetler": []}
     v = bozuk_at(v)
     v["sozluk"] = dict(temel.get("sozluk", {}))

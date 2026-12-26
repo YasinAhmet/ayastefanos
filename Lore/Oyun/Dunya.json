@@ -976,7 +976,7 @@
    "id": "y_asar",
    "ad": "Âşar ve ağnam toplandı",
    "kosul": "",
-   "etki": "hazine +9"
+   "etki": "hazine +10"
   },
   {
    "id": "y_hasat",
@@ -1231,16 +1231,22 @@
    "etki": "hazine -2; itibar -1; dogu_ikmal -1"
   },
   {
+   "id": "y_moratoryum",
+   "ad": "Moratoryum: düşman devletlerin kuponu ödenmedi",
+   "kosul": "yil >= 1915 & mutareke = yok & borc >= 40",
+   "etki": "borc -5; hazine +2"
+  },
+  {
    "id": "y_harp_yili",
    "ad": "Harp yılı",
    "kosul": "harp.buyuk = suruyor",
-   "etki": "hazine -3; borc +1; mesruiyet -1; sanayi -1"
+   "etki": "hazine -3; mesruiyet -1; sanayi -1"
   },
   {
    "id": "y_harp_yili_i",
    "ad": "Harp yılı, müttefik avansıyla",
    "kosul": "harp.itilaf = suruyor",
-   "etki": "hazine -2; borc +1; mesruiyet -1"
+   "etki": "hazine -2; mesruiyet -1"
   },
   {
    "id": "y_tarafsiz_ticaret",
@@ -1342,7 +1348,7 @@
    "id": "y_harp_itibar",
    "ad": "Harp ortasında kimse kimseyi alkışlamıyor",
    "kosul": "yil >= 1915 & itibar > 55",
-   "etki": "itibar -4"
+   "etki": "itibar -6"
   },
   {
    "id": "y_itibar_toparlar",
@@ -1354,7 +1360,7 @@
    "id": "y_mesruiyet_doner",
    "ad": "Bayram alayı ve cuma selamlığı",
    "kosul": "mesruiyet < 35",
-   "etki": "mesruiyet +3"
+   "etki": "mesruiyet +4"
   },
   {
    "id": "y_mesruiyet_doner2",
@@ -1378,13 +1384,13 @@
    "id": "y_borc_takas",
    "ad": "Alacaklılar tahvili indirimle değiştirdi",
    "kosul": "borc > 65",
-   "etki": "borc -4"
+   "etki": "borc -5"
   },
   {
    "id": "y_hazine_tasarruf",
    "ad": "Daireler maaşı kıstı, açık kapandı",
    "kosul": "hazine < 25",
-   "etki": "hazine +3"
+   "etki": "hazine +4"
   },
   {
    "id": "y_hazine_israf",
@@ -1533,8 +1539,8 @@
   {
    "id": "y_tepe_g_ermeni",
    "ad": "Ermeni ahalisi: beklenti büyüdü",
-   "kosul": "guven.ermeni > 80",
-   "etki": "guven ermeni -2"
+   "kosul": "guven.ermeni > 72",
+   "etki": "guven ermeni -3"
   },
   {
    "id": "y_dip_g_arap",
@@ -1545,8 +1551,8 @@
   {
    "id": "y_tepe_g_arap",
    "ad": "Arap ahalisi: beklenti büyüdü",
-   "kosul": "guven.arap > 80",
-   "etki": "guven arap -2"
+   "kosul": "guven.arap > 72",
+   "etki": "guven arap -3"
   },
   {
    "id": "y_dip_g_kurt",
@@ -1557,8 +1563,8 @@
   {
    "id": "y_tepe_g_kurt",
    "ad": "Kürt ahalisi: beklenti büyüdü",
-   "kosul": "guven.kurt > 80",
-   "etki": "guven kurt -2"
+   "kosul": "guven.kurt > 72",
+   "etki": "guven kurt -3"
   },
   {
    "id": "y_dip_g_rum",
@@ -1569,8 +1575,8 @@
   {
    "id": "y_tepe_g_rum",
    "ad": "Rum ahalisi: beklenti büyüdü",
-   "kosul": "guven.rum > 80",
-   "etki": "guven rum -2"
+   "kosul": "guven.rum > 72",
+   "etki": "guven rum -3"
   },
   {
    "id": "y_dip_g_bulgar",
@@ -1581,8 +1587,8 @@
   {
    "id": "y_tepe_g_bulgar",
    "ad": "Bulgar ahalisi: beklenti büyüdü",
-   "kosul": "guven.bulgar > 80",
-   "etki": "guven bulgar -2"
+   "kosul": "guven.bulgar > 72",
+   "etki": "guven bulgar -3"
   },
   {
    "id": "y_dip_g_arnavut",
@@ -1593,8 +1599,8 @@
   {
    "id": "y_tepe_g_arnavut",
    "ad": "Arnavut ahalisi: beklenti büyüdü",
-   "kosul": "guven.arnavut > 80",
-   "etki": "guven arnavut -2"
+   "kosul": "guven.arnavut > 72",
+   "etki": "guven arnavut -3"
   },
   {
    "id": "y_dip_g_turk",
@@ -1605,8 +1611,8 @@
   {
    "id": "y_tepe_g_turk",
    "ad": "Türk ahalisi: beklenti büyüdü",
-   "kosul": "guven.turk > 80",
-   "etki": "guven turk -2"
+   "kosul": "guven.turk > 72",
+   "etki": "guven turk -3"
   },
   {
    "id": "y_dip_g_yahudi",
@@ -1617,8 +1623,8 @@
   {
    "id": "y_tepe_g_yahudi",
    "ad": "Yahudi ahalisi: beklenti büyüdü",
-   "kosul": "guven.yahudi > 80",
-   "etki": "guven yahudi -2"
+   "kosul": "guven.yahudi > 72",
+   "etki": "guven yahudi -3"
   }
  ]
 }

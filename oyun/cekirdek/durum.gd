@@ -609,13 +609,53 @@ func zincir(no: int, azami: int = 12) -> Array:
 # ---------------------------------------------------------------- insan diline çeviri
 ## Tutmayan koşulu cümleye çevirir: "Hazine en az 15 olmalı (şimdi 8)".
 func anlat(k: Variant) -> String:
-	var yapraklar: Array = []
-	_sorumlu(k, false, yapraklar)
-	var parcalar: PackedStringArray = []
-	for y: Array in yapraklar:
-		var s: String = _yaprak_metni(y[0], y[1])
-		if s != "" and not parcalar.has(s): parcalar.append(s)
-	return "; ".join(parcalar)
+	return _gerek(k, true)
+
+
+## Koşulun `istenen` değeri alması için ne gerekirdi? Kısa cümle: "Doğu vilayetleri: “Karma jandarma” ya da “Islahat uygulandı”".
+func _gerek(k: Variant, istenen: bool) -> String:
+	if not (k is Dictionary) or (k as Dictionary).is_empty(): return ""
+	var op: String = str(k.get("op", ""))
+	if op == "not":
+		var ic: Variant = k.a
+		if ic is Array: ic = ic[0] if not (ic as Array).is_empty() else null
+		return _gerek(ic, not istenen)
+	if op == "cmp": return _gerek_yaprak(k, istenen)
+	var hepsi: bool = (op == "and") == istenen   # hepsi mi gerekli, biri mi yeter
+	var parca: PackedStringArray = []
+	var ayni: Dictionary = {}                    # aynı olgunun değerleri tek yerde toplanır
+	for a: Variant in k.a:
+		if hepsi and tutar(a) == istenen: continue
+		if a is Dictionary and a.get("op", "") == "cmp" and str(a.c) == "=" and istenen and not hepsi and not _sayi_mi(a.sag):
+			var yol: String = str(a.sol)
+			if not ayni.has(yol): ayni[yol] = PackedStringArray()
+			ayni[yol].append("“%s”" % deger_adi(yol, a.sag))
+			continue
+		var t: String = _gerek(a, istenen)
+		if t != "" and not parca.has(t): parca.append(t)
+	for yol: String in ayni:
+		parca.append("%s: %s" % [yol_adi(yol), " ya da ".join(ayni[yol])])
+	if parca.size() > 3: parca = parca.slice(0, 3)
+	return ("; " if hepsi else "; ya da ").join(parca)
+
+
+func _gerek_yaprak(k: Dictionary, istenen: bool) -> String:
+	var yol: String = str(k.sol)
+	if yol == "ay": return ""
+	var c: String = str(k.c)
+	if not istenen: c = {"=": "!=", "!=": "=", ">=": "<", "<": ">=", "<=": ">", ">": "<="}.get(c, c)
+	if yol.begins_with("sec."): return "daha önce başka bir karar"
+	var ad: String = yol_adi(yol)
+	if yol == "yil": ad = "Yıl"
+	if not _sayi_mi(k.sag):
+		return ("%s: “%s”" if c == "=" else "%s artık “%s” olmasaydı") % [ad, deger_adi(yol, k.sag)]
+	var n: int = int(float(k.sag))
+	match c:
+		">=": return "%s en az %d (şimdi %s)" % [ad, n, str(deger(yol))]
+		">": return "%s en az %d (şimdi %s)" % [ad, n + 1, str(deger(yol))]
+		"<=": return "%s en çok %d (şimdi %s)" % [ad, n, str(deger(yol))]
+		"<": return "%s en çok %d (şimdi %s)" % [ad, n - 1, str(deger(yol))]
+	return "%s: %s" % [ad, str(k.sag)]
 
 
 func yol_adi(yol: String) -> String:

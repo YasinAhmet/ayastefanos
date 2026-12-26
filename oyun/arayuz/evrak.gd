@@ -347,6 +347,9 @@ static func ipucu_yaz(o: RefCounted, etkiler: Array) -> String:
 ## Bir koşulun okuduğu yolları değiştiren izler → "◂ Çünkü…" satırları (yinelenmeden).
 func _cunku(k: Variant, gorulen: Dictionary) -> Array[String]:
 	var out: Array[String] = []
+	if ozel.is_empty():
+		for w: Variant in (oyun.get("veri") as Dictionary).get("ozel", []):
+			ozel[str(w)] = true
 	if k == null:
 		return out
 	var durum: RefCounted = oyun.get("durum")
@@ -368,12 +371,25 @@ static func yilda(y: int) -> String:
 	return "%d'%s" % [y, ek]
 
 
+## "Asılsız jurnali…" → "asılsız jurnali…"; özel adlar (derleyicinin `ozel` listesi) büyük kalır.
+static var ozel: Dictionary = {}
+static func kucult(iz: String) -> String:
+	if iz.length() < 2:
+		return iz
+	var kelime := iz.get_slice(" ", 0).get_slice("'", 0).get_slice("’", 0).trim_suffix(",")
+	if ozel.has(kelime) or kelime == "" or kelime.left(1) in ["\"", "“", "'"] or (kelime.length() > 1 and kelime == kelime.to_upper()):
+		return iz
+	var h := iz.left(1)
+	return ({"I": "ı", "İ": "i"}.get(h, h.to_lower()) as String) + iz.substr(1)
+
+
 static func cunku_yaz(n: Dictionary) -> String:
 	var iz := str(n.get("iz", "")).strip_edges().trim_suffix(".")
 	var y := int(n.get("y", 0))
 	var bas := ""
 	if y > 0 and not iz.contains(str(y)):
 		bas = "%s " % yilda(y)
+	iz = kucult(iz)
 	return "[color=#%s]◂ [i]Çünkü %s%s.[/i][/color]" % [Tema.KIRMIZI.to_html(false), bas, iz]
 
 

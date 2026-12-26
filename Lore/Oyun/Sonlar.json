@@ -97,12 +97,12 @@
    {
     "id": "birlikte",
     "ad": "Birlikte kalanlar",
-    "kosul": "tehcir != genel & guven.ermeni >= 45 & guven.arap >= 45 & guven.rum >= 40"
+    "kosul": "tehcir != genel & tehcir != sinirli & dogu_1895 != katliam & guven.ermeni >= 50 & guven.arap >= 50 & guven.rum >= 45"
    },
    {
     "id": "yarali",
     "ad": "Eksilenlerin memleketi",
-    "kosul": "tehcir = genel & sec.geri_donus_1919 = 2"
+    "kosul": "tehcir = sinirli | (tehcir = genel & sec.geri_donus_1919 = 2)"
    },
    {
     "id": "bos",
@@ -112,7 +112,7 @@
    {
     "id": "kirgin",
     "ad": "Kırgın vilayetler",
-    "kosul": "guven.arap < 30 | guven.ermeni < 30 | guven.kurt < 30"
+    "kosul": "guven.arap < 35 | guven.ermeni < 35 | guven.kurt < 30 | hicaz = isyan"
    },
    {
     "id": "temkinli",
@@ -176,67 +176,67 @@
    "kosul": "mutareke != mondros & tehcir = genel"
   },
   {
-   "id": "vilayetler",
-   "ad": "Vilayetler Birliği",
-   "sira": 5,
-   "metin": "Şam bütçesini kendi yazıyor, Bağdat kendi mühendisini seçiyor. İstanbul'daki Meclis'te tercüman kürsüsü hiç boş kalmadı. İmparatorluk kelimesi resmî evrakta seyrekleşti; vergi ise ilk defa vaktinde geldi.",
-   "kosul": "mutareke != mondros & arap_siyaseti = ozerk & mesrutiyet = acik"
-  },
-  {
    "id": "rumeli",
    "ad": "Rumeli Duruyor",
-   "sira": 6,
+   "sira": 5,
    "metin": "Selanik treni hâlâ Sirkeci'den kalkıyor. 1912'de tutulan hat, büyük harbin sonunda da haritanın batı kenarı oldu. Bir kuşak muhacirlik kelimesini büyüklerinden öğrendi; kendisi hiç yola çıkmadı.",
    "kosul": "mutareke != mondros & balkan_sonuc = zafer & tutan.selanik = OS"
   },
   {
-   "id": "dogu_kapisi",
-   "ad": "Kars Kapısı",
-   "sira": 7,
-   "metin": "1878'de kaybedilen kalenin anahtarı kırk yıl sonra geri geldi. Kalede artık üç dilde nöbet emri okunuyor. Rusya'nın ne olacağını bilen yok; anahtar bu yüzden her akşam sayılıyor.",
-   "kosul": "mutareke != mondros & tutan.kars = OS & elviye != osmanli"
-  },
-  {
    "id": "hanedan_meclis",
    "ad": "Meclisli Hanedan",
-   "sira": 8,
+   "sira": 6,
    "metin": "Çar, Kayzer ve Avusturya imparatoru gitti. İstanbul'da hükümdar kasım ayında Meclis'i açtı, nutkunu kabine yazmıştı. Taht yerinde kaldı; anahtarı başkasında duruyor.",
    "kosul": "mutareke != mondros & koltuk = saray & mesrutiyet = acik"
   },
   {
    "id": "yildiz",
    "ad": "Yıldız'ın Uzun Sonbaharı",
-   "sira": 9,
+   "sira": 7,
    "metin": "Harp geçti, saray aynı saatte uyandı. Jurnaller azaldı, dilekçeler arttı. Yıldız'ın bahçesinde yapraklar toplanırken bahçıvanlar, bekçilerin sayısını konuşuyor.",
    "kosul": "mutareke != mondros & koltuk = saray"
   },
   {
-   "id": "kisla",
-   "ad": "Kışla Barışı",
-   "sira": 10,
-   "metin": "Ordu dağılmadı, siyaset ordunun yanına taşındı. Tatbikat günleri gazetede hava durumunun yanında basılıyor. Sınırlar sakin. Kahvede yüksek sesle konuşan önce etrafına bakıyor.",
-   "kosul": "mutareke != mondros & ordu >= 50 & mesrutiyet != acik"
-  },
-  {
-   "id": "alacaklilar",
-   "ad": "Alacaklıların İmparatorluğu",
-   "sira": 11,
-   "metin": "Toprak kaldı, gelirleri rehinde kaldı. 1875'te başlayan hesap yeni bir faizle yenilendi. Boğaz'dan geçen geminin bayrağını siz selamlıyorsunuz, resmini başkası topluyor.",
-   "kosul": "mutareke != mondros & (borc_idare = sert | borc >= 75)"
+   "id": "dogu_kapisi",
+   "ad": "Kars Kapısı",
+   "sira": 8,
+   "metin": "1878'de kaybedilen kalenin anahtarı kırk yıl sonra geri geldi. Kalede artık üç dilde nöbet emri okunuyor. Rusya'nın ne olacağını bilen yok; anahtar bu yüzden her akşam sayılıyor.",
+   "kosul": "mutareke != mondros & tutan.kars = OS & elviye = rus"
   },
   {
    "id": "erken",
    "ad": "Harpten Erken İnenler",
-   "sira": 12,
+   "sira": 9,
    "metin": "Ötekiler son iki taarruzu yaparken sizin askeriniz hasada yetişti. Tarih kitapları bu barışı iki satırla geçti. O iki satırın arasında yaşayan yüz binlerce adam var.",
    "kosul": "mutareke = erken"
   },
   {
+   "id": "alacaklilar",
+   "ad": "Alacaklıların İmparatorluğu",
+   "sira": 10,
+   "metin": "Toprak kaldı, gelirleri rehinde kaldı. 1875'te başlayan hesap yeni bir faizle yenilendi. Boğaz'dan geçen geminin bayrağını siz selamlıyorsunuz, resmini başkası topluyor.",
+   "kosul": "mutareke != mondros & (borc_idare = sert | borc >= 75)"
+  },
+  {
    "id": "tarafsiz",
    "ad": "Fırtınanın Kıyısı",
-   "sira": 13,
+   "sira": 11,
    "metin": "Kendi seçmediğiniz bir harbi kendi hududunuzda karşıladınız. Paris'te size mağlup demek için bir madde bulunamadı. Tarafsızlığın mezarlıkları da var; ötekilerden küçük, baharda yine de bakım istiyor.",
-   "kosul": "ittifak = tarafsiz & mutareke != mondros"
+   "kosul": "ittifak = tarafsiz & mutareke != mondros & bogaz = kapali"
+  },
+  {
+   "id": "kisla",
+   "ad": "Kışla Barışı",
+   "sira": 12,
+   "metin": "Ordu dağılmadı, siyaset ordunun yanına taşındı. Tatbikat günleri gazetede hava durumunun yanında basılıyor. Sınırlar sakin. Kahvede yüksek sesle konuşan önce etrafına bakıyor.",
+   "kosul": "mutareke != mondros & ordu >= 45 & (mesrutiyet != acik | mesruiyet < 45)"
+  },
+  {
+   "id": "vilayetler",
+   "ad": "Vilayetler Birliği",
+   "sira": 13,
+   "metin": "Şam bütçesini kendi yazıyor, Bağdat kendi mühendisini seçiyor. İstanbul'daki Meclis'te tercüman kürsüsü hiç boş kalmadı. İmparatorluk kelimesi resmî evrakta seyrekleşti; vergi ise ilk defa vaktinde geldi.",
+   "kosul": "mutareke != mondros & arap_siyaseti = ozerk & mesrutiyet = acik & mesruiyet >= 55 & tutan.suriye = OS"
   },
   {
    "id": "ayakta",
@@ -253,44 +253,84 @@
    "kosul": "sec.son_devlet = 2"
   },
   {
-   "id": "millet_muhru",
-   "ad": "Milletin Mührü",
-   "sira": 16,
-   "metin": "Mühür kâğıda ters basıldı. O kâğıtla Ankara'da bir Meclis toplandı, kaçırılan tüfekler sandıklardan çıktı. İşgal sürüyor. Bu defa karşısında, emri kimin verdiğini bilen bir memleket var.",
-   "kosul": "sec.son_devlet = 1"
-  },
-  {
    "id": "gizli_el",
    "ad": "İmzasız Yardım",
-   "sira": 17,
+   "sira": 16,
    "metin": "Un yazılı sandıklar Anadolu'ya gitmeye devam etti. Kimse kimin gönderdiğini açıkça sormadı. Zafer günü kürsüde adınız geçmedi; depo müdürünün çekmecesinde ise bütün makbuzlar duruyordu.",
    "kosul": "sec.son_devlet = 3"
   },
   {
    "id": "sivas_barisi",
    "ad": "Sivas'la Konuşan İstanbul",
-   "sira": 18,
+   "sira": 17,
    "metin": "Telgraf hattı yeniden iki yönlü çalıştı. Seçim sandıkları işgal askerlerinin önünden geçirilerek taşındı. Payitaht ile Anadolu birbirine güvenmiyor, aynı listeye oy veriyor.",
    "kosul": "sec.son_sivas = 2"
   },
   {
+   "id": "kendi_mahkemesi",
+   "ad": "Kendi Mahkemesi",
+   "kosul": "mutareke = mondros & tehcir = genel & sec.adalet_genel = 2",
+   "metin": "Hüküm başka bir devletin salonunda okunmadı. Şahitler kendi dillerinde konuştu, zabıt kâtibi kelimeleri yumuşatmadı. Ölenler geri gelmedi; adları bir devlet defterine ilk defa eksiksiz geçti. O defteri kapatmak isteyenler de kapının önünde bekliyor.",
+   "gorsel": null,
+   "sira": 18
+  },
+  {
+   "id": "selanik_kongre",
+   "ad": "Selanik'ten Gelen Murahhas",
+   "kosul": "mutareke = mondros & tutan.selanik = OS & (balkan_sonuc = zafer | balkan_sonuc = beraberlik)",
+   "metin": "Kongreye Selanik'ten üç kişi geldi, trenle. 1912'de tutulan hat bu masada bir iskemle demekti. Payitaht işgal altında; Rumeli'nin postası yine de her sabah kendi pulumuzla açılıyor. Galipler bu şehri nereye yazacaklarını hâlâ tartışıyor.",
+   "gorsel": null,
+   "sira": 19
+  },
+  {
+   "id": "dagilmayan_ordu",
+   "ad": "Terhis Olmayan Kolordu",
+   "kosul": "mutareke = mondros & anadolu = devlet & ordu >= 30",
+   "metin": "Mütareke sandıkları saydı, neferleri sayamadı. Silahlar içeri taşınırken kolordular dağılmadı, yalnız adları değişti: nakliye taburu, yol bölüğü, orman muhafızı. İşgal kumandanı haritaya boş yazdığı yerlerde her akşam yoklama borusu duyuyor.",
+   "gorsel": null,
+   "sira": 20
+  },
+  {
+   "id": "kasa_anahtari",
+   "ad": "Kasanın Anahtarı",
+   "kosul": "mutareke = mondros & borc_idare = yerli & borc <= 45",
+   "metin": "Komiserler gümrüğe girdiğinde defterler açıktı ve denkti. 1881'de kurduğunuz komisyon kuponu kırk yıl kendi eliyle ödemişti; alacaklının uzatacağı bir haciz kâğıdı yoktu. Şehir işgal altında. Kasanın anahtarı Anadolu'ya giden bir memurun iç cebinde.",
+   "gorsel": null,
+   "sira": 21
+  },
+  {
+   "id": "alti_dil",
+   "ad": "Altı Dilde Telgraf",
+   "kosul": "mutareke = mondros & anadolu = devlet & tehcir = yok & dogu_1895 != katliam & guven.ermeni >= 60 & guven.kurt >= 45",
+   "metin": "Anadolu'dan gelen telgrafın altında Van'dan bir murahhasın, Diyarbekir'den bir beyin, Trabzon'dan bir metropolitin adı var. İşgal komiseri metni üç tercümana okuttu; üçü de aynı cümleyi buldu: Biz burada birlikteyiz. Bunun ne kadar süreceğini kimse yazmadı.",
+   "gorsel": null,
+   "sira": 22
+  },
+  {
+   "id": "millet_muhru",
+   "ad": "Milletin Mührü",
+   "sira": 23,
+   "metin": "Mühür kâğıda ters basıldı. O kâğıtla Ankara'da bir Meclis toplandı, kaçırılan tüfekler sandıklardan çıktı. İşgal sürüyor. Bu defa karşısında, emri kimin verdiğini bilen bir memleket var.",
+   "kosul": "sec.son_devlet = 1"
+  },
+  {
    "id": "manda",
    "ad": "Uzaktaki Vasi",
-   "sira": 19,
+   "sira": 24,
    "metin": "Mektubunuza Vaşington'dan bir komisyon geldi, ceviz sandıklarla rapor götürdü. Senato raporu okumadı. Memleket vasisini beklerken Anadolu, beklemekten vazgeçenlerin sesini duymaya başladı.",
    "kosul": "mutareke = mondros & sec.wilson_1918 = 1 & borc_idare = sert"
   },
   {
    "id": "sessiz_masa",
    "ad": "Cevapsız Telgraf",
-   "sira": 20,
+   "sira": 25,
    "metin": "Sivas'ın son telgrafı makineden çıktı, yere değdi. Payitahtta kimse eğilip almadı. Ertesi gün daireler açıldı, memurlar yerlerine oturdu; memleketin işi başka bir şehirde görülüyordu.",
    "kosul": "sec.son_sivas = 3"
   },
   {
    "id": "mondros_samsun",
    "ad": "Mondros'tan Samsun'a",
-   "sira": 21,
+   "sira": 26,
    "metin": "Yirmi beş maddelik mütareke, altmış bir gemilik donanma, İzmir rıhtımında bir sabah. Ardından Samsun'a yanaşan eski bir vapur. İmparatorluğun 1873'te bu masada başlayan hikâyesi, masadan kalkıp giden bir müfettişle kapandı. Gerisi başka bir memleketin kitabıdır."
   }
  ],

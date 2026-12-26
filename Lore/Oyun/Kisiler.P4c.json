@@ -2,7 +2,7 @@
  "sihhiye_muduru": {
   "ad": "Sıhhiye Müdürü",
   "unvan": "Harbiye Nezareti Sıhhiye Dairesi",
-  "tutum": 5,
+  "tutum": 55,
   "durum": "gorevde",
   "savunur": "Karantina ve askerin sağlığı",
   "metin": "",
@@ -14,7 +14,7 @@
  "hasan_tahsin": {
   "ad": "Hasan Tahsin Paşa",
   "unvan": "Selanik kumandanı",
-  "tutum": 0,
+  "tutum": 50,
   "durum": "gorevde",
   "savunur": "Şehrin yakılmaması",
   "metin": "",
@@ -26,7 +26,7 @@
  "halepli_zeki": {
   "ad": "Zeki Paşa",
   "unvan": "Garp Ordusu, Vardar kumandanı",
-  "tutum": 0,
+  "tutum": 50,
   "durum": "gorevde",
   "savunur": "Meydan muharebesi",
   "metin": "",
@@ -38,7 +38,7 @@
  "hahambasi": {
   "ad": "Hahambaşı",
   "unvan": "Selanik Musevi cemaati",
-  "tutum": 5,
+  "tutum": 55,
   "durum": "gorevde",
   "savunur": "Cemaatin ve mahallelerin selameti",
   "metin": "",
@@ -50,7 +50,7 @@
  "weyl": {
   "ad": "Mösyö Weyl",
   "unvan": "Reji Umum Müdürü",
-  "tutum": 0,
+  "tutum": 50,
   "durum": "gorevde",
   "savunur": "Reji imtiyazının uzatılması",
   "metin": "",
@@ -62,7 +62,7 @@
  "savof": {
   "ad": "General Savof",
   "unvan": "Bulgar heyeti",
-  "tutum": 0,
+  "tutum": 50,
   "durum": "bosta",
   "savunur": "Osmanlı–Bulgar ittifakı",
   "metin": "",
@@ -74,7 +74,7 @@
  "mabeyinci": {
   "ad": "Mabeyinci",
   "unvan": "Yıldız Sarayı",
-  "tutum": 20,
+  "tutum": 60,
   "durum": "gorevde",
   "savunur": "Sarayın selameti",
   "metin": "",
@@ -86,7 +86,7 @@
  "damat_salih": {
   "ad": "Damat Salih Paşa",
   "unvan": "Tunuslu Hayreddin Paşa'nın oğlu",
-  "tutum": -20,
+  "tutum": 30,
   "durum": "bosta",
   "savunur": "Hürriyet ve İtilaf çizgisi",
   "metin": "",

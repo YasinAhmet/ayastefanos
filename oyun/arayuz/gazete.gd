@@ -187,7 +187,7 @@ func _kisa(kap: VBoxContainer, bas: String, gov: String, boy: int) -> void:
 func _cizgi(kalin: int) -> Control:
 	var c := ColorRect.new()
 	c.color = Tema.MUREKKEP
-	c.custom_minimum_size = Vector2(0, kalin)
+	c.custom_minimum_size = Vector2(0, maxi(kalin, 2))
 	return c
 
 

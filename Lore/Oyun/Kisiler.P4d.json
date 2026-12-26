@@ -1,0 +1,14 @@
+{
+ "sami_pasa": {
+  "ad": "Sami Paşa",
+  "unvan": "Havran seferi kumandanı",
+  "tutum": 50,
+  "durum": "bosta",
+  "savunur": "Seferin yarım bırakılmaması, sayımın silahla tamamlanması",
+  "metin": "Havran harekâtını yöneten kumandan; Hochwächter onun eski kurmayına 1912'de Trakya'da rastlar.",
+  "donem": [
+   1908,
+   1919
+  ]
+ }
+}

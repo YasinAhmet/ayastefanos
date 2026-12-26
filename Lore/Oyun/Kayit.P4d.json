@@ -1,0 +1,14 @@
+{
+  "amele": {
+    "ad": "Amele derneği",
+    "baslangic": "yok",
+    "degerler": {"yok": "Gündemde değil", "yasak": "Kanunla kapatıldı", "dernek": "Tanındı, gün on saat", "hakem": "Hakem heyetinde"},
+    "aciklama": "1910 Selanik grevinden sonra işçi derneklerinin hali (P4d)."
+  },
+  "medrese": {
+    "ad": "Medrese ve kura",
+    "baslangic": "yok",
+    "degerler": {"yok": "Gündemde değil", "imtihan": "Kalan askere gidiyor", "fen": "Hesap ve sağlık dersi kondu", "muaf": "Askerlikten muaf"},
+    "aciklama": "1910'da medrese talebesinin askerliği ve programı (P4d)."
+  }
+}
