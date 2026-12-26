@@ -553,7 +553,7 @@ func _imzala() -> void:
 		_not.text = str(s.get("neden", "İmza atılamadı."))
 		return
 	Ses.cal(self, "muhur")
-	var mh := Tema.muhur("OS", 190)
+	var mh := Tema.muhur("☪", 190)
 	add_child(mh)
 	mh.position = _imza.global_position - global_position + Vector2(10, -150)
 	Tema.muhur_bas(mh)

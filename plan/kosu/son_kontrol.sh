@@ -10,7 +10,7 @@ cat "$D/iz.txt" 2>/dev/null
 SURE=100 plan/kosu/godot.sh --headless --path . -s res://oyun/testler/birim.gd > "$D/birim.txt" 2>&1 &
 SURE=100 plan/kosu/godot.sh --headless --path . -s res://oyun/testler/harp_deneme.gd > "$D/harp.txt" 2>&1 &
 wait
-echo "birim: $(grep -iE 'yeşil|geçti|/[0-9]+|FAIL|KALDI' "$D/birim.txt" | tail -2 | tr '\n' ' ')"
+echo "birim: $(grep -iE 'denetim|FAIL|KALDI' "$D/birim.txt" | tail -2 | tr '\n' ' ')"
 echo "harp: $(grep -iE 'yeşil|geçti|FAIL|KALDI|HATA' "$D/harp.txt" | tail -2 | tr '\n' ' ')"
 grep -hE 'SCRIPT ERROR|Parse Error' "$D/birim.txt" "$D/harp.txt" | sort | uniq -c | head
 CIKTI="$D/k" oyun/testler/kosu.sh "$N" hepsi > "$D/kosu.txt" 2>&1

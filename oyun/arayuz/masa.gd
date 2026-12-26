@@ -295,10 +295,13 @@ func il_karti(id: String) -> void:
 		a.add_child(Tema.etiket("Asayiş", 15, Tema.MUREKKEP_SOLUK))
 		a.add_child(Tema.cubuk(float(d.call("deger", "asayis." + id)), 100.0, Tema.YESIL, 8))
 		v.add_child(a)
-	var t := str(il.get("metin", ""))
+	var t := _bugune_kadar(str(il.get("metin", "")))
 	if t.length() > 330:
 		t = t.substr(0, t.rfind(" ", 330)) + "…"
-	v.add_child(Tema.zengin(Evrak.tirnak(Evrak.bb(oyun, t)), 17))
+	if t != "":
+		v.add_child(Tema.zengin(Evrak.tirnak(Evrak.bb(oyun, t)), 17))
+	_nufus_satiri(v, id)
+	_il_izleri(v, id)
 	var akis: RefCounted = oyun.get("akis")
 	for g: Variant in akis.call("girisimler", id):
 		var e: Dictionary = g if g is Dictionary else Evrak.olay_bul(oyun, str(g))
@@ -306,3 +309,69 @@ func il_karti(id: String) -> void:
 			v.add_child(_dosya(str(e["baslik"]), str(e["id"]), "muhur"))
 	Tema.belir(_il_kart, 0.2)
 	Ses.cal(self, "kagit", -8.0)
+
+
+## İl metinleri tarihi anlatır; oyuncunun geleceğini söylemesin: 1873'ten sonraki ilk yıl geçen cümlede kesilir.
+static func _bugune_kadar(t: String) -> String:
+	var parca := RegEx.create_from_string("[^.;]+(?:[.;]+|$)")
+	var yil := RegEx.create_from_string("1[89]\\d\\d")
+	var out := ""
+	for m: RegExMatch in parca.search_all(t):
+		var c := m.get_string()
+		var ileri := false
+		for y: RegExMatch in yil.search_all(c):
+			if int(y.get_string()) > 1873:
+				ileri = true
+		for ad: String in ["Mustafa Kemal", "İttihat", "Enver", "Atatürk", "Cumhuriyet", "ihtilal", "93 Harbi", "Balkan Harbi", "Büyük Harp"]:
+			if c.contains(ad):
+				ileri = true
+		if ileri:
+			break
+		out += c
+	out = out.strip_edges()
+	while out.ends_with(";") or out.ends_with(",") or out.ends_with("."):
+		out = out.left(-1).strip_edges()
+	return out + "." if out != "" else ""
+
+
+const UNSUR := {"turk": "Türk ve Müslüman", "ermeni": "Ermeni", "arap": "Arap", "kurt": "Kürt", "rum": "Rum", "bulgar": "Bulgar",
+	"arnavut": "Arnavut", "yahudi": "Yahudi", "diger": "öteki"}
+
+
+## "Nüfus (tahminî): Türk ve Müslüman 300 bin · Rum 180 bin …" ve 1873'e göre fark.
+func _nufus_satiri(v: VBoxContainer, id: String) -> void:
+	var d: Dictionary = (oyun.get("durum") as RefCounted).get("d")
+	var simdi: Dictionary = (d.get("nufus", {}) as Dictionary).get(id, {})
+	if simdi.is_empty():
+		return
+	var ilk: Dictionary = ((oyun.get("veri") as Dictionary).get("nufus", {}) as Dictionary).get(id, {})
+	var sira: Array = simdi.keys()
+	sira.sort_custom(func(a: String, b: String) -> bool: return float(simdi[a]) > float(simdi[b]))
+	var p: PackedStringArray = []
+	for g: String in sira.slice(0, 5):
+		var n := roundi(float(simdi[g]))
+		var eski := roundi(float(ilk.get(g, 0.0)))
+		if n < 1 and eski < 1:
+			continue
+		var s := "%s %d bin" % [str(UNSUR.get(g, g)), n]
+		if absi(n - eski) >= maxi(3, roundi(eski * 0.04)):
+			s += " [color=#%s](%s%d)[/color]" % [(Tema.YESIL if n > eski else Tema.KIRMIZI).to_html(false), "+" if n > eski else "−", absi(n - eski)]
+		p.append(s)
+	if not p.is_empty():
+		v.add_child(Tema.zengin("[b]Nüfus[/b] (tahminî; ayraç içi 1873'e göre)\n" + " · ".join(p), 15, Tema.MUREKKEP_SOLUK))
+
+
+## Bu ilde sizin izleriniz: sahipliği ya da asayişi değiştiren son kararlar.
+func _il_izleri(v: VBoxContainer, id: String) -> void:
+	var durum: RefCounted = oyun.get("durum")
+	var gorulen := {}
+	var satir: PackedStringArray = []
+	for yol: String in ["tutan." + id, "sahip." + id, "asayis." + id]:
+		var n: Dictionary = durum.call("son_neden", yol)
+		var iz := str(n.get("iz", "")).strip_edges()
+		if iz == "" or gorulen.has(iz):
+			continue
+		gorulen[iz] = true
+		satir.append("[color=#%s]◂[/color] %d · %s" % [Tema.KIRMIZI.to_html(false), int(n.get("y", 0)), iz])
+	if not satir.is_empty():
+		v.add_child(Tema.zengin("[b]Bu ilde iziniz[/b]\n" + "\n".join(satir), 15, Tema.MUREKKEP))
