@@ -626,8 +626,8 @@ func _ordu_karti(o: Dictionary) -> Control:
 	v.add_child(_olcu("Moral", float(o.get("moral", 0)), 100.0, Tema.YESIL_ACIK))
 	v.add_child(_olcu("İkmal", float(o.get("ikmal", 0)), 100.0, Tema.MAVI_ACIK))
 	var yol := int(o.get("yol_ay", 0))
-	if yol > 0:
-		v.add_child(Tema.etiket("➜ yolda, %d ay sonra varır" % yol, 14, Tema.PIRINC_ACIK, "kalin"))
+	if yol > 0 or bool(o.get("yolda", false)):
+		v.add_child(Tema.etiket(("➜ yolda, %d ay sonra varır" % yol) if yol > 0 else "➜ yolda, bu tur varır", 14, Tema.PIRINC_ACIK, "kalin"))
 	h.add_child(v)
 	k.add_child(h)
 	return k
@@ -717,7 +717,7 @@ func _kaydir(ordu: String, cephe: String) -> void:
 	var mesaj := "Bu ordu zaten o cephede."
 	if not burada:
 		var ay := int(oyun.harp.ordu_kaydir(ordu, cephe))
-		mesaj = "Bu ordu oraya gönderilemez." if ay < 0 else ("Ordu hemen cephede." if ay == 0 else "Ordu yola çıktı: %d ay sonra varır." % ay)
+		mesaj = "Bu ordu oraya gönderilemez." if ay < 0 else ("Ordu bu tur cephede olur." if ay == 0 else "Ordu yola çıktı: %d ay sonra varır." % ay)
 	_sonra_tazele.call_deferred(mesaj)
 
 

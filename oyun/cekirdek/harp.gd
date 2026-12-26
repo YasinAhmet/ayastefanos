@@ -774,7 +774,8 @@ func _ordu_sozluk(oid: String, hid: String) -> Dictionary:
 	var a: Dictionary = _ordular()[oid]; var kid: String = str(a.get("kumandan", "")); var oz: Array = a.get("ozellik", [0, 0, 0])
 	return {"id": oid, "ad": (_veri("ordular").get(oid, {}) as Dictionary).get("ad", oid), "guc": roundi(float(a["guc"])), "ust": roundi(float(a.get("ust", a["guc"]))), "moral": roundi(float(a["moral"])), "ikmal": roundi(float(a["ikmal"])),
 		"kumandan": kid, "kumandan_ad": a.get("kumandan_ad", ""), "ozellik": oz, "cephe": a.get("cephe", ""), "hedef": a.get("hedef", ""),
-		"yol_ay": ceili((int(a.get("yol", 0)) + 1) * float(_tanim(hid)["ay"])) if a.get("cephe", "") == "yolda" else 0}
+		"yolda": a.get("cephe", "") == "yolda",
+		"yol_ay": ceili(int(a.get("yol", 0)) * float(_tanim(hid)["ay"])) if a.get("cephe", "") == "yolda" else 0}
 
 func bilgi(id: String) -> Dictionary:
 	var W: Dictionary = _tanim(id); var h: Dictionary = _h(id)
