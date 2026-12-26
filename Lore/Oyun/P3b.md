@@ -86,7 +86,7 @@ Müfettişliğe Hüseyin Hilmi Paşa düşünülüyor. Yanında yalnız bir deri
    ◦ iz: Rumeli köylerini bütün kış redif ve korucuyla arattınız.
 4. **Mekteplileri Rumeli'ye yığmayın; doğuya ve Yemen'e yollayın.**
    `ordu o3 guc +6; asayis yemen +4; ordu o5 guc -6; subay -3; kisi enver tutum -5; kisi huseyin_hilmi = gorevde; kisi enver = gorevde`
-   → Kurmaylar üç uzak orduya dağıldı. Manastır kumandanı baharı kaç subayla karşılayacağını sordu, cevap alamadı. Hilmi Paşa göreve listesi geri çevrilmiş olarak başladı. Üçüncü Ordu'da kalan birkaç mektepliden biri, topçu Enver Efendi, hem bölük hem zabıt yazıyor.
+   → Kurmaylar üç uzak orduya dağıldı. Manastır kumandanı baharı kaç subayla karşılayacağını sordu, cevap alamadı. Hilmi Paşa göreve listesi geri çevrilmiş olarak başladı. Rumeli ordusunda kalan birkaç mektepliden biri, topçu Enver Efendi, hem bölük hem zabıt yazıyor.
    ◦ iz: Genç subayları Rumeli yerine doğuya ve Yemen'e yolladınız.
 ? Tarihte: Hilmi Paşa müfettiş oldu; mektepliler Rumeli'ye yığıldı ve iki ayda bir maaş alabildi ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]]).
 
@@ -755,7 +755,7 @@ Selanik postanesinden bazı mektuplar açılmadan geçiyor. Hepsi aynı kâtibin
 
 ### 1907-03 · Şam'da bir kahve
 `id: surgun_kahvesi` · `tur: tepki` · `iplik: subay` · `yer: sam` · `alternatif`
-Selanik'ten dağıttığınız yüzbaşılar Şam'da kendilerine bir kahve buldu. Beşinci Ordu'nun gençleri akşamları oraya gidiyor. Kumandan şikâyetçi değil: talimler düzeldi, bölük defterleri ilk defa doğru. Yalnız kahvede Selanik'ten çok Şam'ın adı geçmeye başlamış.
+Selanik'ten dağıttığınız yüzbaşılar Şam'da kendilerine bir kahve buldu. Suriye ordusunun gençleri akşamları oraya gidiyor. Kumandan şikâyetçi değil: talimler düzeldi, bölük defterleri ilk defa doğru. Yalnız kahvede Selanik'ten çok Şam'ın adı geçmeye başlamış.
 [eğer: ordu_reformu = mektep | ordu_reformu = tam] Yerli subaylar onları mektepten tanıyor; aynı kitaptan okumuşlar.
 💬 tahsin_pasa: "Bir odayı dağıttık, iki kahve oldu. Bunları Fizan'a kadar kovalamak gerekir."
 💬 riza_pasa: "Talim ettiren subayı ben kaybetmek istemem. Maaşını verelim, kahveyi unutur."

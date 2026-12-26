@@ -266,7 +266,7 @@ Onuncu Kolordu yolunu şaşırdı ya da büyüttü; kimse emin değil. Önünde 
 💬 hafiz_hakki: "Dağın arkasında ekmek var. Ordu ekmeğe yürür."
 > Kaynak: [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 20|Hafız Hakkı Paşa, *Sarıkamış Günlüğü*, p. 20]] · *Türk kaynağı* · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 66|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 66]] · *Alman kaynağı*
 1. **Yürüsünler; şafakta istasyonda olsunlar.** (tarihî)
-   `ordu o3 guc -4; ordu o3 moral -4; ordu o3 ikmal -3; cephe kafkas +4; nufus turk -10 @dogu olum`
+   `ordu o3 guc -2; ordu o3 moral -4; cephe kafkas +4; nufus turk -10 @dogu olum`
    `eger (kaput_sayimi = dikim): {ordu o3 guc +6; ordu o3 moral +4}`
    → Sabah sırtta oturmuş bölükler vardı. Tüfekleri çatılı, yüzleri doğuya dönük, kimse kalkmadı.
    ◦ iz: İki tümeni kışın Allahüekber Dağları'ndan geçirdiniz.

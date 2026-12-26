@@ -194,12 +194,12 @@ static func degisim_sozu(o: Object, degisim: Array) -> Array:
 
 
 ## Resmi verilen en/boy oranına kırpar; dikey resimde (portre) başın kaldığı üst taraf seçilir. ic: kenardan atılan pay.
-static func kirp(g: Texture2D, oran: float, ic := 0.0) -> Texture2D:
+static func kirp(g: Texture2D, oran: float, ic := 0.0, dik := -1.0) -> Texture2D:
 	var b: Vector2 = g.get_size() * (1.0 - 2.0 * ic)
 	var k: Vector2 = Vector2(b.x, b.x / oran) if b.x / b.y < oran else Vector2(b.y * oran, b.y)
 	var a := AtlasTexture.new()
 	a.atlas = g
-	a.region = Rect2(g.get_size() * ic + Vector2((b.x - k.x) * 0.5, (b.y - k.y) * (0.12 if b.y > b.x else 0.55)), k)
+	a.region = Rect2(g.get_size() * ic + Vector2((b.x - k.x) * 0.5, (b.y - k.y) * (dik if dik >= 0.0 else (0.12 if b.y > b.x else 0.55))), k)
 	return a
 
 

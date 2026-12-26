@@ -130,7 +130,7 @@ func _hukum() -> Control:
 	var gor: Texture2D = Tema.resim(levha)
 	if gor != null:
 		var r := TextureRect.new()
-		r.texture = Defter.kirp(gor, 3.7, 0.045)
+		r.texture = Defter.kirp(gor, 3.7, 0.045, 1.0 if levha.contains("Agamemnon") else -1.0)   # gemi karenin dibinde
 		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		r.custom_minimum_size = Vector2(0, 185)
@@ -192,7 +192,6 @@ func _hukum() -> Control:
 		if not nd.is_empty():
 			var cl: Label = Tema.etiket("◂ Çünkü %d: %s" % [int(nd.get("y", 0)), str(nd.get("iz", ""))], 16, EKSEN_RENK[e], "italik", true)
 			cl.max_lines_visible = 2
-			l.custom_minimum_size.x = 300
 			cl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			ic.add_child(cl)
 		sag.add_child(p)
@@ -547,6 +546,7 @@ class IpTahtasi extends Control:
 			s.add_child(y)
 			var l: Label = T.etiket(str(h.get("iz", "")), 16, T.MUREKKEP, "govde", true)
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			l.custom_minimum_size.x = 300
 			l.max_lines_visible = 2
 			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			l.add_theme_constant_override("line_spacing", -3)

@@ -21,7 +21,7 @@ Vali Abidin Paşa şose yolları açtı, işin arkasında duruyor. Dolapta Ahmed
    → Bahar gelince Sakarya boyunda kazma sesi başladı. Ray yok ama yatağı var. Hasat zamanı bazı köyler ameleyi geri istedi, jandarma vermedi.
    ◦ iz: İzmit'ten ötedeki toprağı kendi amelenizle düzelttiniz.
 3. **Muhtar Paşa'yı güzergâh komisyonuna getirin: Ankara, Sivas, Erzurum.**
-   `kisi ahmed_muhtar tutum +8; ordu o4 ikmal +3; iliski RU -4; hazine -3`
+   `kisi ahmed_muhtar tutum +8; ordu o3 ikmal +3; iliski RU -4; hazine -3`
    → Paşa haritayı yolladı, kenarına konak konak su yerlerini yazdı. Rus ataşemiliteri güzergâhı kimin istediğini sordu.
    ◦ iz: Doğu hattını Muhtar Paşa'ya çizdirdiniz.
 ? Tarihte: Halkın 1885'teki teklifi karşılıksız kaldı; hattın imtiyazı 1888'de Kaulla'ya verildi ([[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 136|Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 136]]).
@@ -40,10 +40,10 @@ Sir Henry Drummond Wolff yeniden İstanbul'da. Çantasında bu sefer tahliye tak
    → Wolff imzadan sonra eldivenini masada unuttu, dönüp almaya gelmedi. Süveyş'teki istihkâm toplarının mazgalları denizden karaya çevrildi.
    ◦ iz: Süveyş Kanalı'nın her bayrağa açık kalacağını imzaladınız.
 2. **Hıdiv ordusunun zabitlerini yarı yarıya bölüşün.**
-   `olgu misir = ortak; iliski IN +6; ordu o5 guc -3; hazine +4`
+   `olgu misir = ortak; iliski IN +6; ordu o4 guc -3; hazine +4`
    → Kahire'de bir bölüğün yüzbaşısı İngiliz, mülazımı Türk oldu. Maaşlar artık Mısır hazinesinden çıkıyor. Emirleri kimin verdiği her sabah yeniden konuşuluyor.
    ◦ iz: Mısır ordusunun zabitlerini İngiliz'le bölüştünüz.
-3. **"Kahire bizimdir" deyin, tek zabit vermeyin.** [koşul: ordu.o5.guc >= 40 | ordu.o2.guc >= 45]
+3. **"Kahire bizimdir" deyin, tek zabit vermeyin.** [koşul: ordu.o4.guc >= 30 | ordu.o2.guc >= 45]
    `olgu misir = osmanli; il misir OS; iliski IN -15; guven arap +8; hazine -8`
    → Ezher'de hutbe sizin adınıza uzun okundu. Malta'daki filo bir hafta sonra İskenderiye açığında demirledi ve üç gün orada kaldı.
    ◦ iz: Kahire'de İngiliz zabitine yer vermediniz.
@@ -64,7 +64,7 @@ Beş yıl önce bu yoldan İskenderiye'ye toplar gelmişti. Bu defa filo henüz 
    → Kupon günü geçti, filo kömürünü boşalttı. Maliye defterinde yeni bir sayfa açıldı, başlığı "Mısır".
    ◦ iz: Hıdivin borcuna kefil oldunuz.
 2. **Osmanlı zabitleri yollayın, Mısır'ın ordusunu kursunlar.**
-   `guney_ikmal +6; ordu o5 guc +4; iliski IN -6; ordu o3 guc -2`
+   `guney_ikmal +6; ordu o4 guc +4; iliski IN -6; ordu o5 guc -2`
    → Selanik'ten kırk zabit, İskenderiye vapuruna bindi. Hıdivin askeri ilk talimde Türkçe kumandayı şaşırdı; ikinci ayda şaşırmadı.
    ◦ iz: Mısır ordusunu Osmanlı zabitlerine kurdurdunuz.
 3. **İngiliz bir maliye nazırı alsınlar.**
@@ -144,7 +144,7 @@ Rüsumat, Zaptiye ve Harbiye ayrı ayrı talimat istedi. Üçü de peronda tek s
    → Zaptiye'nin peron memurları on kişiden ikiye indi. Güzün Paris'e yirmi talebe gitti, yarısı tıbbiyeli.
    ◦ iz: Avrupa treninde kitap aratmadınız.
 3. **Hattın Rumeli kesimine askerî sevk tarifesi koydurun.**
-   `rumeli_ikmal +8; ordu o2 ikmal +5; ordu o3 ikmal +5; hazine -5; iliski AV -5`
+   `rumeli_ikmal +8; ordu o2 ikmal +5; ordu o5 ikmal +5; hazine -5; iliski AV -5`
    → Şirket homurdandı, parayı görünce imzaladı. Edirne'de bir istasyona altı vagonluk asker rampası yapıldı.
    ◦ iz: Rumeli hattına askerî sevk tarifesi koydurdunuz.
 ? Tarihte: Hat 1888'de açıldı; bir çağdaşın sözüyle şehir "yabancı zihniyetler tarafından" fethedildi ([[Değişen İstanbul (Zeynep Çelik)#p. 147|Çelik, *Değişen İstanbul*, p. 147]]).
@@ -168,7 +168,7 @@ Köylü sandıklarının defterleri geldi. Yıllardır öşre eklenen pay bu san
    → Köyler birbirine kefil oldu. Bursa'da iki tefeci dükkânını kapayıp mebusa, valiye, sonunda size şikâyet yazdı. İkisi de eşraftandı; o yıl vilayetin öşrü geç geldi.
    ◦ iz: Banka kredisini köy kefaletiyle küçük çiftçiye açtınız.
 3. **Sermayeyi tüfek taksitine çevirin.** [koşul: borc_idare != sert]
-   `ordu o3 guc +5; ordu o4 guc +5; guven turk -10; borc -3; sira bos_banka +14ay`
+   `ordu o5 guc +5; ordu o3 guc +5; guven turk -10; borc -3; sira bos_banka +14ay`
    → Mavzer sandıkları Selanik'e ve Erzurum'a indi. Bankanın yeni kasası da geldi; içine şimdilik mühür kondu.
    ◦ iz: Köylünün banka sermayesini tüfeğe yatırdınız.
 4. **İlk krediyi muhacir köylerine verin.** [koşul: muhacir = basibos | muhacir = sinir]
@@ -190,8 +190,8 @@ Harbiye tüfekleri geri vermiyor. Maliye "gelecek yılın öşrü" diyor.
    → Tohum ekime yetişti. Galata senedi, köylünün gelecek yılki öşrünü gösteriyor.
    ◦ iz: Boşalttığınız banka yerine Galata'dan tohum parası buldunuz.
 2. **Tüfeklerin bir partisini alıcısına geri satın.**
-   `ordu o3 guc -4; hazine +5; guven turk +4; kisi osman_pasa tutum -8`
-   → Tüccar malı üçte iki fiyatına aldı. Üçüncü Ordu'nun iki alayı eski Martinlerle kaldı.
+   `ordu o5 guc -4; hazine +5; guven turk +4; kisi osman_pasa tutum -8`
+   → Tüccar malı üçte iki fiyatına aldı. Rumeli ordusunun iki alayı eski Martinlerle kaldı.
    ◦ iz: Köylünün tohumu için tüfekleri geri sattınız.
 3. **Meydanı dağıtın; tefeciyle borçlarını kendileri görsün.**
    `asayis hudavendigar -8; guven turk -8; sanayi -3`
@@ -267,7 +267,7 @@ Alfred Kaulla Württemberg'li bir banker, size tüfek satarken tanıdınız. Şi
    → Şirketin tüzüğü üç ayda yazıldı, ilk rayı yedinci ayda döşendi. Kimse memnun değil, kimse kalkıp gidemiyor.
    ◦ iz: Demiryolunu üç devletin sermayesine bölüştürdünüz.
 4. **Devlet yapsın, önce Sivas ve Erzurum.** [koşul: sec.gir_ankara >= 2 | hazine >= 25]
-   `olgu demiryolu = anadolu; hazine -15; sanayi +8; dogu_ikmal +12; ordu o4 ikmal +8; iliski RU -12`
+   `olgu demiryolu = anadolu; hazine -15; sanayi +8; dogu_ikmal +12; ordu o3 ikmal +8; iliski RU -12`
    → İlk travers dualarla kondu. Rus sefiri tebrike gelmedi. Maliye Nazırı geldi, faturayı da getirdi.
    ◦ iz: Doğu hattını hazineden yaptırmaya başladınız.
 ? Tarihte: İmtiyaz 1888'de Kaulla'ya, Deutsche Bank grubuna verildi ([[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 136|Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 136]]).
@@ -362,7 +362,7 @@ Kız da salonda. Evrakta "Muşlu bir kız" yazıyor; adını kaydeden olmamış.
    → Mahkûmiyet kararı Muş çarşısında iki dilde okundu. Kızın babası telgrafhaneye gelip kâğıdı elinde tutmak istedi. Mutki o kış vergi vermedi.
    ◦ iz: Musa Bey'i tanıkların sözüyle mahkûm ettiniz.
 3. **Davayı düşürün, beye rütbe verin.**
-   `guven kurt +12; guven ermeni -15; iliski IN -10; kisi musa_bey tutum +15; ordu o4 guc +2; asayis bitlis -5`
+   `guven kurt +12; guven ermeni -15; iliski IN -10; kisi musa_bey tutum +15; ordu o3 guc +2; asayis bitlis -5`
    → Musa Bey kordonla döndü. Kız Muş'a dönemedi; Patrikhane'nin yetimhanesinde kaldı. Köylüler artık mahkeme kelimesini gülerek söylüyor.
    ◦ iz: Musa Bey'in davasını düşürüp ona rütbe verdiniz.
 ? Tarihte: Musa Bey İstanbul'da yargılandı, beraat etti, sonra sürgün edildi (Türk tarafından Gürün'ün anlatımı, [[The Armenian File (Kâmuran Gürün)#p. 190|Gürün, *The Armenian File*, p. 190]]).
@@ -386,7 +386,7 @@ Goltz tüfek ve kurmay istiyor. Maliye taksit soruyor. Kâmil "Londra ne der?" d
    → Dolmabahçe'de iki bin mum yandı. Kayzer giderken on beş kere el salladı. Krupp'un ilk taksiti mart ayında.
    ◦ iz: Kayzer'e muhteşem bir karşılama ve büyük bir silah siparişi verdiniz.
 2. **Siparişi Goltz'un manevra ve depo planına bağlayın.** [koşul: ordu_reformu != yok]
-   `olgu ordu_reformu = tam; ordu o2 guc +5; ordu o3 guc +5; hazine -12; borc +5; kisi goltz tutum +12; eger (istihbarat = jurnal): mesruiyet -6`
+   `olgu ordu_reformu = tam; ordu o2 guc +5; ordu o5 guc +5; hazine -12; borc +5; kisi goltz tutum +12; eger (istihbarat = jurnal): mesruiyet -6`
    → Edirne'de iki kolordu baharda ilk büyük manevrayı yaptı. Yıldız'da gece ışıkları sabaha kadar yandı; tabur sesi alışılmış bir ses değildi.
    ◦ iz: Alman silahını Goltz'un depo ve manevra planına bağladınız.
 3. **Sipariş vermeden ağırlayın, Mısır için aracılık isteyin.** [koşul: misir = ingiliz | misir = ortak]
@@ -410,7 +410,7 @@ Hıdiv her iki tarafa da ayrı mektup yazdı. Muhtar Paşa'nın adamı rıhtımd
 💬 kamil: "Altı ay isteyen, altı yıl oturur. Ya bugün çıksın ya masaya ikimizin adı yazılsın."
 > Kaynak: [[Osmanlı Arap Coğrafyası ve Avrupa Emperyalizmi (Ali Akyıldız)#p. 443|Akyıldız, *Osmanlı Arap Coğrafyası ve Avrupa Emperyalizmi*, p. 443]] · [[Osmanlı Arap Coğrafyası ve Avrupa Emperyalizmi (Ali Akyıldız)#p. 442|Akyıldız, *Osmanlı Arap Coğrafyası ve Avrupa Emperyalizmi*, p. 442]]
 1. **"Vakit doldu" deyin, yerlerine iki tabur koyun.** [koşul: sec.wolff = 3 | ordu.o2.guc >= 40 | ordu_reformu = mektep | ordu_reformu = tam]
-   `olgu misir = hidiv; il misir ~MI; ordu o5 guc +5; guven arap +8; iliski IN -8; guney_ikmal +6`
+   `olgu misir = hidiv; il misir ~MI; ordu o4 guc +5; guven arap +8; iliski IN -8; guney_ikmal +6`
    → Son İngiliz bölüğü akşamüstü gemiye bindi. Kahire kalesinde bayrak direği iki saat boş kaldı; bayrak yanlış sandıktaymış.
    ◦ iz: İngiliz'i Mısır'dan gününde çıkardınız.
 2. **Altı ay yerine ortak nezaret önerin.**
@@ -458,7 +458,7 @@ Vali "ortalık yatıştı" diyor. Dükkânların yarısı kapalı. Gençlerden b
 💬 yusuf_riza: "Her ölü için tahkikat açarsak asker tetiğe dokunmaz olur, Efendimiz."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 193|Gürün, *The Armenian File*, p. 193]]
 1. **Tahkikat açın, on aileye de maaş bağlayın.**
-   `guven ermeni +6; guven turk +3; hazine -3; asayis erzurum +5; ordu o4 moral -4; kisi ormanyan tutum +8`
+   `guven ermeni +6; guven turk +3; hazine -3; asayis erzurum +5; ordu o3 moral -4; kisi ormanyan tutum +8`
    `eger (erzurum_hastanesi = sehir): {guven ermeni +4; asayis erzurum +4}; eger (erzurum_hastanesi = asker): {guven ermeni -3}`
    → Bir çavuş ve iki çarşı kabadayısı mahkûm oldu. On aile maaşı aynı gün, aynı gişeden aldı. Kışlada çavuşun yatağını üç hafta boş tuttular.
    ◦ iz: Erzurum'da ölenlerin hesabını sordurdunuz.
@@ -552,7 +552,7 @@ Mürettip titriyor, sol gözü zaten görmüyormuş. Mabeyn yalnız onu değil b
 `kosul: dogu_siyaseti = jandarma | dogu_siyaseti = islahat`
 Doğuda bir çekirdeğiniz var. Bitlis'te bir Kürt onbaşı ile bir Ermeni nefer aynı karakolda yatıyor, seyyar hâkim atıyla köy geziyor. Az sayıdalar, maaşları üç ay geriden geliyor. Ama duruyorlar.
 
-Dördüncü Ordu müşiri Zeki Paşa bunun yerine başka bir şey istiyor: her aşirete bir alay, reise paşalık. Kazak misalini gösteriyor. Hazineye yükü yok gibi.
+Doğu ordusunun müşiri Zeki Paşa bunun yerine başka bir şey istiyor: her aşirete bir alay, reise paşalık. Kazak misalini gösteriyor. Hazineye yükü yok gibi.
 [eğer: dogu_siyaseti = jandarma] Karakol defterinde bu yıl geri verilen yetmiş koyun sürüsü yazılı.
 [eğer: mesrutiyet = acik | mesrutiyet = kisitli] Van mebusu encümende tek cümle söyledi: "Kurduğunuzu bozmayın, bir daha kuramazsınız."
 💬 zeki_pasa: "Karma karakol hududu tutamaz. Rus gelince o onbaşı ne yapacak, zabıt mı tutacak?"
@@ -581,17 +581,17 @@ Zeki Paşa'nın projesi masrafsız: aşiretler kendi atı ve kendi silahıyla ge
 💬 goltz: "Süvarinin bedavası olmaz. Parasını siz vermezseniz köylü verir."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 696|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 696]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 261|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 261]] · [[Osmanlı Ortadoğu'sunu Yeniden Düşünmek (Cem Emrence)#p. 91|Emrence, *Osmanlı Ortadoğu'sunu Yeniden Düşünmek*, p. 91]]
 1. **Alayları kurun.** (tarihî)
-   `olgu dogu_siyaseti = hamidiye; guven kurt +15; guven ermeni -10; ordu o4 guc +5; asayis bitlis -6; sira alay_koyu +10ay`
+   `olgu dogu_siyaseti = hamidiye; guven kurt +15; guven ermeni -10; ordu o3 guc +5; asayis bitlis -6; sira alay_koyu +10ay`
    → Reisler İstanbul'a geldi, el öptü, kordon taktı. Döndüklerinde eski davaların dosyaları mahkemelerden kayboldu.
    ◦ iz: Parasız kalınca doğuyu Hamidiye alaylarına bıraktınız.
 2. **Alay kurun, ama yalnız hudutta dursun; köy basana ceza verin.**
-   `olgu dogu_siyaseti = hamidiye; guven kurt +5; guven ermeni -3; asayis van +3; ordu o4 guc +3; kisi zeki_pasa tutum -8`
+   `olgu dogu_siyaseti = hamidiye; guven kurt +5; guven ermeni -3; asayis van +3; ordu o3 guc +3; kisi zeki_pasa tutum -8`
    → Nizamnamede bir çizgi var: sancak ovaya inmez. Zeki Paşa çizgiyi okudu, haritayı ters çevirdi.
    ◦ iz: Hamidiye alaylarını hudut hattıyla sınırladınız.
-3. **Hiçbirini kurmayın, iki vilayeti Dördüncü Ordu'ya verin.**
-   `olgu dogu_siyaseti = ihmal; ordu o4 guc -4; asayis van +4; asayis bitlis +4; subay +4`
+3. **Hiçbirini kurmayın, iki vilayeti Doğu ordusuna verin.**
+   `olgu dogu_siyaseti = ihmal; ordu o3 guc -4; asayis van +4; asayis bitlis +4; subay +4`
    → Nizamiye bölükleri karakollara dağıldı. Zabitler tahsildarlık yapmaktan şikâyetçi, köylü en azından düğmeli bir üniforma görüyor.
-   ◦ iz: Van ve Bitlis'i Dördüncü Ordu'nun taburlarına bıraktınız.
+   ◦ iz: Van ve Bitlis'i Doğu ordusunun taburlarına bıraktınız.
 ? Tarihte: Hamidiye alayları 1891'de Kazak örneğiyle kuruldu ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 696|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 696]]).
 
 ### 1891-04 · Doğuyu kim tutacak?
@@ -611,7 +611,7 @@ Neredeyse bedava. Ama bir reisin omzuna konan apolet bir daha sökülmez; eski d
 💬 maliye_nazir: "Jandarma maaş ister, hâkim maaş ister. Aşiret yalnız nişan istiyor."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 696|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 696]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 261|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 261]] · [[Osmanlı Ortadoğu'sunu Yeniden Düşünmek (Cem Emrence)#p. 91|Emrence, *Osmanlı Ortadoğu'sunu Yeniden Düşünmek*, p. 91]]
 1. **Hamidiye alaylarını kurun.** (tarihî)
-   `olgu dogu_siyaseti = hamidiye; guven kurt +18; guven ermeni -12; ordu o4 guc +6; asayis bitlis -8; asayis van -6; iliski RU -4; sira alay_koyu +10ay`
+   `olgu dogu_siyaseti = hamidiye; guven kurt +18; guven ermeni -12; ordu o3 guc +6; asayis bitlis -8; asayis van -6; iliski RU -4; sira alay_koyu +10ay`
    `eger (sec.yolun_hesabi = 2): {guven kurt +4; asayis sivas -4}`
    → Miran, Milli ve Hayderan reisleri Yıldız'da sancak öptü. Dönüşte bir kısmı ilk iş olarak davalı olduğu köye uğradı.
    ◦ iz: Hamidiye alaylarını kurdunuz.
@@ -639,7 +639,7 @@ Muhtar Ermeni, istidayı yazan komşu köyün Müslüman imamı. İmamın koyunl
 💬 patrik_asikyan: "Eskiden köylü 'eşkıya aldı' diye yazardı. Şimdi 'asker aldı' diye yazıyor. Farkı size anlatamam."
 > Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 261|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 261]] · [[Osmanlı Ortadoğu'sunu Yeniden Düşünmek (Cem Emrence)#p. 92|Emrence, *Osmanlı Ortadoğu'sunu Yeniden Düşünmek*, p. 92]]
 1. **Binbaşıyı Divan-ı Harb'e verin.**
-   `guven kurt -10; guven ermeni +8; asayis bitlis +4; ordu o4 guc -3; kisi zeki_pasa tutum -8`
+   `guven kurt -10; guven ermeni +8; asayis bitlis +4; ordu o3 guc -3; kisi zeki_pasa tutum -8`
    → Reisin apoletleri alayın önünde söküldü. Aşiretin yarısı atlarını alıp gitti, yarısı kaldı ve o yıl koyuna dokunmadı.
    ◦ iz: Köy basan Hamidiye binbaşısını yargılattınız.
 2. **Sürünün yarısı dönsün, iş kapansın.**
@@ -672,7 +672,7 @@ Encümen bölündü, mazbata irade bekliyor. Mabeynde Yusuf Rıza Paşa'nın tak
    → Berlin'de altı hafta konuşuldu. İngiliz taburlarının yarısı çekildi, Kahire'ye bir Osmanlı müfettişi oturdu. Kayzer bir mektup yolladı; teşekkür beklemediğini üç defa yazmış.
    ◦ iz: Mısır için Kayzer'i hakem yaptınız.
 3. **Fransa'nın mektubuyla Londra'ya gidin; asker hakkından vazgeçip senet alın.**
-   `iliski FR +8; iliski IN +8; guven arap +4; guney_ikmal +4; mesruiyet -6; ordu o5 moral -5; iliski RU -6; kisi kamil tutum +6`
+   `iliski FR +8; iliski IN +8; guven arap +4; guney_ikmal +4; mesruiyet -6; ordu o4 moral -5; iliski RU -6; kisi kamil tutum +6`
    → İngiliz çıkmadı. Mısır'ın sizin olduğunu ve Kanal'ın doğusunun sizin idarenizde kalacağını imzaladı. Kâğıt Hazine-i Evrak'ta demir dolapta. Şam'daki zabitler senedi değil, vazgeçtiğiniz asker hakkını konuşuyor.
    ◦ iz: Londra'dan Mısır üzerindeki hakkınız için senet aldınız.
 ? Tarihte: Mazbata iradesiz kaldı, Salisbury teklifi geç buldu, Kâmil Paşa azledildi ([[Osmanlı Arap Coğrafyası ve Avrupa Emperyalizmi (Ali Akyıldız)#p. 460|Akyıldız, *Osmanlı Arap Coğrafyası ve Avrupa Emperyalizmi*, p. 460]]).
@@ -746,7 +746,7 @@ Kahire'de kıyamet koptu. Londra'nın Kahire memuru Baring "bu ferman okunmaz" d
    → Ferman meydanda okundu, telgraf ayrıca okundu. Baring telgrafı kendi tefsiriyle Londra'ya bildirdi.
    ◦ iz: Sina'yı bir telgrafla Mısır idaresine bıraktınız.
 2. **Fermanı harfiyen okutun, çizgiyi savunun.**
-   `guney_ikmal +8; ordu o5 ikmal +5; iliski IN -12; kisi ahmed_muhtar tutum +10`
+   `guney_ikmal +8; ordu o4 ikmal +5; iliski IN -12; kisi ahmed_muhtar tutum +10`
    → Ariş'e bir bölük ve bir telgraf direği gitti. İki gambot önünden geçti, durmadı. Çavuş kuyuları saymaya başladı.
    ◦ iz: Sina'nın sizde kaldığını fermanla ilan ettiniz.
 3. **Çizgiyi bırakın, karşılığında Akabe–Maan yolunun malzemesini alın.**
@@ -799,9 +799,9 @@ Sivas'a kalan yolu Zeki Paşa her hafta soruyor. Kaulla ise bir kart yolladı, a
    → Kaulla ilk iş Yozgat garının damını yaptırdı. İkinci iş, Sivas'ı haritadan çıkarmak oldu; Konya'ya bakıyor.
    ◦ iz: Yarım kalan Anadolu hattını Almanlara devrettiniz.
 3. **Ordu yapsın.**
-   `ordu o4 guc -4; dogu_ikmal +12; iliski RU -8; subay +3; kisi zeki_pasa tutum +4`
+   `ordu o3 guc -4; dogu_ikmal +12; iliski RU -8; subay +3; kisi zeki_pasa tutum +4`
    → İki istihkâm taburu Kızılırmak'a köprü attı. Neferlerin yarısı terhis gününü köprünün üstünde geçirdi.
-   ◦ iz: Sivas hattını Dördüncü Ordu'ya yaptırdınız.
+   ◦ iz: Sivas hattını Doğu ordusuna yaptırdınız.
 
 ### 1892-12 · Körfezin ucu
 `id: korfez_ucu` · `tur: zorunlu` · `alternatif` · `yer: ankara` · `iplik: kasa` · `yuva: ankara_gari`
@@ -895,11 +895,11 @@ Zaptiye Merzifon'da bir evi bastı, içeriden bomba atıldı. Jandarmadan ve evd
 💬 patrik_asikyan: "O mahallenin yarısı bu sabah bana kapılarını kilitleyip çocuklarını yolladı. Bombadan da kalabalıktan da kaçıyorlar."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 199|Gürün, *The Armenian File*, p. 199]]
 1. **Evdekileri yargılayın, taburu Merzifon'da kışlatın.** (tarihî)
-   `asayis sivas +3; guven ermeni -5; hazine -3; ordu o4 moral -2`
+   `asayis sivas +3; guven ermeni -5; hazine -3; ordu o3 moral -2`
    → Tabur Taşhan'a yerleşti. Dava sürerken yafta asılmadı; şarkısı söylendi.
    ◦ iz: Merzifon'a kışlık tabur yolladınız.
 2. **Taburu kalabalıkla mahallenin arasına koyun, dul kadını bırakın.**
-   `asayis sivas +4; guven ermeni +5; guven turk -5; ordu o4 moral -3; mesruiyet -2`
+   `asayis sivas +4; guven ermeni +5; guven turk -5; ordu o3 moral -3; mesruiyet -2`
    → Asker üç gün sırtını Ermeni mahallesine dönüp durdu. Dördüncü gün iki fırın birden açıldı.
    ◦ iz: Merzifon'da Ermeni mahallesini askerle korudunuz.
 3. **Bütün mahalleyi arayın.**
@@ -939,11 +939,11 @@ Kavga eden zaten çok. Rum metropoliti ile Bulgar Eksarhlığı aynı kilisenin 
    `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +3}; eger (rumeli_mektebi = turkce): {guven bulgar -3}`
    → On iki okulun kapısına tabela asıldı. Metropolit kürsüden sizi adınızla andı, dua için değildi. Hudutta bir silah kervanını Bulgar jandarması çevirdi.
    ◦ iz: Makedonya için Sofya'yla anlaştınız.
-4. **Üçüncü Ordu'ya çete takibi bölükleri kurdurun.**
-   `ordu o3 guc +6; subay +6; guven bulgar -8; asayis manastir +4`
+4. **Rumeli ordusuna çete takibi bölükleri kurdurun.**
+   `ordu o5 guc +6; subay +6; guven bulgar -8; asayis manastir +4`
    `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +3}; eger (rumeli_mektebi = turkce): {guven bulgar -3}`
    → Genç mülazımlar dağda köylü çarığıyla geziyor. Akşam ateş başında devletin niye buraya hep geç geldiğini konuşuyorlar.
-   ◦ iz: Üçüncü Ordu'nun genç zabitlerini Makedonya dağına çıkardınız.
+   ◦ iz: Rumeli ordusunun genç zabitlerini Makedonya dağına çıkardınız.
 ? Tarihte: İç örgüt 1893'te Selanik'te kuruldu ve ilk yıllarını silahtan çok örgütlenmeyle geçirdi ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 691|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 691]], [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 212|Trotsky, *Balkan Savaşları*, loc. 212]]).
 
 ### 1894-07 · Beş saniye daha
@@ -983,7 +983,7 @@ Hınçaklı Murad dağda, "mahkeme oyundur, Avrupa gelecek" diyor. Hâkim telgra
 💬 patrik_asikyan: "Köylü silaha değil mahkemeye gitti, Efendimiz. Bunu yapanı pişman etmeyin."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 201|Gürün, *The Armenian File*, p. 201]] · [[Osmanlı Ortadoğu'sunu Yeniden Düşünmek (Cem Emrence)#p. 89|Emrence, *Osmanlı Ortadoğu'sunu Yeniden Düşünmek*, p. 89]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 696|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 696]]
 1. **Hükmü uygulatın: sürüler geri dönsün.**
-   `guven ermeni +10; guven kurt -8; asayis bitlis +6; kisi zeki_pasa tutum -5; ordu o4 moral -2`
+   `guven ermeni +10; guven kurt -8; asayis bitlis +6; kisi zeki_pasa tutum -5; ordu o3 moral -2`
    → Bir bölük, sürüyü dört günde geri getirdi. Sarkis'in davası ile Hüso'nun davası aynı gün görüldü. Murad kışa kalmadan İran'a geçti.
    ◦ iz: Sason'da mahkemenin hükmünü aşirete uygulattınız.
 2. **Davayı uzatın, kış gelsin.**
@@ -991,7 +991,7 @@ Hınçaklı Murad dağda, "mahkeme oyundur, Avrupa gelecek" diyor. Hâkim telgra
    → Kar yolları kapadı. Hâkim Muş'a indi. Köyde iki aile daha göç hazırlığında, dağda Murad'ın ateşi büyüdü.
    ◦ iz: Sason davasını kışa bıraktınız.
 3. **İki tarafın da silahını toplayın.**
-   `ordu o4 guc -3; asayis bitlis +10; guven kurt -6; guven ermeni -2; hazine -5`
+   `ordu o3 guc -3; asayis bitlis +10; guven kurt -6; guven ermeni -2; hazine -5`
    → Aynı meydanda iki yığın yapıldı; köylünün çiftesi bir yanda, aşiretin martini öte yanda. İkinci yığın eksikti. Herkes saydı.
    ◦ iz: Sason'da köylünün de aşiretin de silahını toplattınız.
 
@@ -1006,7 +1006,7 @@ Başçavuş kısa yazmış: "Avluda iki yüz can var. Aşiret sabaha gelir. Emir
 💬 patrik_asikyan: "O avlu boşalırsa, Efendimiz, sizden bir daha kimse karakol istemez."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 201|Gürün, *The Armenian File*, p. 201]] · [[The Armenian File (Kâmuran Gürün)#p. 202|Gürün, *The Armenian File*, p. 202]] · [[Osmanlı Ortadoğu'sunu Yeniden Düşünmek (Cem Emrence)#p. 89|Emrence, *Osmanlı Ortadoğu'sunu Yeniden Düşünmek*, p. 89]]
 1. **Karakol yerinde kalsın, köyü korusun.**
-   `guven ermeni +8; guven kurt -12; asayis bitlis -3; ordu o4 moral +3; itibar +4`
+   `guven ermeni +8; guven kurt -12; asayis bitlis -3; ordu o3 moral +3; itibar +4`
    → Aşiret iki gece bekledi, üçüncü gece çekildi. Üç jandarma öldü: Reşo, Mehmed, Hagop. Avludakiler onları yan yana gömmek istedi.
    ◦ iz: Sason'da karakola köyü korumasını emrettiniz.
 2. **Tabur gitsin, ama jandarma binbaşısının emrine girsin.**
@@ -1063,7 +1063,7 @@ Kadınlar ve çocuklar dağa çıktı, ateş yakmıyorlar, yerleri belli olması
    → Tabur vadiye girdi, köyler yandı. Konsolosların raporunda adı saptanan ölü 265. İngiliz temsilci en çok 900 dedi, Pasdermacyan 3.500, Williams ve Bliss 6.000 ve fazlası. Gürün, Müslüman ölülerini kimsenin saymadığını yazar. Vergi defterine o yıl için "tahsil edilemedi" yazıldı.
    ◦ iz: Sason'a tabur yolladınız.
 2. **Önce aşireti çekin, köyleri çembere alın, papazla konuşun.**
-   `guven ermeni -4; guven kurt -8; asayis bitlis -4; ordu o4 moral -4; hazine -4`
+   `guven ermeni -4; guven kurt -8; asayis bitlis -4; ordu o3 moral -4; hazine -4`
    `eger (dogu_heyeti = hukum): {guven ermeni +6; asayis bitlis +5}`
    → Papaz dağda iki gece kaldı. Çemberde çıkan çatışmada köylüden de askerden de ölenler oldu. Murad yakalandı. Köyler ayakta, kadınlar ekmek yapmaya indi.
    ◦ iz: Sason'da aşireti çekip dağdakilerle konuştunuz.
@@ -1094,7 +1094,7 @@ Tahkikat heyeti Erzurum'da kar bekliyor. İngiltere, Fransa ve Rusya konsoloslar
    → Üç konsolos kürk aldı, heyet yola düştü. Tanıklar geceleri geliyor. İstanbul'da sefirler, rapor yazılmadan layihanın maddelerini numaralamaya başladı.
    ◦ iz: Sason tahkikatına üç devletin konsoloslarını kabul ettiniz.
 2. **Heyet gelmeden kendi Divan-ı Harb'inizi kurun, kumandanı yargılayın.**
-   `guven ermeni +12; kisi zeki_pasa = bosta; ordu o4 moral -8; guven kurt -8; itibar +10; olgu sason = hesap`
+   `guven ermeni +12; kisi zeki_pasa = bosta; ordu o3 moral -8; guven kurt -8; itibar +10; olgu sason = hesap`
    → Zeki Paşa kılıcını masaya koydu. Mahkemede tanıkların adı tek tek yazıldı, ölülerinki de. Hükmün okunması kırk dakika sürdü.
    ◦ iz: Sason'un hesabını kendi mahkemenizde sordunuz.
 3. **"Asayiş mükemmeldir" deyin, kumandana nişan verin.**

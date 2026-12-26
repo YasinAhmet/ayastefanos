@@ -124,7 +124,7 @@ Anadolu'dan yola çıkardığınız redifler Selanik iskelesinde karşılanıyor
    `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Üç satırlık resmî tebliğ gazetenin iç sayfasında çıktı. Halk önce inanmadı, öğleden sonra köprüde Rum papazla hoca sarıldı. Herkes size teşekkür ediyor, emirleri Selanik'ten alıyor.
    ◦ iz: Altmış yedi telgraf gelince Kanun-ı Esasi'yi yürürlüğe koydunuz.
-2. **Önce 3. Ordu'nun birikmiş maaşını ve dağdakilerin affını irade edin, sonra ilan edin.**
+2. **Önce Rumeli ordusunun birikmiş maaşını ve dağdakilerin affını irade edin, sonra ilan edin.**
    `olgu devrim_1908 = ilan; olgu mesrutiyet = acik; olgu cemiyet = temas; kisi niyazi = gorevde; kisi enver tutum +10; ordu o5 moral +10; hazine -10; mesruiyet -4; subay -14; sira masa_yankisi +2ay`
    `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Manastır'da taburlar yedi aylığı bir arada aldı. Bakkal borçları kapandı, sonra bayrak asıldı. Enver Bey teşekkür telgrafını kendi imzasıyla çekti.

@@ -139,7 +139,7 @@ Maliye, doğunun parasını Rumeli'ye kaydırmış. Bey ise İstanbul'da, Beyoğ
    → Bey üç yıl kalebentlik aldı. Hükmü Bitlis çarşısında iki dilde okudular. Aynı gece kırk çadır İran'a doğru göç etti.
    ◦ iz: Jandarmanın yakaladığı beyi yargıladınız.
 2. **Beyi huzura alın, adamlarını jandarmaya yazdırın.**
-   `guven kurt +10; guven ermeni -8; asayis bitlis -3; ordu o4 guc +3`
+   `guven kurt +10; guven ermeni -8; asayis bitlis -3; ordu o3 guc +3`
    → Bey elinizi öptü, bir saat aldı. Haydutların on ikisi artık üniformalı. Mektubu yazan Ermeni çavuş istifa etti.
    ◦ iz: Yargılanacak beyi huzura alıp adamlarını jandarma yaptınız.
 
@@ -302,11 +302,11 @@ Muhacirin Komisyonu'nun İstanbul'daki avlusu hâlâ 1878'in insanlarıyla dolu.
    → Yarısı kaldı. Tapusu tanınan köylü ekinini biçti. Göçene ise satış parası ve yeni köyünün adı verildi. Komisyonun Rum üyesi iki tarafın da tehdidini aldı.
    ◦ iz: Teselya'da tapuları koruyan karma komisyon kurdunuz.
 3. **Muhacirleri yeni sınıra, Alasonya ardına yerleştirin.**
-   `il teselya YU; olgu muhacir = sinir; ordu o3 guc +4; guven rum -8; iliski YU -8; nufus turk -20 @teselya goc; nufus turk +20 @manastir goc`
+   `il teselya YU; olgu muhacir = sinir; ordu o5 guc +4; guven rum -8; iliski YU -8; nufus turk -20 @teselya goc; nufus turk +20 @manastir goc`
    → Her haneye bir tarla ve bir tüfek verildi. Evlerin kapısı Yunan'a bakıyor. Gençler geceleri eski köylerinin ışığını sayıyor.
    ◦ iz: Teselya muhacirlerini silahlandırıp Yunan sınırına yerleştirdiniz.
-4. **Yalnız Narda'yı verin, Tırhala'yı tutun.** [koşul: berlin = hafif & ordu.o3.guc >= 40]
-   `iliski YU -18; iliski FR -6; iliski IN -6; ordu o3 moral +6; guven turk +5; hazine -4`
+4. **Yalnız Narda'yı verin, Tırhala'yı tutun.** [koşul: berlin = hafif & ordu.o5.guc >= 40]
+   `iliski YU -18; iliski FR -6; iliski IN -6; ordu o5 moral +6; guven turk +5; hazine -4`
    → Elçiler kaşlarını çattı, filo göndermedi. Tırhala'da kadı mührünü bezinden çıkardı. Atina'da kabine düştü; yenisi ilk iş tüfek ısmarladı.
    ◦ iz: Tırhala'yı Yunanistan'a vermediniz.
 ? Tarihte: 2 Temmuz 1881 mukavelesiyle Teselya ve Narda Yunanistan'a geçti ([[Enver (Murat Bardakçı)#p. 64|Bardakçı, *Enver*, p. 64]]); Müslüman nüfus göç etti ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 674|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 674]]).
@@ -661,7 +661,7 @@ Fransa subay vermedi, Almanya verdi. Şimdi bu adama ne kadar kapı açacağın�
    → Sınavda paşazadeler de çavuş oğulları da aynı kâğıdı aldı. İlk sırayı Manastırlı bir demircinin oğlu kazandı. Mezunlar kendilerine "mektepli" diyor; ötekilere ne dediklerini söylemiyorlar.
    ◦ iz: Harbiye'yi Goltz'a teslim edip mektepli bir subay kuşağı yetiştirdiniz.
 3. **Mektep, manevra, depo: hepsini açın.** [koşul: hazine >= 15]
-   `olgu ordu_reformu = tam; hazine -15; ordu +12; subay +8; ordu o2 guc +6; ordu o4 guc +4; kisi goltz tutum +20; iliski AL +10; sira manevra_jurnali +7ay; eger (istihbarat = jurnal): mesruiyet -8`
+   `olgu ordu_reformu = tam; hazine -15; ordu +12; subay +8; ordu o2 guc +6; ordu o3 guc +4; kisi goltz tutum +20; iliski AL +10; sira manevra_jurnali +7ay; eger (istihbarat = jurnal): mesruiyet -8`
    `eger (berlin_subaylari = hoca | berlin_subaylari = gitti): {subay +4; ordu o2 moral +3}; eger (berlin_subaylari = surgun): {kisi goltz tutum -6}`
    `eger (berlin_subaylari = secme): {subay +2}`
    → Çatalca'da depo, Erzurum'da redif anbarı, Harbiye'de kurmay sınıfı aynı yaz açıldı. Goltz haritanın üstüne eğildi, kırmızı ve mavi iki kalem istedi. Güz için bir manevra tarihi verdi.
@@ -759,7 +759,7 @@ Said Paşa asker göndermek istiyor. Siz haritada bu limanların arkasında ne k
    → Yirmi üç yazı yazıldı, hepsinde hakkınız sabit. Zeyla'ya İngiliz indi. Ertesi kış Musavva'da İtalyan bayrağı çekildi; kale kumandanı mührünüzü bir mendile sarıp gemiye bindi.
    ◦ iz: Kızıldeniz limanlarını asker yollamadan yazışmayla savundunuz.
 2. **Musavva ve Sevakin'e üçer tabur çıkarın.** [koşul: donanma >= 35 | hazine >= 15 | misir = osmanli | misir = ortak]
-   `hazine -4; asayis hicaz +8; guney_ikmal +8; asayis yemen +5; iliski IT -10; iliski IN +4; guven arap +5; eger (misir = ingiliz | misir = hidiv): hazine -4; eger (misir = ingiliz | misir = hidiv): ordu o5 guc -4`
+   `hazine -4; asayis hicaz +8; guney_ikmal +8; asayis yemen +5; iliski IT -10; iliski IN +4; guven arap +5; eger (misir = ingiliz | misir = hidiv): hazine -4; eger (misir = ingiliz | misir = hidiv): ordu o4 guc -4`
    → Sıcak, iki ayda düşmandan fazla adam yatırdı. Yine de Sevakin kapısında sizin nöbetçiniz var. Cidde'den kalkan sambuklar geceleri onun fenerine bakıyor.
    ◦ iz: Musavva ve Sevakin'e asker çıkarıp Kızıldeniz kıyısını tuttunuz.
 3. **Limanları Trablus güvencesi karşılığında İtalya'ya bırakın.**
@@ -846,11 +846,11 @@ Müşir onu dinlemiyor. Vali jandarma ister, müşir İstanbul'dan emir bekler. 
 💬 yusuf_riza: "Asker, para ve mahkeme bir adamda toplanırsa ona vali denmez. Mısır'da ona hıdiv dediler."
 > Kaynak: [[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 202|Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 202]] (yetki talebinin özerklik sayılması; paşanın 1884'te görevde oluşu alternatiftir)
 1. **Suriye müşirini ona bağlayın.**
-   `kisi midhat tutum +12; asayis suriye +10; asayis beyrut +6; ordu o5 moral -5; guven arap +6`
+   `kisi midhat tutum +12; asayis suriye +10; asayis beyrut +6; ordu o4 moral -5; guven arap +6`
    → Müşir ilk toplantıya geç geldi, ikincisine gelmedi, üçüncüsünde ayağa kalktı. Havran yolu kışın da açık.
    ◦ iz: Midhat Paşa'ya askeri de emrine alacak geniş yetki verdiniz.
 2. **Yetkisini yarıda kesin.**
-   `kisi midhat tutum -12; kisi said_pasa tutum +4; asayis suriye -5; ordu o5 moral +4`
+   `kisi midhat tutum -12; kisi said_pasa tutum +4; asayis suriye -5; ordu o4 moral +4`
    → İrade gece çıktı. Paşa yarım kalan köprünün başında durdu, ustalara paralarını cebinden ödedi. İstifasını size değil, köprünün defterine yazdı.
    ◦ iz: Midhat Paşa'nın istediği yetkiyi kestiniz.
 3. **Merkeze alın, büyük işleri burada görsün.**
@@ -953,7 +953,7 @@ Acele etmelerinin sebebi Mısır değil. Afgan sınırında Rus'la harbin eşiğ
    → İngiliz alayı Kahire Kalesi'nden indi. Kaleyi teslim alacak kimse yoktu, anahtarı bir müezzin tuttu. İskenderiye'de topları söktüler, kaidelerine çocuklar oturdu.
    ◦ iz: Mısır'ın tarafsızlığını imzalayıp İngiliz askerini çıkardınız.
 3. **Elçiyi orada tutun, Rusya'ya karşı ittifak söylentisini büyütün.**
-   `iliski IN +8; iliski RU -12; ordu o4 guc +4; ordu o4 ikmal +5; kisi yusuf_riza tutum -8`
+   `iliski IN +8; iliski RU -12; ordu o3 guc +4; ordu o3 ikmal +5; kisi yusuf_riza tutum -8`
    → Times üç gün üst üste "Türk piyadesi" diye yazdı. Londra Erzurum'a tahkimat için iki mühendis yolladı. Petersburg elçisini istişareye çağırdı; valizi büyüktü.
    ◦ iz: Rusya'ya karşı İngiltere'yle ittifak görüntüsü verdiniz.
 ? Tarihte: Babıâli layihayı tasdik etmedi, elçi döndü; Akyıldız evrakta sonrasına dair iz bulamadığını yazar ([[Osmanlı Arap Coğrafyası ve Avrupa Emperyalizmi (Ali Akyıldız)#p. 434|Akyıldız, *Osmanlı Arap Coğrafyası ve Avrupa Emperyalizmi*, p. 434]]).

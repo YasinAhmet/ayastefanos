@@ -301,7 +301,7 @@ Enver karadan dönüyor. Sansür emri kendisinden önce geldi: bu harekâttan s�
    `eger (kaput_sayimi = dikim): {ordu o3 guc +10; ordu o3 moral +5; cephe kafkas +5}; eger (kaput_sayimi = sayildi): {ordu o3 guc +5}`
    → Salonda yalnız kâğıt sesi vardı. Bir mebus oğlunun alayını sordu, cevap verilmedi.
    ◦ iz: Sarıkamış'ın ölülerini Meclis'te saydırdınız.
-3. **Enver'i Harbiye'den alın.** [koşul: kisi.enver.tutum < 45 | mesruiyet >= 45 | koltuk != cemiyet | balkan_sonuc = zafer]
+3. **Enver'i Harbiye'den alın.** [koşul: kisi.enver.tutum < 45 | mesruiyet >= 25 | koltuk != cemiyet | balkan_sonuc = zafer]
    `olgu sarikamis = felaket; ordu o3 guc -45; ordu o3 moral -25; cephe kafkas -20; nufus turk -60 @dogu olum; kisi enver = bosta; kisi enver tutum -25; kisi ahmed_izzet = gorevde; iliski AL -15; asayis istanbul -10; sira enverciler +2ay`
    `eger (kaput_sayimi = dikim): {ordu o3 guc +10; ordu o3 moral +5; cephe kafkas +5}; eger (kaput_sayimi = sayildi): {ordu o3 guc +5}`
    → Mühür İzzet Paşa'ya geçti. O gece Merkez-i Umumi'nin ışıkları sabaha kadar yandı.

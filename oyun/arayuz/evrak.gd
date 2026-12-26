@@ -401,9 +401,9 @@ static func ipucu_yaz(o: RefCounted, etkiler: Array) -> String:
 			if absf(d) < 0.5:
 				continue
 			if ad.contains(" ") and ad.length() < 26:
-				ad = ad.replace(" ", " ")
+				ad = ad.replace(" ", "\u00a0")
 			var ok := ("↑" if d > 0.0 else "↓").repeat(1 if absf(d) <= 5.0 else (2 if absf(d) <= 12.0 else 3))
-			par.append("[color=#%s]%s %s[/color]" % [Tema.fark_rengi(d, ters, false).to_html(false), ad, ok])
+			par.append("[color=#%s]%s\u00a0%s[/color]" % [Tema.fark_rengi(d, ters, false).to_html(false), ad, ok])
 	var tek: PackedStringArray = []
 	for t: String in par:
 		if not tek.has(t):
@@ -445,7 +445,7 @@ static func yilda(y: int) -> String:
 	var ek: String = ["", "de", "de", "te", "te", "te", "da", "de", "de", "da"][b]
 	if b == 0:
 		ek = ["de", "da", "de", "da", "ta", "de", "ta", "te", "de", "da"][int(y / 10.0) % 10]
-	return "%d'%s" % [y, ek]
+	return "%d’%s" % [y, ek]
 
 
 ## "Asılsız jurnali…" → "asılsız jurnali…"; özel adlar (derleyicinin `ozel` listesi) büyük kalır.
@@ -554,8 +554,7 @@ func _antet(v: VBoxContainer, tur: String, koltuk: String, durum: RefCounted) ->
 	var ust := Tema.yatay(10)
 	v.add_child(ust)
 	var sag := Tema.etiket(tarih, 17, Tema.MUREKKEP_SOLUK, yazi_t)
-	var no := ((durum.get("d") as Dictionary).get("kayit", []) as Array).size() + 1
-	var sol := Tema.etiket("Evrak no. %d" % no, 15, Tema.MUREKKEP_SOLUK, yazi_t)
+	var sol := Tema.etiket("Dersaadet", 15, Tema.MUREKKEP_SOLUK, yazi_t)
 	var orta := Tema.etiket(ad, 17, Tema.KIRMIZI, "daktilo_kalin" if tur == "telgraf" else "kalin")
 	if tur in ["nota", "irade"]:
 		# resmî kâğıt: antet ortada
@@ -584,11 +583,11 @@ func _antet(v: VBoxContainer, tur: String, koltuk: String, durum: RefCounted) ->
 		for p: Dictionary in olay.get("metin", []):
 			kel += _sade(str(durum.call("metin", p))).split(" ", false).size()
 		var yer := str(olay["yer"]) if olay.get("yer") != null else ""
-		var al := Tema.etiket("%sVARIŞ: DERSAADET   KELİME: %d   NO: %d" % [("MAHREÇ: %s   " % _buyuk(il_adi(oyun, yer))) if yer != "" and yer != "istanbul" else "", kel, no], 14, Tema.MUREKKEP_SOLUK, "daktilo")
+		var al := Tema.etiket("%sVARIŞ: DERSAADET   KELİME: %d" % [("MAHREÇ: %s   " % _buyuk(il_adi(oyun, yer))) if yer != "" and yer != "istanbul" else "", kel], 14, Tema.MUREKKEP_SOLUK, "daktilo")
 		al.clip_text = true
 		v.add_child(al)
-	elif tur == "rapor":
-		v.add_child(sol)
+	else:
+		sol.queue_free()
 
 
 func _cizgi() -> Control:
@@ -663,7 +662,8 @@ func _asagi_bak() -> void:
 	if _asagi == null:
 		return
 	var c := _kaydir.get_v_scroll_bar()
-	_asagi.visible = c.max_value - c.page - c.value > 12.0
+	_asagi.visible = c.max_value - c.page - c.value > 24.0
+	(_asagi.get_parent().get_child(2) as Control).visible = _asagi.visible
 
 
 func _baglantili(t: String, boy: int, tur := "govde") -> RichTextLabel:
@@ -1024,7 +1024,7 @@ static func degisim_listesi(o: RefCounted, deg: Array, kagitta := true) -> Contr
 				t = "[b]%s[/b]  %s → [b]%s[/b]" % [r["ad"], r["eski"], r["yeni"]]
 			else:
 				t = "[b]%s[/b]  %s" % [r["ad"], r["yeni"]]
-			var z := Tema.zengin(t, 17, renk)
+			var z := Tema.zengin(tirnak(t), 17, renk)
 			z.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			h.add_child(z)
 			satirlar.add_child(h)
