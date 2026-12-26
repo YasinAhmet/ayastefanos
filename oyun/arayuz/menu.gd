@@ -168,6 +168,7 @@ func _yeni() -> void:
 	_kutu.add_child(anlat)
 	var satir := Tema.yatay(10)
 	satir.alignment = BoxContainer.ALIGNMENT_CENTER
+	satir.add_child(_satir_adi("Tempo"))
 	var g2 := ButtonGroup.new()
 	for q: Array in [["ozlu", "Özlü", "Yalnız ağır kararlar masanıza gelir; ufak evrakı kâtip görenekle bitirir. Yaklaşık 2 saat."],
 			["tam", "Ayrıntılı", "Her evrak masanıza gelir. Yaklaşık 5 saat."]]:
@@ -176,7 +177,7 @@ func _yeni() -> void:
 		t.button_group = g2
 		t.button_pressed = str(q[0]) == tempo
 		t.tooltip_text = str(q[2])
-		t.custom_minimum_size = Vector2(265, 42)
+		t.custom_minimum_size = Vector2(255, 40)
 		var bs := Tema.duz(Tema.KAGIT, Tema.PIRINC_ACIK, 3, 8, 2)
 		for d: String in ["font_pressed_color", "font_hover_pressed_color"]:
 			t.add_theme_color_override(d, Tema.KIRMIZI)
@@ -184,31 +185,48 @@ func _yeni() -> void:
 		t.add_theme_stylebox_override("hover_pressed", bs)
 		satir.add_child(t)
 	_kutu.add_child(satir)
+	var not_ := _ortala(Tema.etiket(_tempo_notu(), 17, Tema.SOLUK, "italik", true))
+	_kutu.add_child(not_)
 	var satir2 := Tema.yatay(10)
 	satir2.alignment = BoxContainer.ALIGNMENT_CENTER
+	satir2.add_child(_satir_adi("Kolaylık"))
 	var g3 := ButtonGroup.new()
+	var zor_not := _ortala(Tema.etiket(_zorluk_notu(), 16, Tema.SOLUK, "italik", true))
 	for q: Array in [["rahat", "Rahat"], ["olagan", "Olağan"], ["cetin", "Çetin"]]:
 		var z := Tema.dugme(str(q[1]), "pirinc", 17)
 		z.toggle_mode = true
 		z.button_group = g3
 		z.button_pressed = str(q[0]) == zorluk
-		z.custom_minimum_size = Vector2(173, 42)
-		var bz := Tema.duz(Tema.KIRMIZI, Tema.PIRINC_ACIK, 3, 8)
+		z.custom_minimum_size = Vector2(166.6, 40)
+		var bz := Tema.duz(Tema.KAGIT, Tema.PIRINC_ACIK, 3, 8, 2)
+		for d: String in ["font_pressed_color", "font_hover_pressed_color"]:
+			z.add_theme_color_override(d, Tema.KIRMIZI)
 		z.add_theme_stylebox_override("pressed", bz)
 		z.add_theme_stylebox_override("hover_pressed", bz)
 		z.pressed.connect(func() -> void:
 			zorluk = str(q[0])
+			zor_not.text = _zorluk_notu()
 			ayar_yaz())
 		satir2.add_child(z)
 	_kutu.add_child(satir2)
-	var not_ := _ortala(Tema.etiket(_tempo_notu(), 17, Tema.SOLUK, "italik", true))
-	_kutu.add_child(not_)
+	_kutu.add_child(zor_not)
 	g2.pressed.connect(func(b: BaseButton) -> void:
-		tempo = "ozlu" if b.get_index() == 0 else "tam"
+		tempo = "ozlu" if b.get_index() <= 1 else "tam"
 		not_.text = _tempo_notu()
 		ayar_yaz())
 	_dugme("Masaya otur", func() -> void: yeni_oyun.emit(_yil), "muhur").grab_focus()
 	_dugme("Geri", _ana)
+
+
+func _satir_adi(ad: String) -> Label:
+	var l := Tema.etiket(ad, 17, Tema.PIRINC, "kalin")
+	l.custom_minimum_size = Vector2(84, 0)
+	return l
+
+
+func _zorluk_notu() -> String:
+	return {"rahat": "Kararların getirisi büyür, bedeli küçülür; ordu ve masadaki koz güçlenir.", "olagan": "Dönemin kendi ağırlığı.",
+		"cetin": "Her hata pahalı; ordu yorgun, masada az koz."}[zorluk]
 
 
 func _tempo_notu() -> String:
