@@ -14,7 +14,7 @@ Bir demiryolu yüzbaşısı on dört istasyonun adını yazıp yanına kalas ve 
 💬 maliye_nazir: "On dört istasyona kalas yazılmış. Memur maaşı yazılmamış; ben onu hatırlatayım."
 > Kaynak: [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 239|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 239]] · [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 88|Hochwächter, *Balkan Savaşı Günlüğü*, p. 88]]
 1. **On dört rampayı bu iki yazda dökün.**
-   `hazine -11; rumeli_ikmal +12; ordu o5 ikmal +6; iliski BU -6; olgu rampa_isi = rampa`
+   `hazine -11; rumeli_ikmal +12; ordu o2 ikmal +6; iliski BU -6; olgu rampa_isi = rampa`
    → Lüleburgaz'da ilk batarya kırk dakikada indi. Karşı yakada Bulgar kurmayı aynı ay seferberlik cetvelini yeniledi.
    ◦ iz: Rumeli istasyonlarına top rampası döktürdünüz.
 2. **Yalnız depoları dağıtın: her alayın tüfeği kendi kazasında.**

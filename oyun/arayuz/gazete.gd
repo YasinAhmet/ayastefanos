@@ -116,7 +116,7 @@ func _dizgi() -> void:
 		if gor == null:
 			continue
 		var r2 := TextureRect.new()
-		r2.texture = gor
+		r2.texture = Defter.kirp(gor, 2.0)
 		r2.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		r2.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		r2.custom_minimum_size = Vector2(0, 170 if get_viewport_rect().size.y >= 800.0 else 120)

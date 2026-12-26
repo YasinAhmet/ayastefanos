@@ -754,7 +754,7 @@
     "iller": [
      "edirne"
     ],
-    "kosul": "tutan.edirne = OS",
+    "kosul": "(tutan.edirne = OS) & balkan_sonuc != zafer",
     "etki": "il edirne BU; mesruiyet -12; iliski BU +6; iliski IN +5",
     "yumusak_ad": "Meriç'in sağ kıyısı gitsin, şehir kalsın",
     "yumusak_etki": "il edirne OS; il gumulcine BU; iliski BU +2",

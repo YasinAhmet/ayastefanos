@@ -10,8 +10,10 @@ config_version=5
 
 [application]
 
-config/name="AyastefanosUtanci"
-run/main_scene="res://game/scenes/main.tscn"
+config/name="Ayastefanos Utancı"
+config/description="1873–1919. Harp gelecek. Nasıl bir memlekete geleceği sizin elinizde."
+config/version="0.2.0"
+run/main_scene="res://oyun/sahneler/ana.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

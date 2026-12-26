@@ -193,6 +193,16 @@ static func degisim_sozu(o: Object, degisim: Array) -> Array:
 	return c
 
 
+## Resmi verilen en/boy oranına kırpar; dikey resimde (portre) başın kaldığı üst taraf seçilir. ic: kenardan atılan pay.
+static func kirp(g: Texture2D, oran: float, ic := 0.0) -> Texture2D:
+	var b: Vector2 = g.get_size() * (1.0 - 2.0 * ic)
+	var k: Vector2 = Vector2(b.x, b.x / oran) if b.x / b.y < oran else Vector2(b.y * oran, b.y)
+	var a := AtlasTexture.new()
+	a.atlas = g
+	a.region = Rect2(g.get_size() * ic + Vector2((b.x - k.x) * 0.5, (b.y - k.y) * (0.12 if b.y > b.x else 0.55)), k)
+	return a
+
+
 static func bag_sozu(o: Object, yol: String) -> String:
 	if yol == "":
 		return "doğrudan karşılığı"
@@ -301,8 +311,11 @@ func _soy(i: int) -> Array[int]:
 			sonraki[j] = -1
 			for b: Dictionary in (bag[j] as Array):
 				var h: int = int(b["i"])
-				if uz.has(h) and int(uz[h]) + 1 > int(uz[j]):
-					uz[j] = int(uz[h]) + 1
+				if not uz.has(h):
+					continue
+				var u: int = int(uz[h]) + 1 + 100 * absi(int(_kararlar[j]["y"]) - int(_kararlar[h]["y"]))   # önce yıl, sonra halka sayısı
+				if u > int(uz[j]):
+					uz[j] = u
 					sonraki[j] = h
 		var n: int = int(sonraki[i])
 		while n >= 0:
@@ -357,14 +370,21 @@ static func _iyelik(y: int) -> String:
 	return {10: "daki", 20: "deki", 30: "daki", 40: "taki", 50: "deki", 60: "taki", 70: "teki", 80: "deki", 90: "daki"}.get(y % 100, "deki")
 
 
-## Açılışta en çok sonuç doğurmuş son karar seçilir: ekran boş değil, bir hikâyeyle açılır.
+## Açılışta zinciri en uzun yılı aşan, sonra en çok sonuç doğurmuş karar seçilir: ekran boş değil, bir hikâyeyle açılır.
 func _en_bagli() -> int:
 	var en := -1
 	var puan := -1.0
+	var kok: Dictionary = {}          # karar -> soyunun ilk yılı
+	for i0: int in _kararlar.size():
+		kok[i0] = int(_kararlar[i0]["y"])
+		for b: Dictionary in ((_bag["once"] as Dictionary)[i0] as Array):
+			if kok.has(int(b["i"])):
+				kok[i0] = mini(int(kok[i0]), int(kok[int(b["i"])]))
 	for i: int in _kararlar.size():
 		if bool(_kararlar[i]["dunya"]):
 			continue
 		var p: float = 2.0 * ((_bag["sonra"] as Dictionary)[i] as Array).size() + ((_bag["once"] as Dictionary)[i] as Array).size() + i * 0.01
+		p = minf(p, 30.0) + 3.0 * float(int(_kararlar[i]["y"]) - int(kok[i]))
 		if p >= puan:
 			puan = p
 			en = i

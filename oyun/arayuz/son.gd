@@ -123,17 +123,17 @@ func _hukum() -> Control:
 	belge.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	belge.size_flags_stretch_ratio = 1.25
 	h.add_child(belge)
-	var v: VBoxContainer = Tema.dikey(16)
+	var v: VBoxContainer = Tema.dikey(10)
 	var levha: String = str(son["gorsel"]) if son.get("gorsel") != null else ""
 	if levha == "":
 		levha = "res://oyun/gorsel/olay/" + str(LEVHA.get(str(son.get("id", "")), "Bab_i_Ali_05ee7f.jpg"))
 	var gor: Texture2D = Tema.resim(levha)
 	if gor != null:
 		var r := TextureRect.new()
-		r.texture = gor
+		r.texture = Defter.kirp(gor, 3.7, 0.045)
 		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		r.custom_minimum_size = Vector2(0, 250 if get_viewport_rect().size.y >= 800.0 else 130)
+		r.custom_minimum_size = Vector2(0, 185)
 		r.modulate = Color(1.0, 0.94, 0.82)   # kâğıda basılmış gibi
 		v.add_child(r)
 	v.add_child(Tema.etiket("Tarihin hükmü · %d" % _yil(), 18, Tema.KIRMIZI, "kalin"))
@@ -192,6 +192,7 @@ func _hukum() -> Control:
 		if not nd.is_empty():
 			var cl: Label = Tema.etiket("◂ Çünkü %d: %s" % [int(nd.get("y", 0)), str(nd.get("iz", ""))], 16, EKSEN_RENK[e], "italik", true)
 			cl.max_lines_visible = 2
+			l.custom_minimum_size.x = 300
 			cl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			ic.add_child(cl)
 		sag.add_child(p)
@@ -570,14 +571,18 @@ class IpTahtasi extends Control:
 			p.add_child(v)
 			v.add_child(T.etiket(str(EKSEN_AD[e2]), 15, EKSEN_RENK[e2], "kalin"))
 			var ev: Variant = eksenler.get(e2, {})
-			v.add_child(T.baslik(str((ev as Dictionary).get("ad", "—")) if ev is Dictionary else str(ev), 19, T.ACIK, true))
+			var hb: Label = T.baslik(str((ev as Dictionary).get("ad", "—")) if ev is Dictionary else str(ev), 19, T.ACIK, true)
+			hb.custom_minimum_size.x = 240
+			v.add_child(hb)
 			_hedef_koy(e2, p)
 		var sn: PanelContainer = _kart(T.KIRMIZI.darkened(0.15), T.PIRINC_ACIK, 12)
 		var v2: VBoxContainer = T.dikey(0)
 		v2.alignment = BoxContainer.ALIGNMENT_CENTER
 		sn.add_child(v2)
 		v2.add_child(T.etiket("Son", 15, T.PIRINC_ACIK, "kalin"))
-		v2.add_child(T.baslik(son_ad, 23, T.ACIK, true))
+		var sb: Label = T.baslik(son_ad, 23, T.ACIK, true)
+		sb.custom_minimum_size.x = 240
+		v2.add_child(sb)
 		_hedef_koy("son", sn)
 		custom_minimum_size.y = liste.size() * 48.0
 		resized.connect(_yerles)
@@ -602,10 +607,17 @@ class IpTahtasi extends Control:
 	func _ready() -> void:
 		_gecir(self)
 		_yerles()
+		_oturt()
 		var t: Tween = create_tween()
 		t.tween_interval(0.5)
 		t.tween_callback(func() -> void: S.cal(self, "kalem"))
 		t.tween_method(_yuru, 0.0, 1.0, 2.6).set_trans(Tween.TRANS_SINE)
+
+	## Sarılan yazıların boyu genişlik belli olunca küçülür; kartlar iki kare sonra yerine tam oturur.
+	func _oturt() -> void:
+		for q: int in 3:
+			await get_tree().process_frame
+			_yerles()
 
 	func _gecir(n: Node) -> void:
 		for c: Node in n.get_children():
@@ -787,7 +799,7 @@ func _payli(v: VBoxContainer) -> ScrollContainer:
 	return Tema.kaydirma(m)
 
 
-## O haneyi en çok büyüten kayıt: "1915 · iz".
+## O hanenin en ağır kaydı: "1915 · olay: iz". Sebep iddiası değil, defterdeki yeri.
 func _yol_nedeni(yol: String) -> String:
 	if _defter.is_empty():
 		_defter = Defter.kararlar(oyun)
@@ -801,7 +813,7 @@ func _yol_nedeni(yol: String) -> String:
 			var f: float = float(g.get("yeni", 0)) - float(g.get("eski", 0) if g.get("eski") != null else 0)
 			if f > en:
 				en = f
-				s = "◂ %d · %s" % [int(k["y"]), str(k["iz"])]
+				s = "En ağır kayıt: %d · %s%s" % [int(k["y"]), str(k["baslik"]) + ": " if str(k["baslik"]) != "" and str(k["baslik"]) != str(k["iz"]) else "", str(k["iz"])]
 	return s
 
 

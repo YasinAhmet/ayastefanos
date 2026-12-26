@@ -21,12 +21,12 @@ Dağa çıkan yok. Otuz yıldır açık duran bir kürsü varken kimse dağı d�
 💬 mabeyinci: "Saraya sadık bir isim bulunur efendimiz. Mebusun yarısı nişan bekliyor."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 713|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 713]] · [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 476|Akşin, *100. Yılında Jön Türk Devrimi*, p. 476]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 36|Akşin, *Kısa Türkiye Tarihi*, loc. 36]] · Meclis'in açık kaldığı dünya kurgudur.
 1. **Kabineyi Cemiyet'e verin.**
-   `olgu devrim_1908 = hukumet; koltuk cemiyet; olgu mesrutiyet = acik; olgu cemiyet = temas; kisi talat = gorevde; kisi kamil = bosta; ordu o3 moral +8; mesruiyet -6; iliski IN -5`
+   `olgu devrim_1908 = hukumet; koltuk cemiyet; olgu mesrutiyet = acik; olgu cemiyet = temas; kisi talat = gorevde; kisi kamil = bosta; ordu o5 moral +8; mesruiyet -6; iliski IN -5`
    `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Telgraf memuru Talat Bey nazır sandalyesine oturdu. Subaylar dağıldı, üçü kapıda kaldı: "Belki lazım oluruz." Alaylı zabitler kendi listelerinin de yazılmasından korkuyor.
    ◦ iz: Kapıya gelen subayların istediği kabineyi Cemiyet'e verdiniz.
 2. **Kâmil Paşa'yı getirin, vilayetlere yetki sözü verin.**
-   `olgu devrim_1908 = hukumet; koltuk ahrar; olgu mesrutiyet = acik; kisi kamil = gorevde; kisi sabahaddin = gorevde; kisi talat tutum -15; ordu o3 moral -6; guven arnavut +8; guven arap +5`
+   `olgu devrim_1908 = hukumet; koltuk ahrar; olgu mesrutiyet = acik; kisi kamil = gorevde; kisi sabahaddin = gorevde; kisi talat tutum -15; ordu o5 moral -6; guven arnavut +8; guven arap +5`
    `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Yetmiş altı yaşındaki paşa merdiveni tek başına çıktı. Prens Sabahaddin'in vilayet programı kabinenin masasında. Selanik'te kulüp ışıkları sabaha kadar yandı.
    ◦ iz: Subayların önünde Kâmil Paşa'yı sadarete getirdiniz.
@@ -54,12 +54,12 @@ Kolağası Niyazi Resne'de kasayı açtı, silahları dağıttı, iki yüz adaml
 💬 mabeyinci: "Affederseniz Eylül'de ikinci Niyazi çıkar. Fizan'ın havası fikri kurutur."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 93|Bardakçı, *Enver*, p. 93]] · [[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 19|Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 19]] · İhtilalin bastırılması kurgudur.
 1. **Tutuklayın, Fizan'a sürün.**
-   `olgu devrim_1908 = bastirildi; kisi enver = surgun; kisi talat = surgun; kisi niyazi = surgun; ordu o3 guc -15; ordu o9 guc +5; subay +20; iliski IN -8; sira surgun_mektubu +9ay`
+   `olgu devrim_1908 = bastirildi; kisi enver = surgun; kisi talat = surgun; kisi niyazi = surgun; ordu o5 guc -15; ordu o9 guc +5; subay +20; iliski IN -8; sira surgun_mektubu +9ay`
    `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Üç vapur dolusu zabit Trablus'a indi, oradan deveyle güneye gitti. Manastır'da on bir taburun kumandanı yok. Vali Recep Paşa sürgünlere selam durdu; bunu size kimse yazmadı.
    ◦ iz: Cemiyet'in listesindeki subayları Fizan'a sürdünüz.
 2. **Elebaşlarını sürün, gençleri Erzincan'a ve Yemen'e dağıtın.**
-   `olgu devrim_1908 = bastirildi; olgu cemiyet = yeralti; kisi talat = surgun; kisi enver = bosta; ordu o3 guc -6; ordu o4 guc +6; subay +8`
+   `olgu devrim_1908 = bastirildi; olgu cemiyet = yeralti; kisi talat = surgun; kisi enver = bosta; ordu o5 guc -6; ordu o3 guc +6; subay +8`
    `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Posta müdürlüğünden Talat Bey sürgüne gitti. Genç mülazımlar Erzincan'a varınca ilk iş oda tuttu, ikinci iş yemin için bir masa buldu.
    ◦ iz: Genç subayları affedip orduların uzak köşelerine dağıttınız.
@@ -90,7 +90,7 @@ Cuma günü Hamidiye Camii'nin önünde elçiler, askerler ve halk toplanacak. O
    → Önce uzun bir sessizlik oldu, sonra ön saftaki askerler bağırdı. Niyazi dağdan geyiğiyle indi, "Padişahım çok yaşa" diyerek indi. Hassa kışlasında o gün kimse bağırmadı. Viyana, Bosna dosyasını çekmeceden çıkardı.
    ◦ iz: Kanun-ı Esasi'yi Rumeli zorlamadan, cuma selamlığında ilan ettiniz.
 2. **Yarım ilan: seçim olsun, nazırları siz seçin.**
-   `olgu devrim_1908 = onden; olgu mesrutiyet = kisitli; ordu o3 moral -6; subay +10; mesruiyet +5`
+   `olgu devrim_1908 = onden; olgu mesrutiyet = kisitli; ordu o5 moral -6; subay +10; mesruiyet +5`
    `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → İradenin dördüncü satırı Selanik'te üç kere okundu. Meydanda alkış yarım kaldı. Bir mülazım metnin altına kurşun kalemle "devamı var" yazmış.
    ◦ iz: Seçimi verdiniz, nazır atama hakkını kendinizde tuttunuz.
@@ -125,7 +125,7 @@ Anadolu'dan yola çıkardığınız redifler Selanik iskelesinde karşılanıyor
    → Üç satırlık resmî tebliğ gazetenin iç sayfasında çıktı. Halk önce inanmadı, öğleden sonra köprüde Rum papazla hoca sarıldı. Herkes size teşekkür ediyor, emirleri Selanik'ten alıyor.
    ◦ iz: Altmış yedi telgraf gelince Kanun-ı Esasi'yi yürürlüğe koydunuz.
 2. **Önce 3. Ordu'nun birikmiş maaşını ve dağdakilerin affını irade edin, sonra ilan edin.**
-   `olgu devrim_1908 = ilan; olgu mesrutiyet = acik; olgu cemiyet = temas; kisi niyazi = gorevde; kisi enver tutum +10; ordu o3 moral +10; hazine -10; mesruiyet -4; subay -14; sira masa_yankisi +2ay`
+   `olgu devrim_1908 = ilan; olgu mesrutiyet = acik; olgu cemiyet = temas; kisi niyazi = gorevde; kisi enver tutum +10; ordu o5 moral +10; hazine -10; mesruiyet -4; subay -14; sira masa_yankisi +2ay`
    `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Manastır'da taburlar yedi aylığı bir arada aldı. Bakkal borçları kapandı, sonra bayrak asıldı. Enver Bey teşekkür telgrafını kendi imzasıyla çekti.
    ◦ iz: Hürriyeti ilan etmeden önce Rumeli ordusunun birikmiş maaşını ödediniz.
@@ -153,7 +153,7 @@ Sokakta "padişah iyi, etrafı kötü" deniyor. O etraf bu hafta Cemiyet'e yükl
    → Paşa sabah nazırlarını, akşam Cemiyet'in heyetini dinliyor. Her iki taraf da ötekinin yönettiğini söylüyor. Elçiler iki ayrı kapı çalmayı öğrendi.
    ◦ iz: Kâmil Paşa'yı sadrazam yaptınız, ipleri Cemiyet'in elinde bıraktınız.
 2. **Kâmil Paşa gerçekten yönetsin; kulüpler kışladan çıksın.**
-   `koltuk ahrar; kisi kamil = gorevde; kisi said_pasa = bosta; kisi talat tutum -12; ordu o3 moral -5; iliski IN +8`
+   `koltuk ahrar; kisi kamil = gorevde; kisi said_pasa = bosta; kisi talat tutum -12; ordu o5 moral -5; iliski IN +8`
    → Kışla kapılarına "siyasî konuşma yasaktır" levhası asıldı. Manastır'da levhanın altında siyaset konuşuluyor. İngiliz sefiri paşayı iki kere ziyaret etti.
    ◦ iz: Kâmil Paşa'ya gerçek yetki verip kulüpleri kışladan çıkardınız.
 3. **Talat ve Cavid nazır olsun, sorumluluğu Cemiyet alsın.**
@@ -178,7 +178,7 @@ Rapordaki şikâyet tek vilayete ait değil. Aynı hafta Drama'dan ve Üsküp'te
 💬 [eğer: kisi.kamil != surgun] kamil: "Bir memlekette iki mühür varsa ikisi de sahtedir."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 37|Akşin, *Kısa Türkiye Tarihi*, loc. 37]] "denetleme iktidarı" · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 737|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 737]] · Vali raporu kurgudur.
 1. **Kulüplerin mührünü toplatın; yetki valinin.**
-   `kisi talat tutum -8; kisi kamil tutum +6; ordu o3 moral -4; asayis manastir -5; mesruiyet +6`
+   `kisi talat tutum -8; kisi kamil tutum +6; ordu o5 moral -4; asayis manastir -5; mesruiyet +6`
    → Kırk iki mühür bir torbada geldi. Torbaya bakılırsa Manastır'da kırk üç şube var. Vali odasından çıktı, çarşıyı dolaştı.
    ◦ iz: Rumeli'deki kulüplerin mührünü toplattınız.
 2. **Şube başkanlarını nahiye müdürü yapın.**
@@ -260,7 +260,7 @@ Hariciye memuru notayı masaya bırakıp kapıda bekledi. Cevap için süre yaz�
 💬 maliye_nazir: "Vali onların olursa vergi de onların olur. Bana üç vilayetsiz bütçe yazdırmayın."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 36|Akşin, *Kısa Türkiye Tarihi*, loc. 36]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]] · İhtilalsiz 1908 kurgudur.
 1. **Tek valiyi kabul edin.**
-   `olgu makedonya = mufettis; ordu o3 guc -8; iliski IN +12; iliski RU +8; guven turk -10; guven bulgar +5; subay +6`
+   `olgu makedonya = mufettis; ordu o5 guc -8; iliski IN +12; iliski RU +8; guven turk -10; guven bulgar +5; subay +6`
    → Belçikalı bir hukukçu Selanik'e geldi, ilk gün fes giydi. İki fırka Anadolu'ya döndü. Kışlada kalan subaylar valinin arabasına selam durmuyor.
    ◦ iz: Makedonya'ya Avrupa'nın seçtiği tek valiyi kabul ettiniz.
 2. **Hüseyin Hilmi Paşa umumi vali olsun; jandarma, mektep, vergi bizim.**
@@ -284,7 +284,7 @@ Erler bu adamları tanıyor. Aynı kazandan yemişler. Mektepten gelen yirmi iki
 💬 [eğer: kisi.kamil != surgun] kamil: "Bir günde bin dört yüz düşman. Rusya bile bu kadar hızlı toplayamaz."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 39|Akşin, *Kısa Türkiye Tarihi*, loc. 39]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 42|Akşin, *Kısa Türkiye Tarihi*, loc. 42]] · Jandarmaya geçiş seçeneği kurgudur.
 1. **Bir hamlede kadrodan çıkarın.** (tarihî)
-   `olgu ordu_reformu = mektep; ordu o1 moral -14; ordu o3 moral +5; subay -6; sira alayli_kahvesi +2ay`
+   `olgu ordu_reformu = mektep; ordu o1 moral -14; ordu o5 moral +5; subay -6; sira alayli_kahvesi +2ay`
    → Kapıda apoletler söküldü, tazminat "sonra" dendi. Bin dört yüz adam Sultanahmet kahvelerine oturdu. Akşamları kışladan eski erleri çay içmeye geliyor.
    ◦ iz: Alaylı subayları bir hamlede kapının önüne koydunuz.
 2. **Üç yılda, maaşlarıyla emekli edin.**
@@ -296,7 +296,7 @@ Erler bu adamları tanıyor. Aynı kazandan yemişler. Mektepten gelen yirmi iki
    → Altı yüzü doğuya jandarma zabiti gitti. Yolu, eşkıyayı ve askeri biliyorlar. Tutanaklarını yanlarındaki çavuşa yazdırıyorlar; aşiret reisleri bu yeni zabitlerden hoşlanmadı.
    ◦ iz: Alaylı subayları jandarmaya ve depolara dağıttınız.
 4. **Dokunmayın.** [koşul: koltuk = saray]
-   `olgu ordu_reformu = kagitta; ordu o1 moral +8; ordu o3 moral -8; subay +10; kisi enver tutum -8`
+   `olgu ordu_reformu = kagitta; ordu o1 moral +8; ordu o5 moral -8; subay +10; kisi enver tutum -8`
    → Hassa taburlarında o akşam pilav çıktı. Listeyi hazırlayan kurmay Manastır'a tayin istedi, orada kopyasını dağıttı.
    ◦ iz: Alaylı subayları mekteplilere karşı korudunuz.
 ? Tarihte: Alaylılar hızla tasfiye edildi; Akşin bu öfkeyi 31 Mart'ın nedenleri arasında sayar ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 39|Akşin, *Kısa Türkiye Tarihi*, loc. 39]]).
@@ -345,7 +345,7 @@ Mebuslar gensoru verdi. Paşa kürsüye çıkmak için dört gün istedi, dış 
    → Kürsüde iki saat konuştu, su istemedi. Nazırlar geri geldi; paşa da yerinde kaldı. Zabıt kâtipleri ilk defa bir sadrazamın "hata ettim" dediğini yazdı. Taşkışla'da avcılar o akşam yemeğe oturmadı.
    ◦ iz: Kâmil Paşa'yı düşürmek yerine Meclis'e hesap verdirdiniz.
 3. **Avcı taburları Rumeli'ye dönsün, Kâmil Paşa kalsın.**
-   `koltuk ahrar; ordu o3 guc +4; ordu o1 guc -4; kisi enver tutum -10; kisi talat tutum -8; subay +6`
+   `koltuk ahrar; ordu o5 guc +4; ordu o1 guc -4; kisi enver tutum -10; kisi talat tutum -8; subay +6`
    → Taburlar Sirkeci'den marşla ayrıldı. Er Selanik'e dönmekten memnun, zabiti memnun değil. Taşkışla'nın iyi koğuşu boş kaldı.
    ◦ iz: Avcı taburlarını İstanbul'dan Rumeli'ye geri gönderdiniz.
 ? Tarihte: 13 Şubat 1909'da Kâmil Paşa güvensizlikle düştü, yerine Hüseyin Hilmi Paşa geldi ([[Türkiye'de Hükümetler (İhsan Güneş)#p. 43|Güneş, *Türkiye'de Hükümetler*, p. 43]]).
@@ -407,7 +407,7 @@ Onları dinleyecek mülazım arıyorsunuz. Bölüklerin çoğunda mülazım yok.
 💬 tevfik_pasa: "Bir Meclis olsaydı bunu bir mebus kürsüde söylerdi, kimse çorbasını dökmezdi."
 > Kaynak: [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 440|Akşin, *100. Yılında Jön Türk Devrimi*, p. 440]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 56|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 56]] · İstanbul'daki bu ayaklanma kurgudur.
 1. **Maaşları ödeyin, çavuşları bağışlayın.**
-   `ordu o1 moral +10; ordu o3 moral -5; hazine -12; subay -4; asayis istanbul +5`
+   `ordu o1 moral +10; ordu o5 moral -5; hazine -12; subay -4; asayis istanbul +5`
    → Defterdar masayı avluya kurdu, er er ödedi. Haber üç günde Manastır'a vardı. Manastır'daki alay kendi kazanına bakıyor.
    ◦ iz: Taşkışla'da kazan deviren erlerin maaşını ödediniz.
 2. **Sınırlı bir Meclis vaat edin.**
@@ -432,7 +432,7 @@ Bu sabah bir tabur subaylarını bağlayıp Sultanahmet'e indi, "şeriat" diye b
 💬 [eğer: koltuk = saray] mabeyinci: "Balkona çıksanız efendimiz, size bağlılık yemini ederler. Meclis de zaten yorgun."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 39|Akşin, *Kısa Türkiye Tarihi*, loc. 39]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 41|Akşin, *Kısa Türkiye Tarihi*, loc. 41]] · Ayaklanmanın bir taburda kalması kurgudur.
 1. **Katili bulup yargılayın, erleri bağışlayın.**
-   `olgu mart_31 = uzlasi; kisi talat tutum -8; kisi ahmed_riza tutum +10; mesruiyet +8; ordu o1 moral +4; ordu o3 moral -8; subay +8`
+   `olgu mart_31 = uzlasi; kisi talat tutum -8; kisi ahmed_riza tutum +10; mesruiyet +8; ordu o1 moral +4; ordu o5 moral -8; subay +8`
    → Katil Cemiyet'in bir fedaisi çıktı; mahkemede "vatan" dedi, hâkim "kimin emriyle" diye sordu. Tabur subaylarını çözdü, özür diledi. Selanik'te bazı evlerde sandıklar yer değiştirdi.
    ◦ iz: Hasan Fehmi'nin katilini Cemiyet'in içinde de olsa yargılattınız.
 2. **Meydanı boşaltın, sıkıyönetim ilan edin.**
@@ -440,7 +440,7 @@ Bu sabah bir tabur subaylarını bağlayıp Sultanahmet'e indi, "şeriat" diye b
    → Kırk dakika sürdü. Meydan temizlendi, sıkıyönetim levhası kaldı. Mahmud Şevket Paşa'nın adı levhanın altında, büyük harflerle.
    ◦ iz: Tek taburun isyanını sıkıyönetimle bastırdınız.
 3. **Balkona çıkın, Meclis'i tatil edin.** [koşul: koltuk = saray & taht = hamid]
-   `olgu mart_31 = karsi; olgu mesrutiyet = tatil; ordu o3 moral -15; ordu o1 moral +8; mesruiyet -8; sira hareket_ordusu +0ay`
+   `olgu mart_31 = karsi; olgu mesrutiyet = tatil; ordu o5 moral -15; ordu o1 moral +8; mesruiyet -8; sira hareket_ordusu +0ay`
    → Er şapkalarını havaya attı, öteki kışlalar da indi. Meclis'in kapısına otuz bir yıl arayla ikinci kere kilit vuruldu. Selanik istasyonunda vagonlar sıraya giriyor.
    ◦ iz: Meydandaki taburun önünde balkona çıkıp Meclis'i tatil ettiniz.
 
@@ -456,7 +456,7 @@ Bu sabah bir tabur subaylarını bağlayıp Sultanahmet'e indi, "şeriat" diye b
 💬 [eğer: ordu.o1.moral >= 50] mahmud_muhtar: "Süvarim yerinde duruyor. Emri verin, akşama meydan bizimdir."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 39|Akşin, *Kısa Türkiye Tarihi*, loc. 39]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 40|Akşin, *Kısa Türkiye Tarihi*, loc. 40]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 41|Akşin, *Kısa Türkiye Tarihi*, loc. 41]] · Kimin çıkardığı tartışmalı: Akşin, Sabahaddin'in muhalefetini sorumlu tutar.
 1. **İstekleri kabul edin: Tevfik Paşa sadarete, askere af.** (tarihî)
-   `kisi tevfik_pasa = gorevde; kisi huseyin_hilmi = bosta; kisi ahmed_riza tutum -6; ordu o3 moral +5; mesruiyet -6; sira hareket_ordusu +0ay`
+   `kisi tevfik_pasa = gorevde; kisi huseyin_hilmi = bosta; kisi ahmed_riza tutum -6; ordu o5 moral +5; mesruiyet -6; sira hareket_ordusu +0ay`
    → Balkondan af okundu, havaya ateş açtılar; düşen kurşun bir simitçiyi yaraladı. Meydan şenlikte. Selanik'te orduya "Meclis yıkıldı" diye telgraf okunuyor.
    ◦ iz: 31 Mart isyancılarını affedip Tevfik Paşa'yı sadrazam yaptınız.
 2. **Af yok; mebusları gece Meclis'te toplayın.**
@@ -493,7 +493,7 @@ Başlarında Mahmud Şevket Paşa var. Beyannamesinde orduların niye geldiği u
    → Mutabakatı Ahmed Rıza Bey vagonda yazdı, paşa ayakta imzaladı. Ordu Meclis'in kapısında selam durup kışlaya girdi. Üç ay sonra gerçekten çıktılar.
    ◦ iz: Hareket Ordusu'nu Meclis'in şartlarıyla şehre soktunuz.
 3. **Şehri savunun.** [koşul: ordu.o1.moral >= 55]
-   `ordu o1 guc -10; ordu o3 guc -8; ordu o3 moral -8; mesruiyet -10; iliski BU -5; sira tahtin_hesabi +1ay; eger (ordu.o1.guc >= 40): olgu mart_31 = karsi; koltuk saray; eger (ordu.o1.guc < 40): olgu mart_31 = hareket; koltuk cemiyet`
+   `ordu o1 guc -10; ordu o5 guc -8; ordu o5 moral -8; mesruiyet -10; iliski BU -5; sira tahtin_hesabi +1ay; eger (ordu.o1.guc >= 40): olgu mart_31 = karsi; koltuk saray; eger (ordu.o1.guc < 40): olgu mart_31 = hareket; koltuk cemiyet`
    → Topkapı surlarında iki gün sürdü. Aynı tüfek, aynı mermi, aynı "Allah Allah". Yaralıları toplayan arabalar iki tarafın adamını yan yana taşıdı. Sofya'daki ataşeler kayıp cetvelini alkışla okudu.
    ◦ iz: İstanbul'u Selanik'ten gelen kendi ordunuza karşı savundunuz.
 ? Tarihte: Ordu 24 Nisan'da direnmeme emriyle karşılaşıp şehre girdi; sıkıyönetim üç yıl sürdü ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 43|Akşin, *Kısa Türkiye Tarihi*, loc. 43]], [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 44|Akşin, *Kısa Türkiye Tarihi*, loc. 44]]).
@@ -581,11 +581,11 @@ Tomarın altından Enver Bey'in kurşun kalemle çizdiği bir kıyı haritası �
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Rumeli'de on bir tabur kumandansız. Şu haritayı çizen adama bir tabur verirdim."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 93|Bardakçı, *Enver*, p. 93]] Fizan korkusu · Mektuplar ve bu sürgün kurgudur.
 1. **Affedin, Rumeli'ye dönsünler.**
-   `kisi enver = gorevde; kisi enver tutum +8; kisi niyazi = gorevde; ordu o3 guc +10; ordu o9 guc -4; olgu cemiyet = temas; subay +4`
+   `kisi enver = gorevde; kisi enver tutum +8; kisi niyazi = gorevde; ordu o5 guc +10; ordu o9 guc -4; olgu cemiyet = temas; subay +4`
    → Üç vapurla gittiler, tek vapurla döndüler; kalan yerleri hurma doldurmuştu. Selanik rıhtımında bando yoktu, kalabalık vardı.
    ◦ iz: Fizan'a sürdüğünüz subayları on ay sonra affettiniz.
 2. **Orada kalsınlar, rütbelerini iade edin.**
-   `kisi enver = bosta; ordu o9 guc +8; asayis trablusgarp +8; guven arap +4; subay -3; iliski IT -8; ordu o3 moral -4`
+   `kisi enver = bosta; ordu o9 guc +8; asayis trablusgarp +8; guven arap +4; subay -3; iliski IT -8; ordu o5 moral -4`
    → Sürgün listesi bir gecede kadro cetveli oldu. Yerli gençleri talime çıkarıyorlar. İtalyan konsolosu Roma'ya her hafta bir mektup fazla yazıyor.
    ◦ iz: Sürgün subaylara Trablus'ta yerli asker yetiştirttiniz.
 3. **Mektupları dosyaya koyun.**
@@ -680,7 +680,7 @@ Heyetin reisi devam etmek istiyor, yanına asker istiyor. Bey de bir mektup yazm
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Karda tabur yürütmem. Beye bedel verin, hem toprak döner hem adam."
 > Kaynak: [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 386|Cemal Paşa, *Cemal Paşa Hatıralar*, p. 386]] heyetin kurulması ve engellenmesi · Heyetin yola çıktığı bu hâl kurgudur.
 1. **Heyete bir süvari bölüğü verin, devam etsin.**
-   `guven ermeni +8; guven kurt -8; ordu o4 guc -3; asayis bitlis -5; asayis van +3`
+   `guven ermeni +8; guven kurt -8; ordu o3 guc -3; asayis bitlis -5; asayis van +3`
    → Kırk köy daha bitti. Tercümanın katili köyün muhtarı çıktı, Bitlis'te yargılandı. Geri dönen ailelerden biri ilk gün evini buldu, içinde oturanlarla beraber yemek yedi.
    ◦ iz: Arazi heyetini askerle koruyup köyleri geri verdirdiniz.
 2. **Beylere bedel ödeyin, tapuyu eski sahibine yazın.**
@@ -705,7 +705,7 @@ Vali asker istiyor. Aynı zarfta köy ihtiyarlarının mektubu da var: vergiyi k
 💬 [eğer: (koltuk = ahrar) & kisi.kamil != surgun] kamil: "Arnavut'un silahını almak için önce düşmanını almak lazım."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 745|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 745]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 746|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 746]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 44|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 44]] · [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 476|Akşin, *100. Yılında Jön Türk Devrimi*, p. 476]]
 1. **Sefer açın; köylerden silah toplayın.** (tarihî)
-   `olgu arnavutluk = isyan; guven arnavut -18; ordu o3 guc -6; asayis kosova +6; kisi ismail_kemal tutum -15; kisi mahmud_sevket tutum +6`
+   `olgu arnavutluk = isyan; guven arnavut -18; ordu o5 guc -6; asayis kosova +6; kisi ismail_kemal tutum -15; kisi mahmud_sevket tutum +6`
    → Kuleler yıkıldı, sopa meydanda atıldı, arabalar dolusu tüfek Mitroviça'ya indi. Yarısı çakmaklıydı. Mavzerler dağda, sahipleriyle beraber.
    ◦ iz: Kosova'ya sefer açıp Arnavut köylerinin silahını topladınız.
 2. **Kendi harfleriyle mektep, yerli memur; vergi beklesin.**
@@ -714,7 +714,7 @@ Vali asker istiyor. Aynı zarfta köy ihtiyarlarının mektubu da var: vergiyi k
    → Elbasan'da matbaa Latin harfleri dökmeye başladı. İki müftü karşı fetva verdi, biri oğlunu o mektebe yazdırdı. Beyrut'tan bir mebus, aynı kanunun Arapçasını sordu.
    ◦ iz: Arnavutlara kendi harfleriyle mektep ve yerli memur verdiniz.
 3. **Eski usul: beylere nişan, silah kalsın.**
-   `olgu arnavutluk = sadik; guven arnavut +4; asayis kosova -12; mesruiyet -4; guven bulgar -3; ordu o3 moral +3`
+   `olgu arnavutluk = sadik; guven arnavut +4; asayis kosova -12; mesruiyet -4; guven bulgar -3; ordu o5 moral +3`
    → On iki bey Mecidî nişanı taktı, geçitler açıldı. Nüfus defteri yazılmadı; Priştine'de kaç kişi yaşadığını bir Sırp öğretmen biliyor.
    ◦ iz: Kosova beylerini nişanla yatıştırıp silahları köylerde bıraktınız.
 ? Tarihte: Mahmud Şevket Paşa isyanı sert biçimde bastırdı, silah toplandı; Arnavut isyanları 1912'ye kadar yeniden çıktı ([[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 44|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 44]], [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 476|Akşin, *100. Yılında Jön Türk Devrimi*, p. 476]]).
@@ -742,7 +742,7 @@ Berlin'den gelen banker şart cümlesi kurmadı. Yalnız Krupp'un kataloğunu ma
    → Borç, Paris borsasında bir günde kapandı. Osmanlı Bankası'nın müfettişi Harbiye'de iki kapı ötede oda istedi. Gazeteler "ikinci Muharrem Kararnamesi" diye başlık attı.
    ◦ iz: 1910 borcu için Paris'in mali denetimini kabul ettiniz.
 3. **Borç almayın; Harbiye bütçesini Sayıştay'a sokun, orduyu küçültün.**
-   `kisi mahmud_sevket tutum -20; kisi cavid tutum +15; ordu o2 guc -5; ordu o3 guc -5; borc -3; subay +5; olgu rumeli_ordusu = terhis`
+   `kisi mahmud_sevket tutum -20; kisi cavid tutum +15; ordu o2 guc -5; ordu o5 guc -5; borc -3; subay +5; olgu rumeli_ordusu = terhis`
    → Sayıştay ilk hafta, var olmayan iki taburun tayınını buldu. Mahmud Şevket Paşa hesap memurunu ayakta karşıladı, ayakta gönderdi. Rumeli'de eski sınıflar köyüne döndü.
    ◦ iz: Borç almak yerine ordunun bütçesini denetletip Rumeli taburlarını küçülttünüz.
 4. **Londra'yla paket: Kuveyt limanı İngiliz, gümrük zammı bizim.** [koşul: iliski.IN >= 10]

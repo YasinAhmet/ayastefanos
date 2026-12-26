@@ -301,7 +301,7 @@ Enver karadan dönüyor. Sansür emri kendisinden önce geldi: bu harekâttan s�
    `eger (kaput_sayimi = dikim): {ordu o3 guc +10; ordu o3 moral +5; cephe kafkas +5}; eger (kaput_sayimi = sayildi): {ordu o3 guc +5}`
    → Salonda yalnız kâğıt sesi vardı. Bir mebus oğlunun alayını sordu, cevap verilmedi.
    ◦ iz: Sarıkamış'ın ölülerini Meclis'te saydırdınız.
-3. **Enver'i Harbiye'den alın.** [koşul: kisi.enver.tutum < 45 | koltuk != cemiyet | balkan_sonuc = zafer]
+3. **Enver'i Harbiye'den alın.** [koşul: kisi.enver.tutum < 45 | mesruiyet >= 45 | koltuk != cemiyet | balkan_sonuc = zafer]
    `olgu sarikamis = felaket; ordu o3 guc -45; ordu o3 moral -25; cephe kafkas -20; nufus turk -60 @dogu olum; kisi enver = bosta; kisi enver tutum -25; kisi ahmed_izzet = gorevde; iliski AL -15; asayis istanbul -10; sira enverciler +2ay`
    `eger (kaput_sayimi = dikim): {ordu o3 guc +10; ordu o3 moral +5; cephe kafkas +5}; eger (kaput_sayimi = sayildi): {ordu o3 guc +5}`
    → Mühür İzzet Paşa'ya geçti. O gece Merkez-i Umumi'nin ışıkları sabaha kadar yandı.
@@ -776,7 +776,7 @@ Eleşkirt'te Aralık ayında Ermeni gönüllü alayları Müslüman köylerini k
    ◦ iz: Van'da Amerikan misyonu eliyle ateşkes yaptınız.
 3. **Cevdet'i alın; jandarma fırkası hudutta kalsın.**
    `kisi cevdet_van = bosta; cephe kafkas +5; guven ermeni +2; nufus ermeni -2 @van olum; il van ~RU; mesruiyet -3`
-   → Yeni vali şehre varamadan Rus geldi. Van elden çıktı; sokaklarda ölü yoktu.
+   → Yeni vali şehre varamadan Rus geldi. Van elden çıktı. Mahallenin duvarları ayakta kaldı; yolda ölenleri iki taraf da ayrı deftere yazdı.
    ◦ iz: Van valisini aldınız, şehri kuşatmadan kaybettiniz.
 ? Tarihte: Van'da çatışma bir ay sürdü ve şehir Mayıs'ta Ruslara geçti ([[The Armenian File (Kâmuran Gürün)#p. 276|Kâmuran Gürün, *The Armenian File*, p. 276]], [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 271|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 271]]).
 
@@ -907,7 +907,7 @@ Yolda ray yok, ekmek yok, varılacak yer yarı çöl. Doğu dağlarında kanunun
    → Kâğıt çekmecede kaldı. Merkez-i Umumi o gece sizsiz toplandı ve sandalyenizi konuştu.
    ◦ iz: Tehcir kanununu imzalamadınız.
 4. **Valilere bırakın; onlar bilir.**
-   `olgu tehcir = genel; guven ermeni -50; kisi rahmi tutum +15; ordu o3 ikmal -12; sanayi -6; itibar -15; nufus ermeni -12% @dogu olum; nufus ermeni -20% @dogu goc; sira kafileler +2ay`
+   `olgu tehcir = genel; guven ermeni -50; kisi rahmi tutum +3; ordu o3 ikmal -12; sanayi -6; itibar -15; nufus ermeni -12% @dogu olum; nufus ermeni -20% @dogu goc; sira kafileler +2ay`
    `eger (zohrab_sozu = soz): {itibar -5; guven ermeni -6}`
    → İzmir'de, Kütahya'da kimse yerinden kaldırılmadı. Diyarbekir'de vali sizin sessizliğinizi emir diye okudu.
    ◦ iz: Tehciri valilere bıraktınız ve "ben emretmedim" dediniz.

@@ -15,8 +15,8 @@ const DURUSLAR := [
 	["oyala", "Oyala, çekil", "Toprak ver, orduyu koru. Hat geriler, kayıp en azdır."],
 ]
 const IPUCU := [
-	["Hattı okuyun", "Altın duraklar bizim, soluk duraklar düşmanın. Kırmızı bayrak cephenin durduğu yerdir; baskı onu iter. Alttaki cümle, bugünkü emirlerle ne olacağını söyler."],
-	["Emir verin", "Her cepheye bir duruş seçin: tut, taarruz et ya da oyala. İkmal önceliğini tek cepheye verebilirsiniz. Portreye tıklayınca kumandan değişir."],
+	["Hattı okuyun", "Altın duraklar bizim, soluk duraklar düşmanın. Kırmızı bayrak cephenin durduğu yerdir; baskı onu iter. Üstteki çubuk iki tarafın kuvvetini tartar; kesikli ok ve alttaki cümle, bugünkü emirlerle ne olacağını söyler."],
+	["Emir verin", "Her cepheye bir duruş seçin: tut, taarruz et ya da oyala. Her düğmenin altında o emrin sonucu ve kaybı yazar. İkmal önceliğini tek cepheye verebilirsiniz. Portreye tıklayınca kumandan değişir."],
 	["İhtiyatı kaydırın", "Bir ordu kartını tutup soldaki cephelerden birine bırakın (ya da karta, sonra cepheye tıklayın). Yolda geçen aylara dikkat edin; sonra emirleri mühürleyin."],
 ]
 
@@ -185,9 +185,9 @@ class Denge extends Control:
 	func _draw() -> void:
 		var f: Font = Tema.yazi("kalin")
 		var o := clampf(biz / maxf(biz + dus, 1.0), 0.04, 0.96)
-		var r := Rect2(118, 8, size.x - 236, 20)
+		var r := Rect2(118, 8, size.x - 262, 20)
 		draw_string(f, Vector2(0, 25), "Biz  %d" % int(biz), HORIZONTAL_ALIGNMENT_RIGHT, 108, 20, Tema.PIRINC_ACIK)
-		draw_string(f, Vector2(size.x - 108, 25), "%d  %s" % [int(dus), ad], HORIZONTAL_ALIGNMENT_LEFT, 108, 20, renk.lightened(0.25))
+		draw_string(f, Vector2(size.x - 134, 25), "%d  %s" % [int(dus), ad], HORIZONTAL_ALIGNMENT_LEFT, 134, 20 if ad.length() < 9 else 17, renk.lightened(0.25))
 		draw_rect(r.grow(2.0), Tema.ZEMIN)
 		draw_rect(Rect2(r.position, Vector2(r.size.x * o, r.size.y)), Tema.PIRINC)
 		draw_rect(Rect2(r.position + Vector2(r.size.x * o, 0), Vector2(r.size.x * (1.0 - o), r.size.y)), renk)
@@ -655,7 +655,7 @@ func _kisi(id: String) -> Dictionary:
 func _gorsel(k: Dictionary) -> String:
 	var g := str(k.get("gorsel", "")) if k.get("gorsel") != null else ""
 	if g != "" and not g.begins_with("res://"):
-		for kok: String in ["res://oyun/gorsel/portre/", "res://oyun/gorsel/", "res://game/assets/images/"]:
+		for kok: String in ["res://oyun/gorsel/portre/", "res://oyun/gorsel/", "res://oyun/gorsel/olay/"]:
 			if FileAccess.file_exists(kok + g) or ResourceLoader.exists(kok + g):
 				return kok + g
 	return g
@@ -856,7 +856,7 @@ func _harekat_karti(id: String) -> Control:
 	var o := _olay(id)
 	var b := Tema.dugme("✦  Harekât: %s" % str(o.get("baslik", id)), "kagit", 18)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.custom_minimum_size.y = 76
+	b.custom_minimum_size.y = 62
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.tooltip_text = "Kurmayın önerdiği harekât. Karar bu turu, belki bütün harbi değiştirir."
 	b.pressed.connect(_harekat_ac.bind(id))

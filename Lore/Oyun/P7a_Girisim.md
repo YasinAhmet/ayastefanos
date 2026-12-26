@@ -117,7 +117,7 @@ Kuzeyden ilk arabalar geldi. Henüz harpten değil; yanmış, soyulmuş, korkmu�
    → Kazanlar sıraya göre kaynadı, dile göre değil. Bahara doğru hanın üçte biri kaldı.
    ◦ iz: Edirne ambarını aç gelen herkese açtınız.
 2. **Orduya ayırın.**
-   `rumeli_ikmal +5; ordu o5 ikmal +8; asayis edirne -8; guven bulgar -5; guven turk -5; olgu edirne_ambari = ordu`
+   `rumeli_ikmal +5; ordu o2 ikmal +8; asayis edirne -8; guven bulgar -5; guven turk -5; olgu edirne_ambari = ordu`
    → Kapıya nöbetçi dikildi. Aileler hanın duvarına yaslanıp kışladı; on yedi kişi oraya gömüldü.
    ◦ iz: Edirne ambarını açlara değil orduya ayırdınız.
 
@@ -254,7 +254,7 @@ Sofya'daki adamınızdan uzun bir mektup geldi. Rus zabitleri ile Bulgar nazırl
    → Sefir teşekkür etti, kopyasını istedi. Adamınız ertesi hafta bavulsuz döndü.
    ◦ iz: Sofya'dan gelen sırrı Rus sefirine verdiniz.
 3. **Kışla sayılarını kullanın, gerisini saklayın.**
-   `ordu o5 guc +5; hazine -5; iliski BU -5; rumeli_ikmal +4`
+   `ordu o2 guc +5; hazine -5; iliski BU -5; rumeli_ikmal +4`
    → Edirne'de iki tabur yer değiştirdi. Sofya'da yer değiştirdiklerini aynı hafta yazdılar.
    ◦ iz: Sofya raporunu sessizce Rumeli ordusunun hesabına kattınız.
 

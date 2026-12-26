@@ -149,7 +149,7 @@ static func gorsel_yolu(ad: Variant) -> String:
 	var s := str(ad)
 	if s.begins_with("res://"):
 		return s
-	for k: String in ["res://oyun/gorsel/olay/", "res://oyun/gorsel/", "res://game/assets/images/"]:
+	for k: String in ["res://oyun/gorsel/olay/", "res://oyun/gorsel/", "res://oyun/gorsel/olay/"]:
 		if ResourceLoader.exists(k + s) or FileAccess.file_exists(k + s):
 			return k + s
 	return ""

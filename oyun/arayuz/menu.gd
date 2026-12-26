@@ -10,9 +10,15 @@ signal cikis
 
 const Tema := preload("res://oyun/arayuz/tema.gd")
 const Ses := preload("res://oyun/arayuz/ses.gd")
+const Evrak := preload("res://oyun/arayuz/evrak.gd")
 const AYAR_YOL := "user://ayastefanos_ayar.cfg"
-const YILLAR := [[1873, "1873 · Zırhlılar ve borçlar"], [1881, "1881 · Yıldız'ın gölgesi"], [1903, "1903 · Makedonya düğümü"],
-	[1908, "1908 · Hürriyet"], [1912, "1912 · Balkan fırtınası"], [1914, "1914 · Büyük Harp"]]
+const YILLAR := [
+	[1873, "Zırhlılar ve borçlar", "Abdülaziz tahtta. Haliç dünyanın sayılı donanmalarından biriyle dolu, hazine onun faiziyle boş."],
+	[1881, "Yıldız’ın gölgesi", "Harp kaybedildi, Meclis kapalı. Alacaklılar kapıda, memleketi Yıldız’daki jurnaller tartıyor."],
+	[1903, "Makedonya düğümü", "Dağda komita, kışlada maaşını alamayan subay. Avrupa ıslahat listesiyle bekliyor."],
+	[1908, "Hürriyet", "Meclis açılacak. Sokak bayram ediyor; kimin iktidar olduğunu kimse bilmiyor."],
+	[1912, "Balkan fırtınası", "Trablus’ta harp sürüyor. Dört Balkan komşusu birbirine yaklaşıyor."],
+	[1914, "Büyük Harp", "Rumeli gitti. Avrupa saf tutuyor; tarafsız kalmanın da bir bedeli var."]]
 
 static var hiz := 1.0
 static var tempo := "ozlu"      ## "ozlu": yalnız ağır kararlar masaya gelir · "tam": her evrak
@@ -35,6 +41,7 @@ static func ayar_oku() -> void:
 		hiz = float(c.get_value("oyun", "hiz", 1.0))
 		tempo = str(c.get_value("oyun", "tempo", "ozlu"))
 		Ses.acik = bool(c.get_value("oyun", "ses", true))
+		Evrak.yazi_ek = int(c.get_value("oyun", "yazi", 0))
 
 
 static func ayar_yaz() -> void:
@@ -42,6 +49,7 @@ static func ayar_yaz() -> void:
 	c.set_value("oyun", "hiz", hiz)
 	c.set_value("oyun", "tempo", tempo)
 	c.set_value("oyun", "ses", Ses.acik)
+	c.set_value("oyun", "yazi", Evrak.yazi_ek)
 	c.save(AYAR_YOL)
 
 
@@ -54,7 +62,7 @@ func kur(_oyun: RefCounted = null, _harita: Control = null) -> void:
 	orta.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(orta)
 	var p := Tema.panel("mesin", 40)
-	p.custom_minimum_size = Vector2(620, 0)
+	p.custom_minimum_size = Vector2(700, 0)
 	orta.add_child(p)
 	_kutu = Tema.dikey(12)
 	p.add_child(_kutu)
@@ -87,10 +95,23 @@ func _ana() -> void:
 		_dugme("Ayarlar", _ayarlar)
 		_dugme("Kaydet ve ana menüye dön", func() -> void: ana_menu.emit())
 		return
-	_kutu.add_child(_ortala(Tema.baslik("Ayastefanos Utancı", 52)))
-	_kutu.add_child(_ortala(Tema.etiket("1873 – 1919", 22, Tema.PIRINC, "italik")))
-	_kutu.add_child(_ortala(Tema.etiket("Harp gelecek. Nasıl bir memlekete geleceği sizin elinizde.", 18, Tema.SOLUK, "italik", true)))
-	_kutu.add_child(Tema.ayrac())
+	var mk := CenterContainer.new()
+	var mh := Tema.muhur("☪", 96)
+	mk.add_child(mh)
+	_kutu.add_child(mk)
+	_kutu.add_child(_ortala(Tema.baslik("Ayastefanos Utancı", 60)))
+	var ar := Tema.yatay(16)
+	for i in 3:
+		if i == 1:
+			ar.add_child(Tema.etiket("1873 – 1919", 24, Tema.PIRINC_ACIK, "italik"))
+			continue
+		var cz := Tema.ayrac()
+		cz.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cz.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ar.add_child(cz)
+	_kutu.add_child(ar)
+	_kutu.add_child(_ortala(Tema.etiket("Harp gelecek. Nasıl bir memlekete geleceği sizin elinizde.", 20, Tema.ACIK, "italik", true)))
+	_kutu.add_child(Tema.bosluk(6))
 	if kayit_var:
 		_dugme("Kaldığınız yerden devam", func() -> void: devam_et.emit(), "muhur").grab_focus()
 	var y := _dugme("Yeni oyun", _yeni, "pirinc" if kayit_var else "muhur")
@@ -103,19 +124,45 @@ func _ana() -> void:
 func _yeni() -> void:
 	Tema.temizle(_kutu)
 	_kutu.add_child(_ortala(Tema.baslik("Defteri hangi yıl açalım?", 32)))
-	_kutu.add_child(_ortala(Tema.etiket("Sonraki yıllardan başlarsanız, önceki kararlar tarihteki gibi verilmiş sayılır.", 16, Tema.SOLUK, "italik", true)))
+	_kutu.add_child(_ortala(Tema.etiket("Sonraki yıllardan başlarsanız, önceki kararlar tarihteki gibi verilmiş sayılır.", 17, Tema.SOLUK, "italik", true)))
+	var anlat := _ortala(Tema.etiket("", 18, Tema.ACIK, "italik", true))
+	anlat.custom_minimum_size = Vector2(0, 56)
+	anlat.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var g := ButtonGroup.new()
+	var iz := GridContainer.new()
+	iz.columns = 3
+	iz.add_theme_constant_override("h_separation", 12)
+	iz.add_theme_constant_override("v_separation", 12)
+	_kutu.add_child(iz)
 	for q: Array in YILLAR:
-		var b := Tema.dugme(str(q[1]), "pirinc", 18)
+		var b := Tema.dugme("", "pirinc", 18)
 		b.toggle_mode = true
 		b.button_group = g
+		b.custom_minimum_size = Vector2(0, 92)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.focus_mode = Control.FOCUS_ALL
+		var ic := Tema.dikey(0)
+		ic.alignment = BoxContainer.ALIGNMENT_CENTER
+		ic.set_anchors_preset(Control.PRESET_FULL_RECT)
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var yl := _ortala(Tema.baslik(str(q[0]), 32))
+		var ad := _ortala(Tema.etiket(str(q[1]), 17, Tema.SOLUK, "italik"))
+		ic.add_child(yl)
+		ic.add_child(ad)
+		b.add_child(ic)
+		var basili := Tema.duz(Tema.KAGIT, Tema.PIRINC_ACIK, 3, 8, 2)
+		for d: String in ["pressed", "hover_pressed"]:
+			b.add_theme_stylebox_override(d, basili)
+		b.toggled.connect(func(a: bool) -> void:
+			yl.add_theme_color_override("font_color", Tema.KIRMIZI if a else Tema.PIRINC_ACIK)
+			ad.add_theme_color_override("font_color", Tema.MUREKKEP if a else Tema.SOLUK)
+			if a:
+				_yil = int(q[0])
+				anlat.text = str(q[2]))
+		b.pressed.connect(func() -> void: Ses.cal(self, "tik"))
+		iz.add_child(b)
 		b.button_pressed = int(q[0]) == _yil
-		var basili := Tema.duz(Tema.KIRMIZI, Tema.PIRINC_ACIK, 3, 8)
-		b.add_theme_stylebox_override("pressed", basili)
-		b.add_theme_stylebox_override("hover_pressed", basili)
-		b.pressed.connect(func() -> void: _yil = int(q[0]))
-		_kutu.add_child(b)
-	_kutu.add_child(Tema.ayrac())
+	_kutu.add_child(anlat)
 	var satir := Tema.yatay(10)
 	satir.alignment = BoxContainer.ALIGNMENT_CENTER
 	var g2 := ButtonGroup.new()
@@ -127,12 +174,14 @@ func _yeni() -> void:
 		t.button_pressed = str(q[0]) == tempo
 		t.tooltip_text = str(q[2])
 		t.custom_minimum_size = Vector2(265, 42)
-		var bs := Tema.duz(Tema.KIRMIZI, Tema.PIRINC_ACIK, 3, 8)
+		var bs := Tema.duz(Tema.KAGIT, Tema.PIRINC_ACIK, 3, 8, 2)
+		for d: String in ["font_pressed_color", "font_hover_pressed_color"]:
+			t.add_theme_color_override(d, Tema.KIRMIZI)
 		t.add_theme_stylebox_override("pressed", bs)
 		t.add_theme_stylebox_override("hover_pressed", bs)
 		satir.add_child(t)
 	_kutu.add_child(satir)
-	var not_ := _ortala(Tema.etiket(_tempo_notu(), 15, Tema.SOLUK, "italik", true))
+	var not_ := _ortala(Tema.etiket(_tempo_notu(), 17, Tema.SOLUK, "italik", true))
 	_kutu.add_child(not_)
 	g2.pressed.connect(func(b: BaseButton) -> void:
 		tempo = "ozlu" if b.get_index() == 0 else "tam"
@@ -163,12 +212,16 @@ func _ayarlar() -> void:
 		tempo = "tam" if tempo == "ozlu" else "ozlu"
 		ayar_yaz()
 		_ayarlar())
+	_dugme("Evrak yazısı: %s" % ("büyük" if Evrak.yazi_ek > 0 else "olağan"), func() -> void:
+		Evrak.yazi_ek = 0 if Evrak.yazi_ek > 0 else 2
+		ayar_yaz()
+		_ayarlar())
 	var tam := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	_dugme("Ekran: %s" % ("tam" if tam else "pencere"), func() -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if tam else DisplayServer.WINDOW_MODE_FULLSCREEN)
 		_ayarlar())
 	_kutu.add_child(Tema.ayrac())
-	_kutu.add_child(Tema.etiket("Klavye:  1–4 seçenek  ·  boşluk devam / durdur  ·  T tarihte ne oldu\nD defter  ·  P payitaht  ·  Esc menü", 16, Tema.SOLUK, "italik", true))
+	_kutu.add_child(Tema.etiket("1–4 seçenek  ·  boşluk devam, durdur, sayfa çevir  ·  T tarihte ne oldu\nD defter  ·  P payitaht  ·  Esc menü", 17, Tema.SOLUK, "italik", true))
 	_dugme("Geri", _ana)
 
 

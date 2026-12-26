@@ -141,6 +141,7 @@ class Onizleme extends Control:
 		draw_circle(ist, 6.0, Color(0.13, 0.07, 0.04))
 		draw_circle(ist, 3.6, Tema.PIRINC_ACIK)
 		dolu.append(Rect2(ist - Vector2(7, 7), Vector2(14, 14)))
+		var yazilar: Array = []
 		var sirali: Array = etiketler.keys()
 		sirali.sort_custom(func(a: String, b: String) -> bool: return (etiketler[a] as Vector2).y < (etiketler[b] as Vector2).y)
 		for pid: String in sirali:
@@ -151,7 +152,7 @@ class Onizleme extends Control:
 				var tam := Rect2(Vector2.ZERO, size)
 				var yer := Rect2()
 				# yeri boşsa üstünde; değilse yanına çekilir ve ince bir çizgiyle bağlanır
-				for ky: Vector2 in [Vector2.ZERO, Vector2(0, -14), Vector2(0, 14), Vector2(-en / 2.0 - 34, 0), Vector2(en / 2.0 + 34, 0), Vector2(-en / 2.0 - 60, 16),
+				for ky: Vector2 in [Vector2.ZERO, Vector2(0, -14), Vector2(0, 14), Vector2(en / 2.0 + 34, 0), Vector2(-en / 2.0 - 40, 18), Vector2(-en / 2.0 - 34, 0), Vector2(-en / 2.0 - 60, 16),
 						Vector2(-en / 2.0 - 60, -16), Vector2(en / 2.0 + 60, 18), Vector2(-en / 2.0 - 80, 34), Vector2(0, 40), Vector2(-en / 2.0 - 90, 52), Vector2(0, 60), Vector2(0, -40)]:
 					yer = Rect2(p + ky - Vector2(en / 2.0 + 2.0, 9), Vector2(en + 4.0, 17))
 					var bos := tam.encloses(yer)
@@ -166,9 +167,10 @@ class Onizleme extends Control:
 					var uc := Vector2(clampf(p.x, yer.position.x, yer.end.x), clampf(p.y, yer.position.y, yer.end.y))
 					draw_line(uc, p, Color(Tema.MUREKKEP, 0.8), 1.2, true)
 					draw_circle(p, 2.5, Tema.MUREKKEP)
-				var yz := Vector2(yer.position.x + 2.0, or_.y + 5.0)
-				draw_string_outline(f, yz, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 5, Tema.KAGIT)
-				draw_string(f, yz, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Tema.MUREKKEP)
+				yazilar.append([Vector2(yer.position.x + 2.0, or_.y + 5.0), ad])
+		for yz: Array in yazilar:   # adlar bağ çizgilerinin üstünde kalsın
+			draw_string_outline(f, yz[0], yz[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 6, Tema.KAGIT)
+			draw_string(f, yz[0], yz[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Tema.MUREKKEP)
 		draw_rect(Rect2(Vector2.ZERO, size), Tema.PIRINC_KOYU, false, 3.0)
 
 	static func _kutu(a: PackedVector2Array) -> Rect2:
@@ -230,7 +232,7 @@ func _sol_kur() -> Control:
 			gorsel = str((t[str(a)] as Dictionary)["gorsel"])
 			break
 	if gorsel != "" and not gorsel.begins_with("res://"):
-		for kok: String in ["res://oyun/gorsel/portre/", "res://oyun/gorsel/", "res://game/assets/images/"]:
+		for kok: String in ["res://oyun/gorsel/portre/", "res://oyun/gorsel/", "res://oyun/gorsel/olay/"]:
 			if ResourceLoader.exists(kok + gorsel) or FileAccess.file_exists(kok + gorsel):
 				gorsel = kok + gorsel
 				break

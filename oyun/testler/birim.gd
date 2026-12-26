@@ -94,7 +94,7 @@ func _kosul_ve_iz() -> void:
 	var once: float = d.deger("nufus.ermeni")
 	d.uygula([{"t": "nufus", "g": "ermeni", "d": -20, "yuzde": true, "hedef": ["dogu"], "tur": "olum"}], {"olay": "n", "secenek": 0, "iz": "x"})
 	esit("nufus sayilir", is_equal_approx(once - d.deger("nufus.ermeni"), d.deger("olu.ermeni")) and d.deger("olu.ermeni") > 0.0, true)
-	esit("anlat", d.anlat(cmp("hazine", ">=", 15)), "Hazine en az 15 olmalı (şimdi 5)")
+	esit("anlat", d.anlat(cmp("hazine", ">=", 15)), "Hazine en az 15 (şimdi 5)")
 	print("  ", d.anlat(cmp("misir", "=", "osmanli")))
 
 

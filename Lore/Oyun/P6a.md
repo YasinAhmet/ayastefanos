@@ -160,7 +160,7 @@ Bursa ve Bandırma yollarında jandarma artık gündüz geziyor. Dağdaki adam g
 [eğer: asker_ailesi = un] Un dağıttığınız kazalarda firar az. Kum çıkan çuvalların kazasında ise bütün bölük gitmiş.
 [eğer: sec.gir_asker_ailesi = 3] İfadelerin hepsinde aynı rakam var: beş kuruş. Dokunmadığınız maaş.
 💬 [eğer: kisi.enver != surgun] enver: "İlk yüz kişi asılırsa kalan iki yüz doksan dokuz bini döner."
-💬 [eğer: kisi.liman != surgun] liman: "Asker korktuğu için kaçmıyor. Ayağında çarık, torbasında un yok. Aç adama divan-ı harp anlatamazsınız."
+💬 [eğer: ittifak = alman & kisi.liman != surgun] liman: "Asker korktuğu için kaçmıyor. Ayağında çarık, torbasında un yok. Aç adama divan-ı harp anlatamazsınız."
 💬 maliye_nazir: "Asker ailesine maaş bağlarsak bu bir defalık gider olmaz. Harp bitince de öderiz."
 > Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 322|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 322]] (1917 başında 300 bin, 1918 yazında 500 bin firari; Bursa ve Bandırma dağları) · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 260|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 260]] (Liman'ın firari hesabı)
 1. **Müfreze ve divan-ı harp.** (tarihî)
