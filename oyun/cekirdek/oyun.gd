@@ -28,6 +28,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var acik_masa: String = ""
 var son_gazete: Dictionary = {}
 var son: Dictionary = {}
+var tempo: String = "tam"   ## "tam": her evrak masaya gelir · "ozlu": yalnız ağır kararlar; ötekileri kâtip bitirir
 
 
 func _init() -> void:
@@ -87,7 +88,11 @@ func yeni(tohum: int, baslangic_yili: int = 1873) -> void:
 		elif m.has_method("kayit_ac"): m.call("kayit_ac", {})
 		elif m.has_method("yukle"): m.call("yukle", {})
 	dunya.yeni(rng)
-	if baslangic_yili > 1873: _tarihi_oyna((baslangic_yili - 1873) * 12)
+	if baslangic_yili > 1873:
+		var eski: String = tempo
+		tempo = "tam"
+		_tarihi_oyna((baslangic_yili - 1873) * 12)
+		tempo = eski
 	degisti.emit()
 
 
@@ -166,11 +171,16 @@ func _adim_at() -> String:
 	if d.son_iste: return _bitir()
 	if not d.acik.is_empty(): return "olay"
 	if akis.siradaki_ac() != "":
-		olay_geldi.emit(d.acik[-1])
+		var gelen: String = str(d.acik[-1])
+		olay_geldi.emit(gelen)
+		if tempo == "ozlu" and not bool(akis.olay_al(gelen).get("agir", true)):
+			var k: Dictionary = akis.katip(gelen)   # ufak evrakı kâtip görenekle bitirir, köşede haber verir
+			haber_ekle(gelen, "Kâtibin işi: " + str(akis.olay_al(gelen).get("baslik", "")), str(k.get("iz", "")))
+			return ""
 		return "olay"
 	if d.yeni_evrak:
 		d.yeni_evrak = false
-		if not d.evrak.is_empty(): return "olay"
+		if not d.evrak.is_empty() and tempo != "ozlu": return "olay"
 	var hazir: Array = harp.call("hazir") if harp != null else []
 	if not hazir.is_empty():
 		if d.harp_t != d.t:

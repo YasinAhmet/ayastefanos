@@ -7,6 +7,7 @@ signal kapandi
 
 const Tema := preload("res://oyun/arayuz/tema.gd")
 const Ses := preload("res://oyun/arayuz/ses.gd")
+const Harita := preload("res://oyun/arayuz/harita.gd")
 const AYAR := "user://ipucu.cfg"
 const DURUSLAR := [
 	["tut", "Hattı tut", "Mevzide kal. Kayıp azdır; düşman yıpranır, ama hat kendiliğinden ilerlemez."],
@@ -32,6 +33,7 @@ var _alt: HBoxContainer
 var _not: Label
 var _muhurle: Button
 var _hat: HatCizimi
+var _kucuk: Control          ## seçili cephenin canlı haritası
 var _mesgul := false
 var _huner: Dictionary = {}   # kişi -> {t, s, i}: taarruz, savunma, ikmal hüneri
 
@@ -142,12 +144,55 @@ class HatCizimi extends Control:
 			draw_dashed_line(Vector2(bx, y - 40), Vector2(bx, y + 18), Color(Tema.ACIK, 0.45), 2.0, 5.0)
 			if absf(bx - fx) > 70.0:
 				draw_string(yazi, Vector2(bx - 70, y - 46), "harbin başı", HORIZONTAL_ALIGNMENT_CENTER, 140, 14, Color(Tema.ACIK, 0.6))
+		# bu dönem ne olur: tahminin oku, gidilen durağa kavis çizer
+		var th: Dictionary = c.get("tahmin", {}) if c.get("tahmin") is Dictionary else {}
+		var ty_ := str(th.get("yon", ""))
+		if ty_ == "ileri" or ty_ == "geri":
+			var hx := _x(clampf(ceilf(konum) if ty_ == "ileri" else floorf(konum), 0.0, n - 1.0), n)
+			var or_ := Tema.YESIL_ACIK if ty_ == "ileri" else Tema.KIRMIZI_ACIK
+			var kv := PackedVector2Array()
+			for k in 17:
+				var u := k / 16.0
+				kv.append(Vector2(lerpf(fx, hx, u), y - 20.0 - sin(u * PI) * 26.0))
+			for k in range(0, 16, 2):
+				draw_line(kv[k], kv[k + 1], or_, 4.0, true)
+			draw_colored_polygon(PackedVector2Array([Vector2(hx - 9, y - 27), Vector2(hx + 9, y - 27), Vector2(hx, y - 14)]), or_)
 		# cephe bayrağı
 		var dal := sin(_z * 2.4) * 3.0
 		draw_line(Vector2(fx, y + 16), Vector2(fx, y - 68), Tema.PIRINC_ACIK, 3.0)
 		draw_colored_polygon(PackedVector2Array([Vector2(fx, y - 68), Vector2(fx + 40, y - 60 + dal), Vector2(fx, y - 44)]), Tema.KIRMIZI)
 		draw_string(yazi, Vector2(24, 18), "◂ PAYİTAHT", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Tema.SOLUK)
 		draw_string(yazi, Vector2(son - 220, 18), Tema.devlet_adi(kod).replace("i", "İ").replace("ı", "I").to_upper() + " ▸", HORIZONTAL_ALIGNMENT_RIGHT, 220, 14, dus.lightened(0.15))
+
+
+## İki tarafın gücü karşı karşıya: ilk bakışta kim ağır basıyor.
+class Denge extends Control:
+	var biz := 0.0
+	var dus := 0.0
+	var ad := ""
+	var renk := Color.WHITE
+
+	func _init(p_biz: float, p_dus: float, p_ad: String, p_renk: Color) -> void:
+		biz = p_biz
+		dus = p_dus
+		ad = p_ad
+		renk = p_renk
+		custom_minimum_size = Vector2(560, 36)
+		size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		tooltip_text = "Cephedeki kuvvetler. Hat, ağır basan tarafın istediği yöne kayar; arazi, ikmal, moral ve mevsim de tartıya girer."
+
+	func _draw() -> void:
+		var f: Font = Tema.yazi("kalin")
+		var o := clampf(biz / maxf(biz + dus, 1.0), 0.04, 0.96)
+		var r := Rect2(118, 8, size.x - 236, 20)
+		draw_string(f, Vector2(0, 25), "Biz  %d" % int(biz), HORIZONTAL_ALIGNMENT_RIGHT, 108, 20, Tema.PIRINC_ACIK)
+		draw_string(f, Vector2(size.x - 108, 25), "%d  %s" % [int(dus), ad], HORIZONTAL_ALIGNMENT_LEFT, 108, 20, renk.lightened(0.25))
+		draw_rect(r.grow(2.0), Tema.ZEMIN)
+		draw_rect(Rect2(r.position, Vector2(r.size.x * o, r.size.y)), Tema.PIRINC)
+		draw_rect(Rect2(r.position + Vector2(r.size.x * o, 0), Vector2(r.size.x * (1.0 - o), r.size.y)), renk)
+		draw_line(Vector2(r.get_center().x, 3), Vector2(r.get_center().x, 33), Color(Tema.ACIK, 0.55), 1.5)
+		var x := r.position.x + r.size.x * o
+		draw_colored_polygon(PackedVector2Array([Vector2(x - 7, 1), Vector2(x + 7, 1), Vector2(x, 10)]), Tema.KIRMIZI_ACIK)
 
 
 class OrduKarti extends PanelContainer:
@@ -221,10 +266,23 @@ func kur(p_oyun: Object, p_harita: Control = null) -> void:
 	govde.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	ana.add_child(govde)
 	_sol = Tema.dikey(8)
+	var sk := Tema.dikey(10)
+	sk.custom_minimum_size.x = 330
+	govde.add_child(sk)
 	var ks := Tema.kaydirma(_sol)
-	ks.custom_minimum_size.x = 300
-	ks.size_flags_horizontal = Control.SIZE_FILL
-	govde.add_child(ks)
+	ks.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	ks.size_flags_stretch_ratio = 1.0
+	sk.add_child(ks)
+	var mp := Tema.panel("ince", 3)
+	mp.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	mp.size_flags_stretch_ratio = 1.35
+	sk.add_child(mp)
+	_kucuk = Harita.new()
+	_kucuk.set("etkilesim", false)
+	_kucuk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mp.add_child(_kucuk)
+	_kucuk.call("kur", oyun)
+	_kucuk.resized.connect(func() -> void: _kucuk.call_deferred("cepheyi_goster", secili, 0.0))
 	_orta = Tema.dikey(10)
 	govde.add_child(Tema.kaydirma(_orta))
 	ana.add_child(Tema.ayrac())
@@ -398,6 +456,7 @@ func _cephe_tik(id: String) -> void:
 	secili = id
 	_sol_ciz.call_deferred()
 	_orta_ciz.call_deferred()
+	_kucuk.call("cepheyi_goster", id, 0.7)
 
 
 # ------------------------------------------------------------------ orta: seçili cephe
@@ -413,6 +472,9 @@ func _orta_ciz() -> void:
 	if bool(c.get("kis", false)):
 		ust.add_child(Tema.etiket("❄ Kış: taarruz pahalı, ikmal zor", 16, Tema.MAVI_ACIK, "kalin"))
 	ust.add_child(Tema.esnek())
+	var kb: Dictionary = c.get("bizim", {}) if c.get("bizim") is Dictionary else {}
+	var kd: Dictionary = c.get("dusman", {}) if c.get("dusman") is Dictionary else {}
+	ust.add_child(Denge.new(float(kb.get("guc", 0)), float(kd.get("guc", 0)), str(kd.get("ad", Tema.devlet_adi(str(kd.get("kod", ""))))), Tema.devlet_rengi(str(kd.get("kod", "")))))
 	_orta.add_child(ust)
 
 	var hatp := Tema.panel("ince", 6)
@@ -436,12 +498,24 @@ func _orta_ciz() -> void:
 	var durus := str(c.get("durus", "tut"))
 	for x: Array in DURUSLAR:
 		var kod := str(x[0])
-		var b := Tema.dugme(("● " if kod == durus else "") + str(x[1]), "muhur" if kod == durus else "pirinc", 19)
-		b.custom_minimum_size = Vector2(170, 46)
+		var b := Tema.dugme("", "muhur" if kod == durus else "pirinc", 19)
+		b.custom_minimum_size = Vector2(236, 62)
+		var bi := Tema.dikey(0)
+		bi.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 5)
+		bi.alignment = BoxContainer.ALIGNMENT_CENTER
+		bi.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var ba := Tema.etiket(("● " if kod == durus else "") + str(x[1]), 19, Tema.ACIK, "kalin")
+		ba.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		bi.add_child(ba)
+		b.add_child(bi)
 		b.tooltip_text = str(x[2])
 		if not bitti and oyun.harp.has_method("tahmin"):
 			var on_t: Variant = oyun.harp.call("tahmin", secili, kod)
 			if on_t is Dictionary:
+				var oy := str((on_t as Dictionary).get("yon", "tutunma"))
+				var bs := Tema.etiket("%s · kayıp %s" % [_yon_ad(oy), binlik((on_t as Dictionary).get("kayip_biz", 0))], 15, Tema.ACIK if kod == durus else _yon_renk(oy))
+				bs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				bi.add_child(bs)
 				b.tooltip_text += "\n\nTahmin: %s\nKayıp: biz %s, onlar %s" % [str((on_t as Dictionary).get("metin", "")), binlik((on_t as Dictionary).get("kayip_biz", 0)), binlik((on_t as Dictionary).get("kayip_dusman", 0))]
 		b.disabled = bitti
 		b.pressed.connect(func() -> void:
@@ -480,7 +554,6 @@ func _orta_ciz() -> void:
 	bb.add_child(Tema.esnek())
 	bb.add_child(Tema.etiket("moral %d · ikmal %d" % [int(biz.get("moral", 0)), int(biz.get("ikmal", 0))], 16, Tema.SOLUK))
 	bv.add_child(bb)
-	bv.add_child(Tema.cubuk(float(biz.get("guc", 0)), maxf(100.0, maxf(float(biz.get("guc", 0)), float(dus.get("guc", 0)))), Tema.PIRINC, 10))
 	var akan := HFlowContainer.new()
 	akan.add_theme_constant_override("h_separation", 10)
 	akan.add_theme_constant_override("v_separation", 10)
@@ -500,7 +573,6 @@ func _orta_ciz() -> void:
 	var dp := Tema.panel("ince", 12)
 	var dv := Tema.dikey(8)
 	dv.add_child(Tema.etiket("%s  %d" % [str(dus.get("ad", Tema.devlet_adi(str(dus.get("kod", ""))))), int(dus.get("guc", 0))], 19, Tema.devlet_rengi(str(dus.get("kod", ""))).lightened(0.2), "kalin", true))
-	dv.add_child(Tema.cubuk(float(dus.get("guc", 0)), maxf(100.0, maxf(float(biz.get("guc", 0)), float(dus.get("guc", 0)))), Tema.devlet_rengi(str(dus.get("kod", ""))), 10))
 	var taar: bool = str(dus.get("niyet", "S")) == "T"
 	dv.add_child(Tema.etiket("⚔ Taarruza hazırlanıyor" if taar else "Mevzide bekliyor", 16, Tema.KIRMIZI_ACIK if taar else Tema.SOLUK, "italik", true))
 	dp.add_child(dv)

@@ -85,20 +85,26 @@ Bu telin altına Harbiye'den bir cümle iliştirilmiş: Paşa hocası olmasaymı
 [eğer: dogu_hazirlik = yok] Yazın parayı Boğaz'a verdiniz. Paşa bunu yazmamış, yalnız eksiklerin listesini eklemiş.
 [eğer: dogu_hazirlik = kale] Yazın kaleye ve yola verdiğiniz para görünüyor: Erzurum'un mazgalları yeni, yolu taşlı. O yoldan yürüyen neferin ayağında çarık yok.
 [eğer: seferberlik = dogu] Üçüncü Ordu'yu ağustosta önce doldurmuştunuz. Mevcudu tam; karavana sırası da o kadar uzun.
+[eğer: kaput_sayimi = dikim] Paşa'nın listesinde kaput hanesi yarı yarıya dolu. Erzurum'da kurdurduğunuz dikimhane geceleri de çalışıyor; terzilerin çoğu Ermeni, lambayı onlar getirmiş.
+[eğer: kaput_sayimi = sayildi] Ambarın sayısı bu defa doğru, çünkü kapısını siz kırdırdınız. Sayı küçük; ama hiç değilse Paşa neyin olmadığını biliyor.
+[eğer: sec.gir_kaput = 3] Erzurum ambarı kasımda açıldı. Raflarda kaput yerine saman vardı. Kapı açılsın mı diye harpten önce size sorulmuştu.
 💬 hafiz_hakki: "Cüret etmeyen kazanamaz. Bana verin, bu ordu yürür."
 💬 ahmed_izzet: "Paşa korkak değildir. Ambarı saymış, askeri saymış, çıkarmış."
 💬 [eğer: ordu_raporu = dogru] liman: "Çorlu'da doğruyu yazan kumandanı geri aldınız. Şimdi ikincisi yazıyor."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 64|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 64]] · [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 27|Hafız Hakkı Paşa, *Hafız Hakkı Paşa'nın Sarıkamış Günlüğü*, p. 27]] · [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 107|Hafız Hakkı Paşa, *Hafız Hakkı Paşa'nın Sarıkamış Günlüğü*, p. 107]] · *Alman kaynağı, Türk kaynağı*
 1. **Paşa'yı "sağlık" için Viyana'ya yollayın.** (tarihî)
    `kisi hasan_izzet = bosta; kisi hafiz_hakki = gorevde; ordu o3 kumandan = hafiz_hakki; kisi enver tutum +6; ordu o3 moral -3`
+   `eger (kaput_sayimi = dikim): {ordu o3 ikmal +8; ordu o3 moral +4}; eger (kaput_sayimi = sayildi): {ordu o3 ikmal +5}`
    → Hasta olmadığını herkes biliyor. Karargâhta kimse yeni bir eksik listesi yazmıyor.
    ◦ iz: Kışın taarruz olmaz diyen Hasan İzzet Paşa'yı Viyana'ya yolladınız.
 2. **Kalsın; hattını Köprüköy'de kursun.**
    `ordu o3 kumandan = hasan_izzet; ordu o3 ikmal +6; cephe kafkas +5; kisi enver tutum -10; kisi hasan_izzet tutum +12`
+   `eger (kaput_sayimi = dikim): {ordu o3 ikmal +8; ordu o3 moral +4}; eger (kaput_sayimi = sayildi): {ordu o3 ikmal +5}`
    → Asker toprağı ateş yakıp ısıtarak kazıyor. Enver Paşa telgrafa cevap vermedi.
    ◦ iz: Hasan İzzet Paşa'yı ordunun başında tuttunuz.
 3. **Kalsın ve ambarı bu hafta boşaltsın.**
    `ordu o3 kumandan = hasan_izzet; ordu o3 moral +10; ordu o3 ikmal +5; kisi ismail_hakki tutum -8; kisi enver tutum -5`
+   `eger (kaput_sayimi = dikim): {ordu o3 ikmal +8; ordu o3 moral +4}; eger (kaput_sayimi = sayildi): {ordu o3 ikmal +5}`
    → On bir bin kaput ile beş bin çift kundura rafta bulundu. Levazım, imzasız çıkan her sandık için ayrı şikâyet yazdı.
    ◦ iz: Erzurum ambarındaki kaputları kış gelmeden dağıttırdınız.
 ? Tarihte: Hasan İzzet Paşa görevden ayrıldı; ambardaki kaputları Hafız Hakkı ancak 21 Ocak'ta buldu ([[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 107|Hafız Hakkı Paşa, *Hafız Hakkı Paşa'nın Sarıkamış Günlüğü*, p. 107]]).
@@ -180,6 +186,7 @@ Liman'a soruldu: imkânsız değil, çok zor. Yiyeceği sordu. Hepsinin düşün
 [eğer: koltuk != cemiyet] Enver nazır değil. Harekât şubesindeki gençler planı yine de onun adıyla anıyor.
 [eğer: harp_surasi = var] Harp Şurası'nı lağvetmemiştiniz. Büyük harekât için ikinci bir imza gerekiyor ve o hane bu akşam boş.
 [eğer: harp_surasi = lagv] Harp Şurası geçen ocakta lağvedildi. Bu harekât için tek imza yetiyor.
+[eğer: kaput_sayimi = dikim | sayildi] Menzil defterinde bir satır gerçek: kaputlu nefer sayısı. Onu Erzurum ambarını açtırdığınız için biliyorsunuz. Yarısından biraz fazla.
 💬 [eğer: kisi.enver != surgun] enver: "Bekleyen ordu çürür. On güne kalmaz, Sarıkamış istasyonundan tel çekerim."
 💬 [eğer: kisi.liman != surgun] liman: "Harita doğrudur. Yolları gösteren çizgiler yol değildir."
 💬 [eğer: sec.hasan_izzet >= 2] hasan_izzet: "Askerim siperini yeni kazdı. Bırakın kış Rus'u da dövsün."
@@ -278,20 +285,25 @@ Liman'ın rakamı şu: doksan bin gitti, on iki bin döndü. Başkaları altmı�
 Enver karadan dönüyor. Sansür emri kendisinden önce geldi: bu harekâttan söz etmek yasaktır.
 [eğer: sec.hasan_izzet = 1] Hasan İzzet Paşa bunu Kasım'da yazmıştı. Siz onu Viyana'ya yolladınız.
 [eğer: sec.sarikamis_karar = 4] Beşinci Kolordu da orada. Boğaz'ın ihtiyatı Allahuekber'in altında.
+[eğer: kaput_sayimi = dikim] Dönenlerin çoğu Erzurum dikimhanesinin kaputunu giyen alaylardan. Terziler kapıda bekleyip kendi dikişlerini arıyor.
+[eğer: kaput_sayimi = sayildi] Kaputun kime verildiği deftere geçmişti. Dönenlerin listesiyle yan yana koydular; iki liste birbirine benziyor.
 💬 [eğer: kisi.enver != surgun] enver: "Bu ordu harbi kaybetmedi, kışı kaybetti. Millete bunu anlatmanın sırası değil."
 💬 ahmed_riza: "Analar mektup bekliyor. Onlara ne yazacağız, posta mı bozuldu diyeceğiz?"
 💬 [eğer: guven.ermeni < 40] talat: "Şimdiden bir suçlu arıyorlar. Hudut Ermenileri diyen telleri görüyorum; dikkat etmezsek bu iş oraya akar."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 66|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 66]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 67|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 67]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 76|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 76]] · [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 10|Hafız Hakkı Paşa, *Hafız Hakkı Paşa'nın Sarıkamış Günlüğü*, p. 10]] · [[Bir Yedek Subayın Anıları (Faik Tonguç)#p. 33|Faik Tonguç, *Bir Yedek Subayın Anıları*, p. 33]] · *Alman kaynağı, Türk kaynağı*
 1. **Susun. Harekât yazılmasın, konuşulmasın.** (tarihî)
    `olgu sarikamis = felaket; ordu o3 guc -45; ordu o3 moral -25; cephe kafkas -20; nufus turk -60 @dogu olum; kisi enver tutum +6; guven turk -5; kisi ahmed_riza tutum -10; sira anadolu_mektuplari +5ay`
+   `eger (kaput_sayimi = dikim): {ordu o3 guc +10; ordu o3 moral +5; cephe kafkas +5}; eger (kaput_sayimi = sayildi): {ordu o3 guc +5}`
    → Gazeteler o gün hava durumunu bile yazmadı. Sivas'ta postane önünde kadınlar bekliyor.
    ◦ iz: Sarıkamış felaketini milletten sakladınız.
 2. **Raporu Padişah'a ve Meclis'e okuyun.**
    `olgu sarikamis = felaket; ordu o3 guc -45; ordu o3 moral -25; cephe kafkas -20; nufus turk -60 @dogu olum; mesruiyet -8; kisi enver tutum -15; guven turk +5; kisi ahmed_riza tutum +10; kisi liman tutum +6`
+   `eger (kaput_sayimi = dikim): {ordu o3 guc +10; ordu o3 moral +5; cephe kafkas +5}; eger (kaput_sayimi = sayildi): {ordu o3 guc +5}`
    → Salonda yalnız kâğıt sesi vardı. Bir mebus oğlunun alayını sordu, cevap verilmedi.
    ◦ iz: Sarıkamış'ın ölülerini Meclis'te saydırdınız.
 3. **Enver'i Harbiye'den alın.** [koşul: kisi.enver.tutum < 45 | koltuk != cemiyet | balkan_sonuc = zafer]
    `olgu sarikamis = felaket; ordu o3 guc -45; ordu o3 moral -25; cephe kafkas -20; nufus turk -60 @dogu olum; kisi enver = bosta; kisi enver tutum -25; kisi ahmed_izzet = gorevde; iliski AL -15; asayis istanbul -10; sira enverciler +2ay`
+   `eger (kaput_sayimi = dikim): {ordu o3 guc +10; ordu o3 moral +5; cephe kafkas +5}; eger (kaput_sayimi = sayildi): {ordu o3 guc +5}`
    → Mühür İzzet Paşa'ya geçti. O gece Merkez-i Umumi'nin ışıkları sabaha kadar yandı.
    ◦ iz: Sarıkamış'tan sonra Enver'i Harbiye Nezareti'nden aldınız.
 ? Tarihte: Harekâttan söz etmek yasaklandı ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 67|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 67]]); halk olup biteni ancak 1922'de öğrenebildi ([[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 10|Hafız Hakkı Paşa, *Hafız Hakkı Paşa'nın Sarıkamış Günlüğü*, p. 10]]).
@@ -526,7 +538,7 @@ Atina üç tümen vermeyi teklif etmiş, Petersburg istememiş. İstanbul'a Yuna
 
 ### 1915-03 · On sekiz Mart
 `id: onsekiz_mart` · `tur: zorunlu` · `yer: hudavendigar` · `iplik: saf` · `yuva: bogaz_1915` · `cipa: C10`
-`kosul: ittifak = alman & harbe_giris != yok & (dogu_hazirlik = yok | sultan_osman = satildi | sultan_osman = bizde | rumeli_ordusu = saglam | sec.birinci_kanal = 3 | hat.canakkale >= 3 | ordu.o1.guc >= 45)`
+`kosul: ittifak = alman & harbe_giris != yok & (dogu_hazirlik = yok | sultan_osman = satildi | sultan_osman = bizde | rumeli_ordusu = saglam | sec.birinci_kanal = 3 | hat.canakkale >= 3 | bogaz_mayin = gizli | ordu.o1.guc >= 45)`
 Öğleden sonra üç büyük gemi battı. Filo dönüp açığa çekildi; adalardan dürbünle bakanlar güvertelerde koşuşma gördü. Tabyalarda cephane sayılıyor. Mayın hattını kıyıya koşut, geceleyin döken küçük geminin adını artık herkes biliyor.
 İstanbul'da sarayın sandıkları hâlâ Haydarpaşa'da duruyor. Anadolu'ya gitmek için yüklenmişlerdi.
 [eğer: dogu_hazirlik = yok] Tek kalem parayı yazın bu tabyalara vermiştiniz. Mecidiye'deki yeni toplar o paradır.
@@ -535,20 +547,25 @@ Atina üç tümen vermeyi teklif etmiş, Petersburg istememiş. İstanbul'a Yuna
 [eğer: sultan_osman = bizde] Sultan Osman, iki topu eksik, Nara'nın arkasından on salvo attı. Batan gemilerden birinin bordasındaki deliği Rauf Bey kendi defterine yazdı.
 [eğer: rumeli_ordusu = saglam] Tabyaların arkasında Rumeli'den dağılmadan gelen iki kolordu var. Harbi önlemediler; bu kıyıda boş siper bırakmadılar.
 [eğer: goeben = osmanli] Yavuz bütün gün Marmara ağzında, Türkçe verilen bir emirle bekledi. Filo geçseydi ilk onu bulacaktı.
+[eğer: bogaz_mayin = gizli] Batan gemiler, haritalarında olmayan bir hatta çarptı. Onu geceleyin döktürüp kimseye söylememiştiniz; İngiliz amirali hâlâ torpil sanıyor.
+[eğer: bogaz_mayin = ilan] Dökülen hattı dünyaya siz ilan etmiştiniz. Filo oradan kaçtı, kaçtığı koyda Nusret'in geceleyin döktüğü ikinci hat bekliyordu.
 💬 [eğer: kisi.enver != surgun] enver: "Dünyanın en büyük donanmasını durdurduk. Bir daha gelemezler."
 💬 [eğer: kisi.liman != surgun] liman: "Denizden geçemeyen karadan gelir. Bana bir ordu ve bir ay lazım."
 💬 cavid: "Bugün elimiz güçlü. Yarın yine cephane isteyeceğiz ve o cephane Sırbistan'dan geçmiyor."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 87|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 87]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 88|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 88]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 85|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 85]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 78|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 78]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 92|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 92]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 77|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 77]] · *Alman kaynağı, Türk kaynağı*
 1. **Beşinci Ordu'yu kurun, Liman'a verin.** (tarihî)
    `olgu bogaz = gecilmedi; kisi liman = gorevde; kisi liman tutum +10; ordu o5 kumandan = liman; ordu o5 guc +15; ordu o1 guc -10; iliski AL +5; mesruiyet +6`
+   `eger (bogaz_mayin = gizli): {ordu o5 moral +8; cephe canakkale +8}; eger (bogaz_mayin = ilan): {itibar +5; cephe canakkale +4}`
    → Liman o akşam yola çıktı, Gelibolu'da boş bir konsolosluğa yerleşti. İlk emri yol yapılması.
    ◦ iz: 18 Mart'tan sonra Boğaz'ın kara savunmasını Liman'a verdiniz.
 2. **Orduyu Esat Paşa'ya verin.**
    `olgu bogaz = gecilmedi; kisi esat = gorevde; kisi esat tutum +12; ordu o5 kumandan = esat; ordu o5 guc +12; ordu o5 moral +8; ordu o1 guc -10; iliski AL -8; kisi liman tutum -12; mesruiyet +6`
+   `eger (bogaz_mayin = gizli): {ordu o5 moral +8; cephe canakkale +8}; eger (bogaz_mayin = ilan): {itibar +5; cephe canakkale +4}`
    → Yanya'nın müdafii siperleri yayan gezdi. Liman istifasını yazdı, vermedi.
    ◦ iz: Çanakkale'yi Alman yerine Esat Paşa'ya verdiniz.
 3. **En güçlü günde mütareke yoklayın.**
    `olgu bogaz = gecilmedi; ordu o5 guc +8; ordu o1 guc -6; iliski IN +5; iliski AL -10; kisi enver tutum -12; itibar +8; mesruiyet +4; sira sicak_kagit +3ay`
+   `eger (bogaz_mayin = gizli): {ordu o5 moral +8; cephe canakkale +8}; eger (bogaz_mayin = ilan): {itibar +5; cephe canakkale +4}`
    → Aracı Cenevre'ye gitti. Londra "henüz" dedi; bu kelimeyi masada saklayın.
    ◦ iz: 18 Mart zaferinin ertesinde barış yokladınız.
 ? Tarihte: Filo büyük kayıpla çekildi ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 88|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 88]]); Beşinci Ordu 24 Mart'ta Liman von Sanders'e verildi ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 92|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 92]]).
@@ -607,20 +624,24 @@ Bozcaada önünde on altı büyük gemi duruyor. Mektup kısa: Rusya'ya mal geç
 [eğer: balkan_sonuc = zafer | rumeli_ordusu = saglam] Süreyi veren amiral mektuba bir satır eklemiş: Trakya'daki kolorduların yerinde kalması rica olunur. O kolordular olmasa rica da olmazdı.
 Harpte değiliz. Ne ordumuz kırıldı, ne kıyımız dövüldü. Bu harfler belki de bu yüzden bu kadar kibar.
 [eğer: goeben = silahsiz] Goeben'in silahını sökmüştük. Filonun kurmayı bunu biliyor, mektubun kısalığı biraz da bundan.
+[eğer: bogaz_mayin = ilan] Mayın hattını bütün sefaretlere bildirmiştiniz. Mektubun ekinde o harita var; amiral üzerine kendi yolunu kurşun kalemle çizmiş.
 💬 [eğer: kisi.enver != surgun] enver: "Bekledik ve kapıya dayandılar. Bari ilk kurşun için özür dilemeyelim."
 💬 cavid: "Yazılı teminat isteyin: toprak, borç, kapitülasyon. Altmış saat onları da sıkıştırır."
 💬 [eğer: sec.rus_talebi = 3] said_halim: "Cenevre'de konuştuğumuz adam hâlâ otelinde. Ona bir tel çekelim."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 87|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 87]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 158|Cemal Paşa, *Cemal Paşa Hatıralar*, p. 158]] · ültimatom tasarım · *Alman kaynağı, Türk kaynağı*
 1. **Ateş açın.**
    `olgu ittifak = alman; olgu harbe_giris = saldiri; harp buyuk basla; olgu bogaz = gecilmedi; iliski IN -30; iliski FR -25; ordu o1 moral +12; itibar +5; ordu o5 guc +15; guven turk +8`
+   `eger (bogaz_mayin = ilan): {itibar +4; iliski IN +3}`
    → İlk salvo onlardan geldi; bunu üç tarafsız gemi seyir defterine yazdı. Akşama iki zırhlı yan yatmıştı.
    ◦ iz: Altmış saatlik mühlete Boğaz'da ateşle cevap verdiniz.
 2. **Yazılı teminat karşılığı yolu açın.**
    `olgu bogaz = acik; iliski IN +12; iliski RU +12; iliski AL -20; hazine +10; mesruiyet -6; kisi enver tutum -12`
+   `eger (bogaz_mayin = ilan): {itibar +4; iliski IN +3}`
    → Kâğıtta üç mühür var. Alman sefiri sefaretin kuyruklu piyanosunu sandıklatıyor.
    ◦ iz: Boğaz'ı teminat kâğıdı karşılığında açtınız.
 3. **Mayını kendiniz tarayın, denetim komisyonu isteyin.**
    `olgu bogaz = acik; itibar +6; iliski IN -3; iliski AL -8; mesruiyet +3; ordu o1 moral -3`
+   `eger (bogaz_mayin = ilan): {itibar +4; iliski IN +3}`
    → Komisyonda Felemenkli bir amiral, İsveçli bir hukukçu var. İlk oturumda sandalyelerin sırasını tartıştılar.
    ◦ iz: Boğaz'ı tarafsız bir komisyonun gözü önünde açtınız.
 
@@ -651,7 +672,8 @@ Enver Paşa Harbiye'den ayrılalı iki ay oldu. Kuruçeşme'deki yalısına her 
 `kosul: ittifak = alman & harbe_giris != yok & bogaz = gecilmedi`
 Çıkarma gelecek. Nereye geleceğini kimse bilmiyor. Kıyı uzun, elde altı fırka var. Enver'in ilk planı her koya bir bölük sermekti; Liman askeri kıyıdan çekti, gece yürüyüşü yaptırıyor. Fırkalar ayakta uyuyor.
 Yeni kurulan 19. Fırka'nın başında bir kaymakam var: Mustafa Kemal Bey. Sofya'dan, kendi ısrarıyla geldi.
-[eğer: tutan.ege_adalari = OS] Limni ile İmroz bizde. Düşman üssünü Selanik'te kurmak zorunda kaldı, bu yüzden bir hafta gecikti.
+[eğer: tutan.ege_adalari = OS & tutan.selanik = OS] Limni, İmroz ve Selanik bizde. Düşmanın en yakın üssü İskenderiye; yaralısı da suyu da üç günlük denizden geçecek.
+[eğer: tutan.ege_adalari = OS & tutan.selanik != OS] Limni ile İmroz bizde. Düşman üssünü Selanik'te kurmak zorunda kaldı, bu yüzden bir hafta gecikti.
 [eğer: sec.kis_felaket = 2] Sarıkamış raporu okunduğundan beri Enver bu cepheye emir verirken Liman'ın yüzüne bakıyor.
 [eğer: ege_rumlari = kovuldu] Filoya kılavuzluk edenler arasında Foçalı sandalcılar var. Geçen yaz evlerinden kaçmışlardı; bu koyların kayasını karanlıkta sayarlar.
 [eğer: ege_rumlari = dondu] Geçen yaz evlerine döndürdüğünüz Ayvalıklı balıkçılar gördükleri her dumanı bekçiye söylüyor.
@@ -786,20 +808,26 @@ Van'dan gelen teller birbirini tutmuyor. Liste imzanıza bu gece geldi, çünkü
 [eğer: tutan.van = RU] Van düştü. Meclis koridorunda herkes bunun hesabını birinden sormak istiyor.
 [eğer: bogaz = gecilmedi] Boğaz'da çıkarma bekleniyor. Şehrin yarısı bavulunu hazır tutuyor; listedekilerin bavulunu başkası hazırlayacak.
 [eğer: koltuk != cemiyet] Hükûmet sizin, ama Dahiliye'nin tellerini hâlâ Cemiyet'in yetiştirdiği memurlar çekiyor. Listeyi de onlar yazmış.
+[eğer: zohrab_sozu = soz] Listenin arasında bir tavla kâğıdı var; kimse nasıl girdiğini bilmiyor. Üstünde bir cümle yazılı: sofrada Zohrab'a söylediğiniz cümle.
+[eğer: zohrab_sozu = uyari] Zohrab'ın adı listede yok. Onu kapalı kapıda siz uyarmıştınız; ötekileri uyaran olmadı.
+[eğer: engelleyen_vali = yerinde] Konya valisi bu listeyi de anlamadığını bildirdi.
 💬 talat: "Yarın İstanbul'da bomba patlarsa listeyi niye imzalamadığınızı bana değil millete anlatırsınız."
 💬 said_halim: "Suçu olan mahkemeye. Mahkemesiz sürgünün altına adımı yazmam."
 💬 zohrab: "Bu adamların yarısı benim soframda oturdu. Birinin suçu varsa yüzüne söyleyin, sokakta değil."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 285|Kâmuran Gürün, *The Armenian File*, p. 285]] · [[Talât Paşa'nın Evrak-ı Metrukesi (Murat Bardakçı)#p. 13|Murat Bardakçı, *Talât Paşa'nın Evrak-ı Metrukesi*, p. 13]] · [[Talât Paşa'nın Evrak-ı Metrukesi (Murat Bardakçı)#p. 14|Murat Bardakçı, *Talât Paşa'nın Evrak-ı Metrukesi*, p. 14]] · [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 76|Erol Şadi Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 76]] · [[Talat Paşa'nın Anıları (Talat Paşa)#p. 79|Talat Paşa, *Talat Paşa'nın Anıları*, p. 79]] · *Türk kaynağı, Türk resmî tezi*
 1. **Listeyi olduğu gibi uygulayın, Anadolu'ya yollayın.** (tarihî)
    `guven ermeni -20; itibar -8; kisi talat tutum +5; kisi zohrab tutum -20; kisi said_halim tutum -8; sira yolda_vurulanlar +3ay`
+   `eger (zohrab_sozu = soz): {guven ermeni -10; kisi zohrab tutum -15; itibar -4}`
    → Sabaha kadar kapılar çalındı. Haydarpaşa'da biri karısına gözlüğünü verdi, lazım olmaz diye.
    ◦ iz: İstanbul'un iki yüz otuz beş Ermeni aydınını mahkemesiz sürdünüz.
 2. **Yalnız delil olanlar; açık mahkemede, İstanbul'da.**
    `guven ermeni -6; kisi said_halim tutum +8; kisi enver tutum -6; itibar +2; kisi zohrab tutum +5; kisi talat tutum -5`
+   `eger (zohrab_sozu = soz): {guven ermeni +8; kisi zohrab tutum +10; itibar +3}`
    → On dokuz kişi tutuldu. Hâkim ilk gün yedisini bıraktı; şair evine yürüyerek döndü.
    ◦ iz: Tevkif listesini delil ve mahkeme şartına bağladınız.
-3. **Kimse gitmesin; Patrik ve mebuslarla ortak beyanname çıkarın.** [koşul: guven.ermeni >= 25 | sec.silahsizlar = 3]
+3. **Kimse gitmesin; Patrik ve mebuslarla ortak beyanname çıkarın.** [koşul: guven.ermeni >= 25 | sec.silahsizlar = 3 | zohrab_sozu = soz]
    `guven ermeni +8; kisi zohrab tutum +15; kisi enver tutum -12; kisi talat tutum -8; asayis istanbul -3`
+   `eger (zohrab_sozu = soz): {guven ermeni +8; kisi zohrab tutum +10; itibar +3}`
    → Beyannamenin altında bir sadrazam, bir patrik imzası var. Merkez-i Umumi'den kimse törene gelmedi.
    ◦ iz: 24 Nisan listesini yırtıp Patrik'le beyanname çıkardınız.
 ? Tarihte: 235 kişi tutuklandı ([[The Armenian File (Kâmuran Gürün)#p. 285|Kâmuran Gürün, *The Armenian File*, p. 285]]); Talat Paşa'nın kendi anlatımı yolda vurulanları ve yargılanan jandarmaları yazar ([[Talat Paşa'nın Anıları (Talat Paşa)#p. 79|Talat Paşa, *Talat Paşa'nın Anıları*, p. 79]]).
@@ -851,12 +879,17 @@ Yolda ray yok, ekmek yok, varılacak yer yarı çöl. Doğu dağlarında kanunun
 [eğer: rahmi_yetkisi = genis] İzmir'de geçen yaz Merkez-i Umumi'nin memurunu geri çekip yetkiyi valiye vermiştiniz. Rahmi Bey o emrin numarasını telinin başına yazmış.
 [eğer: mufettis_gozu = yok] Bir yıl önce iki müfettiş İstanbul'da otelde bekletildi. Bu kâğıdın yolunda bugün yabancı bir çift göz yok.
 [eğer: koltuk != cemiyet] Kanunu sizin nazırlarınız yazmadı. Harbiye'nin kuryesi getirdi ve imza hanesini kurşun kalemle işaretledi.
+[eğer: dogu_heyeti = hukum] Van'dan bir ihtiyar, vaktiyle tarlasını geri veren mahkemenin ilamını yolladı. Kanunu temize çeken kâtip ilamı zarfına geri koydu, üstüne bir şey yazmadı.
+[eğer: dogu_heyeti = yakildi] Yirmi yıl önce yaktırdığınız defterin köyleri bu kâğıtta da geçiyor. Bu defa sebep yazılmamış, yalnız adlar.
+[eğer: zohrab_sozu = soz] Zohrab bu sabah Meclis'e geldi, söz istemedi. Sizin locanın karşısına oturdu ve sofradaki cümleyi bekledi.
+[eğer: zohrab_sozu = uyari] Zohrab'ın sırası boş değil. Uyarınızı dinlemedi: "Müvekkillerim gidecekse ben niye kalayım, kalacaklarsa niye gideyim?"
 💬 [eğer: kisi.enver != surgun] enver: "Ordunun arkasında isyan istemem. Bana yetkiyi verin, gerisini sormayın."
 💬 rahmi: "İzmir'de buna lüzum yok. Emir gelirse valiliğimi de alıp gelsinler."
 💬 ahmed_riza: "Bu, kadını ve çocuğu yola sürmek demektir. Kanun yazınca adı değişmez."
 > Kaynak: [[Talât Paşa'nın Evrak-ı Metrukesi (Murat Bardakçı)#p. 15|Murat Bardakçı, *Talât Paşa'nın Evrak-ı Metrukesi*, p. 15]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 81|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 81]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 273|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 273]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 274|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 274]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 275|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 275]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 216|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 216]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 217|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 217]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 773|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 773]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 774|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 774]] · *Alman kaynağı, Türk kaynağı, Fransız kaynağı*
 1. **Doğunun ve Kilikya'nın bütün Ermenileri Suriye'ye, Zor'a sevk edilsin.** (tarihî)
    `olgu tehcir = genel; guven ermeni -60; ordu o3 ikmal -12; sanayi -8; itibar -15; nufus ermeni -12% @dogu olum; nufus ermeni -20% @dogu goc; kisi zohrab tutum -30; kisi ahmed_riza tutum -15; sira kafileler +2ay`
+   `eger (zohrab_sozu = soz): {itibar -5; guven ermeni -6}`
    → Köy meydanlarında davul çalındı, üç gün verildi. Terzi, fırıncı, demirci, doktor aynı yola çıktı. İlk teller iki hafta sonra ölü yazmaya başladı.
    ◦ iz: Ermenilerin topluca sevkini imzaladınız.
 2. **Yalnız ateş hattındaki köyler; kırk gün mühlet, asker muhafız, erzak.**
@@ -865,10 +898,13 @@ Yolda ray yok, ekmek yok, varılacak yer yarı çöl. Doğu dağlarında kanunun
    ◦ iz: Sevki cephe hattındaki köylerle sınırladınız.
 3. **İmzalamayın. Suçlu varsa mahkeme var.**
    `guven ermeni +6; ordu o3 guc -4; kisi enver tutum -18; kisi talat tutum -12; kisi rahmi tutum +10; kisi ahmed_riza tutum +10; asayis istanbul -6; itibar +5; sira imzasiz_kanun +2ay`
+   `eger (dogu_heyeti = hukum): {guven ermeni +5; asayis van +5}`
+   `eger (zohrab_sozu = soz): {guven ermeni +8; kisi zohrab tutum +12; mesruiyet +3}`
    → Kâğıt çekmecede kaldı. Merkez-i Umumi o gece sizsiz toplandı ve sandalyenizi konuştu.
    ◦ iz: Tehcir kanununu imzalamadınız.
 4. **Valilere bırakın; onlar bilir.**
    `olgu tehcir = genel; guven ermeni -50; kisi rahmi tutum +15; ordu o3 ikmal -12; sanayi -6; itibar -15; nufus ermeni -12% @dogu olum; nufus ermeni -20% @dogu goc; sira kafileler +2ay`
+   `eger (zohrab_sozu = soz): {itibar -5; guven ermeni -6}`
    → İzmir'de, Kütahya'da kimse yerinden kaldırılmadı. Diyarbekir'de vali sizin sessizliğinizi emir diye okudu.
    ◦ iz: Tehciri valilere bıraktınız ve "ben emretmedim" dediniz.
 ? Tarihte: Kanun çıktı ([[Talât Paşa'nın Evrak-ı Metrukesi (Murat Bardakçı)#p. 15|Murat Bardakçı, *Talât Paşa'nın Evrak-ı Metrukesi*, p. 15]]). İzmir ve Kütahya valileri uygulamaya direndi; Yalman sevkin askerî gerekle orantılı olmadığını yazar ([[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 273|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 273]], [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 275|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 275]]).
@@ -1053,12 +1089,13 @@ Dahiliye "önleyin" diye yazıyor. Tel, önlemesi gerekenlere gidiyor.
 [eğer: dogu_siyaseti = hamidiye] Yolu kesen atlıların üstünde sizin verdiğiniz üniforma var.
 [eğer: dogu_siyaseti = jandarma] Karma jandarmadan bir yüzbaşı üç kafileyi sağ geçirmiş. "Emir verin, ötekilere de yetişirim" diyor.
 [eğer: sec.silahsizlar = 1] Amele taburlarının adları da tellerde. Silahları Şubat'ta alınmıştı.
+[eğer: zohrab_sozu = soz | uyari] Urfa yolundan gelen bir telde Zohrab'ın adı geçiyor. Altında tek cümle var: "Şapkasını yanına almadı."
 💬 halil_mentese: "Zohrab ile Vartkes'i Diyarbekir'e yollamayın. Berlin'den üç tel çektim, dördüncüsü bu."
 💬 talat: "Uyku uyuyamıyorum. Ama durdurursam bütün memurlar kendini suçlu sayar ve devlet dağılır."
 💬 ahmed_riza: "Memurlar kendini suçlu sayacaksa bir sebebi vardır. Durdurun."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 291|Kâmuran Gürün, *The Armenian File*, p. 291]] · [[The Armenian File (Kâmuran Gürün)#p. 292|Kâmuran Gürün, *The Armenian File*, p. 292]] · [[The Armenian File (Kâmuran Gürün)#p. 293|Kâmuran Gürün, *The Armenian File*, p. 293]] · [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 229|Erol Şadi Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 229]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 275|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 275]] · [[Talat Paşa'nın Anıları (Talat Paşa)#p. 80|Talat Paşa, *Talat Paşa'nın Anıları*, p. 80]] · Sayılar çelişir: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 276|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 276]] · [[The Armenian File (Kâmuran Gürün)#p. 299|Kâmuran Gürün, *The Armenian File*, p. 299]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 81|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 81]] · [[Talât Paşa'nın Evrak-ı Metrukesi (Murat Bardakçı)#p. 42|Murat Bardakçı, *Talât Paşa'nın Evrak-ı Metrukesi*, p. 42]] · *Türk kaynağı, Türk resmî tezi*
 1. **"Dikkat olunsun" genelgesi yollayın; sevk sürsün.** (tarihî)
-   `olgu tehcir = genel; nufus ermeni -30% @dogu olum; nufus ermeni -25% @anadolu olum; nufus ermeni +150 @halep goc; kisi zohrab = oldu; itibar -12; ordu o3 ikmal -8; asayis mamuretulaziz -15; kisi ahmed_riza tutum -12; guven ermeni -30`
+   `olgu tehcir = genel; nufus ermeni -58% @dogu olum; nufus ermeni -50% @anadolu olum; nufus ermeni +150 @halep goc; kisi zohrab = oldu; itibar -12; ordu o3 ikmal -8; asayis mamuretulaziz -15; kisi ahmed_riza tutum -12; guven ermeni -30`
    → Genelge numaralandı, dağıtıldı, dosyalandı. Zohrab ile Vartkes Diyarbekir yolunda öldürüldü. Yıl sonunda sayı altı yüz bine doğru gidiyor.
    ◦ iz: Kafilelerin öldürüldüğünü okudunuz ve sevki sürdürdünüz.
 2. **Sevk bugün bitsin. Suçu olan vali ve jandarma divana.**
@@ -1123,20 +1160,24 @@ Suvla'ya yeni kuvvet çıktı, Conkbayırı'nda düşman göründü. Liman hücu
 [eğer: sec.gelibolu != 2] Tepe bizde. Gazeteler kumandanın adını ve resmini soruyor.
 [eğer: sec.gelibolu = 2] Hücum tepenin bir adım altında durdu. İlk gün kıyıda harcanan tümenler yoktu.
 [eğer: sec.gelibolu = 4] Nisan'da ona verdiğiniz grup iki tepeyi zaten tutuyordu. Liman raporuna "aynı zabit" diye yazmış.
+[eğer: bit_ocagi = ocak] Doğudan gelen fırka siperlere bitsiz girdi. Menzilde gömleğini fırınlatan hekim, ekmekçilerin hâlâ kendisine kızdığını yazıyor.
 💬 [eğer: kisi.enver != surgun] enver: "Ad verilmez. Zafer Başkumandanlığındır."
 💬 [eğer: kisi.liman != surgun] liman: "Bu sorumluluğu severek alan bir kumandandır. Bunu yazdım, saklamayın."
 💬 mustafa_kemal: "Askerin adını yazın. Benimkini bilmesi gereken biliyor."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 125|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 125]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 126|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 126]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 127|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 127]] · [[Atatürk Hakkında Hatıralar ve Belgeler (Afet İnan)#p. 234|Afet İnan, *Atatürk Hakkında Hatıralar ve Belgeler*, p. 234]] · [[Atatürk Hakkında Hatıralar ve Belgeler (Afet İnan)#p. 30|Afet İnan, *Atatürk Hakkında Hatıralar ve Belgeler*, p. 30]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 77|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 77]] · *Alman kaynağı, Türk kaynağı*
 1. **Kemal'i öne çıkarın: gazete, nişan, kolordu.** [koşul: sec.gelibolu != 2]
    `kisi mustafa_kemal tutum +15; kisi enver tutum -8; ordu o5 moral +10; mesruiyet +5; ordu o5 kumandan = mustafa_kemal; ordu o5 guc -8`
+   `eger (bit_ocagi = ocak): {ordu o5 guc +5; ordu o5 moral +3}`
    → Resmi Tasvir'de çıktı, kalpağı biraz yana yatık. Sivas'ta bir kahveci kesip duvara astı.
    ◦ iz: Anafartalar'ın kumandanını millete tanıttınız.
 2. **Terfisi sessizce yapılsın.** (tarihî)
    `kisi mustafa_kemal tutum -5; kisi enver tutum +5; ordu o5 guc -8; ordu o5 moral -2`
+   `eger (bit_ocagi = ocak): {ordu o5 guc +5; ordu o5 moral +3}`
    → Dergi kapağından resim son anda çekildi. Aralık'ta "yorgunum" diye izin istedi ve cepheden ayrıldı.
    ◦ iz: Mustafa Kemal'in adını zafer haberinden çıkardınız.
 3. **Zaferi askere yazın; şehit listesi basılsın.**
    `guven turk +8; ordu o5 moral +6; mesruiyet -4; ordu o5 guc -8; kisi mustafa_kemal tutum +8; kisi enver tutum -5`
+   `eger (bit_ocagi = ocak): {ordu o5 guc +5; ordu o5 moral +3}`
    → Altmış köyün adı dört sütun tuttu. Karaborsada en pahalı gazete o gün o oldu.
    ◦ iz: Çanakkale'nin şehitlerini köy köy yazdırdınız.
 4. **Tepedeyken barış konuşun.**

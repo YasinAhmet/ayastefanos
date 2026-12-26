@@ -1142,6 +1142,61 @@ def tr_kucuk(w):
     return w.replace("I", "ı").replace("İ", "i").lower()
 
 
+def agirlik_yaz(cikan):
+    """Özlü tempoda masaya gelecek olaylar (`agir`): çıpalar, harp/barış/il/koltuk değiştirenler ve izi çok yerde okunan kararlar."""
+    from collections import defaultdict
+    okur, gonder = defaultdict(set), defaultdict(set)
+
+    def kos(n, oid):
+        if isinstance(n, dict):
+            if n.get("op") == "cmp":
+                y = str(n["sol"])
+                okur[y if y.startswith("sec.") else (y, str(n["sag"]))].add(oid)
+                okur[y].add(oid)
+            a = n.get("a", [])
+            for x in a if isinstance(a, list) else [a]:
+                kos(x, oid)
+
+    for o in cikan:
+        kos(o.get("kosul"), o["id"])
+        for p in o["metin"] + o["gorus"] + o["secenek"]:
+            kos(p.get("k"), o["id"])
+
+    def yuru(L):
+        for e in L or []:
+            yield e
+            yield from yuru(e.get("etki"))
+            yield from yuru(e.get("degilse"))
+
+    puan, yuva = {}, defaultdict(int)
+    for o in cikan:
+        say, izler = 0, set(okur.get("sec." + o["id"], ()))
+        for s in o["secenek"]:
+            for e in yuru(s["etki"]):
+                t = e.get("t")
+                if t == "olgu":
+                    izler |= okur.get(e["id"], set())
+                elif t in ("harp", "baris", "koltuk", "son"):
+                    say += 40
+                elif t == "il":
+                    say += 6
+                elif t == "sira":
+                    say += 2
+                elif t == "nufus":
+                    say += 40 if e.get("tur") == "olum" else 1   # insanların öldüğü karar kâtibe bırakılmaz
+        puan[o["id"]] = say + len(izler - {o["id"]}) + (100 if o.get("cipa") else 0)
+        if o.get("yuva"):
+            yuva[o["yuva"]] = max(yuva[o["yuva"]], puan[o["id"]])
+    agr = {o["id"]: max(puan[o["id"]], yuva.get(o.get("yuva"), 0)) for o in cikan}
+    esik = {t: sorted((agr[o["id"]] for o in cikan if o["tur"] == t), reverse=True) or [0] for t in ("zorunlu", "tepki")}
+    esik = {t: L[min(len(L) - 1, int(len(L) * AGIR_PAY))] for t, L in esik.items()}
+    for o in cikan:
+        o["agir"] = o["tur"] not in esik or agr[o["id"]] > esik[o["tur"]] or o["id"] == "onsoz"
+
+
+AGIR_PAY = 0.45   # özlü tempoda masaya gelen zorunlu/tepki payı
+
+
 def portre_sec(kid, x):
     """Kişinin portresi: gravür varsa o; yoksa unvanına göre siluet; din adamı, kadın ve aşiret reisi için baş harf (null)."""
     if os.path.exists(os.path.join(PORTRE, kid + ".png")):
@@ -1618,7 +1673,7 @@ def yaz(yol, temel, T, olaylar, kopuk):
         x["secenek"] = [dict(temizle(s), etki=suz(s["etki"]), iz=s["iz"] or f"{e['baslik']}: {s['ad']}") for s in S]
         if "etki" in x:
             x["etki"] = suz(x["etki"])
-        x["gorsel"] = gorsel_yolu(e["gorsel"] or ESLESME.get(e["id"]))
+        x["gorsel"] = gorsel_yolu(ESLESME[e["id"]] if e["id"] in ESLESME else e["gorsel"])
         ham_k = json.dumps([e.get("kosul"), [g["k"] for g in e["gorus"]]], ensure_ascii=False)
         for g in x["gorus"]:   # ölmüş ya da sürgündeki danışman konuşmaz (yazar kisi.X koşulunu kendisi okuyorsa karışma)
             if g["kisi"] in K.kisiler and f"kisi.{g['kisi']}" not in ham_k:
@@ -1650,6 +1705,7 @@ def yaz(yol, temel, T, olaylar, kopuk):
     v["dunya"] = temizle(T["Dunya"]) or {"olaylar": [], "yillik": []}
     v["olaylar"] = cikan
     v["sonlar"] = temizle(T["Sonlar"]) or temel.get("sonlar", {})
+    agirlik_yaz(cikan)
     # cümle ortasında da büyük yazılacak ilk kelimeler ("Çünkü 1877'de Plevne'yi…"): metinlerde hiç küçük geçmeyenler
     govde = " ".join(m["t"] for e in cikan for m in e["metin"] + e["gorus"]) + " " + " ".join(s["sonuc"] for e in cikan for s in e["secenek"])
     kucukler = set(re.findall(r"(?<![\w’'])[a-zçğıöşüâîû]+", govde))

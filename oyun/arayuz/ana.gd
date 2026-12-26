@@ -180,6 +180,7 @@ func adim() -> void:
 	if _mesgul or not basladi or ekran != null:
 		return
 	_mesgul = true
+	oyun.set("tempo", Menu.tempo)
 	var durak := str(oyun.call("adim"))
 	if durak == "":
 		masa.call("yenile", true)

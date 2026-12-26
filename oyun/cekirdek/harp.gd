@@ -260,11 +260,8 @@ func _hazirlik(id: String, W: Dictionary) -> Dictionary:
 		if ro in ["tam", "saglam"]:
 			ned.append(["rumeli_ordusu", "120 tabur terhis edilmedi, silah altında."])
 			_ekle(ek, "o2", [8, 4, 0]); _ekle(ek, "o5", [8, 4, 0]); g += 2; m += 3; ik += 3
-			for c: String in ["trakya", "makedonya"]: dus[c] = 0.75   # 120 tabur yerindeyken hasım yığınağını ihtiyatla yapar
 		if _olgu("balkan_ittifak") == "catlak":
-			ned.append(["balkan_ittifak", "Balkan ittifakı çatlak: devletlerden biri dışarıda."]); dus["makedonya"] = 0.55; dus["trakya"] = float(dus.get("trakya", 1.0)) * 0.88
-		if _olgu("ordu_reformu") == "tam":
-			for c: String in ["trakya", "makedonya"]: dus[c] = float(dus.get(c, 1.0)) * 0.92
+			ned.append(["balkan_ittifak", "Balkan ittifakı çatlak: devletlerden biri dışarıda."]); dus["makedonya"] = 0.65
 		if _olgu("arnavutluk") in ["sadik", "ozerk"]: _ekle(ek, "o7", [4, 5, 3])
 	if id in ["buyuk", "itilaf", "tarafsiz"]:
 		var bs: String = _olgu("balkan_sonuc")
@@ -283,7 +280,53 @@ func _hazirlik(id: String, W: Dictionary) -> Dictionary:
 		if id == "trablus": dus["trablus"] = 0.85
 		if cik.has("canakkale"): dus["canakkale"] = 0.93
 		if id == "rus93": dus["tuna"] = 0.93
-	return {"hep": [clampf(g, -10, 11), clampf(m, -10, 14), clampf(ik, -10, 20)], "ust": clampf(ust, 0, 14), "ek": ek, "ik": cik, "dus": dus, "nedenler": ned}
+	# Hazırlık puanı: ayrı ayrı küçük kalan kararlar birikince düşmanın hesabı bozulur.
+	var pu: Dictionary = _hazirlik_puani(id)
+	for cid: String in pu["cephe"]:
+		if cik.has(cid): dus[cid] = float(dus.get(cid, 1.0)) * float(pu["cephe"][cid])
+	ned.append_array(pu["nedenler"])
+	return {"hep": [clampf(g, -10, 11), clampf(m, -10, 14), clampf(ik, -10, 20)], "ust": clampf(ust, 0, 14), "ek": ek, "ik": cik, "dus": dus, "nedenler": ned, "puan": pu["puan"]}
+
+## Yılların hazırlığını tek ölçüye toplar: {puan, cephe:{id: düşman çarpanı}, nedenler}. Tarihî oyunda puan eşiğin altında kalır, çarpan 1'dir.
+func _hazirlik_puani(id: String) -> Dictionary:
+	var p := 0.0; var ned: Array = []; var c: Dictionary = {}
+	match id:
+		"rus93":
+			var ri: float = _say("rumeli_ikmal", 35)
+			if ri >= 40: p += 1.0; ned.append(["rumeli_ikmal", "Rumeli hattında trenler işliyor, ambarlar dolu."])
+			if ri >= 50: p += 1.0
+			if _olgu("kumanda_93") == "serdar": p += 1.5; ned.append(["kumanda_93", "Harbi Yıldız'ın telgrafı değil, serdar idare ediyor."])
+			elif _olgu("kumanda_93") == "meclis": p += 0.5
+			if not (_olgu("bulgar_1876") in ["kiyim", "yok"]): p += 0.5
+			if _olgu("iflas") == "anlasmali": p += 1.0; ned.append(["iflas", "Alacaklıyla anlaşıldı; tüfek ve fişek veresiye geldi."])
+			if _say("iliski.IN", 0) >= 15: p += 0.5
+			if _say("hazine", 30) >= 45: p += 0.5
+			var o := 0.0
+			for a: String in ["o2", "o5", "o7"]:
+				var A: Dictionary = _ordular().get(a, {})
+				o += float(A.get("guc", 0)) - float((_veri("ordular").get(a, {}) as Dictionary).get("guc", 0))
+			p += clampf(o / 10.0, -1.0, 1.5)
+			c["tuna"] = clampf(1.0 - 0.11 * maxf(0.0, p - 1.0), 0.55, 1.0)
+			c["kafkas93"] = clampf(1.0 - 0.04 * maxf(0.0, p - 1.0) - (0.06 if _say("dogu_ikmal", 15) >= 25 else 0.0), 0.75, 1.0)
+		"balkan":
+			match _olgu("ordu_reformu"):
+				"tam": p += 2.0
+				"mektep": p += 1.0
+			if _olgu("silah") in ["dagitildi", "rumeli"]: p += 1.5
+			if _olgu("rumeli_ordusu") in ["tam", "saglam"]: p += 3.0
+			if _olgu("balkan_ittifak") == "catlak": p += 2.5
+			if _olgu("arnavutluk") in ["sadik", "ozerk"]: p += 1.0
+			var ri: float = _say("rumeli_ikmal", 45)
+			if ri >= 45: p += 1.0; ned.append(["rumeli_ikmal", "Şark Demiryolu taburları gününde indirdi."])
+			if ri >= 65: p += 1.0
+			var od: float = _say("ordu", 38)
+			if od >= 45: p += 1.0; ned.append(["ordu", "Kadrolar dolu, redif talimli."])
+			if od >= 60: p += 1.0
+			if _olgu("donanma_hal") in ["kucuk", "dretnot"] and _say("donanma", 30) >= 45: p += 0.5
+			c["trakya"] = clampf(1.0 - 0.07 * (p - 9.8), 0.72, 1.14)
+			c["makedonya"] = clampf(1.0 - 0.07 * (p - 9.8), 0.72, 1.14)
+			c["arnavutluk"] = clampf(1.0 - 0.03 * (p - 8.0), 0.8, 1.0)
+	return {"puan": p, "cephe": c, "nedenler": ned}
 
 func _ekle(ek: Dictionary, o: String, d: Array) -> void:
 	var e: Array = ek.get(o, [0.0, 0.0, 0.0])
@@ -640,7 +683,7 @@ func _sonuc_olgulari(id: String, h: Dictionary) -> void:
 			if sk < 0: _olgu_koy("harp_1897", "yenilgi", "Teselya'da yenildik.", id)
 		"balkan":
 			var tr: int = int(h["cephe"]["trakya"]["hat"]); var mk: int = int(h["cephe"]["makedonya"]["hat"])
-			var iyi: bool = tr >= 2 or (mk >= 2 and tr >= 1)
+			var iyi: bool = tr >= 3 or (mk >= 2 and tr >= 2)
 			_olgu_koy("balkan_sonuc", "zafer" if sk >= 25 and tr >= 3 and mk >= 2 else ("beraberlik" if iyi else "bozgun"), "Balkan Harbi'nde ordunun hattı burada durdu.", id)
 			var hal_: String = "saglam" if iyi else "dagildi"
 			if _olgu("rumeli_ordusu") != hal_:

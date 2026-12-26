@@ -34,24 +34,30 @@ Kâğıdın altında üç imza var, ama aynı mürekkeple yazılmamış. Rus Har
 [eğer: sec.sason_heyeti = 1] İngiliz sefiri kumandanın muhakemesini anarak söze başladı. Kâğıdı masaya iterken sesi bu yüzden daha alçaktı.
 [eğer: sec.sason_heyeti = 2] İngiliz sefiri rafa kaldırdığınız raporun bir suretini yanında getirmiş. Sayfaları işaretli.
 [eğer: berlin = agir] Üçü de 1878'de imzaladığınız ağır barışı gösteriyor: reddetmek, onlara göre muahedeyi bozmak demek.
+[eğer: dogu_heyeti = hukum] Ekte bir mahkeme ilamı var: on bir köy, üç mahkûm. Sefirler kenarına "demek ki yapılabiliyormuş" yazmış. İlam sizin.
+[eğer: dogu_heyeti = yakildi] İngiliz sefirinin elinde on bir köyün defteri de var. Yaktırdığınız raporun Londra'da basılmış nüshası; kapağında adınız duruyor.
 💬 said_pasa: "Kırk madde varsa kırk itiraz yazarız. Her itiraz bir ay eder."
 💬 sakir_pasa: "Bana yetki verin, tahsisat verin, valileri azledebileyim. Müfettişin adı büyük, eli boş olursa gitmeyeyim daha iyi."
 💬 tahsin_pasa: "Bugün vali yardımcısı isteyen yarın vali ister. Zaman kazanalım efendimiz, güz gelsin."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 229|Gürün, *The Armenian File*, p. 229]] · [[The Armenian File (Kâmuran Gürün)#p. 230|Gürün, *The Armenian File*, p. 230]] · [[The Armenian File (Kâmuran Gürün)#p. 232|Gürün, *The Armenian File*, p. 232]] · *Türk kaynağı* · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 405|Cemal Paşa, *Hatıralar*, p. 405]] · *Osmanlı/İttihatçı tarafından*
 1. **Oyalayın, itirazları madde madde yazın.** (tarihî)
    `iliski IN -8; iliski RU +4; guven ermeni -5; kisi said_pasa tutum +4`
+   `eger (dogu_heyeti = hukum): {iliski IN +5; itibar +2}; eger (dogu_heyeti = yakildi): {iliski IN -6; itibar -3}`
    → Kâğıt yaz boyu gidip geliyor. Vilayetlerde herkes bir şeyin geleceğini duydu, kimse ne geleceğini bilmiyor. Kahvelerde "Ermeni beyliği" sözü dolaşıyor.
    ◦ iz: Üç sefirin layihasını yaz boyu oyaladınız.
 2. **Kabul edin; Şakir Paşa tam yetkiyle altı vilayete gitsin.**
    `olgu dogu_siyaseti = islahat; guven ermeni +14; guven kurt -14; kisi sakir_pasa tutum +15; hazine -6; iliski IN +8`
+   `eger (dogu_heyeti = hukum): {iliski IN +5; itibar +2}; eger (dogu_heyeti = yakildi): {iliski IN -6; itibar -3}`
    → Şakir Paşa Erzurum'da ilk hafta iki kaymakamı azlediyor. Aşiret reisleri birbirine haber salıyor: İstanbul bizi sattı.
    ◦ iz: Doğu ıslahatını kabul edip Şakir Paşa'ya tam yetki verdiniz.
 3. **Kendi programınızı ilan edin: altı vilayete karma jandarma.** [koşul: hazine >= 12]
    `olgu dogu_siyaseti = jandarma; hazine -12; ordu o4 guc -4; mesruiyet +4; guven ermeni +7; guven kurt -6`
+   `eger (dogu_heyeti = hukum): {iliski IN +5; itibar +2}; eger (dogu_heyeti = yakildi): {iliski IN -6; itibar -3}`
    → Müslüman ve Ermeni jandarmalar aynı kışlada yatıyor. Sefirler maddeleri sayıyor, eksik buluyor; ama ortada bu kez üniformalı bir cevap var.
    ◦ iz: Doğuda karma jandarmayı kendi programınız olarak kurdunuz.
 4. **Petersburg'la anlaşın, Londra'yı yalnız bırakın.**
    `iliski RU +14; iliski IN -16; guven ermeni -8`
+   `eger (dogu_heyeti = hukum): {iliski IN +5; itibar +2}; eger (dogu_heyeti = yakildi): {iliski IN -6; itibar -3}`
    → Lobanof memnun: ultimatom yok. Rus sefiri çıkarken Karadeniz kıyısındaki demiryolu etütlerini sordu. Teşekkürün bir sahibi olacak.
    ◦ iz: Layihayı kırmak için Petersburg'a borçlandınız.
 ? Tarihte: Layiha 11 Mayıs 1895'te verildi, Rusya bunu ültimatom saymadı; Şakir Paşa 27 Haziran'da müfettiş tayin edildi, uygulama yıl sonuna kaldı ([[The Armenian File (Kâmuran Gürün)#p. 230|Gürün, *The Armenian File*, p. 230]]).
@@ -90,20 +96,25 @@ Valilerin elinde mühürlü bir talimat, kışlada dolaşmaya hazır taburlar va
 [eğer: dogu_siyaseti = islahat] Şakir Paşa azil yetkisini kullanmaya hazır; valiler bunu biliyor.
 [eğer: dogu_siyaseti = jandarma] Karma jandarma iki mahallenin arasındaki köprüde yatıyor. Hepsinin evi birkaç sokak ötede.
 [eğer: sec.babiali_gosterisi = 1] İstanbul'da dilekçenin alındığı haberi doğuya kandan önce vardı.
+[eğer: dogu_heyeti = hukum] Van'ın üç kazasından telgraf yok. Orada rütbeli üç adam mahkûm edilmişti; ağalar hâlâ o hâkimin nereye tayin olduğunu soruyor.
+[eğer: dogu_heyeti = yakildi] Yaktırdığınız defterdeki on bir köyden dokuzunun adı bugünkü listede de var. Yapanların adları da aynı.
 💬 sakir_pasa: "Talimatı yazmak yetmez. Altına kim öleceği için kimin hesap vereceğini de yazalım."
 💬 riza_pasa: "Alayları kışlaya çekerseniz sınırda boşluk kalır. Şehri kurtarırken Van'ı düşünün."
 💬 tevfik_pasa: "Konsoloslar zaten yazıyor. Bizim masamızda yazarlarsa hiç olmazsa ne yazdıklarını görürüz."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 211|Gürün, *The Armenian File*, p. 211]] · *şehirler, tarihler, Trabzon'da vurulan paşalar* · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 697|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 697]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 58|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 58]]
 1. **Vali, kumandan ve Ermeni murahhasası aynı deftere imza atsın; ölen olursa üçü sorumlu.**
    `olgu dogu_1895 = onlendi; nufus ermeni -1% @dogu olum; hazine -8; guven ermeni +10; guven kurt -8; iliski IN +10; kisi sakir_pasa tutum +8`
+   `eger (dogu_heyeti = hukum): {guven ermeni +5; asayis van +6}`
    → Kurşun atılan yerler oluyor, yanan dükkânlar oluyor. Defterlerde yine de ölü adları var ve her adın yanında üç imza duruyor. Çuhacı üçüncü gün anahtarını geri alıyor.
    ◦ iz: Doğuda valileri ölenlerden sorumlu tuttunuz.
 2. **Aşiret alaylarını kışlaya çekin, şehirleri nizamiye tutsun.**
    `olgu dogu_1895 = onlendi; olgu dogu_siyaseti = jandarma; nufus ermeni -1% @dogu olum; asayis van -8; guven kurt -16; guven ermeni +8`
+   `eger (dogu_heyeti = hukum): {guven ermeni +5; asayis van +6}`
    → Alay sancakları depoya kalkıyor. Şehirlerde çarşı açılıyor; Van'ın doğusunda geçitler boş, aşiretler emre küskün.
    ◦ iz: Aşiret alaylarını kışlaya çektiniz.
 3. **Konsolosları gözlemci olarak davet edin.**
    `olgu dogu_1895 = mudahale; iliski IN +8; iliski FR +5; mesruiyet -8; nufus ermeni -1% @dogu olum; guven ermeni +6`
+   `eger (dogu_heyeti = hukum): {guven ermeni +5; asayis van +6}`
    → Altı vilayette konsolos arabası valininkiyle yan yana geziyor. Kalabalıklar yabancı gözün önünde dağılıyor. Gözlemciler bavullarını açıyor; dönüş tarihi soran yok.
    ◦ iz: Avrupa konsoloslarını doğu vilayetlerine gözlemci çağırdınız.
 
@@ -116,6 +127,8 @@ Harput'ta bir öğretmen, talebesinin defterlerini kiliseye taşımış. Tahrira
 [eğer: sec.sason_heyeti = 2] Geçen kış rafa kalkan raporda bastıranlar cezasız kalmıştı. Bunu taşrada herkes biliyor.
 [eğer: dogu_sozu = avrupa] Üç sefir 1878'de Berlin'de verdiğiniz sözü madde numarasıyla anıyor: altmış bir.
 [eğer: dogu_siyaseti = jandarma] Karma jandarmanın kurulduğu iki şehirden telgraf gelmedi. Ötekilerde kadro hâlâ kâğıtta.
+[eğer: dogu_heyeti = hukum] Van'ın üç kazasından telgraf yok. Orada rütbeli üç adam mahkûm edilmişti; ağalar hâlâ o hâkimin nereye tayin olduğunu soruyor.
+[eğer: dogu_heyeti = yakildi] Yaktırdığınız defterdeki on bir köyden dokuzunun adı bugünkü listede de var. Yapanların adları da aynı.
 💬 sakir_pasa: "Örfî idare isterim. Bugün. Yarın saydığımız başka bir sayı olur."
 💬 riza_pasa: "Asker çağrılınca girsin. Valilerin istemediği yere tabur sokarsam bir de hükûmet kavgası çıkar."
 💬 tevfik_pasa: "Hiç olmazsa soruşturma açalım. Avrupa'ya cevap yazarken elimde bir mahkeme adı olsun."
@@ -125,6 +138,7 @@ Harput'ta bir öğretmen, talebesinin defterlerini kiliseye taşımış. Tahrira
    → Resmî cetvel 10.617 ölü yazıyor. Alman rahip Lepsius 88.243 diyecek, başka Batılılar daha fazlasını. Hiçbiri yanınızda durmuyor. Trabzon rıhtımında Batum vapuruna yetişmek isteyen aileler var, çoğunun erkeği yok.
    ◦ iz: Doğuda kan dökülürken askeri geç gönderdiniz, kimseyi yargılamadınız.
 2. **Bugün örfî idare: kışkırtan memuru ve ağayı tutuklayın, Hamidiye kışladan çıkmasın.**
+   `eger (dogu_heyeti = hukum): {guven ermeni +10; asayis van +6}`
    `nufus ermeni -4% @dogu olum; nufus turk -1 @dogu olum; nufus ermeni -4% @dogu goc; ordu o4 moral -8; guven kurt -12; hazine -10; subay +4; eger (guven.ermeni >= 40 | iliski.RU >= 20): olgu dogu_1895 = onlendi; eger (!(guven.ermeni >= 40 | iliski.RU >= 20)): olgu dogu_1895 = katliam; sira yetim_defteri +5ay`
    → Emir on şehre vaktinde ulaşıyor, ötekilere geç. Erzurum'da bir ağa kelepçeli geçiriliyor. Patrikhanenin size inandığı, Rusya'nın sınırı kapalı tuttuğu yerlerde ateş sönüyor; güven tükenmişse kimse kapısını askere açmıyor ve ölüler sayılıyor.
    ◦ iz: Doğuda örfî idare ilan edip kışkırtanları tutuklattınız.
@@ -783,12 +797,15 @@ Yol bin üç yüz kilometre, suyu az, gölgesi yok. Ama biterse taburu birkaç g
 [eğer: misir = ingiliz | misir = ortak] Mısır İngilizlerin elinde olduğu için Hicaz'a asker Süveyş'ten, onların izniyle geçiyor. Bu hat izinsiz bir yol demek.
 [eğer: borc >= 60] Alacaklı bankalar sandığa bakıyor; faizsiz paranın kime haczedileceğini soran bile olmuş.
 [eğer: demiryolu = alman] Marschall, Bağdat'ı yapan şirketin Medine'yi de yapabileceğini söyledi. Medine'ye giremeyeceklerini hatırlatan olmadı.
+[eğer: hicaz_kuyusu = vakif] Mühendisler suyu hazır buldu: temizletip başına asker koyduğunuz kuyular. Şeyhler de rayı hazır bekliyor; kuyudan sonra sıranın yola geleceğini biliyorlardı.
+[eğer: hicaz_kuyusu = seyh] Maaşlı kuyu şeyhleri haber yolladı: ray suyun yanından geçerse travers de bizim bekçiliğimizde.
 💬 tahsin_pasa: "Halifeliği herkes hutbede duyar efendimiz. Bu defa elle tutsunlar."
 💬 maliye_nazir: "Sandık yarısını toplar. Öteki yarı yine bana gelir."
 💬 serif_huseyin: "Haccı kolaylaştıran her işe dua ederiz. Lakin trenden önce hacı mı iner, tabur mu, onu Mekke'de merak edenler var."
 > Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 62|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 62]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 663|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 663]] · [[Avrupa ve Biz (İlber Ortaylı)#p. 169|Ortaylı, *Avrupa ve Biz*, p. 169]] · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 70|Allawi, *Irak Kralı I. Faysal*, p. 70]] · *Haşimi tarafını anlatır*
 1. **İane ile yapın; mühendis Osmanlı olsun.** (tarihî)
    `olgu hicaz_hatti = iane; hazine -6; mesruiyet +8; guney_ikmal +8; guven arap -4; iliski IN -4; sira bedevi_ve_ray +14ay`
+   `eger (hicaz_kuyusu = vakif): {guney_ikmal +4; asayis hicaz -4}; eger (hicaz_kuyusu = seyh): {guven arap +5; asayis hicaz +4}`
    → Bosna'dan kadınlar bilezik yolluyor, Hint'ten çuvalla bozuk para geliyor. İngiltere bağış toplayan bir şehbenderi sınır dışı ediyor. Deveciler ilk rayı uzaktan seyrediyor.
    ◦ iz: Hicaz demiryolunu Müslümanların ianesiyle yaptırdınız.
 2. **Fransız sermayesine verin.**
@@ -797,6 +814,7 @@ Yol bin üç yüz kilometre, suyu az, gölgesi yok. Ama biterse taburu birkaç g
    ◦ iz: Hicaz hattını Fransız sermayesine verdiniz, Maan'da durdu.
 3. **Önce asker: Maan'dan Akabe'ye kol verin.**
    `olgu hicaz_hatti = yarim; guney_ikmal +12; iliski IN -12; ordu o5 ikmal +8; mesruiyet -3; sira bedevi_ve_ray +14ay`
+   `eger (hicaz_kuyusu = vakif): {guney_ikmal +4; asayis hicaz -4}; eger (hicaz_kuyusu = seyh): {guven arap +5; asayis hicaz +4}`
    → Ray Kızıldeniz'e, Kanal'ın burnuna doğru uzuyor. Kahire'deki İngiliz karargâhında yeni bir harita asılıyor.
    ◦ iz: Hicaz rayını Akabe'ye, Kanal'ın yanına uzattınız.
 4. **Erteleyin; parayı Rumeli yollarına ayırın.**
@@ -812,6 +830,8 @@ Ordu mühendisleri sabah kalktı, yirmi ray eksik. İzler develere bindirildiği
 Şeyhin yanında oturan küçük oğlan bir cıvatayı elinde çevirip duruyordu.
 [eğer: hicaz_hatti = iane] Raylardan birinin üstünde, onu bağışlayan Kazanlı tüccarın adı kazınmış.
 [eğer: sec.hicaz_demiryolu = 3] Akabe kolundaki söküm geceye denk gelmiş ve düzgün yapılmış. Askerler sökenlerin yanında yabancı bir çavuş gördüğünü söylüyor.
+[eğer: hicaz_kuyusu = seyh] Şeyh yıllardır kuyu maaşı aldığı defteri çıkardı: "Suya veriyordunuz. Demire niye vermiyorsunuz?"
+[eğer: hicaz_kuyusu = vakif] "Önce kuyumuzun başına asker koydunuz," dedi şeyh. "O asker gitti mi? Ray da gitmez."
 💬 riza_pasa: "Her on kilometreye bir karakol. Çöl karakoldan anlar."
 💬 serif_huseyin: "Şeyhin defterdeki payı bir taburun iki aylık ekmeğidir. Hesabı Harbiye değil, Maliye yapsın."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 663|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 663]] · *Bedevi direnişi* · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 70|Allawi, *Irak Kralı I. Faysal*, p. 70]] · *Haşimi tarafını anlatır; sahne kurgudur.*
@@ -821,6 +841,7 @@ Ordu mühendisleri sabah kalktı, yirmi ray eksik. İzler develere bindirildiği
    ◦ iz: Hicaz hattını Bedevi'ye karşı karakollarla tuttunuz.
 2. **Şeyhlere yol hakkını maaş olarak bağlayın.**
    `hazine -5; guven arap +8; asayis hicaz +8; iliski IN -2; kisi serif_huseyin tutum +5; subay -5`
+   `eger (hicaz_kuyusu = seyh): {hazine +3; guven arap +4}`
    → Raylar iki gecede yerine dönüyor, biri yanlış takılmış. Şeyhin en küçük oğlu istasyonda makasçı. Karakoldaki mülazım bu paraya haraç diyor; kendi aylığı beş aydır gelmedi.
    ◦ iz: Hicaz şeyhlerine demiryolu için maaş bağladınız.
 3. **Hattı Medine'ye varmadan durdurun.**

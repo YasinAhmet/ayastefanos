@@ -7,6 +7,7 @@ extends Control
 ##   h.guncelle()                     # durumu yeniden okur; el değiştiren ilin rengi komşudan içeri akar
 ##   h.odaklan("kars", 0.8, 2.2)      # il id · yerler id · cephe id · Vector2(boylam, enlem); süre, yakınlık (1 = genel)
 ##   h.genel_gorunum()                # imparatorluğun tamamı
+##   h.cepheyi_goster("kafkas", 0.6)  # cephenin bütün durakları kareye sığar (harp masasının küçük haritası)
 ##   h.sarsinti(10.0)                 # top sesi, bozgun
 ##   h.bosluklar(sol, ust, sag, alt)  # üstünü kapatan panellerin payı; kamera kalan alana ortalar
 ##   h.vurgula({"kars": Tema.KIRMIZI}) / h.vurguyu_kaldir()
@@ -80,6 +81,17 @@ const DURAK := {
 	"trakya15": [[28.45, 41.15], [27.7, 41.1], [26.55, 41.67], [26.2, 41.2], [25.4, 41.2], [24.75, 42.15], [23.4, 42.65]],
 	"selanik16": [[22.95, 40.65], [22.9, 41.0], [22.0, 41.2], [21.5, 42.0], [21.9, 43.3]],
 }
+
+## Deniz adları: [ad, boylam, enlem, boy çarpanı]
+const DENIZLER := [["KARADENİZ", 34.6, 43.35, 1.0], ["AKDENİZ", 27.2, 33.7, 1.0], ["BAHR-İ HAZAR", 51.0, 41.6, 0.62], ["ADALAR DENİZİ", 24.75, 38.75, 0.42],
+	["ADRİYATİK", 16.6, 42.6, 0.5], ["BAHR-İ AHMER", 37.6, 21.6, 0.62], ["BASRA KÖRFEZİ", 50.4, 27.9, 0.55]]
+## Şehirler: [ad, boylam, enlem, görünme eşiği (genel görünümün katı)]
+const SEHIRLER := [["İstanbul", 28.97, 41.01, 0.0], ["Selanik", 22.94, 40.64, 0.0], ["İzmir", 27.14, 38.42, 0.0], ["Şam", 36.29, 33.51, 0.0], ["Kahire", 31.24, 30.04, 0.0],
+	["Bağdat", 44.36, 33.31, 1.3], ["Edirne", 26.56, 41.68, 1.3], ["Kudüs", 35.22, 31.78, 0.0], ["Kars", 43.09, 40.6, 1.3], ["Erzurum", 41.27, 39.9, 1.3], ["Plevne", 24.62, 43.42, 1.3],
+	["Sofya", 23.32, 42.7, 1.3], ["Filibe", 24.75, 42.15, 1.6], ["Trabzon", 39.72, 41.0, 1.3], ["Atina", 23.73, 37.98, 1.3], ["Belgrad", 20.46, 44.82, 1.3], ["Bükreş", 26.1, 44.43, 1.3],
+	["Halep", 37.16, 36.2, 1.3], ["Beyrut", 35.5, 33.9, 1.6], ["Musul", 43.13, 36.34, 1.6], ["Basra", 47.8, 30.5, 1.3], ["Medine", 39.6, 24.47, 0.0], ["Mekke", 39.83, 21.42, 0.0], ["Trablus", 13.19, 32.89, 0.0],
+	["Van", 43.38, 38.5, 1.6], ["Batum", 41.64, 41.64, 1.6], ["Üsküp", 21.43, 42.0, 1.6], ["Manastır", 21.33, 41.03, 1.6], ["Yanya", 20.85, 39.66, 1.6], ["Ankara", 32.85, 39.93, 1.3],
+	["Konya", 32.5, 37.87, 1.6], ["Bursa", 29.06, 40.18, 1.3], ["Tiflis", 44.8, 41.7, 1.3], ["Sarıkamış", 42.59, 40.33, 2.2], ["Çanakkale", 26.4, 40.15, 1.6]]
 
 ## Demiryolları: [açılış yılı, olgu ("" = koşulsuz), noktalar]. Harita süsüdür; kural okumaz.
 const DEMIRYOLU := [
@@ -495,6 +507,22 @@ func odaklan(yer: Variant, sure := 0.9, yakinlik := 2.0) -> void:
 	_hedefe([z, orta - dunya(ll) * z], sure)
 
 
+## Cephenin bütün duraklarını kareye sığdırır.
+func cepheyi_goster(cid: String, sure := 0.6) -> void:
+	var ds: Array = DURAK.get(cid.split("@")[0], [])
+	if ds.is_empty() or size.x < 10.0:
+		odaklan(cid, sure)
+		return
+	var r := Rect2(dunya(Vector2(float(ds[0][0]), float(ds[0][1]))), Vector2.ZERO)
+	for q: Array in ds:
+		r = r.expand(dunya(Vector2(float(q[0]), float(q[1]))))
+	_genel_hedef()
+	_oynadi = true
+	var g := _alan()
+	var z := clampf(minf((g.size.x - 70.0) / maxf(r.size.x, 1.0), (g.size.y - 80.0) / maxf(r.size.y, 1.0)), _en_az_zoom(), 7.0)
+	_hedefe([z, g.get_center() - r.get_center() * z], sure)
+
+
 func _hedefe(h: Array, sure: float) -> void:
 	if _kamera != null and _kamera.is_valid():
 		_kamera.kill()
@@ -718,10 +746,23 @@ func _kara_ciz() -> void:
 		_boya(rid, n["p"], n["t"], Tema.KARA.darkened(0.05))
 		if kab != null:
 			_boya(rid, n["p"], n["t"], Color.WHITE, kab, DOKU_OLCEK)
-	for id: String in iller:
+	# Devlet devlet boyanır: kalın dış çizgiyi aynı devletin dolguları örter, geriye yalnız devlet sınırı kalır.
+	var sira: Array = iller.keys()
+	sira.sort_custom(func(a: String, b: String) -> bool: return (("~" if tutan(a) == "OS" else tutan(a)) + a) < (("~" if tutan(b) == "OS" else tutan(b)) + b))
+	var son := "?"
+	for id: String in sira:
 		var p: Dictionary = iller[id]
 		var t := tutan(id)
+		if t != son:
+			son = t
+			for i2: String in sira:
+				if tutan(i2) == t:
+					for pl: PackedVector2Array in iller[i2]["cokgen"]:
+						_kara.draw_polyline(_kapali(pl), Color(0.17, 0.09, 0.05, 0.95), 1.25, true)
+		# el boyaması atlas: her ilin tonu bir parmak farklı
 		var r := _il_rengi(t)
+		var ton := float(absi(id.hash()) % 7 - 3) * 0.018
+		r = r.lightened(ton) if ton > 0.0 else r.darkened(-ton)
 		if _vurgu.has(id):
 			r = r.lerp(_vurgu[id], 0.35)
 		var ak: Dictionary = _akis.get(id, {})
@@ -784,7 +825,7 @@ func _hat_ciz() -> void:
 		_hatlar.draw_polyline(_kapali(n["p"]), Color(Tema.SINIR, 0.45), w * 0.8, true)
 	for id: String in iller:
 		for pl: PackedVector2Array in iller[id]["cokgen"]:
-			_hatlar.draw_polyline(_kapali(pl), Color(Tema.SINIR, 0.72), w * 1.1, true)
+			_hatlar.draw_polyline(_kapali(pl), Color(Tema.SINIR, 0.5), w * 0.9, true)
 	_demiryolu_ciz(w)
 	for id: Variant in _onizle:
 		_cevrele(str(id), Tema.KIRMIZI, w * 2.4)
@@ -842,32 +883,90 @@ func _ust_ciz() -> void:
 		_ust.draw_texture_rect(kar, Rect2(-_ust.position, size), false)
 
 
+func _bos_mu(r: Rect2, dolu: Array[Rect2]) -> bool:
+	for d in dolu:
+		if d.intersects(r):
+			return false
+	return true
+
+
 func _etiket_ciz(dolu: Array[Rect2]) -> void:
 	var f := Tema.yazi("italik")
+	_sehir_ciz(dolu)
+	# denizler: seyrek harfli, suya batmış
+	for dn: Array in DENIZLER:
+		var o := ekran(Vector2(float(dn[1]), float(dn[2])))
+		var fs := int(clampf(_zoom * 9.0 * float(dn[3]), 11.0, 44.0))
+		var ad := " ".join(str(dn[0]).split(""))
+		var w := f.get_string_size(ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var r := Rect2(o.x - w / 2.0, o.y - fs * 0.7, w, fs * 1.2)
+		if r.end.x < 0.0 or r.position.x > size.x or not _bos_mu(r, dolu):
+			continue
+		_ust.draw_string(f, r.position + Vector2(0, fs), ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(Tema.DENIZ_DERIN.darkened(0.45), 0.62))
+		dolu.append(r)
 	var sira: Array = iller.keys()
 	sira.sort_custom(func(a: String, b: String) -> bool: return iller[a]["alan"] > iller[b]["alan"])
 	for id: String in sira:
 		var p: Dictionary = iller[id]
-		if float(p["alan"]) * _zoom * _zoom < 14.0:
+		if float(p["alan"]) * _zoom * _zoom < 11.0:
 			continue
 		var o: Vector2 = _ofs + (p["etiket"] as Vector2) * _zoom
 		if o.x < -80.0 or o.y < -20.0 or o.x > size.x + 80.0 or o.y > size.y + 20.0:
 			continue
 		var ad := il_adi(id).split(" (")[0]
-		var fs := int(clampf(10.0 + sqrt(float(p["alan"])) * _zoom * 0.75, 13.0, 24.0))
+		var bizim := tutan(id) == "OS" or str(_sahip.get(id, "")) == "OS"
+		var fs := int(clampf(9.0 + sqrt(float(p["alan"])) * _zoom * 0.75, 12.0, 23.0))
+		if not bizim and float(p["alan"]) > 12.0:
+			ad = " ".join(ad.replace("i", "İ").replace("ı", "I").to_upper().split(""))
+			fs = int(clampf(fs * 0.8, 12.0, 19.0))
 		var w := f.get_string_size(ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var r := Rect2(o.x - w / 2.0 - 3.0, o.y - fs * 0.65, w + 6.0, fs * 1.2)
-		var cakisti := false
-		for d in dolu:
-			if d.intersects(r):
-				cakisti = true
-				break
-		if cakisti:
+		# yer doluysa bir satır yukarı, aşağı, yana dene
+		for ky: Vector2 in [Vector2.ZERO, Vector2(0, -0.9), Vector2(0, 0.9), Vector2(0, -1.6), Vector2(0, 1.6)]:
+			var o2 := o + ky * fs
+			var r := Rect2(o2.x - w / 2.0 - 4.0, o2.y - fs * 0.62, w + 8.0, fs * 1.1)
+			if ky != Vector2.ZERO and _il_bul(_ekrandan(o2)) != id:
+				continue
+			if not _bos_mu(r, dolu):
+				continue
+			dolu.append(r)
+			var yer := o2 + Vector2(-w / 2.0, fs * 0.3)
+			_ust.draw_string_outline(f, yer, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, Color(0.97, 0.91, 0.78, 0.6))
+			_ust.draw_string(f, yer, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(Tema.MUREKKEP.darkened(0.3), 0.95))
+			break
+
+
+## Şehirler: küçük halka ve ad; payitaht ay yıldızın yıldızıyla.
+func _sehir_ciz(dolu: Array[Rect2]) -> void:
+	var f := Tema.yazi("kalin")
+	var kat := _zoom / maxf(minf(_genel_zoom, 3.6), 0.01)
+	for s: Array in SEHIRLER:
+		if kat < float(s[3]) - 0.001:
 			continue
-		dolu.append(r)
-		var yer := o + Vector2(-w / 2.0, fs * 0.3)
-		_ust.draw_string_outline(f, yer, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0.96, 0.9, 0.76, 0.42))
-		_ust.draw_string(f, yer, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(Tema.MUREKKEP, 0.88))
+		var p := ekran(Vector2(float(s[1]), float(s[2])))
+		if p.x < -20.0 or p.y < float(_pay[1]) - 10.0 or p.x > size.x + 20.0 or p.y > size.y + 20.0:
+			continue
+		var bas := str(s[0]) == "İstanbul"
+		var fs := 15 if bas else 12
+		var ad := str(s[0])
+		var w := f.get_string_size(ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var ic := 9.0 if bas else 5.0
+		for y: Vector2 in [Vector2(ic, fs * 0.35), Vector2(-ic - w, fs * 0.35), Vector2(-w / 2.0, -ic - 1.0), Vector2(-w / 2.0, ic + fs * 0.85)]:
+			var r := Rect2(p + y - Vector2(2, fs * 0.85), Vector2(w + 4.0, fs * 1.05))
+			if _bos_mu(r, dolu):
+				dolu.append(r)
+				_ust.draw_string_outline(f, p + y, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, Color(0.97, 0.91, 0.78, 0.8))
+				_ust.draw_string(f, p + y, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Tema.KIRMIZI.darkened(0.25) if bas else Tema.MUREKKEP)
+				break
+		dolu.append(Rect2(p - Vector2(4, 4), Vector2(8, 8)))
+		if bas:
+			var yl := PackedVector2Array()
+			for i in 10:
+				yl.append(p + Vector2.from_angle(-PI / 2.0 + i * PI / 5.0) * (9.0 if i % 2 == 0 else 3.8))
+			_ust.draw_circle(p, 10.5, Color(0.13, 0.07, 0.04, 0.85))
+			_ust.draw_colored_polygon(yl, Tema.PIRINC_ACIK)
+		else:
+			_ust.draw_circle(p, 3.6, Color(0.13, 0.08, 0.05))
+			_ust.draw_circle(p, 2.0, Tema.KAGIT)
 
 
 func _yolda(yol: PackedVector2Array, x: float) -> Vector2:

@@ -11,20 +11,28 @@ Dağa çıkan yok. Otuz yıldır açık duran bir kürsü varken kimse dağı d�
 [eğer: harp_1897 = kazanc] Yüzbaşıların yarısı 1897'de Teselya'da teğmendi. "Kazandığımız yeri masada bırakmadınız, Makedonya'yı da bırakmayın" diyorlar.
 [eğer: hat_93 = balkan] Listenin altına bir cümle eklemişler: "93'te geçidi tutan ordu, Makedonya'yı bir yatta kaybetmez."
 [eğer: hat_93 = ayastefanos | hat_93 = edirne] Listeyi getiren yüzbaşının babası 93'te Tuna'dan yaya dönmüş. "İkinci defa yürümeyiz," diyor.
+[eğer: hassa_kesesi = maas] Telgraflardan biri teşekkürle başlıyor: birikmiş maaşlarını kendi kesenizden ödediğiniz alay. Teşekkürden sonra ötekilerle aynı şeyi istiyor.
+[eğer: hassa_kesesi = hayir] Selanik'te bir kartpostal elden ele geziyor: tuğranızı taşıyan yetimhane kapısı. Arkasına mülazımın kaç aylık alacağı olduğu yazılmış.
+[eğer: selanik_dinleme = soz] Hilmi Paşa eliyle verdirdiğiniz meclis sözü bütün telgraflarda aynı kelimelerle geçiyor. Kimse "isteriz" demiyor; "söz vermiştiniz" diyor.
+[eğer: selanik_dinleme = dagildi] Aynı saatte Şam'dan, Erzurum'dan, Bağdat'tan da telgraf geldi. Selanik'ten oralara dağıttığınız yeminli zabitler imzalamış.
+[eğer: selanik_dinleme = hafiye] Arka odaya soktuğunuz hafiyenin adı da imzaların arasında, on birinci sırada. Mürekkebi ötekilerden koyu.
 💬 [eğer: kisi.talat != surgun] talat: "Kabineyi bize verin, subaylar akşam trenine biner. Cemiyet'in emrinde olan zabit kimsenin kapısında beklemez."
 💬 [eğer: kisi.kamil != surgun] kamil: "Kılıçla gelen hükûmet kılıçla gider. Beni getirin, Londra kapıyı açar; subayı da kışlasına ben sokarım."
 💬 mabeyinci: "Saraya sadık bir isim bulunur efendimiz. Mebusun yarısı nişan bekliyor."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 713|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 713]] · [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 476|Akşin, *100. Yılında Jön Türk Devrimi*, p. 476]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 36|Akşin, *Kısa Türkiye Tarihi*, loc. 36]] · Meclis'in açık kaldığı dünya kurgudur.
 1. **Kabineyi Cemiyet'e verin.**
    `olgu devrim_1908 = hukumet; koltuk cemiyet; olgu mesrutiyet = acik; olgu cemiyet = temas; kisi talat = gorevde; kisi kamil = bosta; ordu o3 moral +8; mesruiyet -6; iliski IN -5`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Telgraf memuru Talat Bey nazır sandalyesine oturdu. Subaylar dağıldı, üçü kapıda kaldı: "Belki lazım oluruz." Alaylı zabitler kendi listelerinin de yazılmasından korkuyor.
    ◦ iz: Kapıya gelen subayların istediği kabineyi Cemiyet'e verdiniz.
 2. **Kâmil Paşa'yı getirin, vilayetlere yetki sözü verin.**
    `olgu devrim_1908 = hukumet; koltuk ahrar; olgu mesrutiyet = acik; kisi kamil = gorevde; kisi sabahaddin = gorevde; kisi talat tutum -15; ordu o3 moral -6; guven arnavut +8; guven arap +5`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Yetmiş altı yaşındaki paşa merdiveni tek başına çıktı. Prens Sabahaddin'in vilayet programı kabinenin masasında. Selanik'te kulüp ışıkları sabaha kadar yandı.
    ◦ iz: Subayların önünde Kâmil Paşa'yı sadarete getirdiniz.
 3. **Sarayın adayını güven oyuna çıkarın.**
    `olgu devrim_1908 = hukumet; koltuk saray; olgu mesrutiyet = kisitli; kisi said_pasa = gorevde; kisi kamil = bosta; kisi enver tutum -15; subay +12`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Said Paşa on bir oy farkla geçti. Sandıktan altı oy pusulası fazla çıktı, sayım yenilenmedi. Subaylar trene bindi; kompartımanda konuşmayı sürdürdüler.
    ◦ iz: Meclis'e gelen subaylara sarayın sadrazamıyla cevap verdiniz.
 
@@ -37,19 +45,27 @@ Kolağası Niyazi Resne'de kasayı açtı, silahları dağıttı, iki yüz adaml
 [eğer: mektepler = korku] Yıllarca gözetim altında tuttuğunuz mekteplerin yoklama defteri de zarfın içinde; iki defterdeki isimler birbirini tutuyor.
 [eğer: hat_93 = balkan] Üçüncü sayfadaki birkaç ismin yanında babasının künyesi de var: 93'te geçitte kalanlar.
 [eğer: hat_93 = ayastefanos] Aranan evlerin çoğundan aynı harita çıkmış: 1877'nin hududu, kırmızı kalemle.
+[eğer: hassa_kesesi = maas] Telgraflardan biri teşekkürle başlıyor: birikmiş maaşlarını kendi kesenizden ödediğiniz alay. Teşekkürden sonra ötekilerle aynı şeyi istiyor.
+[eğer: hassa_kesesi = hayir] Selanik'te bir kartpostal elden ele geziyor: tuğranızı taşıyan yetimhane kapısı. Arkasına mülazımın kaç aylık alacağı olduğu yazılmış.
+[eğer: selanik_dinleme = soz] Hilmi Paşa eliyle verdirdiğiniz meclis sözü bütün telgraflarda aynı kelimelerle geçiyor. Kimse "isteriz" demiyor; "söz vermiştiniz" diyor.
+[eğer: selanik_dinleme = dagildi] Aynı saatte Şam'dan, Erzurum'dan, Bağdat'tan da telgraf geldi. Selanik'ten oralara dağıttığınız yeminli zabitler imzalamış.
+[eğer: selanik_dinleme = hafiye] Arka odaya soktuğunuz hafiyenin adı da imzaların arasında, on birinci sırada. Mürekkebi ötekilerden koyu.
 💬 serasker: "Bunlar mektebin en iyileri. Hepsini alırsanız Rumeli'de bölük kumandanı kalmaz, taburu çavuş yürütür."
 💬 mabeyinci: "Affederseniz Eylül'de ikinci Niyazi çıkar. Fizan'ın havası fikri kurutur."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 93|Bardakçı, *Enver*, p. 93]] · [[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 19|Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 19]] · İhtilalin bastırılması kurgudur.
 1. **Tutuklayın, Fizan'a sürün.**
    `olgu devrim_1908 = bastirildi; kisi enver = surgun; kisi talat = surgun; kisi niyazi = surgun; ordu o3 guc -15; ordu o9 guc +5; subay +20; iliski IN -8; sira surgun_mektubu +9ay`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Üç vapur dolusu zabit Trablus'a indi, oradan deveyle güneye gitti. Manastır'da on bir taburun kumandanı yok. Vali Recep Paşa sürgünlere selam durdu; bunu size kimse yazmadı.
    ◦ iz: Cemiyet'in listesindeki subayları Fizan'a sürdünüz.
 2. **Elebaşlarını sürün, gençleri Erzincan'a ve Yemen'e dağıtın.**
    `olgu devrim_1908 = bastirildi; olgu cemiyet = yeralti; kisi talat = surgun; kisi enver = bosta; ordu o3 guc -6; ordu o4 guc +6; subay +8`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Posta müdürlüğünden Talat Bey sürgüne gitti. Genç mülazımlar Erzincan'a varınca ilk iş oda tuttu, ikinci iş yemin için bir masa buldu.
    ◦ iz: Genç subayları affedip orduların uzak köşelerine dağıttınız.
 3. **Listeyi yakın, Meclis'i kendiniz açın.**
    `olgu devrim_1908 = onden; olgu mesrutiyet = acik; olgu cemiyet = temas; olgu istihbarat = dar; kisi niyazi = gorevde; mesruiyet +15; sira masa_yankisi +2ay`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Defter sobada iki saatte yandı. Ertesi gün hafiyelerin yarısı işsiz, öteki yarısı hürriyetperver oldu. Selanik'te sizin adınıza havai fişek atıldı.
    ◦ iz: Cemiyet'in listesini yakıp Meclis'i kendi iradenizle açtınız.
 
@@ -60,19 +76,27 @@ Manastır'dan gelen telgraflar her saat biraz daha az saygılı. Yine de Rumeli 
 Cuma günü Hamidiye Camii'nin önünde elçiler, askerler ve halk toplanacak. Oradan çıkacak bir cümle telgraftan hızlı gider. İki gün sonra aynı cümleyi başkası söylemiş olur.
 [eğer: cemiyet = temas] Selanik'teki adamlarla kurduğunuz bağ işe yaradı: Cemiyet, cumaya kadar hiçbir vilayet merkezinde ilan yapılmayacağına söz verdi.
 [eğer: midhat = surgun | midhat = taif] Mabeyinde bir kâtip, eski anayasanın basılı nüshasını Midhat Paşa'nın dosyasında buldu.
+[eğer: hassa_kesesi = maas] Telgraflardan biri teşekkürle başlıyor: birikmiş maaşlarını kendi kesenizden ödediğiniz alay. Teşekkürden sonra ötekilerle aynı şeyi istiyor.
+[eğer: hassa_kesesi = hayir] Selanik'te bir kartpostal elden ele geziyor: tuğranızı taşıyan yetimhane kapısı. Arkasına mülazımın kaç aylık alacağı olduğu yazılmış.
+[eğer: selanik_dinleme = soz] Hilmi Paşa eliyle verdirdiğiniz meclis sözü bütün telgraflarda aynı kelimelerle geçiyor. Kimse "isteriz" demiyor; "söz vermiştiniz" diyor.
+[eğer: selanik_dinleme = dagildi] Aynı saatte Şam'dan, Erzurum'dan, Bağdat'tan da telgraf geldi. Selanik'ten oralara dağıttığınız yeminli zabitler imzalamış.
+[eğer: selanik_dinleme = hafiye] Arka odaya soktuğunuz hafiyenin adı da imzaların arasında, on birinci sırada. Mürekkebi ötekilerden koyu.
 💬 said_pasa: "Sizden gelirse lütuf olur, onlardan gelirse zafer. Üç gün sonra lütfun alıcısı kalmaz."
 💬 serasker: "Şemsi Paşa'yla iki tabur yeter. Bir kere el öptürenin eli her gün öpülür, sonra ısırılır."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 36|Akşin, *Kısa Türkiye Tarihi*, loc. 36]] · [[Enver (Murat Bardakçı)#p. 96|Bardakçı, *Enver*, p. 96]] · [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 441|Akşin, *100. Yılında Jön Türk Devrimi*, p. 441]]
 1. **Selamlıkta Kanun-ı Esasi'yi ilan edin.**
    `olgu devrim_1908 = onden; olgu mesrutiyet = acik; kisi niyazi = gorevde; kisi enver tutum +8; mesruiyet +12; subay -8; ordu o1 moral -6; iliski RU -5; iliski AV -4; sira masa_yankisi +2ay`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Önce uzun bir sessizlik oldu, sonra ön saftaki askerler bağırdı. Niyazi dağdan geyiğiyle indi, "Padişahım çok yaşa" diyerek indi. Hassa kışlasında o gün kimse bağırmadı. Viyana, Bosna dosyasını çekmeceden çıkardı.
    ◦ iz: Kanun-ı Esasi'yi Rumeli zorlamadan, cuma selamlığında ilan ettiniz.
 2. **Yarım ilan: seçim olsun, nazırları siz seçin.**
    `olgu devrim_1908 = onden; olgu mesrutiyet = kisitli; ordu o3 moral -6; subay +10; mesruiyet +5`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → İradenin dördüncü satırı Selanik'te üç kere okundu. Meydanda alkış yarım kaldı. Bir mülazım metnin altına kurşun kalemle "devamı var" yazmış.
    ◦ iz: Seçimi verdiniz, nazır atama hakkını kendinizde tuttunuz.
 3. **Şemsi Paşa'yı Manastır'a gönderin.**
    `olgu devrim_1908 = ilan; olgu mesrutiyet = acik; kisi semsi_pasa = oldu; kisi enver tutum -10; mesruiyet -10; subay +6; sira masa_yankisi +2ay`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Paşa postahaneden çıkarken vuruldu. Vuran mülazım kalabalığın içinden yürüyerek gitti, kimse kolundan tutmadı. İlanı ertesi hafta imzaladınız; kalemi Manastır uzattı.
    ◦ iz: Söz sizdeyken Manastır'a Şemsi Paşa'yı gönderdiniz.
 
@@ -86,20 +110,28 @@ Anadolu'dan yola çıkardığınız redifler Selanik iskelesinde karşılanıyor
 [eğer: harp_1897 = yenilgi] Beyannamenin altında 1897'yi anan bir satır var: "Teselya'da ölenlerin hesabı da sorulacaktır."
 [eğer: hat_93 = balkan] Telgrafların birinde tehdit yok, sitem var: "Geçitleri tutan padişahın Meclis'ten çekinmesine şaşıyoruz."
 [eğer: hat_93 = ayastefanos & mesrutiyet = tatil] Resne'den gelen telgraf 1878'i hatırlatıyor: Meclis'in kapandığı kış Rus Yeşilköy'deydi. İkisini aynı satıra yazmışlar.
+[eğer: hassa_kesesi = maas] Telgraflardan biri teşekkürle başlıyor: birikmiş maaşlarını kendi kesenizden ödediğiniz alay. Teşekkürden sonra ötekilerle aynı şeyi istiyor.
+[eğer: hassa_kesesi = hayir] Selanik'te bir kartpostal elden ele geziyor: tuğranızı taşıyan yetimhane kapısı. Arkasına mülazımın kaç aylık alacağı olduğu yazılmış.
+[eğer: selanik_dinleme = soz] Hilmi Paşa eliyle verdirdiğiniz meclis sözü bütün telgraflarda aynı kelimelerle geçiyor. Kimse "isteriz" demiyor; "söz vermiştiniz" diyor.
+[eğer: selanik_dinleme = dagildi] Aynı saatte Şam'dan, Erzurum'dan, Bağdat'tan da telgraf geldi. Selanik'ten oralara dağıttığınız yeminli zabitler imzalamış.
+[eğer: selanik_dinleme = hafiye] Arka odaya soktuğunuz hafiyenin adı da imzaların arasında, on birinci sırada. Mürekkebi ötekilerden koyu.
 💬 said_pasa: "Bu gece ilan ederseniz gazeteler sabah 'padişahımız verdi' yazar. Yarın gece aynı cümle yazılmaz."
 💬 serasker: "Redifler yolda. Ama maaşları yolda değil efendimiz; iki ayda bir ödüyoruz, onu da eksik."
 💬 mabeyinci: "Bu telgraflarda 'yahut' diye başlayan cümleler var. Veliahdın adı geçiyor."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 36|Akşin, *Kısa Türkiye Tarihi*, loc. 36]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]] · [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 474|Akşin, *100. Yılında Jön Türk Devrimi*, p. 474]] · [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 475|Akşin, *100. Yılında Jön Türk Devrimi*, p. 475]]
 1. **İlan edin.** (tarihî)
    `olgu devrim_1908 = ilan; olgu mesrutiyet = acik; olgu cemiyet = temas; kisi niyazi = gorevde; mesruiyet -8; subay -12; sira masa_yankisi +2ay`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Üç satırlık resmî tebliğ gazetenin iç sayfasında çıktı. Halk önce inanmadı, öğleden sonra köprüde Rum papazla hoca sarıldı. Herkes size teşekkür ediyor, emirleri Selanik'ten alıyor.
    ◦ iz: Altmış yedi telgraf gelince Kanun-ı Esasi'yi yürürlüğe koydunuz.
 2. **Önce 3. Ordu'nun birikmiş maaşını ve dağdakilerin affını irade edin, sonra ilan edin.**
    `olgu devrim_1908 = ilan; olgu mesrutiyet = acik; olgu cemiyet = temas; kisi niyazi = gorevde; kisi enver tutum +10; ordu o3 moral +10; hazine -10; mesruiyet -4; subay -14; sira masa_yankisi +2ay`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Manastır'da taburlar yedi aylığı bir arada aldı. Bakkal borçları kapandı, sonra bayrak asıldı. Enver Bey teşekkür telgrafını kendi imzasıyla çekti.
    ◦ iz: Hürriyeti ilan etmeden önce Rumeli ordusunun birikmiş maaşını ödediniz.
 3. **Redifleri Manastır'ın üstüne yürütün.** [koşul: istihbarat = jurnal]
    `olgu devrim_1908 = ilan; olgu mesrutiyet = acik; olgu cemiyet = temas; kisi enver tutum -20; ordu o1 moral -12; mesruiyet -18; subay +10; sira masa_yankisi +2ay`
+   `eger (hassa_kesesi = maas): {mesruiyet +5; ordu o5 moral +4}; eger (hassa_kesesi = hayir): {subay -4}; eger (selanik_dinleme = soz): {mesruiyet +5; subay +3}; eger (selanik_dinleme = dagildi): {ordu o4 moral -4; subay -2}`
    → Dört tabur Selanik'te indi, ikisi istasyonda yemin edip karşı tarafa geçti. İlan iki gün gecikti. O iki günü kimse unutmayacak, Selanik deftere yazdı.
    ◦ iz: Hürriyet isteyenlerin üstüne Anadolu rediflerini yürüttünüz.
 ? Tarihte: Abdülhamid 24 Temmuz 1908 duyurusuyla Kanun-ı Esasi'yi yeniden yürürlüğe koydu ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 36|Akşin, *Kısa Türkiye Tarihi*, loc. 36]]).
@@ -518,12 +550,15 @@ Gece uzun sürdü. Ermeni mahallesinde lambalar yandı, Müslüman mahallesinde 
 [eğer: sec.adana_uyari = 3 | sec.adana_uyari = 0] Mart tarihli rapor dosyada duruyor. "Yarın katliam olacak" cümlesinin altı çizili. Altını çizen siz olmadınız; üstüne başka dosya yatırılmış.
 [eğer: sec.adana_uyari = 2] Yolladığınız heyetin müftüsü üç aileyi evinde sakladı. Evlerde bıraktığınız silahlar çıktı.
 [eğer: dogu_1895 = katliam] Kilisenin defterinde 1895'in sayfası var. Bu yılın sayfası ona sığmadı.
+[eğer: yetim_evi = cemaat] Mektebe sığınanların listesini, Sivas'ta parasını verdiğiniz yetimhanede büyümüş bir muallim tuttu. Listenin sonunda kendi adı var.
+[eğer: yetim_evi = devlet] Jandarma kâtibi Sivas'ta devletin yetimhanesinde büyümüş. Üç gün iki dilde kapı kapı dolaştı; kırk kişiyi karakola aldı.
 💬 cemal: "Kim olursa olsun asarım. Eski aileden de, müftüden de başlarım. Ama kışkırtanı da yazarım."
 💬 [eğer: kisi.talat != surgun] talat: "Komiteler bunu istedi, Avrupa gelsin istedi. Raporda bu da bulunsun."
 💬 [eğer: mesrutiyet = acik | mesrutiyet = kisitli] babikyan: "Bu raporu Meclis'te okumama izin verin. İçinde vali var, mutasarrıf var. Benim seçmenim olmayanlar da var."
 > Kaynak: [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 392|Cemal Paşa, *Cemal Paşa Hatıralar*, p. 392]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 394|Cemal Paşa, *Cemal Paşa Hatıralar*, p. 394]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 395|Cemal Paşa, *Cemal Paşa Hatıralar*, p. 395]] · [[The Armenian File (Kâmuran Gürün)#p. 238|Gürün, *The Armenian File*, p. 238]] · [[Talat Paşa'nın Anıları (Talat Paşa)#p. 26|Talat Paşa, *Talat Paşa'nın Anıları*, p. 26]] · Kasada bu olay için Ermeni yazarlı kaynak yoktur.
 1. **Cemal Bey'i gönderin: divan-ı harp, yanan evler için kredi.** (tarihî)
    `nufus ermeni -21 @adana olum; nufus turk -2 @adana olum; kisi cemal = gorevde; guven ermeni -7; iliski FR +4; hazine -8; mesruiyet -5; asayis adana +5`
+   `eger (yetim_evi = cemaat): {guven ermeni +4}; eger (yetim_evi = devlet): {asayis adana +4; guven ermeni +2}`
    → Şehirde otuz Müslüman bir günde asıldı, sonra Erzin'de on yedi; içlerinde Bahçe müftüsü. Bir de Ermeni. Evler krediyle yeniden yapılıyor. Çatısı biten evlerin bazılarına kimse taşınmadı.
    ◦ iz: Adana'daki katliamı önlemediniz; ardından Cemal Bey'i mahkeme ve krediyle gönderdiniz.
 2. **Dosyayı kapatın, komiteleri suçlayın.**
@@ -532,6 +567,7 @@ Gece uzun sürdü. Ermeni mahallesinde lambalar yandı, Müslüman mahallesinde 
    ◦ iz: Adana'da öldürülen binlerce Ermeni'nin dosyasını kapattınız.
 3. **Babikyan'ın raporu Meclis'te okunsun; vali ve mutasarrıf da yargılansın.** [koşul: mesrutiyet = acik | mesrutiyet = kisitli]
    `nufus ermeni -21 @adana olum; nufus turk -2 @adana olum; kisi cemal = gorevde; kisi ahmed_riza tutum +8; guven ermeni -3; guven turk -6; mesruiyet -8; iliski FR +5; hazine -5`
+   `eger (yetim_evi = cemaat): {guven ermeni +4}; eger (yetim_evi = devlet): {asayis adana +4; guven ermeni +2}`
    → Kürsüde kırk dakika okudu, sıralardan bağırdılar, reis zili çaldı, devam etti. Mutasarrıf İstanbul'a kelepçeli geldi. Taşrada memurlar telgraf çekmeden önce düşünmeye başladı.
    ◦ iz: Adana'daki katliamı önlemediniz; raporu Meclis'te okutup vali ile mutasarrıfı yargılattınız.
 ? Tarihte: Cemal Bey vali oldu, 47 Müslüman ve 1 Ermeni idam edildi ([[Cemal Paşa Hatıralar (Cemal Paşa)#p. 395|Cemal Paşa, *Cemal Paşa Hatıralar*, p. 395]]); Babikyan'ın raporu Meclis'te görüşülmedi ([[The Armenian File (Kâmuran Gürün)#p. 238|Gürün, *The Armenian File*, p. 238]]).
@@ -663,6 +699,7 @@ Vali asker istiyor. Aynı zarfta köy ihtiyarlarının mektubu da var: vergiyi k
 [eğer: devrim_1908 = ilan] Bu adamların adları tanıdık. İki yıl önce Firzovik'te besa verip Kanun-ı Esasi için telgraf çeken aynı köyler. O telgrafı okuyup hürriyeti ilan etmiştiniz.
 [eğer: devrim_1908 = bastirildi] Saraya sadakat telgrafı çeken beyler de imza koymuş. Beylere maaş gitmiş, köylere sayım memuru.
 [eğer: ordu_reformu = mektep | ordu_reformu = tam] Mektepli bölükler geçitleri haritadan okuyabiliyor. Köylünün hangi mağarada olduğu haritada yazmıyor.
+[eğer: rumeli_mektebi = karma] Mektubu telgrafhanede bir memur okudu; sizin karma mektebinizden çıkmış bir Arnavut. "Tüfeği sormuyorlar," dedi, "memurun dilini soruyorlar."
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "On altı tabur, altı hafta. Kuleler yıkılır, silahlar toplanır, vergi alınır. Erkân-ı Harbiye reisi itiraz ediyor; etsin."
 💬 ismail_kemal: "Bize kendi harflerimizle bir mektep verin. Balkan'da sizden ayrılmak istemeyen son millet biziz."
 💬 [eğer: (koltuk = ahrar) & kisi.kamil != surgun] kamil: "Arnavut'un silahını almak için önce düşmanını almak lazım."
@@ -673,6 +710,7 @@ Vali asker istiyor. Aynı zarfta köy ihtiyarlarının mektubu da var: vergiyi k
    ◦ iz: Kosova'ya sefer açıp Arnavut köylerinin silahını topladınız.
 2. **Kendi harfleriyle mektep, yerli memur; vergi beklesin.**
    `olgu arnavutluk = sadik; guven arnavut +12; guven arap +3; kisi ismail_kemal tutum +10; kisi mahmud_sevket tutum -8; hazine -4; guven turk -5; asayis kosova -5; iliski YU -3`
+   `eger (rumeli_mektebi = karma): {guven arnavut +5; asayis kosova +5}`
    → Elbasan'da matbaa Latin harfleri dökmeye başladı. İki müftü karşı fetva verdi, biri oğlunu o mektebe yazdırdı. Beyrut'tan bir mebus, aynı kanunun Arapçasını sordu.
    ◦ iz: Arnavutlara kendi harfleriyle mektep ve yerli memur verdiniz.
 3. **Eski usul: beylere nişan, silah kalsın.**

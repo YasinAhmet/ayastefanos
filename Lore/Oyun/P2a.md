@@ -988,16 +988,21 @@ Geçit komutanı kısa yazıyor: "Yol açık. Filibe'ye iki günlük mesafedeyiz
 [eğer: istihbarat = jurnal] Jurnalciler telgrafı sizden önce okumuş: "Geçitteki ordu iki tarafa da iki günlük mesafededir."
 [eğer: mesrutiyet = acik | mesrutiyet = kisitli] Meclis gece toplandı, sabaha kadar tek bir vergi maddesi konuşulmadı.
 [eğer: ordu.o2.guc < 25] Mektubun arka yüzünde mevcut yazılı: yüz kırk nefer, on dokuzu hasta. Yol açık, ama o yola çıkacak tabur yok.
+[eğer: sofya_gozu = casus] Sofya'daki kumaşçınız on gün önce yazmıştı: "Bayramda Filibe'de kumaş çok satılacak." Mektup Mabeyn'de açılmış, altı çizilmemiş duruyor.
+[eğer: sofya_gozu = tuccar] Sofya'daki ticaret memurunuz prensin bir nazırından söz getirdi: Filibe'nin vergisi yine İstanbul'a ödenir, yeter ki trenler asker taşımasın.
+[eğer: sofya_gozu = yandi] Sofya'daki adamınızı Rus sefirine siz vermiştiniz. Bu defa haber, gazetelerden yalnız iki saat önce geldi.
 💬 osman_pasa: "Yirmi dört saat, Efendimiz. Sonra o vali arabada değil, Sofya'da olur."
 💬 said_pasa: "Hak bizde, yol bizde. Böyle bir sabah her hükümdara nasip olmaz."
 💬 elci_ru: "Çar bu birliği istemedi. Yine de Balkan'da bir Osmanlı süngüsü görmek de istemez."
 > Kaynak: [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 338|Troçki, *Balkan Savaşları*, loc. 338]] · [[Bir Amerikan Diplomatının İstanbul Anıları (Samuel S. Cox)#p. 710|Cox, *Bir Amerikan Diplomatının İstanbul Anıları*, p. 710]] (geçitlerdeki garnizon alternatiftir)
 1. **Garnizonu yürütün, valiyi kurtarın.** [koşul: ordu.o2.guc >= 25]
    `olgu dogu_rumeli = osmanli; il dogu_rumeli OS; iliski BU -15; ordu o2 guc -5; rumeli_ikmal +5; itibar +6; kisi osman_pasa tutum +8`
+   `eger (sofya_gozu = casus): {ordu o2 guc +4; itibar +2}`
    → Gavril Paşa'nın arabasını bir köprü başında durdurdular. Adam ceketsizdi. Filibe'de üç gün silah atılmadı; dördüncü gün Bulgar mektebinin camları indi, faili belli değil.
    ◦ iz: Balkan garnizonunuzla Filibe'ye girip valiyi kurtardınız.
 2. **Garnizonu tutun, birliği bedelle tanıyın.**
    `olgu dogu_rumeli = pazarlik; il dogu_rumeli ~BU; hazine +10; iliski BU +10; ordu o2 moral +4; iliski RU -6`
+   `eger (sofya_gozu = tuccar): {hazine +5; iliski BU +6}`
    → Prens geçitte süngüleri görünce rakamı kendisi yükseltti. Haraç yılda iki taksit. Karakol yerinde, bayrak direğinde iki ip var.
    ◦ iz: Geçitleri elde tutup Bulgar birliğini haraç karşılığı tanıdınız.
 3. **Garnizonu çekin, kan dökülmesin.**
@@ -1011,6 +1016,9 @@ Geçit komutanı kısa yazıyor: "Yol açık. Filibe'ye iki günlük mesafedeyiz
 Ayastefanos'un çizdiği Bulgaristan zaten büyüktü. Bu sabah Prens Aleksandr kalan ipi de kesti, "tam birlik" ilan etti. Haritadaki adı prenslik, boyu krallık.
 Belgrad ve Atina sizden önce ayağa kalktı. Sırp kralı seferberlik emrini imzaladı, Atina iki sınıf redif çağırdı. İkisinin elçisi de kapınızda. İkisi de aynı düşmandan söz ediyor, ve o siz değilsiniz.
 [eğer: muhacir = sinir] Sınıra yerleştirdiğiniz muhacirler geceleri kendi kendine nöbet tutuyor.
+[eğer: sofya_gozu = casus] Sofya'daki kumaşçınız on gün önce yazmıştı: "Bayramda Filibe'de kumaş çok satılacak." Mektup Mabeyn'de açılmış, altı çizilmemiş duruyor.
+[eğer: sofya_gozu = tuccar] Sofya'daki ticaret memurunuz prensin bir nazırından söz getirdi: Filibe'nin vergisi yine İstanbul'a ödenir, yeter ki trenler asker taşımasın.
+[eğer: sofya_gozu = yandi] Sofya'daki adamınızı Rus sefirine siz vermiştiniz. Bu defa haber, gazetelerden yalnız iki saat önce geldi.
 💬 yusuf_riza: "Prens Çar'a sormadan yaptı. Petersburg onu bizim için cezalandırır, bekleyin."
 💬 osman_pasa: "Trakya'da siper kazılsın. Bu büyüklükte bir komşu doğuya da büyür."
 > Kaynak: [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 338|Troçki, *Balkan Savaşları*, loc. 338]] · [[Bir Amerikan Diplomatının İstanbul Anıları (Samuel S. Cox)#p. 711|Cox, *Bir Amerikan Diplomatının İstanbul Anıları*, p. 711]] (Sırp harbi ve prens; geniş Bulgaristan alternatiftir)
@@ -1020,6 +1028,7 @@ Belgrad ve Atina sizden önce ayağa kalktı. Sırp kralı seferberlik emrini im
    ◦ iz: Bulgaristan'a karşı Sırp ve Yunan'ı kolladınız.
 2. **Prensle Rusya'ya karşı anlaşın.**
    `olgu dogu_rumeli = pazarlik; il dogu_rumeli ~BU; iliski BU +18; iliski RU -15; hazine +5; kisi yusuf_riza tutum -10`
+   `eger (sofya_gozu = tuccar): {hazine +4; iliski BU +6}`
    → Aleksandr gizli mektubu Almanca yazdı: "Aynı kapıdan korkuyoruz." Haraç arttı, sınırda nöbetçiler tütün değiştirdi. Çar, prensin adını subay listesinden sildirdi.
    ◦ iz: Bulgar prensiyle Rusya'ya karşı anlaştınız.
 3. **Trakya'ya yığınak yapın, tanımayın.**
@@ -1037,6 +1046,9 @@ Bayram tebriki yarım kaldı. Filibe'de vali devrilmiş, Prens Aleksandr birliğ
 Kasada bir harbin ilk haftasına yetecek para da yok. Hak ise kâğıtta, taze duruyor.
 [eğer: hat_93 = ayastefanos] 93'te eriyen alayların yeri yedi yıldır doldurulmadı. Serasker eksikleri saymaktan vazgeçmiş, dolu olanları sayıyor.
 [eğer: hat_93 = balkan] Avrupa hâlâ 93'te geçitleri tutan orduyu hesaba katıyor. O ordunun adı duruyor, maaşı durmuyor; bunu kimse düzeltmesin.
+[eğer: sofya_gozu = casus] Sofya'daki kumaşçınız on gün önce yazmıştı: "Bayramda Filibe'de kumaş çok satılacak." Mektup Mabeyn'de açılmış, altı çizilmemiş duruyor.
+[eğer: sofya_gozu = tuccar] Sofya'daki ticaret memurunuz prensin bir nazırından söz getirdi: Filibe'nin vergisi yine İstanbul'a ödenir, yeter ki trenler asker taşımasın.
+[eğer: sofya_gozu = yandi] Sofya'daki adamınızı Rus sefirine siz vermiştiniz. Bu defa haber, gazetelerden yalnız iki saat önce geldi.
 💬 kamil: "Yürüyemediğimizi yalnız biz biliyoruz, Efendimiz. Onlara hakkımızı satalım, zaafımızı değil."
 💬 said_pasa: "Protesto edelim. Hakkından vazgeçmeyen devlet, geri dönecek yeri olan devlettir."
 💬 galata_bankeri: "Prensin Viyana'da kredisi var. Peşin isterseniz peşin verir."
@@ -1047,6 +1059,7 @@ Kasada bir harbin ilk haftasına yetecek para da yok. Hak ise kâğıtta, taze d
    ◦ iz: Filibe için yalnız protesto ettiniz, Said Paşa'yı azledip Kâmil'i getirdiniz.
 2. **Hakkı satın: on yıllık haracı peşin isteyin.**
    `olgu dogu_rumeli = pazarlik; il dogu_rumeli ~BU; hazine +15; iliski BU +10; guven turk -8`
+   `eger (sofya_gozu = tuccar): {hazine +5; iliski BU +5}`
    → Para Viyana üzerinden geldi, altın olarak. Edirne'de asker maaş aldı. Filibe camiinde imam, satılan şehrin fiyatını cemaate okudu.
    ◦ iz: Doğu Rumeli'deki hakkınızı on yıllık haraç karşılığında sattınız.
 3. **Müslüman köyler için karma mahkeme ve göç hakkı isteyin.**
@@ -1066,6 +1079,9 @@ Berlin Antlaşması size Balkan geçitlerinde asker hakkı veriyor. Rus subaylar
 [eğer: hat_93 = ayastefanos] Yedi yıl önce Rus ordusu aynı demiryolunun ucuna, Yeşilköy'e kadar gelmişti. Odadaki paşaların yarısı o günden beri 'yürüyelim' demiyor, 'yürüsek' diyor.
 [eğer: hat_93 = edirne] 93'te Rus'u durduran siperler Edirne'nin önünde duruyor. Filibe o gün de çizginin öte yanında kalmıştı.
 [eğer: hat_93 = balkan] 93'te Rus bu geçitleri aşamadı. Sofya'daki prens bunu bildiği için haberi telgrafla değil, özürle yolladı.
+[eğer: sofya_gozu = casus] Sofya'daki kumaşçınız on gün önce yazmıştı: "Bayramda Filibe'de kumaş çok satılacak." Mektup Mabeyn'de açılmış, altı çizilmemiş duruyor.
+[eğer: sofya_gozu = tuccar] Sofya'daki ticaret memurunuz prensin bir nazırından söz getirdi: Filibe'nin vergisi yine İstanbul'a ödenir, yeter ki trenler asker taşımasın.
+[eğer: sofya_gozu = yandi] Sofya'daki adamınızı Rus sefirine siz vermiştiniz. Bu defa haber, gazetelerden yalnız iki saat önce geldi.
 💬 osman_pasa: "Yirmi dört saat içinde yürürsek muharebe olmaz. Bir hafta beklersek harp olur."
 💬 yusuf_riza: "Petersburg da istemiyor bu birliği. Bırakın, prensi Çar cezalandırsın."
 💬 said_pasa: "Bu işi köylü yaptı diyen de var, prens yaptırdı diyen de. Kim yaptıysa, bizim ne yapacağımıza bakıyor."
@@ -1075,11 +1091,13 @@ Berlin Antlaşması size Balkan geçitlerinde asker hakkı veriyor. Rus subaylar
    → Sırp kralı bekleyemedi, Slivnitsa'da yenildi. Taburlar kış boyunca sınırda karı seyretti. Bahara prens beş yıllığına "vali" tayin edildi; kelimeyi siz seçtiniz, vilayeti o aldı.
    ◦ iz: Filibe'ye asker yollamadınız, Doğu Rumeli Bulgaristan'a katıldı.
 2. **Berlin hakkını kullanın, taburları bugün yürütün.**
+   `eger (sofya_gozu = casus): {ordu o2 guc +5; rumeli_ikmal +5}`
    `hazine -8; iliski BU -15; guven turk +4; eger (istihbarat = jurnal): kisi osman_pasa tutum -5; eger (ordu.o2.guc >= 40 & rumeli_ikmal >= 30): sira filibe_girdik +1ay; eger (!(ordu.o2.guc >= 40 & rumeli_ikmal >= 30)): sira gecit_camuru +1ay`
    → Bayram topları atılırken ilk katar Edirne'den çıktı. Osman Paşa perona kadar geldi, neferlerin kaputlarını saydı. Kaç kişinin kaputu olmadığını size söylemedi.
    ◦ iz: Filibe darbesinin ertesi günü Doğu Rumeli'ye asker yürüttünüz.
 3. **Birliği tanıyın, bedelini alın.**
    `olgu dogu_rumeli = pazarlik; il dogu_rumeli ~BU; hazine +8; iliski BU +15; iliski RU -8; iliski SR -5; guven bulgar +5`
+   `eger (sofya_gozu = tuccar): {hazine +5; iliski BU +6}`
    → Haraç, Müslüman köylere teminat, bir de Makedonya'ya karışmama sözü. Prens üçünü de imzaladı. Mührünü basarken elinin titrediğini Kâmil Paşa fark etti; Çar'dan izin almamıştı.
    ◦ iz: Bulgar birliğini haraç ve Makedonya sözü karşılığında tanıdınız.
 ? Tarihte: Asker gitmedi, kabine değişti ([[Bir Amerikan Diplomatının İstanbul Anıları (Samuel S. Cox)#p. 709|Cox, *Bir Amerikan Diplomatının İstanbul Anıları*, p. 709]]); prens beş yılda bir tayin edilen vali formülüyle tanındı ([[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 338|Troçki, *Balkan Savaşları*, loc. 338]]).

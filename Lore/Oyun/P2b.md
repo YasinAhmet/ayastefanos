@@ -915,23 +915,29 @@ Kavga eden zaten çok. Rum metropoliti ile Bulgar Eksarhlığı aynı kilisenin 
 [eğer: prizren = silahli] 1878'de Prizren'e yolladığınız tüfekler hâlâ Arnavut evlerinde asılı. Muallimler de köylüye onları gösteriyor: "Devlet silahı istediğine veriyor."
 [eğer: bosna_kaydi = bayrak] Saraybosna'da bayrağınız duruyor, altında Avusturyalı nöbetçi. Ders odasında bunu haritadan gösterip "bize de böyle bir bayrak yeter" diyen olmuş.
 [eğer: mektepler = korku] Tıbbiye'den atılan iki talebe Selanik'te eczane açtı. Akşamları kepengin arkasında Türkçe konuşan bir halka daha var; vali onu hiç yazmadı.
+[eğer: rumeli_mektebi = karma] Yemini reddeden iki muallim de var. İkisi de sizin karma mektebinizden; biri Bulgar, biri Arnavut, isimlerini valiye değil size yazmışlar.
+[eğer: rumeli_mektebi = turkce] Dernekçiler köylüye sizin Türkçe mektebi gösteriyor: "Onlar kendi çocuğunu okutuyor, siz de sizinkini okutun."
 💬 osman_pasa: "Silahsız teşkilat, silahını bekleyen teşkilattır. Bölükleri şimdi çıkaralım, köyleri tanısınlar."
 💬 maliye_nazir: "Bu vilayetlerin öşrü altı idarenin maaşını ödüyor. İndirirseniz yerine ne koyacağımı da söyleyin."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 691|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 691]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 692|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 692]] · [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 212|Trotsky, *Balkan Savaşları*, loc. 212]]
 1. **Kiliseler birbiriyle uğraşsın; sırayla ferman verin.** (tarihî)
    `guven rum +3; guven bulgar -5; asayis manastir -6; asayis selanik -4; iliski BU -4`
+   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +3}; eger (rumeli_mektebi = turkce): {guven bulgar -3}`
    → Kış sonunda aynı kilisenin üç fermanı oldu. Ders odasındaki defterde iki yüz numara vardı.
    ◦ iz: Makedonya'da kiliseleri birbirine düşürüp derneği görmezden geldiniz.
 2. **Rumeli'ye erken ıslahat: öşür indirimi, karma belediye, köy korucusu.**
    `guven bulgar +12; guven rum +4; guven arnavut -5; asayis manastir +6; asayis uskup +5; hazine -10`
+   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +3}; eger (rumeli_mektebi = turkce): {guven bulgar -3}`
    → Manastır'da ilk karma belediye çeşme için kavga etti ve çeşmeyi yaptı. Muallimlerin defterinden otuz isim silindi.
    ◦ iz: Rumeli'de Avrupa istemeden ıslahata başladınız.
 3. **Sofya'yla konuşun: okula izin, çeteye kapalı kapı.** [koşul: dogu_rumeli = pazarlik | iliski.BU >= 5]
    `iliski BU +12; guven bulgar +8; guven rum -8; iliski YU -8; asayis selanik +5`
+   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +3}; eger (rumeli_mektebi = turkce): {guven bulgar -3}`
    → On iki okulun kapısına tabela asıldı. Metropolit kürsüden sizi adınızla andı, dua için değildi. Hudutta bir silah kervanını Bulgar jandarması çevirdi.
    ◦ iz: Makedonya için Sofya'yla anlaştınız.
 4. **Üçüncü Ordu'ya çete takibi bölükleri kurdurun.**
    `ordu o3 guc +6; subay +6; guven bulgar -8; asayis manastir +4`
+   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +3}; eger (rumeli_mektebi = turkce): {guven bulgar -3}`
    → Genç mülazımlar dağda köylü çarığıyla geziyor. Akşam ateş başında devletin niye buraya hep geç geldiğini konuşuyorlar.
    ◦ iz: Üçüncü Ordu'nun genç zabitlerini Makedonya dağına çıkardınız.
 ? Tarihte: İç örgüt 1893'te Selanik'te kuruldu ve ilk yıllarını silahtan çok örgütlenmeyle geçirdi ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 691|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 691]], [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 212|Trotsky, *Balkan Savaşları*, loc. 212]]).
@@ -1042,6 +1048,8 @@ Kadınlar ve çocuklar dağa çıktı, ateş yakmıyorlar, yerleri belli olması
 [eğer: sec.zelzele = 3] Geçen ay İstanbul'da aynı defteri imzalayan imamla papaz bugün birlikte geldi. "Orada da bir komisyon olmaz mı?" diye soruyorlar.
 [eğer: sec.hincak = 1] Bu köylerin eski istidaları dolapta çıktı. En eskisi 1887'den.
 [eğer: ordu_reformu = mektep | ordu_reformu = tam] Muş'taki binbaşı mektepli. Köye girmeden önce yazılı emir istiyor.
+[eğer: dogu_heyeti = hukum] Vadiden üç ihtiyar inip on bir köyün mahkemesini sordu: "Hâkim yine gelir mi? Gelirse dağdan ineriz."
+[eğer: dogu_heyeti = yakildi] Talori'den size istida gelmedi. On bir köyün defterini yaktırdığınız buralarda biliniyor; yazmanın faydası yok, diyorlar.
 💬 zeki_pasa: "Bir köy vergiyi silahla reddederse yarın bütün vilayet reddeder. Nizamı iade edeyim."
 💬 patrik_asikyan: "Bir papaz yollayayım, beyaz bayrakla. İki gün verin. Taburun yolu zaten iki gün."
 💬 maliye_nazir: "Bütün vadinin bir yıllık vergisi, bir taburun iki aylık masrafı etmez. Hesabı yaptım, utandım."
@@ -1052,10 +1060,12 @@ Kadınlar ve çocuklar dağa çıktı, ateş yakmıyorlar, yerleri belli olması
    ◦ iz: Sason'a tabur yolladınız.
 2. **Önce aşireti çekin, köyleri çembere alın, papazla konuşun.**
    `guven ermeni -4; guven kurt -8; asayis bitlis -4; ordu o4 moral -4; hazine -4`
+   `eger (dogu_heyeti = hukum): {guven ermeni +6; asayis bitlis +5}`
    → Papaz dağda iki gece kaldı. Çemberde çıkan çatışmada köylüden de askerden de ölenler oldu. Murad yakalandı. Köyler ayakta, kadınlar ekmek yapmaya indi.
    ◦ iz: Sason'da aşireti çekip dağdakilerle konuştunuz.
 3. **Bu yılın vergisini silin, vali ve kaymakamı değiştirin.**
    `guven ermeni +6; guven kurt -5; mesruiyet -5; hazine -4; asayis bitlis +2; asayis van -5`
+   `eger (dogu_heyeti = hukum): {guven ermeni +4}`
    → Tellal Talori'de iki dilde bağırdı. Murad'ın yanındakilerin yarısı hasada döndü. Komşu vilayetler, silaha sarılanın vergisinin silindiğini konuştu.
    ◦ iz: Sason'un vergisini silip valisini değiştirdiniz.
 ? Tarihte: "Bastırma şiddetli olur" ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 696|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 696]]); ölü sayısını kaynaklar 265 ile 6.000'in üstü arasında verir ([[The Armenian File (Kâmuran Gürün)#p. 203|Gürün, *The Armenian File*, p. 203]]).

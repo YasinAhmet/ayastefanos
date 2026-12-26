@@ -78,6 +78,9 @@ Masada iki harita var: birinde ok işaretleri Sofya'ya bakıyor, ötekinde siper
 [eğer: hat_93 = balkan] Kırkkilise'deki karargâhın duvarında 93'ün geçit krokileri asılı. O gün de sayıca azdık.
 [eğer: berlin_subaylari = gitti | hoca] Seferberlik cetveli bu defa tutuyor. Onu, sizin Berlin'e gönderdiğiniz yüzbaşıların talebeleri yazdı.
 [eğer: berlin_subaylari = surgun] Tren cetveli yapmayı Berlin'de öğrenen yüzbaşıları çöle tayin etmiştiniz. İstasyonlarda bugün o cetvel aranıyor.
+[eğer: rampa_isi = rampa] Toplar trenden yarım günde indi. O rampaları döktürürken Maliye size on dört defa "kimin için" diye sormuştu.
+[eğer: rampa_isi = depo] Redif tüfeğini kendi kazasındaki depodan aldı. Dağıttığınız depoların üçü boş çıktı; tüfekler dağda, başka ellerde.
+[eğer: sec.gir_rampa = 3] Toplar vagonda, istasyonda rampa yok. Ertelediğiniz on dört rampanın krokisi demiryolu müdürünün cebinde.
 💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Hazır ordu bekletilmez. Kırkkilise'den çıkalım, ilk hafta bizim olsun."
 💬 hochwachter: "Seferberlik bitene kadar yer verin. Bulgar hızlı gelecek ve çabuk yorulacak."
 💬 [eğer: (rumeli_ikmal < 45) & kisi.mahmud_sevket != oldu] mahmud_sevket: "Ordu var, yol yok. Üç günden fazla ilerlerse ekmeği yetişmez."
@@ -87,6 +90,7 @@ Masada iki harita var: birinde ok işaretleri Sofya'ya bakıyor, ötekinde siper
    `harp balkan basla; cephe trakya +10; cephe makedonya +5`
    `eger (rumeli_ikmal >= 45): ordu o2 ikmal +10`
    `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
+   `eger (rampa_isi = rampa): {cephe trakya +8; ordu o2 ikmal +8}; eger (rampa_isi = depo): {ordu o5 guc +5; asayis kosova -4}`
    → Bulgar kolları siperlere üç gün çarptı. Garp Ordusu yardım istedi; cevap "tutununuz" oldu.
    ◦ iz: Şark Ordusu'nu Goltz'un planıyla savunmada tuttunuz.
 2. **İlk hafta taarruz edin.**
@@ -94,6 +98,7 @@ Masada iki harita var: birinde ok işaretleri Sofya'ya bakıyor, ötekinde siper
    `harp balkan basla; cephe trakya +10; cephe makedonya +5`
    `eger (rumeli_ikmal >= 45): ordu o2 ikmal +10`
    `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
+   `eger (rampa_isi = rampa): {cephe trakya +8; ordu o2 ikmal +8}; eger (rampa_isi = depo): {ordu o5 guc +5; asayis kosova -4}`
    → Süvari sınırı geçti. Fırın arabaları iki gün geride, çamurda kaldı.
    ◦ iz: Harbin ilk haftasında Trakya'dan taarruz ettirdiniz.
 3. **Önce Garp Ordusu: Sırp'ı Kumanova'da kırın.**
@@ -101,6 +106,7 @@ Masada iki harita var: birinde ok işaretleri Sofya'ya bakıyor, ötekinde siper
    `harp balkan basla; cephe trakya +10; cephe makedonya +5`
    `eger (rumeli_ikmal >= 45): ordu o2 ikmal +10`
    `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
+   `eger (rampa_isi = rampa): {cephe trakya +8; ordu o2 ikmal +8}; eger (rampa_isi = depo): {ordu o5 guc +5; asayis kosova -4}`
    → Bataryalar Üsküp istasyonunda indirildi. Edirne'de Şükrü Paşa giden topların numaralarını deftere yazdı.
    ◦ iz: Trakya'nın toplarını Garp Ordusu'na verdiniz.
 
@@ -119,6 +125,11 @@ Karadağ, Sırbistan, Bulgaristan, Yunanistan. Dört harp ilanı, on gün. Şark
 [eğer: hat_93 = balkan & dogu_rumeli = bulgar] 93'te tuttuğunuz geçitler bugün Bulgar ordusunun gerisinde. Övündüğünüz siperler karşı tarafta kaldı.
 [eğer: berlin_subaylari = gitti | hoca] Seferberlik cetveli bu defa tutuyor. Onu, sizin Berlin'e gönderdiğiniz yüzbaşıların talebeleri yazdı.
 [eğer: berlin_subaylari = surgun] Tren cetveli yapmayı Berlin'de öğrenen yüzbaşıları çöle tayin etmiştiniz. İstasyonlarda bugün o cetvel aranıyor.
+[eğer: rumeli_mektebi = turkce] Garp Ordusu'nun genç mülazımlarından bir kısmı, Rumeli köylerinde açtırdığınız mekteplerin ilk talebeleri. Köprüleri çocukluktan biliyorlar.
+[eğer: eksarh_fermani = berat] Üç kasabanın Bulgar piskoposu cemaatine sükûnet okudu. Verdiğiniz beratın bugünkü değeri, kesilmeyen üç telgraf hattı.
+[eğer: rampa_isi = rampa] Toplar trenden yarım günde indi. O rampaları döktürürken Maliye size on dört defa "kimin için" diye sormuştu.
+[eğer: rampa_isi = depo] Redif tüfeğini kendi kazasındaki depodan aldı. Dağıttığınız depoların üçü boş çıktı; tüfekler dağda, başka ellerde.
+[eğer: sec.gir_rampa = 3] Toplar vagonda, istasyonda rampa yok. Ertelediğiniz on dört rampanın krokisi demiryolu müdürünün cebinde.
 💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Bekleyen ordu bozulur. Hududa yürüyelim, Sofya'da görüşürüz."
 💬 hochwachter: "Derhal taarruz yapılabilecek en büyük hatadır. Çorlu'ya, gerekirse Çatalca'ya çekilip toplanın."
 💬 [eğer: (harp.trablus = suruyor) & kisi.mahmud_sevket != oldu] mahmud_sevket: "En iyi kurmaylarımız çölde. Haritayı okuyacak adam arıyorum."
@@ -129,6 +140,8 @@ Karadağ, Sırbistan, Bulgaristan, Yunanistan. Dört harp ilanı, on gün. Şark
    `eger (makedonya = ates): cephe makedonya -10`
    `eger (arnavutluk = isyan): ordu o5 ikmal -10`
    `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
+   `eger (rumeli_mektebi = turkce): {ordu o5 guc +4}; eger (rumeli_mektebi = karma | eksarh_fermani = berat): {cephe makedonya +6}`
+   `eger (rampa_isi = rampa): {cephe trakya +8; ordu o2 ikmal +8}; eger (rampa_isi = depo): {ordu o5 guc +5; asayis kosova -4}`
    → Bando çaldı, kolordular Kırkkilise'ye yürüdü. Sahra fırınları Hadımköy'de vagon bekliyor.
    ◦ iz: Toplanması bitmemiş orduyu hududa yürüttünüz.
 2. **Yer verin; Çorlu–Midye hattında toplanın.**
@@ -137,6 +150,8 @@ Karadağ, Sırbistan, Bulgaristan, Yunanistan. Dört harp ilanı, on gün. Şark
    `eger (makedonya = ates): cephe makedonya -10`
    `eger (arnavutluk = isyan): ordu o5 ikmal -10`
    `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
+   `eger (rumeli_mektebi = turkce): {ordu o5 guc +4}; eger (rumeli_mektebi = karma | eksarh_fermani = berat): {cephe makedonya +6}`
+   `eger (rampa_isi = rampa): {cephe trakya +8; ordu o2 ikmal +8}; eger (rampa_isi = depo): {ordu o5 guc +5; asayis kosova -4}`
    → Edirne çemberde kaldı. Babıâli yokuşunda ilk kez "korkaklar" diye bağırıldı; ordu ise yemeğini yedi.
    ◦ iz: Trakya'yı harpsiz bırakıp orduyu Çorlu'da topladınız.
 3. **Makedonya'yı feda edin, iki orduyu Trakya'da birleştirin.**
@@ -145,6 +160,8 @@ Karadağ, Sırbistan, Bulgaristan, Yunanistan. Dört harp ilanı, on gün. Şark
    `eger (makedonya = ates): cephe makedonya -10`
    `eger (arnavutluk = isyan): ordu o5 ikmal -10`
    `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {ordu o2 ikmal +6; ordu o5 ikmal +4}; eger (berlin_subaylari = surgun): {ordu o2 ikmal -4}`
+   `eger (rumeli_mektebi = turkce): {ordu o5 guc +4}; eger (rumeli_mektebi = karma | eksarh_fermani = berat): {cephe makedonya +6}`
+   `eger (rampa_isi = rampa): {cephe trakya +8; ordu o2 ikmal +8}; eger (rampa_isi = depo): {ordu o5 guc +5; asayis kosova -4}`
    → Selanik garında son asker treni kalkarken esnaf kepenk indirdi. Kimse mendil sallamadı.
    ◦ iz: Makedonya'yı boşaltıp orduyu Trakya'ya çektiniz.
 ? Tarihte: Ordu toplanmadan ileri sürüldü; Rumeli'nin yazgısı iki haftada belli oldu. [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 54|Akşin, *Kısa Türkiye Tarihi*, loc. 54]]
@@ -156,16 +173,22 @@ Roma'nın ikinci ültimatomu masada; süre 15 Ekim gece yarısı doluyor. İtaly
 [eğer: hat.trablus >= 2] Trablus'ta İtalyan bir yıldır gemi toplarının menzilinden çıkamadı. Oradaki subaylara yenildiklerini anlatamazsınız.
 [eğer: hat.trablus < 2] Trablus'ta vahalar da elden gidiyor. Orada tutacak hat kalmadı.
 Heyetin kâğıtlarında iki kelime üzerinde hâlâ pazarlık var: "hâkimiyet" ve "halife".
+[eğer: sunusi_elcisi = hediye | silah] Şeyhin son mektubu bu defa sizi de bağlıyor: "İmzanız sizindir. Çölde kalan, bizim misafirimizdir."
+[eğer: rodos_tabya = tabya] Rodos mayısta düşmedi, ağustosa kadar dayandı. İtalyan murahhası adaların adını okurken oraya geçirdiğiniz iki bataryayı da saydı.
+[eğer: derne_yolu = para | hekim] Derne'ye giden kervan yolu hâlâ açık. İtalyan bunu biliyor; masada "iaşenizi nasıl yapıyorsunuz" diye sordu.
 💬 noradunkyan: "Yarın sabaha kadar vaktim var. On madde daha isterim, ikisini alırım."
 💬 [eğer: kisi.enver != surgun] enver: "Çölü satmayın. Bize bir tüfek, bir de arkamızda duracak devlet yeter."
 💬 rauf: "İtalyan filosu Ege'deyken ben o denizden bir vapur asker geçiremem."
 > Kaynak: [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 260|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 260]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 262|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 262]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 263|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 263]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 247|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 247]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 102|Cemal Paşa, *Hatıralar*, p. 102]]
 1. **Masaya oturun, imzayı bu gece atın.** (tarihî)
    `harp trablus dur; baris usi; kisi enver = gorevde; sira gonullu_donus +1ay`
+   `eger (rodos_tabya = tabya | rodos_tabya = milis): {iliski IT -3; itibar +5}; eger (derne_yolu = para | derne_yolu = hekim): {guven arap +4; ordu o9 moral +5}`
    → İtalyan zırhlıları Ege'den çekilmeye başladı. Derne'ye giden telgrafın alındığı bildirilmedi.
    ◦ iz: Balkan Harbi başlarken Trablus'u masaya koydunuz.
-2. **Kâğıtta bırakın; subaylar istifa edip çölde kalsın.** [koşul: hat.trablus >= 2]
+2. **Kâğıtta bırakın; subaylar istifa edip çölde kalsın.** [koşul: hat.trablus >= 2 | sunusi_elcisi = hediye | sunusi_elcisi = silah]
    `olgu trablus = direnis; harp trablus dur; baris usi; il oniki_ada ~IT; ordu o9 moral +10; guven arap +10; kisi enver tutum +8`
+   `eger (sunusi_elcisi = hediye | sunusi_elcisi = silah): {ordu o9 guc +5; itibar +3}`
+   `eger (rodos_tabya = tabya | rodos_tabya = milis): {iliski IT -3; itibar +5}; eger (derne_yolu = para | derne_yolu = hekim): {guven arap +4; ordu o9 moral +5}`
    → Otuz istifa mektubu aynı elden çıkmış gibiydi. İtalyanlar on iki adayı "subaylarınız dönene kadar" bırakmayacaklarını söyledi.
    ◦ iz: Trablus'ta barış imzalarken subayları gizlice direnişte bıraktınız.
 3. **İmzalamayın; harp iki cephede sürsün.**
@@ -233,6 +256,7 @@ Zeki Paşa'nın elinde redif ağırlıklı kolordular, arkasında tek bir demiry
 Paşa sis kalkmadan vurmak istiyor. Haritada otuz kilometre güneyde Vardar dar bir geçide giriyor: Köprülü. Oraya çekilirseniz Üsküp savaşsız gider.
 [eğer: arnavutluk = isyan] Arnavut taburları emri aldı, cevap vermedi. İkisi köylerine dönmüş.
 [eğer: arnavutluk = ozerk] Özerklik fermanı Kosova'da okundu. Beylerin çeteleri Zeki Paşa'nın sol yanını tutuyor.
+[eğer: arnavut_harfi = serbest] Sol yandaki Arnavut taburu emri Arnavutça okudu ve yerinde durdu. Zabiti, açtırdığınız mektebin ilk muallimi.
 💬 halepli_zeki: "Sis bizim örtümüz. Öğleye kalırsak topları bizi görür."
 💬 [eğer: (sec.gonulluler = 1) & kisi.mahmud_sevket != oldu] mahmud_sevket: "Bu ovayı bilen kurmaylar Derne'de. Geçidi tutun; redifi ovaya çıkarmayın."
 💬 [eğer: sec.gonulluler != 1] mustafa_kemal: "Ovada redifle meydan muharebesi verilmez. Geçidi tutun, Sırp sayısını kullanamasın."
@@ -241,11 +265,13 @@ Paşa sis kalkmadan vurmak istiyor. Haritada otuz kilometre güneyde Vardar dar 
    `kisi mustafa_kemal tutum -4`
    `eger (ordu.o5.guc >= 50): cephe makedonya +14`
    `eger (ordu.o5.guc < 50): cephe makedonya -20; ordu o5 guc -12`
+   `eger (arnavut_harfi = serbest): {cephe makedonya +8}`
    → Sis öğlende kalktı. Bir günde ovanın yazgısı belli oldu; ertesi gün Üsküp istasyonunda yer bulunamadı.
    ◦ iz: Garp Ordusu'nu Kumanova ovasında saldırttınız.
 2. **Üsküp'ü boşaltın, Köprülü ve Pirlepe geçitlerini tutun.**
    `cephe makedonya -8; ordu o5 ikmal +6; ordu o5 moral +4; kisi mustafa_kemal tutum +10`
    `eger (harp.trablus != suruyor): cephe makedonya +6`
+   `eger (arnavut_harfi = serbest): {cephe makedonya +8}`
    → Ordu geçide sağlam girdi. Arkasından Üsküp'ün Müslüman mahalleleri, kağnı kağnı.
    ◦ iz: Üsküp'ü savaşmadan bırakıp Köprülü geçidini tuttunuz.
 3. **Kosova'yı silahlı beylere bırakın, orduyu Selanik'e toplayın.** [koşul: arnavutluk != isyan]
@@ -371,20 +397,24 @@ Yanya'da ve İşkodra'da Arnavut taburları hâlâ bizim bayrağın altında dö
 [eğer: hat.makedonya >= 3] Vardar'da hat tutuluyor. İsmail Kemal'in bunu bilip bilmediği telgraftan anlaşılmıyor.
 [eğer: arnavutluk = isyan] Kosova'nın dağlarında zaten bir yıldır sözünüz geçmiyor. Balkondaki bayrak bunu yalnızca görünür kıldı.
 [eğer: arnavutluk = ozerk] Elinizdeki özerklik fermanı henüz geri alınmadı. İsmail Kemal'in ilk telgrafında "padişahımız" kelimesi geçiyor.
+[eğer: arnavut_harfi = serbest] Avlonya'da okunan beyannamenin harfleri sizin mekteplerinizden. Yanya'daki muallimler imza koymadı; "bizi okutanı terk etmeyiz" diye tel çektiler.
 💬 [eğer: kisi.talat != surgun] talat: "Harbin ortasında bayrak asmanın bir adı var. Onu telaffuz etmeyelim, ama unutmayalım."
 💬 [eğer: kisi.kamil != surgun] kamil: "Müstakil bir Arnavutluk, Sırp Arnavutluk'tan iyidir. Kızmayı barıştan sonraya bırakın."
 💬 [eğer: hat.makedonya <= 2] ismail_kemal: "Sizi terk etmedik. Sırp bizi sizden önce buldu, hepsi bu."
 > Kaynak: [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 7|Hochwächter, *Balkan Savaşı Günlüğü*, p. 7]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 255|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 255]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 55|Akşin, *Kısa Türkiye Tarihi*, loc. 55]]
 1. **Tanımayın, ses de etmeyin.** (tarihî)
    `olgu arnavutluk = kayip; iliski AV +3; iliski SR -3; guven arnavut -4; kisi ismail_kemal tutum -8`
+   `eger (arnavut_harfi = serbest): {guven arnavut +5; ordu o7 guc +4}`
    → Telgraf cevapsız kaldı. Yanya'daki tabur kumandanı kime bağlı olduğunu sordu; "mevkiinizi muhafaza ediniz" yazıldı.
    ◦ iz: Arnavutluk'un bağımsızlık telgrafını cevapsız bıraktınız.
 2. **Padişaha bağlı bir prenslik önerin.** [koşul: arnavutluk = ozerk | arnavutluk = sadik]
    `olgu arnavutluk = ozerk; kisi ismail_kemal tutum +10; iliski AV +8; iliski IT +4; guven arnavut +10; mesruiyet -4; ordu o7 guc +4`
+   `eger (arnavut_harfi = serbest): {guven arnavut +5; ordu o7 guc +4}`
    → Bayrak kaldı, hutbe de. Viyana prens aramaya devam etti, ama artık İstanbul'a da soruyor.
    ◦ iz: Arnavutluk'a padişaha bağlı bir prenslik tanıdınız.
 3. **Yanya ve İşkodra garnizonlarını Avlonya'nın emrine verin.**
    `olgu arnavutluk = kayip; guven arnavut +15; ordu o7 guc -8; iliski SR -10; subay +4`
+   `eger (arnavut_harfi = serbest): {guven arnavut +5; ordu o7 guc +4}`
    → Garnizon kumandanları emri iki kez okuttu. Anadolu'daki Arnavut subaylardan istifa mektubu gelmedi.
    ◦ iz: Rumeli'deki garnizonları Arnavut hükûmetinin emrine verdiniz.
 ? Tarihte: Arnavutluk'un statüsü Londra'da büyük devletlerin kararına bırakıldı. [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 55|Akşin, *Kısa Türkiye Tarihi*, loc. 55]]
@@ -654,18 +684,18 @@ Berlin ile Londra'nın ataşeleri aynı akşam aynı soruyu sordu, birbirlerinde
 > Kaynak: [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 17|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 17]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 56|Akşin, *Kısa Türkiye Tarihi*, loc. 56]]
 1. **Toprak istemeyin: gümrük, postane, müfettişler gitsin.**
    `olgu makedonya = islahat; iliski IN +5; iliski FR +4; sanayi +8; guven bulgar +5; mesruiyet -6; ordu o5 moral -8; iliski AL -5`
-   `olgu balkan_sonuc = zafer; olgu rumeli_ordusu = saglam; harp balkan dur; baris londra`
+   `olgu balkan_sonuc = zafer; olgu rumeli_ordusu = saglam; harp balkan dur; ordu +8; ordu o2 guc +16; ordu o5 guc +10; ordu o2 moral +8; baris londra`
    → Elçiler toprak pazarlığına hazırlanmıştı. Gümrük faslı okununca Fransız müsteşar gözlüğünü çıkardı.
    ◦ iz: Balkan zaferinden toprak yerine gümrük ve ıslahat hakkı istediniz.
 2. **Tazminat ve sınır düzeltmesi.**
    `hazine +18; iliski SR -12; iliski YU -10; iliski RU -8; ordu o5 moral +5`
-   `olgu balkan_sonuc = zafer; olgu rumeli_ordusu = saglam; harp balkan dur; baris londra`
+   `olgu balkan_sonuc = zafer; olgu rumeli_ordusu = saglam; harp balkan dur; ordu +8; ordu o2 guc +16; ordu o5 guc +10; ordu o2 moral +8; baris londra`
    `eger (harp_1897 = bos_zafer): mesruiyet +4`
    → İlk taksit altın olarak geldi. Belgrad'da mektep haritalarına kaybedilen geçitler siyah basıldı.
    ◦ iz: Yenilen Balkan devletlerinden tazminat ve toprak aldınız.
 3. **Yenilenlerden birine elinizi uzatın: savunma antlaşması.**
    `kisi mustafa_kemal tutum +6; kisi fethi tutum +6; mesruiyet -5`
-   `olgu balkan_sonuc = zafer; olgu rumeli_ordusu = saglam; harp balkan dur; baris londra`
+   `olgu balkan_sonuc = zafer; olgu rumeli_ordusu = saglam; harp balkan dur; ordu +8; ordu o2 guc +16; ordu o5 guc +10; ordu o2 moral +8; baris londra`
    `eger (iliski.BU >= 0): iliski BU +20`
    `eger (iliski.BU < 0): iliski YU +15`
    → Dün ateş ettiğiniz subaylar bugün manevrada misafir. Şehit aileleri tribünde yer almadı.
@@ -673,7 +703,7 @@ Berlin ile Londra'nın ataşeleri aynı akşam aynı soruyu sordu, birbirlerinde
 
 ### 1913-05 · Bölünen Makedonya
 `id: hesap_beraberlik` · `tur: zorunlu` · `alternatif` · `yer: gumulcine` · `iplik: tabur` · `gorsel: Balkan Wars Boundaries.jpg` · `yuva: hesap_1913`
-`kosul: hat.trakya >= 2 | (hat.makedonya >= 2 & hat.trakya >= 1)`
+`kosul: hat.trakya >= 3 | (hat.makedonya >= 2 & hat.trakya >= 2)`
 İki tarafın siperinde de aynı çorba kaynıyor; içinde ot var.
 [eğer: hat.makedonya <= 1] Vardar gitti. Ordu ise yerinde duruyor, sancakları ve top numaralarıyla.
 [eğer: hat.makedonya >= 2] Vardar'da iki taraf da aynı köprüye bakıyor. Ne onlar geçebildi ne siz.
@@ -687,17 +717,17 @@ Kalem sizde sayılır. Sınırı nehre mi çekersiniz, bayrağa mı, kasaya mı?
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 55|Akşin, *Kısa Türkiye Tarihi*, loc. 55]]
 1. **Sınır Karasu olsun: Dedeağaç bizde, Makedonya onların.**
    `il gumulcine OS; il selanik YU; il manastir SR; il uskup SR; iliski BU -5; ordu o2 yer = edirne; guven arnavut -5`
-   `olgu balkan_sonuc = beraberlik; olgu rumeli_ordusu = saglam; harp balkan dur; baris londra`
+   `olgu balkan_sonuc = beraberlik; olgu rumeli_ordusu = saglam; harp balkan dur; ordu +4; ordu o2 guc +8; ordu o5 guc +5; baris londra`
    → Karasu köprüsünün ortasına tahta bir kulübe kondu. Manastır mebusları son maaşlarını İstanbul'dan aldı.
    ◦ iz: Makedonya'yı bırakıp sınırı Karasu nehrine dayadınız.
 2. **Makedonya özerk olsun, padişahın bayrağı kalsın.**
    `olgu makedonya = mufettis; il selanik OS; iliski AV +6; iliski IN +4; iliski BU -6; iliski YU -6; guven yahudi +5`
-   `olgu balkan_sonuc = beraberlik; olgu rumeli_ordusu = saglam; harp balkan dur; baris londra`
+   `olgu balkan_sonuc = beraberlik; olgu rumeli_ordusu = saglam; harp balkan dur; ordu +4; ordu o2 guc +8; ordu o5 guc +5; baris londra`
    → Bayrak kaldı, altına üç dilde nizamname asıldı. Üç komşu da onu geçici sayıyor.
    ◦ iz: Makedonya'yı padişahın bayrağı altında özerk bıraktınız.
 3. **Toprağı verin; ordunun ve muhacirin parasını alın.**
    `olgu muhacir = iskan; hazine +10; ordu o2 guc +6; mesruiyet -8; il selanik YU; il manastir SR; il uskup SR; il gumulcine BU`
-   `olgu balkan_sonuc = beraberlik; olgu rumeli_ordusu = saglam; harp balkan dur; baris londra`
+   `olgu balkan_sonuc = beraberlik; olgu rumeli_ordusu = saglam; harp balkan dur; ordu +4; ordu o2 guc +8; ordu o5 guc +5; baris londra`
    → Para dört taksitte geldi. İlkiyle top, ikincisiyle saban alındı.
    ◦ iz: Makedonya'yı bedel karşılığında bırakıp parayı orduya ve muhacire verdiniz.
 
@@ -716,7 +746,7 @@ Kâğıdın altında üç satırlık yer bırakmışlar. Şart yazmak için değ
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 55|Akşin, *Kısa Türkiye Tarihi*, loc. 55]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 56|Akşin, *Kısa Türkiye Tarihi*, loc. 56]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 57|Akşin, *Kısa Türkiye Tarihi*, loc. 57]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 69|Akşin, *Kısa Türkiye Tarihi*, loc. 69]]
 1. **İmzalayın.** (tarihî)
    `iliski IN +4; kisi enver tutum -8; mesruiyet -10; ordu o2 moral +4`
-   `olgu balkan_sonuc = bozgun; olgu rumeli_ordusu = dagildi; harp balkan dur; baris londra`
+   `olgu balkan_sonuc = bozgun; olgu rumeli_ordusu = dagildi; harp balkan dur; ordu -4; ordu o2 guc -12; ordu o5 guc -10; ordu o2 moral -8; baris londra`
    `eger (tutan.selanik != OS): il selanik YU`
    `eger (tutan.yanya != OS): il yanya YU`
    `eger (tutan.kesriye != OS): il kesriye YU`
@@ -731,7 +761,7 @@ Kâğıdın altında üç satırlık yer bırakmışlar. Şart yazmak için değ
    ◦ iz: Midye–Enez sınırını kabul edip Edirne'yi bıraktınız.
 2. **İmzalayın; ama iktisadî istiklal şartlarını masaya koyun.**
    `kisi cavid tutum +10; iliski IN -6; iliski FR -6; guven turk +4; mesruiyet -6; sanayi +4`
-   `olgu balkan_sonuc = bozgun; olgu rumeli_ordusu = dagildi; harp balkan dur; baris londra`
+   `olgu balkan_sonuc = bozgun; olgu rumeli_ordusu = dagildi; harp balkan dur; ordu -4; ordu o2 guc -12; ordu o5 guc -10; ordu o2 moral -8; baris londra`
    `eger (tutan.selanik != OS): il selanik YU`
    `eger (tutan.yanya != OS): il yanya YU`
    `eger (tutan.kesriye != OS): il kesriye YU`
@@ -746,7 +776,7 @@ Kâğıdın altında üç satırlık yer bırakmışlar. Şart yazmak için değ
    ◦ iz: Londra'da toprak verirken kapitülasyonların kaldırılmasını istediniz.
 3. **İmzayı sürüncemede bırakın, orduyu Çatalca'da toplayın.**
    `ordu o2 guc +8; ordu o2 moral +4; iliski IN -8; iliski RU -4; hazine -10`
-   `olgu balkan_sonuc = bozgun; olgu rumeli_ordusu = dagildi; harp balkan dur; baris londra`
+   `olgu balkan_sonuc = bozgun; olgu rumeli_ordusu = dagildi; harp balkan dur; ordu -4; ordu o2 guc -12; ordu o5 guc -10; ordu o2 moral -8; baris londra`
    `eger (tutan.selanik != OS): il selanik YU`
    `eger (tutan.yanya != OS): il yanya YU`
    `eger (tutan.kesriye != OS): il kesriye YU`
@@ -761,7 +791,7 @@ Kâğıdın altında üç satırlık yer bırakmışlar. Şart yazmak için değ
    ◦ iz: Londra imzasını geciktirip Çatalca'da ordu topladınız.
 4. **Bozgunun divan-ı harbini kurun.**
    `kisi hasan_tahsin = surgun; olgu ordu_reformu = mektep; ordu o2 moral -6; guven turk +6; subay +8; mesruiyet -4`
-   `olgu balkan_sonuc = bozgun; olgu rumeli_ordusu = dagildi; harp balkan dur; baris londra`
+   `olgu balkan_sonuc = bozgun; olgu rumeli_ordusu = dagildi; harp balkan dur; ordu -4; ordu o2 guc -12; ordu o5 guc -10; ordu o2 moral -8; baris londra`
    `eger (tutan.selanik != OS): il selanik YU`
    `eger (tutan.yanya != OS): il yanya YU`
    `eger (tutan.kesriye != OS): il kesriye YU`

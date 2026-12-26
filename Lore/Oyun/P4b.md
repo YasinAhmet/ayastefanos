@@ -13,20 +13,25 @@ Harbiye'nin hesabı kısa. Trablus tümeni iki haftada yola çıkar, Rumeli'den 
 [eğer: koltuk = saray] Hünkârım, San'a'nın minberlerinde iki isim yarışıyor: sizinki ve İmam'ınki.
 [eğer: yemen = kiyi] Yıllar önce dağları bırakıp yalnız kıyıyı tutmuştunuz. İmam şimdi kıyıya iniyor.
 [eğer: hicaz_hatti = iane] Medine'ye kadar ray var. Oradan San'a'ya kalan yolun haritası bile yok.
+[eğer: yemen_elcisi = sofra] İmam telgrafına bir ek koymuş: "Yıllar önceki elçi sağ mı? Onunla on birinci güne gelmiştik."
+[eğer: yemen_elcisi = rehine] Kuşatanların önünde iki genç var; vaktiyle Hudeyde'de rehine tuttuğunuz çocuklar. Türkçeyi orada öğrenmişler, küfrü de.
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Avrupa'daki toprağımız önce gelir. Rumeli'den bir nefer vermem. Trablus'a gelince, oradan alınanı yerine koyarız."
 💬 goltz: "Yemen'e asker göndermek kuyuya su taşımaktır. İmam'la anlaşınız; askeriniz elinizde kalır."
 💬 [eğer: (koltuk = cemiyet) & kisi.talat != surgun] talat: "Anlaşma derseniz Meclis'te Arnavut mebus kalkar, bize niye vermediniz der."
 > Kaynak: [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 45|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 45]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 50|Akşin, *Kısa Türkiye Tarihi*, loc. 50]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 308|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 308]]
 1. **Trablus tümenini Yemen'e gönderin.** (tarihî)
    `hazine -8; ordu o9 guc -7; asayis yemen +12; olgu yemen = isyan; kisi ahmed_izzet = gorevde`
+   `eger (yemen_elcisi = rehine): {ordu o9 guc -3; asayis yemen -5}`
    → Tümen dört tabur ve depodaki cephaneyle Hudeyde'ye çıktı, San'a yolu açıldı. Trablus kışlalarında üç bin küsur nefer kaldı.
    ◦ iz: Trablus'un tümenini Yemen'e gönderdiniz.
 2. **İmam'la şimdi anlaşın: dağ onun, liman bizim.**
    `mesruiyet -4; olgu yemen = anlasma; kisi imam_yahya = gorevde; guven arap +10; asayis yemen +6; guven turk -5; asayis hicaz -5`
+   `eger (yemen_elcisi = sofra): {mesruiyet +4; asayis yemen +6; kisi imam_yahya tutum +8}`
    → Ferman yazıldı: dağlık Yemen'in kadısını ve vergisini İmam tayin edecek, bayrak ve gümrük bizde kalacak. Mekke Emiri fermanın bir suretini istetti.
    ◦ iz: İmam Yahya'ya dağlık Yemen'i fermanla bıraktınız.
 3. **Askeri Suriye'den ve Rumeli'den toplayın, Trablus kalsın.**
    `ordu o5 guc -6; guney_ikmal -6; guven arap -8; asayis yemen +8; asayis suriye -8; olgu yemen = isyan`
+   `eger (yemen_elcisi = rehine): {ordu o9 guc -3; asayis yemen -5}`
    → Selanik'ten ve Şam'dan taburlar Süveyş'ten geçti. Havran'da redif yoklaması kavgayla bitti; Dürzîler yine dağa çekildi.
    ◦ iz: Yemen'e askeri Rumeli'den ve Suriye'den topladınız, Trablus'a dokunmadınız.
 ? Tarihte: Trablus'taki tek tümen Yemen'e gitti; harp çıktığında vilayette 3.400 asker vardı ([[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 45|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 45]]).
@@ -117,20 +122,26 @@ Depoda yirmi bin mavzer, iki milyon mermi var. *Derne* vapuru Sirkeci'de boş be
 Trablus'tan gelen telgraf Roma'nın hesabında yok: Tümen siperde. *Derne*'nin mavzerleri dört yüz kabile adamının omzunda. Çıkarma kayıkları rıhtımı görüyor, rıhtım da onları. Vali soruyor: Şehri mi tutalım, çölü mü?
 [eğer: koltuk = saray] Hünkârım, sokakta harp için değil, bu defa hazır olduğumuz için bağırıyorlar.
 [eğer: sec.yemen_1911 = 2] Yemen İmamı da bir mektup yolladı: Fermana sadıkmış, İtalyan'a hurma satmayacakmış.
+[eğer: sunusi_elcisi = hediye] Zaviyelerden cevap sorulmadan geldi. Ferman yolladığınız şeyhin oğlu yazıyor: "Deniz kapanır, çöl kapanmaz."
+[eğer: sunusi_elcisi = silah] Cetvelde olmayan tüfekler iniyor çölden. Vaktiyle "hurma kazanı" yazdırıp zaviyelere yolladıklarınız; yağlanmış, sayılmış.
+[eğer: sunusi_elcisi = terk] Vali zaviyelere haber saldı, cevap yok. Paris'e çizdirdiğiniz sınır haritasını çölde herkes duymuştu.
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Bir ay dayanırız, iki ay dayanırız. Bana Rumeli'yi boşalttıracak bir harp vermeyin."
 💬 [eğer: kisi.enver != surgun] enver: "Kıyıda bizi gemi topu döver. İçeride onları biz döveriz. Beni gönderin."
 💬 said_pasa: "En iyi masa, karşınızdakinin henüz karaya çıkamadığı gün kurulan masadır."
 > Kaynak: [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 47|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 47]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 50|Akşin, *Kısa Türkiye Tarihi*, loc. 50]]
 1. **Kıyıyı savunun, sonra tepelere çekilin.**
    `harp trablus basla; cephe trablus +15; ordu o9 moral +10; guven arap +10; sira gonulluler +1ay`
+   `eger (sunusi_elcisi = hediye): {cephe trablus +6; guven arap +4}; eger (sunusi_elcisi = silah): {ordu o9 guc +7}; eger (sunusi_elcisi = terk): {cephe trablus -6}`
    → İlk çıkarma üç gün rıhtımda tutuldu. İtalyanlar şehre girdiğinde depolar boştu, siperler tepedeydi.
    ◦ iz: Trablus'u hazır bir tümenle kıyıda karşıladınız.
 2. **Kıyıyı boş bırakın; asker çölde aşiretle birleşsin.**
    `harp trablus basla; cephe trablus +8; ordu o9 ikmal +8; kisi enver tutum +8; guven arap +4; asayis trablusgarp -8; sira gonulluler +1ay`
+   `eger (sunusi_elcisi = hediye): {cephe trablus +6; guven arap +4}; eger (sunusi_elcisi = silah): {ordu o9 guc +7}; eger (sunusi_elcisi = terk): {cephe trablus -6}`
    → İtalyan bandosu boş sokakta çaldı. Dört gün sonra şehrin dışındaki kuyuya su almaya giden bölük dönmedi.
    ◦ iz: Trablus şehrini boşaltıp askeri aşiretlerle çölde birleştirdiniz.
 3. **Direnişi koz yapıp hemen masa isteyin.**
    `harp trablus basla; mesruiyet -6; iliski IT +6; kisi said_pasa tutum +8; sira gonulluler +1ay; sira lozan_1912 +4ay`
+   `eger (sunusi_elcisi = hediye): {cephe trablus +6; guven arap +4}; eger (sunusi_elcisi = silah): {ordu o9 guc +7}; eger (sunusi_elcisi = terk): {cephe trablus -6}`
    → İlk mermiyle birlikte ilk murahhas da yola çıktı. Roma, karaya ayak basmadan konuşmayı reddetti; ama adresi aldı.
    ◦ iz: Trablus siperdeyken İtalya'ya masa önerdiniz.
 ? Tarihte: Tümen Yemen'deydi, silah son anda geldi; kıyı garnizonu yine de aşiretlerle birleşip İtalyanları sahilde tuttu ([[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 47|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 47]]).
@@ -146,6 +157,9 @@ Trablus'tan gelen telgraf Roma'nın hesabında yok: Tümen siperde. *Derne*'nin 
 [eğer: koltuk = cemiyet] Kapının dışında Selanik'ten gelmiş altı kurmay bekliyor. Hepsinin cebinde izin kâğıdı var.
 [eğer: kibris = kira] Kıbrıs'ı da 1878'de böyle bir kâğıtla vermiştiniz. Bayrağınız hâlâ adanın üstünde; vergisi değil.
 [eğer: kibris = reddedildi] 1878'de Kıbrıs için uzatılan böyle bir kâğıdı geri çevirmiştiniz. Ada hâlâ bizim, o kâğıdı hatırlatan da çok.
+[eğer: sunusi_elcisi = hediye] Zaviyelerden cevap sorulmadan geldi. Ferman yolladığınız şeyhin oğlu yazıyor: "Deniz kapanır, çöl kapanmaz."
+[eğer: sunusi_elcisi = silah] Cetvelde olmayan tüfekler iniyor çölden. Vaktiyle "hurma kazanı" yazdırıp zaviyelere yolladıklarınız; yağlanmış, sayılmış.
+[eğer: sunusi_elcisi = terk] Vali zaviyelere haber saldı, cevap yok. Paris'e çizdirdiğiniz sınır haritasını çölde herkes duymuştu.
 💬 said_pasa: "Müdafaa edemeyeceğimiz bir yeri satmak ayıptır. Parasını alamadan kaybetmek daha ayıptır."
 💬 [eğer: kisi.enver != surgun] enver: "Oradaki Arap bize sormaz mı, kaça gittim diye?"
 💬 cavid: "Dört şarttan gümrük olanı, bütün Trablus'un on yıllık varidatından kıymetlidir."
@@ -156,10 +170,12 @@ Trablus'tan gelen telgraf Roma'nın hesabında yok: Tümen siperde. *Derne*'nin 
    ◦ iz: Trablus'u para ve gümrük karşılığında İtalya'ya devrettiniz.
 2. **Şartları Roma'ya yollayın; reddederse harbi kabul edin.**
    `harp trablus basla; iliski IN +4; cephe trablus +3; kisi said_pasa tutum +4; sira gonulluler +1ay`
+   `eger (sunusi_elcisi = hediye): {cephe trablus +6; guven arap +4}; eger (sunusi_elcisi = silah): {ordu o9 guc +7}; eger (sunusi_elcisi = terk): {cephe trablus -6}`
    → Roma cevap vermedi, kruvazörler verdi. Avrupa gazeteleri teklifin metnini bastı; Londra'da bir iki hatip ayağa kalktı.
    ◦ iz: İtalya'ya dört şart yazdınız, reddedilince harbi kabul ettiniz.
 3. **Theodoli'yi kapıya koyun, boykot ilan edin.**
    `harp trablus basla; iliski IT -25; guven arap +8; guven turk +4; sanayi +3; sira gonulluler +1ay`
+   `eger (sunusi_elcisi = hediye): {cephe trablus +6; guven arap +4}; eger (sunusi_elcisi = silah): {ordu o9 guc +7}; eger (sunusi_elcisi = terk): {cephe trablus -6}`
    → İstanbul'da İtalyan mağazalarının kepengi indi. Hamallar İtalyan vapurlarını boşaltmıyor.
    ◦ iz: İtalyan aracıyı kovup boykot ilan ettiniz.
 ? Tarihte: Aracılar işgal hakkına karşı para önerdi, Rıfat Bey'in dört şartı yazıldı, anlaşma olmadı ([[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 98|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 98]]; [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 104|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 104]]).
@@ -174,24 +190,31 @@ Deniz İtalyan'ın, Mısır yolu İngiliz'in. İngiltere asker geçirmeyeceğini
 [eğer: devrim_1908 = bastirildi] Fizan'dan tuhaf bir telgraf geldi. Oraya sürdüğünüz subaylar imzalamış: Yüz kırk kişiyiz, bizi gönderin.
 [eğer: donanma_hal = halic] Filo otuz yıldır Haliç'te. Bahriye Nazırı kömür mevcudunu sorunca cevap iki gün gecikti.
 [eğer: misir = osmanli] Kahire'deki Osmanlı taburu yolu açabilir; İngiliz ajanı bunu bildiği için sınıra kendi süvarisini dikti.
+[eğer: sunusi_elcisi = hediye] Zaviyelerden cevap sorulmadan geldi. Ferman yolladığınız şeyhin oğlu yazıyor: "Deniz kapanır, çöl kapanmaz."
+[eğer: sunusi_elcisi = silah] Cetvelde olmayan tüfekler iniyor çölden. Vaktiyle "hurma kazanı" yazdırıp zaviyelere yolladıklarınız; yağlanmış, sayılmış.
+[eğer: sunusi_elcisi = terk] Vali zaviyelere haber saldı, cevap yok. Paris'e çizdirdiğiniz sınır haritasını çölde herkes duymuştu.
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Donanmasız bir vilayeti denizden savunamam. Bunu iki yıldır söylemedim, kabahat benim."
 💬 bahriye_nazir: "Çıkarsak bir gün dayanırız. O bir günü nasıl geçireceğimizi size bırakıyorum."
 💬 [eğer: kisi.enver != surgun] enver: "Resmî emir istemiyorum. Resmî izin verin yeter; yolu ben bulurum."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 50|Akşin, *Kısa Türkiye Tarihi*, loc. 50]] · [[Enver (Murat Bardakçı)#p. 113|Bardakçı, *Enver*, p. 113]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 45|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 45]]
 1. **Resmen susun; giden subaylar "izinli" sayılsın.** (tarihî)
    `harp trablus basla; kisi ibrahim_hakki = bosta; kisi said_pasa = gorevde; kisi enver tutum +8; sira gonulluler +1ay`
+   `eger (sunusi_elcisi = hediye): {cephe trablus +6; guven arap +4}; eger (sunusi_elcisi = silah): {ordu o9 guc +7}; eger (sunusi_elcisi = terk): {cephe trablus -6}`
    → Kabine o gece düştü, mührü Said Paşa aldı. Harbiye'de bir defter açıldı: Hava değişimi için izin verilenler. Hepsi kurmay, hepsinin istikameti güney.
    ◦ iz: Trablus'a ordu yerine "izinli" subaylar yolladınız.
 2. **Filoyu çıkarın, bir konvoy geçirin.** [koşul: donanma >= 55 & donanma_hal != halic]
    `harp trablus basla; donanma -15; ordu o9 ikmal +10; ordu o9 guc +6; guven arap +6; sira gonulluler +1ay`
+   `eger (sunusi_elcisi = hediye): {cephe trablus +6; guven arap +4}; eger (sunusi_elcisi = silah): {ordu o9 guc +7}; eger (sunusi_elcisi = terk): {cephe trablus -6}`
    → Dört nakliyeden üçü Bingazi'ye yanaştı. Dönüşte iki muhrip ve bir kruvazör kayıp; esirler Malta'da.
    ◦ iz: Filoyu Trablus'a çıkarıp konvoyu geçirdiniz, üç gemi yitirdiniz.
 3. **Sürgünleri affedin, Trablus kumandasını Enver'e verin.** [koşul: kisi.enver = surgun]
    `harp trablus basla; kisi enver = gorevde; kisi enver tutum +20; ordu o9 kumandan = enver; ordu o9 moral +15; mesruiyet +4; sira gonulluler +1ay`
+   `eger (sunusi_elcisi = hediye): {cephe trablus +6; guven arap +4}; eger (sunusi_elcisi = silah): {ordu o9 guc +7}; eger (sunusi_elcisi = terk): {cephe trablus -6}`
    → Fizan'dan kıyıya on dokuz günde indiler. İlk raporun altında "sadık bendeniz" yerine yalnız rütbe var.
    ◦ iz: Sürdüğünüz Enver'i affedip Trablus kumandasını ona verdiniz.
 4. **Kimse gitmesin; Londra'dan aracılık isteyin, Rumeli'yi boşaltmayın.**
    `harp trablus basla; kisi ibrahim_hakki = bosta; kisi said_pasa = gorevde; cephe trablus -8; ordu o5 guc +4; ordu o5 moral +4; iliski IN +4; guven arap -8; mesruiyet -8; kisi enver tutum -10; sira gonulluler +1ay`
+   `eger (sunusi_elcisi = hediye): {cephe trablus +6; guven arap +4}; eger (sunusi_elcisi = silah): {ordu o9 guc +7}; eger (sunusi_elcisi = terk): {cephe trablus -6}`
    → Londra yazıyı aldığını bildirdi. Trablus kumandanı garnizonu kendi kararıyla çöle çekti; kararı size sonradan yazdı.
    ◦ iz: Trablus'a yardım yollamayıp Londra'nın aracılığını beklediniz.
 ? Tarihte: Hakkı Paşa istifa etti; Mısır yolu kapalıydı, subaylar izinli sayılarak kılık değiştirip geçti ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 50|Akşin, *Kısa Türkiye Tarihi*, loc. 50]]; [[Enver (Murat Bardakçı)#p. 113|Bardakçı, *Enver*, p. 113]]).
@@ -205,16 +228,19 @@ Harbiye'nin defterinde altmış iki isim var, sırada yüz kişi daha bekliyor. 
 [eğer: sec.subay_siyaset = 1] Kanununuzdan sonra kulübünü bırakıp kıtasına dönenler de sırada: Siyaset yasaksa harp serbest, diyorlar.
 [eğer: arnavutluk = isyan] Kosova'daki fırkanın erkân-ı harp reisi de izin istedi. Yerine koyacak adam yok.
 [eğer: sec.c7_hazir = 1 | sec.c7_hazir = 2] Trablus tümeni ayakta. Oraya artık asker değil, onu idare edecek kurmay gerekiyor.
+[eğer: selanik_dinleme = dagildi] Selanik'ten Şam'a, Bağdat'a dağıttığınız zabitler de sırada. Çölü sizin tayininiz sayesinde öğrenmişler; deveyi vapurdan iyi biliyorlar.
 💬 [eğer: kisi.enver != surgun] enver: "Şeyh Sünusî yanımızda. Yüz subay daha verin, İtalyan kıyıdan bir adım atamaz."
 💬 ahmed_izzet: "Rumeli'nin kurmayı çölde olmaz. Bir alayı üç ayda kurarım, kurmayı on yılda."
 💬 maliye_nazir: "Altını Mısır'dan geçiremiyoruz. Göndereceğiniz her subay ayda kırk lira, o da mukavva."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 113|Bardakçı, *Enver*, p. 113]] · [[Enver (Murat Bardakçı)#p. 104|Bardakçı, *Enver*, p. 104]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 745|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 745]] · [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 88|Hochwächter, *Balkan Savaşı Günlüğü*, p. 88]]
 1. **Hepsine izin; gizli tahsisat açın.** (tarihî)
    `hazine -7; ordu o9 guc +10; ordu o9 moral +12; ordu o9 kumandan = enver; kisi mustafa_kemal = gorevde; ordu o5 moral -5; ordu o5 guc -4; kisi enver tutum +10; guven arap +6`
+   `eger (selanik_dinleme = dagildi): {ordu o9 guc +4; ordu o9 ikmal +4}`
    → Derne'de Enver, Tobruk önünde Mustafa Kemal siper yaptırıyor. Manastır'da bir alayın sabah raporunu artık başçavuş yazıyor.
    ◦ iz: Rumeli'nin genç kurmaylarını Trablus çölüne bıraktınız.
 2. **Enver ve bir avuç subay gitsin; Mustafa Kemal ile Fethi Rumeli'de kalsın.**
    `ordu o9 guc +5; ordu o9 kumandan = enver; ordu o5 moral +4; ordu o5 guc +2; kisi mustafa_kemal = gorevde; kisi mustafa_kemal tutum -5; kisi fethi = gorevde`
+   `eger (selanik_dinleme = dagildi): {ordu o9 guc +4; ordu o9 ikmal +4}`
    → Mustafa Kemal emri iki defa okuttu, sonra Kumanova sırtlarının krokisini istedi. Fethi Bey bavulunu açtı.
    ◦ iz: Mustafa Kemal'i Trablus'a bırakmayıp Rumeli'de tuttunuz.
 3. **Yasaklayın. Giden, firari sayılır.**
@@ -421,16 +447,19 @@ Boğaz'ı bütün gemilere kapattınız. Karadeniz'de Rus buğdayı yüklü yüz
 [eğer: hat.trablus <= 1] Askerimiz iç vahalarda. İtalyan murahhas haritaya bakmaya gerek görmüyor.
 [eğer: sec.gonulluler = 1] Rumeli'nin altmış iki kurmayı Derne'de ve Tobruk'ta. Barış olmadan dönmezler.
 [eğer: koltuk = cemiyet] Selanik kulübünden tek satırlık telgraf: Bırakan yıkılır.
+[eğer: rodos_tabya = tabya | milis] İtalyan Rodos'a çıktı ama kalenin üstüne bayrak çekemedi. Adaya geçirdiğiniz tüfek ve toplar hâlâ dağda.
 💬 cavid: "Her ay bir tümenin parası çöle gidiyor. O tümen Edirne'de yok."
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Trablus yüzünden kabine düşer. Balkan yüzünden düşmez, orada harp çıkmaz."
 💬 [eğer: (koltuk != cemiyet) & kisi.kamil != surgun] kamil: "Kaybettiğimizi bugün satmazsak sonbaharda hediye ederiz."
 > Kaynak: [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 193|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 193]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 194|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 194]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 197|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 197]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 53|Akşin, *Kısa Türkiye Tarihi*, loc. 53]]
 1. **Özerklik deyip zaman kazanın.** (tarihî)
    `hazine -8; ordu o9 moral +4; iliski FR -3; kisi said_halim = gorevde`
+   `eger (rodos_tabya = tabya | rodos_tabya = milis): {itibar +4; guven rum +3}`
    → Murahhaslar "özerklik" kelimesini on bir oturum konuştu. Yaz geçti; deniz hâlâ kapalı.
    ◦ iz: Lozan'da barışı geciktirip Trablus harbini sürdürdünüz.
 2. **Dört maddeyi kabul ettirin.** [koşul: hat.trablus >= 2]
    `harp trablus dur; olgu trablus = direnis; il trablusgarp ~IT; iliski IT +10; mesruiyet -8; kisi enver = gorevde; guven arap -4; ordu o5 guc +4`
+   `eger (rodos_tabya = tabya | rodos_tabya = milis): {itibar +4; guven rum +3}`
    → Trablus ve Bingazi limanlarına İtalyan bayrağı, iç vilayete Hüseynî hanedanından bir prens. Kurmaylar temmuzda Selanik rıhtımındaydı; deniz açıldı.
    ◦ iz: Trablus harbini iki liman ve bir prensle bitirdiniz.
 3. **Bedelle bırakın; adaları ve subayları geri alın.**
@@ -451,6 +480,9 @@ Dört komşu bir masaya oturuyor, ama masanın iki menteşesi var. Sofya olmadan
 [eğer: sec.carikov = 3] İttifakın metnini Rus elçileri kaleme almış. Çarikov'un kâğıdını gösterdiğiniz günden beri bizimle konuşmuyorlar.
 [eğer: hat_93 = balkan] Bulgar kurmayı 93'te geçitlerde kalan alayların mevcudunu ezbere biliyor. Bu yüzden yalnız gelmek istemedi.
 [eğer: hazine < 15] Murahhasın yol harcırahını Hariciye'nin kapıcısından borç aldılar.
+[eğer: sofya_gozu = tuccar] Şifreyi Sofya çarşısındaki eski aba dükkânı yolladı. Otuz yıl önce açtırdığınız dükkân; tarihi, imzası, fiyatı hep doğru çıkmıştı.
+[eğer: sofya_kapisi = kagit] Sofya'ya mektep ve kilise verip aldığınız imza hâlâ çekmecede. Bulgar nazırlarından biri, o kâğıdı bozmak istemeyenlerin başında.
+[eğer: sofya_kapisi = sizdi] Sofya'nın isteklerini komşularına siz duyurmuştunuz. İttifakın ilk toplantısında o kâğıdı okumuşlar: birbirlerini böyle tanımışlar.
 💬 [eğer: kisi.kamil != surgun] kamil: "Sofya'yı alın. Bulgar ordusu olmadan ötekiler ancak dilekçe yazar."
 💬 cavid: "Girit zaten elimizde değil. Olmayan malla filo satın alınır mı? Bu sefer alınır."
 💬 [eğer: girit = yunan] noradunkyan: "Girit'i Yunan kendi ilan etti. İmzanız hâlâ eksik; Atina'nın istediği de o imza."
@@ -458,6 +490,8 @@ Dört komşu bir masaya oturuyor, ama masanın iki menteşesi var. Sofya olmadan
 > Kaynak: [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 17|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 17]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 180|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 180]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 751|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 751]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 231|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 231]]
 1. **Sofya'ya gizli murahhas yollayın: Makedonya'da Bulgar mektebi, kilise, af; Trakya sınırına güvence.**
    `hazine -5; mesruiyet -4; iliski BU +14; guven bulgar +8; guven rum -6; sira sofya_esik +3ay`
+   `eger (sofya_gozu = tuccar): {iliski BU +6}`
+   `eger (sofya_kapisi = kagit | sofya_kapisi = acik): {iliski BU +8}; eger (sofya_kapisi = sizdi): {iliski BU -8}`
    → Murahhas Filibe treninden kumaş tüccarı pasaportuyla indi. Bulgar başvekili onu kabul etti, bir şart ve iki soru verdi.
    ◦ iz: Balkan ittifakına karşı Sofya'ya gizli murahhas yolladınız.
 2. **Atina'ya Girit'i ve adalar için bir statü verin; filosunu evinde tutsun.**
@@ -568,6 +602,8 @@ Manastır'da dağa çıkan subaylar inmiyor. İstanbul'da Halaskâr Zabitan imza
 [eğer: arnavutluk = sadik] Listeyi silahlı adamlar değil, dört mebus ve bir müftü getirdi. İmzaların altında 1910'da mektep verdiğiniz kazaların mührü var.
 [eğer: sec.secim_1912 = 1] Başlarında Hasan Bey Priştina var. Şubatta mebus olabilseydi bugün Meclis'te konuşacaktı.
 [eğer: sec.malisor_1911 = 3] Listenin başına padişahın Kosova'daki nutkundan bir cümle yazmışlar, tarihini de koymuşlar.
+[eğer: arnavut_harfi = serbest] Listenin ilk maddesi çizilmiş: mektep. Onu kendi harfleriyle siz açtırmıştınız; çizginin yanına bir çocuk teşekkür yazmış.
+[eğer: arnavut_harfi = mufettis] Mektep maddesinin yanına bir kelime eklenmiş: müfettişsiz.
 💬 [eğer: koltuk != cemiyet] ahmed_muhtar: "Verin, bitsin. Bu taburlar bana sınırda lazım."
 💬 [eğer: (koltuk = cemiyet) & kisi.talat != surgun] talat: "Mektebi konuşuruz. Kendi nazırlarımızı kendi ordumuza mı yargılatacağız?"
 💬 ismail_kemal: "Biz ayrılmak istesek liste getirmezdik. Listeyi geri çevirirseniz bir daha liste yazmayız."
@@ -575,10 +611,12 @@ Manastır'da dağa çıkan subaylar inmiyor. İstanbul'da Halaskâr Zabitan imza
 > Kaynak: [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 226|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 226]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 749|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 749]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 54|Akşin, *Kısa Türkiye Tarihi*, loc. 54]]
 1. **Hepsini kabul edin.** (tarihî)
    `olgu arnavutluk = ozerk; guven arnavut +18; ordu o5 guc +5; mesruiyet -5; guven turk -6; asayis uskup -5; kisi talat tutum -10; iliski SR -10; iliski RS -8; iliski YU -6`
+   `eger (arnavut_harfi = serbest): {guven arnavut +6; ordu o5 guc +3}`
    → 4 Eylül'de kabul telgrafı Üsküp meydanında okundu, silahlar dağa döndü. Belgrad aynı hafta izinli zabitlerini geri çağırdı.
    ◦ iz: Dört vilayetin Arnavut listesini bütünüyle kabul ettiniz.
 2. **Mektep ve memur evet; birleşik vilayet ve divan-ı harp hayır.**
    `hazine -4; guven arnavut +8; ordu o5 guc +2; kisi ismail_kemal tutum -5; eger (arnavutluk = isyan & guven.arnavut >= 40): olgu arnavutluk = sadik`
+   `eger (arnavut_harfi = serbest): {guven arnavut +6; ordu o5 guc +3}`
    → Müftü kabul etti, Hasan Bey reddetti; ikisi Üsküp'ten ayrı yollardan çıktı. Taburların bir kısmı kışladan ayrılabildi.
    ◦ iz: Arnavutlara mektep ve memur verip birleşik vilayeti reddettiniz.
 3. **Taburları bir kez daha dağa çıkarın.**
@@ -598,6 +636,7 @@ Sefirler gerginliğin düşmesini rica ediyor. Hazine de aynı şeyi, daha yüks
 [eğer: balkan_ittifak = tam] Dört komşunun askerî antlaşması imzalandı. Sofya'dan gelen son şifrede tek kelime var: Eylül.
 [eğer: muhacir = sinir] Hudut köylerine yerleştirdiğiniz 93 muhacirleri terhis istemiyor. Kalacaklar için çorba kaynatmışlar.
 [eğer: hazine < 15] Defterdar kasayı açtı, içindeki farenin gittiğini söyledi. Ne terhisin yol parası var, ne kalanın maaşı.
+[eğer: rampa_isi = rampa] Rumeli istasyonlarına döktürdüğünüz on dört rampa bu yazı boş geçirdi. Demiryolu müdürü, taburlar dönmezse topların yarım günde ineceğini yazıyor.
 💬 maliye_nazir: "Bu adamların günü on bin lira. Elçiler sulh diyor, ben de iflas diyorum."
 💬 goltz: "Müdafaa planım sayıya dayanır. Sayıyı değiştirirseniz planı da çöpe atınız."
 💬 [eğer: kisi.nazim_pasa = gorevde] nazim_pasa: "Lüzum olursa on beş günde çağırırız. Bulgar'ı Sofya'da karşılayacağım zaten."
@@ -627,6 +666,7 @@ Karşı taraf iki şeye bakıyor. Rumeli'de kaç tabur silah altında? İtalya'y
 [eğer: rumeli_ordusu = terhis] Birinci sorunun cevabını dün gazeteler verdi. Terhis trenlerinin fotoğrafı birinci sayfada.
 [eğer: harp.trablus != suruyor] İkincisinin cevabı hazır: Trablus dosyası kapandı.
 [eğer: sec.carikov = 1] Rus elçisi aynı koridorda bekliyormuş; bizim murahhasa kapıyı o tutmuş.
+[eğer: sofya_kapisi = kagit | acik] Kapıyı ilk çalan bu murahhas değil. Yolladığınız kürk tüccarı Sofya'da hâlâ hatırlanıyor; pazarlık onun bıraktığı satırdan başladı.
 💬 [eğer: kisi.kamil != surgun] kamil: "Metin kötü. Dört düşman metinden daha kötüdür. İmzalayın."
 💬 [eğer: (koltuk = cemiyet) & kisi.talat != surgun] talat: "Kulüplere ne diyeceğiz? Harp olmadı, çünkü önceden verdik mi?"
 💬 goltz: "İmzayı mürekkep tutmaz, süngü tutar. Tabur cetvelini murahhasın çantasına koyunuz."
@@ -637,6 +677,7 @@ Karşı taraf iki şeye bakıyor. Rumeli'de kaç tabur silah altında? İtalya'y
    ◦ iz: Balkan ittifakından bir devleti imzayla kopardınız.
 2. **Şart yükseltin: Önce onlar seferberliği durdursun.**
    `mesruiyet +4; eger (rumeli_ordusu = tam & iliski.RU >= 10): olgu balkan_ittifak = catlak; eger (!(rumeli_ordusu = tam & iliski.RU >= 10)): olgu balkan_ittifak = tam`
+   `eger (sofya_kapisi = kagit & rumeli_ordusu = tam): {olgu balkan_ittifak = catlak; iliski BU +6}`
    → Cevabı on gün beklediniz. Karşı taraf bu on günü, Petersburg'un ne diyeceğine göre kullandı.
    ◦ iz: Eşikteki imzayı bekletip karşı tarafa seferberliği durdurma şartı koştunuz.
 3. **Masadan kalkın, metni gazetelere verin.**

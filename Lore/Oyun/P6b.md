@@ -11,23 +11,28 @@ Vükela aynı soruda takılıyor: İmzayı harbi açanlar mı atacak, başkalar�
 [eğer: harbe_giris = saldiri] Dosyanın ilk evrakı düşmanın saldırı telgrafı. Harbi başlatmamış bir kabinenin elinde hiç olmazsa bu var.
 [eğer: gizli_imza = sakli] 1914 Ağustos'unda kabineden saklanan ittifak kâğıdı da masada. Dört yıl önce haberi olmayan nazır, tarihini yüksek sesle okudu.
 [eğer: gizli_imza = serhli] 1914 kâğıdına koydurduğunuz şerh bulundu. Cavid Bey altını çizdi: "Hiç olmazsa bunu düşünmüşüz."
+[eğer: vurguncu = nazir] İaşeyi emanet ettiğiniz vurguncu toplantıya gelmedi. Yalısı satılmış, vapur bileti alınmış; tarih bundan bir hafta önce.
+[eğer: vurguncu = ip] Galata'daki sehpanın yeri hâlâ boş. Halk, geçen nazırları o direkle ölçüyor.
 💬 [eğer: kisi.talat != surgun] talat: "Biz çekilirsek şartlar hafifler. Kalırsak önce bizi isteyecekler, sonra memleketi."
 💬 [eğer: kisi.enver != surgun] enver: "Kafkas'ta ordumuz ayakta. Altı ay daha dayanan, masaya başka oturur."
 💬 cavid: "Altı ayın parası yok. Altı haftanın da yok."
 > Kaynak: [[İttihad ve Terakki Yargılamaları III (Erol Şadi Erdinç)#p. 45|Erdinç, *İttihad ve Terakki Yargılamaları III*, p. 45]] · [[İttihad ve Terakki Yargılamaları III (Erol Şadi Erdinç)#p. 48|Erdinç, *İttihad ve Terakki Yargılamaları III*, p. 48]] · [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 11|Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 11]] · *Türk kaynağı*
 1. **Kabine istifa etsin, sadareti İzzet Paşa alsın.** (tarihî)
    `koltuk ahrar; mesruiyet +8; kisi talat = bosta; kisi enver = bosta; iliski IN +8; iliski AL -10`
+   `eger (vurguncu = nazir): {mesruiyet -5; hazine -4}; eger (vurguncu = ip): {mesruiyet +4}`
    → Ahmed İzzet Paşa mührü aldı. Harbiye Nezareti'nin koridorunda Enver'in fotoğrafı akşama kadar indirildi.
    ◦ iz: Harbi açan kabineyi imzadan önce çektiniz.
 2. **Talat kalsın, Enver gitsin.**
    `kisi enver = bosta; kisi enver tutum -25; iliski IN +3; ordu moral -5; mesruiyet -4`
+   `eger (vurguncu = nazir): {mesruiyet -5; hazine -4}; eger (vurguncu = ip): {mesruiyet +4}`
    → Enver odasını bir saatte boşalttı. İngilizler yarım değişikliği not ettiler, adres sordular.
    ◦ iz: Enver'i feda edip Talat'ı sadarette tuttunuz.
 3. **Kimse çekilmesin; açan kapatır.** [koşul: mesruiyet >= 40]
    `mesruiyet -10; iliski IN -10; kisi enver tutum +10; ordu +4; guven turk -6`
+   `eger (vurguncu = nazir): {mesruiyet -5; hazine -4}; eger (vurguncu = ip): {mesruiyet +4}`
    → Kabine yerinde kaldı. Ertesi sabah üç gazete aynı beyaz sütunla çıktı.
    ◦ iz: Harbi açan kabineyi imza gününe kadar yerinde tuttunuz.
-? Tarihte: Talat Paşa kabinesi 1918 Ekim'inde çekildi; yerine Ahmed İzzet Paşa geldi.
+? Tarihte: Talat Paşa kabinesi 1918 Ekim'inde çekildi; yerine Ahmed İzzet Paşa geldi ([[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 48|Erol Şadi Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 48]]).
 
 ### 1918-10 · Başkalarının mütarekesi
 `id: mutareke_erken` · `tur: zorunlu` · `cipa: C12` · `yuva: mutareke_1918` · `yer: istanbul` · `iplik: baris` · `alternatif`
@@ -106,7 +111,7 @@ Avrupa dört yıldır kendini yiyor; şimdi masa kuruluyor. Siz bu harbi seçmed
 
 ### 1918-10 · Ayakta imza
 `id: mutareke_onurlu` · `tur: zorunlu` · `cipa: C12` · `yuva: mutareke_1918` · `yer: istanbul` · `iplik: baris` · `alternatif`
-`kosul: ittifak = alman & ((tutan.suriye = OS & tutan.bagdat = OS & ordu >= 30) | (balkan_sonuc = zafer & ordu >= 40 & (tutan.suriye = OS | tutan.bagdat = OS)))`
+`kosul: ittifak = alman & (tutan.suriye = OS | tutan.bagdat = OS) & ((tutan.suriye = OS & tutan.bagdat = OS & ordu >= 30) | skor.buyuk >= 45 | (skor.buyuk >= 20 & (balkan_sonuc = zafer | rumeli_ordusu = saglam)))`
 [[Bulgaristan]] çekildi, Berlin yolu kesildi. Yine de haritanın üstünde ordunuzun durduğu yerler sizin. Limni'de bekleyen İngiliz amirali bunu biliyor.
 Murahhaslarınız iki defter götürecek. Birinde istenenler, ötekinde hâlâ tuttuğunuz istasyonların adları var.
 [eğer: rus_1917 = brest] Bakü'ye yürümediğiniz için altı tümen güneyde. Amiral önce onları sordu.
@@ -114,6 +119,8 @@ Murahhaslarınız iki defter götürecek. Birinde istenenler, ötekinde hâlâ t
 [eğer: tehcir = genel] Üçüncü bir defter daha var. Amiralin masasında duruyor, içinde 1915'in sevk yolları yazılı.
 [eğer: tutan.suriye = OS & tutan.bagdat = OS] Şam'da ve Bağdat'ta postaneniz çalışıyor. İki şehrin pulu da bu sabah damgalandı.
 [eğer: balkan_sonuc = zafer & tutan.selanik = OS] Balkan'ı 1912'de kazanmanız harbi durdurmadı, ama masayı değiştirdi: Trakya'da ikinci bir ordunuz var, Selanik'in anahtarı da sizde.
+[eğer: balkan_sonuc != zafer & rumeli_ordusu = saglam] Rumeli kolorduları 1912'den beri dağılmadı. Bulgar cephesi çökünce İstanbul'un önünde bir ordu bulan tek müttefik başkenti burası.
+[eğer: rumeli_ordusu = dagildi] 1912'de dağılmış bir ordudan bunu kimse beklemiyordu. Amiral mevcut cetvelini iki kere istetti.
 💬 rauf: "Boğaz'ı veririz, istihkâmı vermeyiz. Bir de o cümleyi sokmayın: 'icabında işgal'."
 💬 ahmed_izzet: "Bu güç bir ay daha durur. Pazarlığı bu ayın içinde bitirin."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 797|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 797]] · *Fransız kaynağı* · [[Cumhuriyete Doğru (Mahmut Goloğlu)#loc. 220|Goloğlu, *Cumhuriyete Doğru*, loc. 220]] · [[The Armenian File (Kâmuran Gürün)#p. 309|Gürün, *The Armenian File*, p. 309]] · *Türk kaynağı*; şartlı mütareke tasarımdır.
@@ -141,22 +148,26 @@ Rauf Bey telgrafla soruyor: İmzalayayım mı?
 [eğer: bogaz = gecilmedi] Çanakkale'de geçemedikleri suyu bir imzayla geçecekler.
 [eğer: hat_93 = ayastefanos] Yaşlı kâtipler 1878'i anlatıyor: "O zaman da Yeşilköy'e kadar gelmişlerdi."
 [eğer: rus_1917 = ileri] Bakü'deki alaylar için ayrı bir madde var: derhal geri. Rauf Bey, dönüş için kimin kömür vereceğini sordu; cevap yazılmadı.
+[eğer: bern_bankeri = mektup | dinliyor] Bern'den son kartpostal geldi. Göl donmuş. Bankacının geçen yıl yazdığı tarih bu haftaya düşüyor; bir gün bile şaşmamış.
 💬 rauf: "Amiral söz veriyor, İstanbul'a Yunan gemisi girmeyecek. Sözü maddeye yazmıyor."
 💬 ahmed_izzet: "İmzalamazsak Halep'in kuzeyinde duracak bir hattımız olmalı. Var mı, bilen söylesin."
 > Kaynak: [[Cumhuriyete Doğru (Mahmut Goloğlu)#loc. 220|Goloğlu, *Cumhuriyete Doğru*, loc. 220]] · *Türk kaynağı* · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 797|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 797]] · *Fransız kaynağı*
 1. **İmzalayın.** (tarihî)
    `olgu mutareke = mondros; olgu bogaz = acik; koltuk mutareke; olgu taht = vahdettin; ordu -12; mesruiyet -8; harp buyuk dur; harp itilaf dur; harp tarafsiz dur; olgu anadolu = direnis`
+   `eger (bern_bankeri = mektup): {iliski IN +5; itibar +5}; eger (asker_ailesi = zam): {ordu +4}`
    → Yirmi beş madde 30 Ekim akşamı imzalandı. Rauf Bey dönüşte rıhtımda bekleyen gazetecilere amiralin sözünü tekrarladı.
    ◦ iz: Mondros'u yirmi beş maddesiyle imzaladınız.
 2. **İmzalayın, ama tümenlere silahları içeri taşımalarını gizlice emredin.**
    `olgu mutareke = mondros; olgu bogaz = acik; koltuk mutareke; olgu taht = vahdettin; ordu -4; iliski IN -8; harp buyuk dur; harp itilaf dur; harp tarafsiz dur; olgu anadolu = devlet`
+   `eger (bern_bankeri = mektup): {iliski IN +5; itibar +5}; eger (asker_ailesi = zam): {ordu +4}`
    → Resmî telgraf "teslim edin" diyor. Aynı gece kuryeyle giden pusulada "sayımı geciktirin" yazıyor.
    ◦ iz: Mondros'u imzalarken silahları Anadolu içine kaçırttınız.
 3. **Bir hafta daha direnin, yedinci maddeyi sınırlatın.** [koşul: ordu >= 25]
    `olgu mutareke = mondros; olgu bogaz = acik; koltuk mutareke; olgu taht = vahdettin; il halep ~IN; ordu -14; itibar +6; harp buyuk dur; harp itilaf dur; harp tarafsiz dur; olgu anadolu = direnis`
+   `eger (bern_bankeri = mektup): {iliski IN +5; itibar +5}; eger (asker_ailesi = zam): {ordu +4}`
    → Maddeye "önceden haber verilerek" sözü girdi. O bir haftanın listesinde Halep yolunda ölen dokuz yüz asker var.
    ◦ iz: Mondros'ta bir madde için bir hafta daha harp ettiniz.
-? Tarihte: Mütareke 30 Ekim 1918'de Mondros'ta imzalandı; işgallerin çoğu yedinci maddeye dayandırıldı.
+? Tarihte: Mütareke 30 Ekim 1918'de Mondros'ta imzalandı; işgallerin çoğu yedinci maddeye dayandırıldı ([[Cumhuriyete Doğru (Mahmut Goloğlu)#loc. 220|Mahmut Goloğlu, *Cumhuriyete Doğru*, loc. 220]]).
 
 ### 1918-11 · Karanlıkta bir istimbot
 `id: kacis_1918` · `tur: zorunlu` · `yer: istanbul` · `iplik: devlet`
@@ -180,7 +191,7 @@ Yarın sabah bu soruyu bütün gazeteler size soracak.
    `kisi talat = surgun; kisi enver = surgun; kisi cemal = surgun; guven ermeni +5; itibar +5; kisi talat tutum -20; sira gaip_1919 +8ay`
    → Üç sandık rıhtımda mühürlendi. Dördüncüsünün denize atıldığını balıkçılar söyledi.
    ◦ iz: Paşaları bıraktınız, evraklarını alıkoydunuz.
-? Tarihte: Üç paşa 1918 Kasım'ının başında bir Alman gemisiyle ayrıldı.
+? Tarihte: Üç paşa 1918 Kasım'ının başında bir Alman gemisiyle ayrıldı ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 791|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 791]]).
 
 ### 1918-11 · Boğaz'da altmış bir direk
 `id: donanma_1918` · `tur: zorunlu` · `yer: istanbul` · `iplik: isgal`
@@ -205,7 +216,7 @@ Beyoğlu'nda bayraklar açıldı, Üsküdar'da kepenkler indi. Aynı vapurda iki
    `il istanbul ~IN; iliski IN +12; iliski FR -8; guven turk -8; asayis istanbul +8`
    → Fransız amiral, limanda kendi nöbet kulübesini kurdurdu. Artık her iskelede iki ayrı kâğıt isteniyor.
    ◦ iz: İstanbul'un limanını İngiliz'e, polisini kendinize ayırdınız.
-? Tarihte: İtilaf donanması 13 Kasım 1918'de İstanbul'a geldi.
+? Tarihte: İtilaf donanması 13 Kasım 1918'de İstanbul'a geldi ([[Enver (Murat Bardakçı)#p. 641|Murat Bardakçı, *Enver*, p. 641]]).
 
 ### 1918-11 · Musul'da imzadan sonra
 `id: musul_1918` · `tur: zorunlu` · `yer: musul` · `iplik: isgal`
@@ -229,7 +240,7 @@ Kolordunun un ambarı on iki günlük. Şehirde ise iki ayrı eşraf heyeti kap�
    `ordu o6 guc -15; ordu o6 moral +10; iliski IN -15; itibar +6; il musul ~IN`
    → Üç gün kimse ateş etmedi. Dördüncü gün İngilizler telgraf hattını kesti; kolordu eşyasını toplayıp vuruşmadan çıkabildi.
    ◦ iz: Musul'da imzanın arkasında üç gün direndiniz.
-? Tarihte: İngilizler Musul'u mütarekeden sonra, Kasım 1918'in ilk günlerinde işgal etti.
+? Tarihte: İngilizler Musul'u mütarekeden sonra, Kasım 1918'in ilk günlerinde işgal etti ([[Enver (Murat Bardakçı)#p. 641|Murat Bardakçı, *Enver*, p. 641]]).
 
 ### 1918-12 · Halide Hanım'ın mektubu
 `id: wilson_1918` · `tur: evrak` · `bitis: 1919-02` · `ihmal: 3` · `yer: istanbul` · `iplik: baris`
@@ -238,23 +249,26 @@ Bir avuç gazeteci ve hukukçu [[İstanbul]]'da Wilson Prensipleri Cemiyeti'ni k
 Cemiyet Babıâli'den bir şey istiyor. Mektup hükümetin adıyla giderse Başkan okur, yoksa kâtibi okur.
 [eğer: borc_idare = duyun | borc_idare = sert] Tasarının üçüncü maddesi Düyun-u Umumiye'nin yerine tek bir Amerikan müşaviri koyuyor. Maliye bu maddeyi iki kere okumuş.
 [eğer: mutareke = galip] Galip masada otururken neden vasi aradığınızı soran da çok.
+[eğer: yetim_evi = karma] Mektuba Cenevre'de çıkan bir yazı iliştirilmiş: Beyrut'ta adları geri verilen çocuklar. Halide Hanım altını çizmiş: "Başkan bunu okur."
 💬 halide_edib: "Beş kasabın arasında bir hekim arıyorum. Hekim pahalıysa söyleyin, ötekilerin fiyatını da yazalım."
 💬 cavid: "Amerikan parası gelir. Parayı veren defteri de ister."
 💬 karabekir: "Erzurum'da bunu okutsam vasiyi bana sorarlar."
 > Kaynak: [[Sivas Kongresi (Mahmut Goloğlu)#loc. 2|Goloğlu, *Sivas Kongresi*, loc. 2]] · [[Son Meşrutiyet (Sina Akşin)#loc. 304|Akşin, *Son Meşrutiyet*, loc. 304]] · *Türk kaynağı*
 1. **Mektubu hükümetin imzasıyla gönderin.**
    `itibar +6; mesruiyet -8; iliski IN -5; kisi halide_edib tutum +15; olgu borc_idare = sert`
+   `eger (yetim_evi = karma): {itibar +5; iliski AB +5}`
    → Vaşington bir soru listesi yolladı. İlk sorusu gümrük gelirlerinin kime rehin olduğuydu.
    ◦ iz: Amerikan mandasını hükümet imzasıyla istediniz.
 2. **Müşavir isteyin, manda sözünü çizin.**
    `itibar +4; hazine +5; olgu borc_idare = yerli; kisi halide_edib tutum +5; iliski FR -8`
+   `eger (yetim_evi = karma): {itibar +5; iliski AB +5}`
    → Üç Amerikalı uzman geldi, Maliye'de bir oda istediler. Fransız alacaklılar aynı koridorda oda tuttu.
    ◦ iz: Mandayı geri çevirip Amerikan müşaviri istediniz.
 3. **Cemiyetin mektubu cemiyetindir.** (tarihî)
    `kisi halide_edib tutum -8; guven turk +4`
    → Mektup, on imzayla ve pulu cemiyet kasasından alınarak gitti. Cevabını kimse beklemedi.
    ◦ iz: Halide Edib'in mandacı mektubuna hükümetin imzasını vermediniz.
-? Tarihte: Wilson Prensipleri Cemiyeti 1918 Aralık'ında kuruldu; manda tartışması Sivas Kongresi'ne kadar sürdü.
+? Tarihte: Wilson Prensipleri Cemiyeti 1918 Aralık'ında kuruldu; manda tartışması Sivas Kongresi'ne kadar sürdü ([[Son Meşrutiyet (Sina Akşin)#loc. 304|Sina Akşin, *Son Meşrutiyet*, loc. 304]]).
 
 ### 1918-12 · Mebuslar evine gönderiliyor
 `id: fesih_1918` · `tur: zorunlu` · `yer: istanbul` · `iplik: devlet`
@@ -278,18 +292,21 @@ Meclis, harbi açanların Meclis'i. Aynı zamanda işgale karşı kürsüsü ola
    `mesruiyet +12; itibar +5; kisi vahdettin tutum -20; iliski IN -10; guven turk +6; guven rum +4`
    → Heyete biri Rum, biri Ermeni iki mebus seçildi. İngiliz komiser listeyi iade etti, siz aynısını yeniden gönderdiniz.
    ◦ iz: Meclis'i kapatmayıp barış heyetini ona seçtirdiniz.
-? Tarihte: Mebusan Meclisi 21 Aralık 1918'de feshedildi; yeni Meclis ancak 1920 başında toplandı.
+? Tarihte: Mebusan Meclisi 21 Aralık 1918'de feshedildi; yeni Meclis ancak 1920 başında toplandı ([[Şahbaba (Murat Bardakçı)#p. 92|Murat Bardakçı, *Şahbaba*, p. 92]]).
 
 ### 1918-12 · Adana garında Fransız üniforması
 `id: adana_1918` · `tur: zorunlu` · `yer: adana` · `iplik: isgal`
 `kosul: mutareke = mondros`
-Fransız birlikleri [[Adana]]'ya girdi. Aralarında, Fransız ordusunda yazılmış Ermeni gönüllüler de var; kimi bu garın önünden 1915'te sürülmüş, kimi evini aramaya gelmiş.
+Fransız birlikleri [[Adana]]'ya girdi. Aralarında, Fransız ordusunda yazılmış Ermeni gönüllüler de var.
+[eğer: tehcir = genel | tehcir = sinirli] Kimi bu garın önünden 1915'te sürülmüş, kimi evini aramaya gelmiş.
+[eğer: tehcir = yok | tehcir = durduruldu] Çoğu Mısır'da ve Amerika'da yazılmış, bu şehri babasının anlattığı kadar biliyor.
 Belediye reisi iki telgraf çekti. İlki işgal için. İkincisi, çarşıda omuz omuza yürüyen iki kalabalığın arasında kaç jandarma kaldığını soruyor.
 [eğer: tehcir = genel] Lejyonun bir çavuşu tapu dairesine gidip bir sokak adı söylemiş. Memur defteri açmamış.
 [eğer: tehcir = durduruldu] Adanalı Ermenilerin çoğu evlerinde. Lejyonu karşılamaya bir kısmı gitti, bir kısmı kepenk indirdi.
 [eğer: guven.ermeni >= 45] Kilise heyeti, vilayetle birlikte ortak bir nöbet listesi önerdi.
 [eğer: paris_kredisi = tam] 1914 borcuna karşılık verdiğiniz liman senetlerini Fransız kumandan çantasında getirmiş. Garı işgal etmiyor, tahsil ediyor gibi konuşuyor.
-💬 patrik_vekili: "Bu çocukların bir evi vardı. Evi soran çocuğu eşkıya yazmayın."
+💬 [eğer: tehcir = yok | tehcir = durduruldu] patrik_vekili: "Bu çocuklar kendilerini kurtarıcı sanıyor. Burada komşusuyla yaşayan bize ise ne olacağını soran yok."
+💬 [eğer: tehcir = genel | tehcir = sinirli] patrik_vekili: "Bu çocukların bir evi vardı. Evi soran çocuğu eşkıya yazmayın."
 💬 nurettin: "Üniforma Fransız'ın, kin eski. Silah bırakırsak 1909 geri gelir."
 > Kaynak: [[Son Meşrutiyet (Sina Akşin)#loc. 254|Akşin, *Son Meşrutiyet*, loc. 254]] · *Türk kaynağı*
 1. **Protesto edin, memuru yerinde bırakın.** (tarihî)
@@ -304,7 +321,7 @@ Belediye reisi iki telgraf çekti. İlki işgal için. İkincisi, çarşıda omu
    `il adana ~FR; ordu +4; asayis adana -18; iliski FR -12; guven ermeni -8; olgu anadolu = devlet`
    → Sandıklar un çuvalı diye gitti. İlk baskında Pozantı yolunda dört Fransız, altı köylü öldü.
    ◦ iz: Toros köylerine gizlice silah gönderdiniz.
-? Tarihte: Fransız işgali ve Ermeni gönüllülerinin gelişi Çukurova'da silahlı çatışmaya dönüştü.
+? Tarihte: Fransız işgali ve Ermeni gönüllülerinin gelişi Çukurova'da silahlı çatışmaya dönüştü ([[Son Meşrutiyet (Sina Akşin)#loc. 254|Sina Akşin, *Son Meşrutiyet*, loc. 254]]).
 
 ### 1918-12 · 1915'in dosyası açılıyor
 `id: adalet_genel` · `tur: zorunlu` · `yuva: adalet_1918` · `yer: istanbul` · `iplik: hesap`
@@ -315,23 +332,28 @@ Divan-ı harp salonuna on dört sandık evrak indi. İçinde sevk emirleri, eksi
 [eğer: sason = ortuldu] Sandıkların altından 1894 tarihli kapanmış bir Sason zarfı da çıktı.
 [eğer: mufettis_gozu = yok] 1914'te doğu müfettişlerini İstanbul'da beklettiğiniz için, 1915'i gören tarafsız bir memur yok. Savcı bu satırı kırmızıyla çizdi.
 [eğer: mufettis_gozu = yerinde] Müfettiş Hoff'un Van'dan yazdığı raporlar da sandıkta. Kaymakam cetvelleriyle tarihleri tutuyor, sayıları tutmuyor.
+[eğer: engelleyen_vali = yerinde] Savunmanın "emre karşı gelinemezdi" sözünü Konya'dan gelen bir defter bozuyor. Celal Bey karşı gelmiş; yerinde de kalmış, çünkü onu siz tutmuştunuz.
+[eğer: engelleyen_vali = azil] Şahit olarak çağrılan ilk memur Celal Bey. Emri durdurduğu için onu görevden aldığınızı zabta kendisi geçirtti.
+[eğer: kafile_ekmegi = muhafiz] On dört sandığın birinde Halep kalesinin önünde kurulan dört sehpanın zaptı var: kafileye el uzatanlar. Savcı onu en üste koydu.
 💬 patrik_vekili: "Bana tazminat cetveli getirdiler. Önce ölülerin listesini istiyorum."
 💬 ahmed_riza: "Ben bunu Âyan'da 1915'te söyledim. O gün zabta geçti, bugün okuyun."
 💬 kara_kemal: "Bu mahkeme Paris için kuruldu. Hüküm verdikçe toprak isteyecekler."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 316|Gürün, *The Armenian File*, p. 316]] · [[The Armenian File (Kâmuran Gürün)#p. 317|Gürün, *The Armenian File*, p. 317]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 276|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 276]] · *Türk kaynağı*
 1. **Divan-ı harp işgal komiserlerinin gözü önünde hüküm versin.** (tarihî) [koşul: mutareke = mondros | mutareke = onurlu]
    `iliski IN +8; guven ermeni +5; guven turk -8; mesruiyet -4; sira kemal_bey +4ay`
+   `eger (engelleyen_vali = yerinde): {itibar +8; guven ermeni +6}; eger (kafile_ekmegi = muhafiz): {itibar +4; iliski IN +4}`
    → Mahkeme her gün bir vilayeti açıyor. Salonun ön iki sırası yabancı subaylara ayrılmış, tanıklar arkadan sesleniyor.
    ◦ iz: 1915'in davasını işgal komiserlerinin önünde açtınız.
 2. **Mahkemeyi kendi hâkimlerinizle kurun; emri veren en üstten başlasın.**
    `guven ermeni +12; mesruiyet +6; itibar +10; guven turk -6; kisi talat tutum -20; asayis istanbul -5; sira kemal_bey +4ay`
+   `eger (engelleyen_vali = yerinde): {itibar +8; guven ermeni +6}; eger (kafile_ekmegi = muhafiz): {itibar +4; iliski IN +4}`
    → İddianamenin ilk sayfasında nazır adları var, kaymakamlar üçüncü sayfada başlıyor. Tanıkların yol parasını Adliye ödüyor.
    ◦ iz: 1915'in davasını kendi hâkimlerinizle, en üstteki isimden başlattınız.
 3. **Evrakı mühürleyin, dava barıştan sonraya kalsın.**
    `guven ermeni -18; itibar -10; mesruiyet -4; guven turk +4; asayis istanbul +4; iliski FR -8`
    → Sandıklar geldikleri arabayla döndü. Yozgatlı kadın kapıda, ifadesinin nerede saklanacağını sordu.
    ◦ iz: 1915'in evrakını mühürletip davayı ertelediniz.
-? Tarihte: Tehcir davaları 1919'da İstanbul'da görüldü; İttihatçı önderlerin çoğu gıyaben yargılandı.
+? Tarihte: Tehcir davaları 1919'da İstanbul'da görüldü; İttihatçı önderlerin çoğu gıyaben yargılandı ([[The Armenian File (Kâmuran Gürün)#p. 318|Kâmuran Gürün, *The Armenian File*, p. 318]]).
 
 ### 1918-12 · Sevk listeleri
 `id: adalet_sinirli` · `tur: zorunlu` · `yuva: adalet_1918` · `yer: istanbul` · `iplik: hesap` · `alternatif`
@@ -439,22 +461,26 @@ Karşı taraf, imparatorluğun ayakta kalmış olmasını bir usul meselesi gibi
 [eğer: harbe_giris = saldiri] Dosyanın üstüne harbi kimin başlattığını gösteren telgraf kondu.
 [eğer: balkan_sonuc = zafer] Trakya'yı konuşan komisyonun önünde 1913 sınırı duruyor. Orayı silahla kaybetmediniz; şimdi kâğıtla istiyorlar.
 [eğer: kapitulasyon = tek_tarafli] 1914'te tek taraflı kaldırdığınız kapitülasyonlar ilk maddeye geri yazılmış. Tarihini bile değiştirmemişler.
+[eğer: engelleyen_vali = yerinde] Heyetin çantasında Celal Bey'in defteri de var: Konya'da kalanların adları. Paris'te sorulacak ilk soruya verebileceğiniz tek cevap.
 💬 damat_ferit: "Suçu birkaç adama yükleriz. Avrupa bir mücrim ister, millet istemez."
 💬 ahmed_riza: "Suçu taşıyan bizsek de cümleyi biz kuralım. Yalan bulurlarsa ötekine de inanmazlar."
 > Kaynak: [[Son Meşrutiyet (Sina Akşin)#loc. 289|Akşin, *Son Meşrutiyet*, loc. 289]] · [[Sivas Kongresi (Mahmut Goloğlu)#loc. 51|Goloğlu, *Sivas Kongresi*, loc. 51]] · *Türk kaynağı* · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 297|Allawi, *Irak Kralı I. Faysal*, p. 297]] · *Iraklı kaynağı*
 1. **Suç İttihatçılarındır, diye yazın.** (tarihî)
    `mesruiyet -4; iliski IN +5; guven turk -5; kisi damat_ferit tutum +10; baris hesap_maglup`
+   `eger (engelleyen_vali = yerinde): {itibar +5; iliski AB +5}`
    → Metinde on bir kere "bir avuç adam" sözü geçiyor. Clemenceau'nun kâtibi hepsinin altını çizdi.
    ◦ iz: Paris'e suçu bir avuç İttihatçıya yükleyerek gittiniz.
 2. **1915'i kabul edin; milletin tamamının cezalandırılmasına itiraz edin.**
    `guven ermeni +12; itibar +12; guven turk -8; mesruiyet -3; baris hesap_maglup`
+   `eger (engelleyen_vali = yerinde): {itibar +5; iliski AB +5}`
    → Metin okununca salonda bir süre sayfa sesi duyuldu. Ermeni heyeti, itirazlarının ikisini geri aldı.
    ◦ iz: Paris'te 1915'i kendi ağzınızla kabul ettiniz.
 3. **Arap vilayetlerini bırakın, Anadolu'yla Trakya için direnin.**
    `olgu arap_siyaseti = ozerk; guven arap +6; guven turk +5; mesruiyet -4; baris hesap_maglup`
+   `eger (engelleyen_vali = yerinde): {itibar +5; iliski AB +5}`
    → Haritaya kırmızı kalemle ilk defa siz çizgi çektiniz. Çizginin kuzeyinde Türkçe bilmeyen köyler de var, güneyinde Türkler de.
    ◦ iz: Paris'te Arap vilayetlerinden vazgeçip Anadolu ve Trakya'yı savundunuz.
-? Tarihte: Osmanlı heyeti Paris'te ancak Haziran 1919'da dinlendi; Damat Ferit'in savunması geri çevrildi.
+? Tarihte: Osmanlı heyeti Paris'te ancak Haziran 1919'da dinlendi; Damat Ferit'in savunması geri çevrildi ([[Son Meşrutiyet (Sina Akşin)#loc. 438|Sina Akşin, *Son Meşrutiyet*, loc. 438]]).
 
 ### 1919-01 · Peygamber'in şehrinde son sancak
 `id: medine_1919` · `tur: zorunlu` · `yer: hicaz` · `iplik: arap`
@@ -478,7 +504,7 @@ Garnizon çekirge yiyor, revirde iskorbüt var. Paşa hutbede şehri bırakmayac
    `mesruiyet +8; ordu -6; iliski IN -10; guven arap -8; sira medine_son +2ay`
    → İstanbul gazeteleri Paşa'nın yeminini bastı. Revir defteri her hafta bir sayfa daha doluyor.
    ◦ iz: Medine garnizonunu açlıkta kendi yeminiyle baş başa bıraktınız.
-? Tarihte: Fahreddin Paşa mütarekeden sonra da direndi; Medine 1919 Ocak'ında teslim oldu.
+? Tarihte: Fahreddin Paşa mütarekeden sonra da direndi; Medine 1919 Ocak'ında teslim oldu ([[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 12|David Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 12]]).
 
 ### 1919-03 · Medine'den gelen son defter
 `id: medine_son` · `tur: tepki` · `yer: hicaz` · `iplik: arap` · `alternatif`
@@ -506,19 +532,25 @@ Kaymakam soruyor: Kapıyı kime açayım?
 [eğer: muhacir = basibos] Evi muhacire kimse vermemiş. Kapı açıkmış, kar yağıyormuş, girmişler.
 [eğer: tehcir = sinirli] Kasabada böyle on bir ev var. Komşular hangi ailenin ne zaman döneceğini birbirine soruyor.
 [eğer: mufettis_gozu = arazi] Üç yıl boyunca arazi davası toplayan müfettişin defterinde evin sahibi yazılı. Kaymakam o sayfayı açık bırakmış.
+[eğer: yetim_evi = karma] Beyrut'tan bir liste geldi: numara yerine ad yazılı sekiz yüz çocuk. Kapıdaki üç kişiden biri, on birinci satırda kızını buldu.
+[eğer: yetim_evi = sanat] Beyrut'taki dikiş ocağının defterinde ad yok, numara var. Kapıdaki kadın, kızının kaç numara olduğunu soruyor.
+[eğer: yetim_evi = cemaat] Sivas'ta parasını verdiğiniz yetimhanenin yirmi yıllık defteri duruyor. Dönenler önce ona bakıyor.
 💬 patrik_vekili: "Yetimhanede kendi adını söylemeye korkan çocuklar var. Evden önce adlarını verin."
 💬 maliye_nazir: "İki aileye iki ev lazım. Bütçede bir çatı parası var."
 > Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 306|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 306]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 276|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 276]] · *Türk kaynağı*; kapıdaki iki aile tasarımdır.
 1. **Dönüşe izin verin, her evi mahallî komisyon halletsin.** (tarihî)
    `guven ermeni +4; asayis mamuretulaziz -8; guven turk -3; hazine -3`
+   `eger (yetim_evi = karma | yetim_evi = cemaat): {guven ermeni +7; itibar +4}; eger (yetim_evi = sanat): {guven ermeni -5}`
    → Komisyonda dört aza var, dördü de o sokakta ev almış. Aile üç ay kilisenin avlusunda bekledi.
    ◦ iz: Dönen Ermenilerin evini mahallî komisyonlara bıraktınız.
 2. **Ev sahibinindir; muhacire devlet yeni ev yapsın.**
    `guven ermeni +15; hazine -14; borc +6; asayis mamuretulaziz +6; olgu muhacir = iskan`
+   `eger (yetim_evi = karma | yetim_evi = cemaat): {guven ermeni +7; itibar +4}; eger (yetim_evi = sanat): {guven ermeni -5}`
    → Anahtar kilide girdi, döndü. Muhacir aile kapıdan çıkarken evin kadını onlara beşiği geri vermedi, "Sizde kalsın" dedi.
    ◦ iz: Sürgünden dönenlere evlerini verip muhacire yeni ev yaptırdınız.
 3. **Dönüşü barışa kadar durdurun; önce yetimleri toplayın.**
    `guven ermeni -10; hazine -5; itibar -5; asayis mamuretulaziz +5; guven kurt -3`
+   `eger (yetim_evi = karma | yetim_evi = cemaat): {guven ermeni +7; itibar +4}; eger (yetim_evi = sanat): {guven ermeni -5}`
    → Üç kişilik aile Halep yoluna geri çevrildi. Yetimhanede yüz kırk çocuğun hakiki adı defterlere geçirildi.
    ◦ iz: Dönen Ermenileri kapıdan çevirdiniz, yetimlerin adını kaydettirdiniz.
 ? Tarihte: 1918–1919'da sağ kalanların bir bölümü döndü; mal ve ev iadesi yarım kaldı.
@@ -573,7 +605,7 @@ Komiserlerin Paşa'dan memnun olduğu her halinden belli. Harbiye'de ise kimse a
    `kisi damat_ferit tutum -25; kisi damat_ferit = bosta; mesruiyet +8; iliski IN -10; kisi ahmed_riza tutum +10`
    → Karma kabine ilk toplantısını beş saatte bitirdi. İngiliz komiser randevuları bir hafta erteledi.
    ◦ iz: Damat Ferit'i sadaretten alıp karma kabine kurdurdunuz.
-? Tarihte: Damat Ferit 4 Mart 1919'da sadrazam oldu.
+? Tarihte: Damat Ferit 4 Mart 1919'da sadrazam oldu ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 793|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 793]]).
 
 ### 1919-03 · Yıldız'da harpten sonra
 `id: iktidar_saray` · `tur: zorunlu` · `yuva: iktidar_1919` · `yer: istanbul` · `iplik: devlet` · `alternatif`
@@ -643,7 +675,7 @@ Boğazlıyan yolunda ölenlerin yakınlarından ikisi salondaydı. Dışarıda b
    `guven ermeni -10; guven turk +5; iliski IN -8; asayis ankara +3; itibar -4`
    → Kaymakam Sinop'a gemiyle gitti. Salondaki iki yakın, ertesi gün Patrikhane'ye tanıklıktan çekildiğini bildirdi.
    ◦ iz: Boğazlıyan kaymakamının idamını kaleye çevirdiniz.
-? Tarihte: Kemal Bey 10 Nisan 1919'da idam edildi; cenazesi bir gösteriye dönüştü.
+? Tarihte: Kemal Bey 10 Nisan 1919'da idam edildi; cenazesi bir gösteriye dönüştü ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 90|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 90]]).
 
 ### 1919-02 · Bekirağa'dan üç dosya
 `id: pasalar_mahkemede` · `tur: tepki` · `yer: istanbul` · `iplik: hesap` · `alternatif`
@@ -680,23 +712,31 @@ Akşama Aydın köylerinden iki cins telgraf geliyor: Rum köyleri korkuyor, Tü
 [eğer: ege_rumlari = kovuldu] 1914'te kıyıdan kaçırılan Rumların bir kısmı bu vapurlarla dönüyor. Bazılarının elinde silah, bazılarının elinde eski kapısının anahtarı var.
 [eğer: ege_rumlari = dondu] 1914'te evine döndürdüğünüz Rum köylerinden dördü, komşusunu kendi kilisesinde sakladı.
 [eğer: rahmi_yetkisi = genis] Cemiyet memuruna karşı tuttuğunuz eski vali Rahmi Bey'in iki halktan kurduğu esnaf meclisi hâlâ toplanıyor; ilk gün yağmayı iki çarşıda o durdurdu.
+[eğer: fener_sozu = imtiyaz] Kordon'daki kiliselerden birinin çanı çalmadı. Papazı kapıya sizin eski fermanınızı asmış, altına bir cümle eklemiş: burada komşu öldürülmez.
+[eğer: ada_pazari = kira] Harpten önce Atina'yla yazıştığınız kâğıt da dosyada: adalara da kıyıya da top konmayacak. Yunan murahhası onu Paris'te görmezden geldi; İtalyan murahhası yüksek sesle okudu.
 💬 damat_ferit: "Paris'e yazalım. Yunan'ı çıkaran Paris'tir."
 💬 karabekir: "Kâğıt Paris'e gitsin. Köylüye de bir cevap gitsin."
 💬 mustafa_kemal: "Cevabı İstanbul'dan veremezsiniz. Limanınızda altmış gemi var."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 793|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 793]] · *Fransız kaynağı*
 1. **Protesto edin, misillemeyi yasaklayın.** (tarihî)
    `il aydin ~YU; mesruiyet -10; iliski YU -20; guven rum -5; guven turk -6; asayis hudavendigar -5`
+   `eger (fener_sozu = imtiyaz): {guven rum +5; asayis aydin +5}`
+   `eger (ada_pazari = kira): {itibar +5; iliski IT +5; guven rum +3}`
    → Protesto telgrafı Paris'te dosyaya konuldu. Ödemiş'te dosya bekleyen yoktu; on yedi kişi dağa çıktı.
    ◦ iz: İzmir'in işgaline protesto telgrafıyla cevap verdiniz.
 2. **Efelere ve taburlara iç hattı tutmalarını emredin.**
    `il aydin ~YU; ordu +6; mesruiyet +6; iliski IN -12; iliski YU -20; guven rum -12; olgu anadolu = devlet; asayis aydin -15`
+   `eger (fener_sozu = imtiyaz): {guven rum +5; asayis aydin +5}`
+   `eger (ada_pazari = kira): {itibar +5; iliski IT +5; guven rum +3}`
    → Ayvalık'ta bir yarbay emri okumadan ateş açtı, emri sonra dosyaya koydu. Rum köylerinden kıyıya göç başladı.
    ◦ iz: İzmir'in ardındaki hattı tabur ve efelerle tutturdunuz.
 3. **Uluslararası tahkik heyeti isteyin, iki halk için karma nöbet kurun.**
    `il aydin ~YU; itibar +8; guven rum +10; guven turk -3; iliski YU -12; mesruiyet -4; asayis aydin +8`
+   `eger (fener_sozu = imtiyaz): {guven rum +5; asayis aydin +5}`
+   `eger (ada_pazari = kira): {itibar +5; iliski IT +5; guven rum +3}`
    → Heyetin defterine iki tarafın tanıkları yan yana yazıldı. Karma nöbet üç kazada tuttu, dördüncüde dağıldı.
    ◦ iz: İzmir için tahkik heyeti isteyip karma nöbet kurdurdunuz.
-? Tarihte: Yunan ordusu 15 Mayıs 1919'da İzmir'e çıktı; iç bölgelerde silahlı direniş başladı.
+? Tarihte: Yunan ordusu 15 Mayıs 1919'da İzmir'e çıktı; iç bölgelerde silahlı direniş başladı ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 793|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 793]]).
 
 ### 1919-05 · Kordon'da bekleyen batarya
 `id: izmir_direnen` · `tur: zorunlu` · `yuva: izmir_1919` · `yer: aydin` · `iplik: isgal` · `alternatif`
@@ -705,19 +745,23 @@ Paris, Yunan ordusuna [[İzmir]] için izin verdi. Çıkarma vapurları körfezi
 Vapurlardan birinin köprüsünde müttefik kontrol subayı duruyor. İlk mermiyi kimin attığı, Paris'te bütün yaz konuşulacak.
 [eğer: sec.silah_1919 = 2] Bataryaların sürgüleri kâğıtta imha edilmişti. Topçular onları bu gece sandıktan çıkardı.
 [eğer: rumeli_ordusu = saglam] Kolordunun çekirdeği Rumeli harbinden sağlam çıkan alaylar.
+[eğer: ada_pazari = kira] Harpten önce Atina'yla yazıştığınız kâğıt da dosyada: adalara da kıyıya da top konmayacak. Yunan murahhası onu Paris'te görmezden geldi; İtalyan murahhası yüksek sesle okudu.
 💬 nurettin: "Vapurdayken durdurmak on dakikadır. Rıhtımdayken durdurmak on yıl."
 💬 damat_ferit: "Ateş ederseniz mütareke biter. O altmış gemi sizin camınızın altında."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 793|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 793]] · *Fransız kaynağı*; dağılmamış kolordu tasarımdır.
 1. **Uyarı atışı yapın, çıkarmaya izin vermeyin.** [koşul: ordu >= 45]
    `ordu -8; iliski YU -25; iliski IN -20; mesruiyet +15; il istanbul ~IN; olgu anadolu = devlet; itibar +5`
+   `eger (ada_pazari = kira): {itibar +5; iliski IT +5; guven rum +3}`
    → Üç mermi vapurların önüne düştü. Gemiler körfez dışına döndü; ertesi sabah İngilizler Harbiye Nezareti'ne girdi.
    ◦ iz: İzmir çıkarmasını top atışıyla körfezden döndürdünüz.
 2. **Şehri verin, kolorduyu Menemen'e çekin.**
    `il aydin ~YU; ordu +4; mesruiyet -6; guven turk -8; iliski YU -10; olgu anadolu = devlet`
+   `eger (ada_pazari = kira): {itibar +5; iliski IT +5; guven rum +3}`
    → Kolordu geceleyin top arabalarının tekerleklerine keçe sararak çıktı. Sabah şehir sessizdi, sonra bandolar başladı.
    ◦ iz: İzmir'i verip kolorduyu Menemen'e çektiniz.
 3. **İtalya'yı devreye sokun: iki işgalci birbirini tutsun.**
    `il aydin ~IT; iliski IT +12; iliski YU -20; iliski FR -5; mesruiyet -5; guven rum -3`
+   `eger (ada_pazari = kira): {itibar +5; iliski IT +5; guven rum +3}`
    → İtalyan bahriyelileri Kordon'a altı saat önce çıktı. Venizelos o akşam Paris'te yemeğe gelmedi.
    ◦ iz: İzmir'de Yunan'ın önüne İtalyanları geçirdiniz.
 
@@ -733,19 +777,23 @@ Atina, Paris'te [[İzmir]]'i istedi. Yazdığı muhtırada nüfus cetvelleri var
 [eğer: balkan_sonuc = zafer] 1912'nin galibi olarak Atina'nın elini iyi biliyorsunuz: Venizelos kazanamadığı masada harita satar.
 [eğer: ege_rumlari = mubadele] 1914'te mübadeleyi masaya koymuştunuz. Atina muhtırasının üçüncü maddesi o kâğıttan kopya; iki halk da kendisine sorulmadığını yazıyor.
 [eğer: rahmi_yetkisi = genis] İzmir'de merkeze karşı tuttuğunuz vali, iki gazetenin mürettibini aynı gün makamına çağırmış. Çay içip gitmişler.
+[eğer: ada_pazari = kira] Harpten önce Atina'yla yazıştığınız kâğıt da dosyada: adalara da kıyıya da top konmayacak. Yunan murahhası onu Paris'te görmezden geldi; İtalyan murahhası yüksek sesle okudu.
 💬 tevfik_pasa: "Muhtırayı köylülerin cevabı çürütür. Köylüleri evine döndürün, cevap oradan gelsin."
 💬 nurettin: "Kıyıda adalara bakan köy, yarın adalardan gelen kayığa da bakar."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 793|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 793]] · *Fransız kaynağı*; çıkarmanın önlenmesi tasarımdır.
 1. **Rum köylerini döndürün, tarlasını geri verin.**
    `guven rum +15; hazine -8; itibar +8; iliski YU +5; asayis aydin +8; guven turk -3`
+   `eger (ada_pazari = kira): {itibar +5; iliski IT +5; guven rum +3}`
    → Kırk iki köy bağ bozumuna yetişti. Atina'nın cetvelindeki "sürülenler" sütunu eskidi.
    ◦ iz: Harpte sürülen Rum köylerini evlerine döndürdünüz.
 2. **Kıyıya fırka yerleştirin, dönüşü bekletin.**
    `ordu +4; guven rum -10; iliski YU -10; hazine -5; asayis aydin -5`
+   `eger (ada_pazari = kira): {itibar +5; iliski IT +5; guven rum +3}`
    → Foça'da askere boşalan evler verildi. Bir çavuş duvardaki düğün fotoğrafını indirip sandığa koydu.
    ◦ iz: Ege kıyısını askerle tutup Rum köylerini beklettiniz.
 3. **Atina'yla karşılıklı azınlık ahdi konuşun.**
    `guven rum +8; iliski YU +15; itibar +6; mesruiyet -3; guven turk -2`
+   `eger (ada_pazari = kira): {itibar +5; iliski IT +5; guven rum +3}`
    → Ahdin ilk maddesi iki dilde aynı uzunlukta yazıldı. Müzakere on dört gün sürdü, yemekleri kavgasız geçti.
    ◦ iz: Atina'yla karşılıklı azınlık ahdi imzaladınız.
 
@@ -757,25 +805,28 @@ Yetki maddesini Harbiye'de o yazdırmış olabilir. Kâğıdın üstünde yalnı
 [eğer: kisi.mustafa_kemal.tutum >= 60] Paşa size ilk defa evrak istemeden geldi ve doğruyu söyledi: "Anadolu'da kalacağım."
 [eğer: kisi.mustafa_kemal.tutum < 40] 1917'de gönderdiği raporun cevabını hâlâ almadığını, veda ederken gülümseyerek söyledi.
 [eğer: anadolu = devlet] Valiler zaten sizden gizli talimat alıyor. Paşa hazır bir ağın başına gidecek.
-[eğer: samsun_yolu = sose] Samsun'dan içeri giden şose kırk yıl önce sizin paranızla yapıldı. Paşa'nın köhne otomobili o köprülerden geçecek; beşi hâlâ sağlam.
+[eğer: samsun_yolu = sose] Samsun'dan içeri giden şose vaktiyle sizin emrinizle, ücretli ameleyle yapıldı. Paşa'nın köhne otomobili o köprülerden geçecek; beşi hâlâ sağlam.
+[eğer: mk_isi = serbest] Paşa, 1916'da kendisine ne dediğinizi hatırlattı: raporunu bana yaz. "Yine yazacağım," dedi, "bu defa okuyacak bir devlet kalırsa."
 💬 damat_ferit: "Uzaklaşsın. Şişli'deki paşa, Samsun'daki paşadan tehlikelidir."
 💬 rauf: "Ona yetki verin. Neye kullanacağını sormayın, sorarsanız söyler."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 90|Akşin, *Kısa Türkiye Tarihi*, loc. 90]] · *Türk kaynağı* · [[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 12|Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 12]] · *İngiliz kaynağı*
 1. **Geniş yetkiyle mühürleyin.** (tarihî)
    `kisi mustafa_kemal = gorevde; kisi mustafa_kemal tutum +8; olgu anadolu = direnis; asayis trabzon +5; sira amasya_1919 +1ay`
    `eger (samsun_yolu = sose): {asayis sivas +5; mesruiyet +2}`
+   `eger (mk_isi = serbest): {kisi mustafa_kemal tutum +10; mesruiyet +4}`
    → Bandırma vapuru 16 Mayıs'ta kalktı. Kız Kulesi önünde kaçak eşya arandı; aranan şeyin sandıkta olmadığını yolcular biliyordu.
    ◦ iz: Mustafa Kemal'i geniş yetkiyle Samsun'a gönderdiniz.
 2. **Yetkiyle birlikte gizli bir emir verin: devletin adına örgütlesin.**
    `kisi mustafa_kemal = gorevde; kisi mustafa_kemal tutum +20; olgu anadolu = devlet; iliski IN -6; hazine -5; sira amasya_1919 +1ay`
    `eger (samsun_yolu = sose): {asayis sivas +5; mesruiyet +2}`
+   `eger (mk_isi = serbest): {kisi mustafa_kemal tutum +10; mesruiyet +4}`
    → Emrin tek nüshası yazıldı. Paşa okudu, katladı, "Bunu yakmayacağım," dedi.
    ◦ iz: Mustafa Kemal'e Anadolu'yu devlet adına örgütlemesi için gizli emir verdiniz.
 3. **Göndermeyin; yerine Nurettin Paşa gitsin.**
    `kisi mustafa_kemal tutum -25; kisi mustafa_kemal = bosta; kisi nurettin = gorevde; iliski IN +5; asayis trabzon -8; sira amasya_1919 +1ay`
    → Mustafa Kemal bir hafta sonra İnebolu'ya giden bir motorda, tüccar vesikasıyla görüldü.
    ◦ iz: Mustafa Kemal'i müfettişlikten çıkardınız; Anadolu'ya kendi geçti.
-? Tarihte: Mustafa Kemal 9. Ordu müfettişi olarak 19 Mayıs 1919'da Samsun'a çıktı.
+? Tarihte: Mustafa Kemal 9. Ordu müfettişi olarak 19 Mayıs 1919'da Samsun'a çıktı ([[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 12|David Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 12]], [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 90|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 90]]).
 
 ### 1919-05 · Doğu'ya giden müfettiş
 `id: mufettis_dogu` · `tur: zorunlu` · `yuva: mufettis_1919` · `yer: erzurum` · `iplik: anadolu` · `alternatif`
@@ -825,7 +876,7 @@ Clemenceau'nun cevabı daha okunmadan hazırlanmış. Heyetin kâtibi, tashih i�
    `mesruiyet +8; itibar -4; iliski FR -8; olgu anadolu = devlet; kisi damat_ferit tutum -20; guven turk +8`
    → Yüz kırk yedi telgraf aynı gün Paris'e ulaştı. Postane, aynı cümleyi başka imlalarla defalarca yazdı.
    ◦ iz: Paris'ten heyeti çekip sözü Anadolu telgraflarına bıraktınız.
-? Tarihte: Damat Ferit 17 Haziran 1919'da Paris'te konuştu; talepleri sert bir cevapla reddedildi.
+? Tarihte: Damat Ferit Haziran 1919'da Paris'e gitti; istekleri Clemenceau'nun sert mektubuyla geri çevrildi ([[Son Meşrutiyet (Sina Akşin)#loc. 438|Sina Akşin, *Son Meşrutiyet*, loc. 438]]).
 
 ### 1919-06 · Amasya'dan dört imza
 `id: amasya_1919` · `tur: tepki` · `yer: sivas` · `iplik: anadolu`
@@ -851,7 +902,7 @@ Clemenceau'nun cevabı daha okunmadan hazırlanmış. Heyetin kâtibi, tashih i�
    `asayis sivas -8; asayis erzurum -8; hazine -4; mesruiyet -6; olgu anadolu = direnis; iliski IN +4`
    → Hatlar iki gün sustu. Üçüncü gün genelge köylere atlı postayla gitti; tahıl fiyatlarını bildiren telgraf ise gidemedi.
    ◦ iz: Amasya genelgesini durdurmak için telgraf hatlarını kestirdiniz.
-? Tarihte: Amasya Genelgesi 22 Haziran 1919'da yayımlandı; Mustafa Kemal temmuzda görevinden ve askerlikten ayrıldı.
+? Tarihte: Amasya Genelgesi 22 Haziran 1919'da yayımlandı; Mustafa Kemal temmuzda görevinden ve askerlikten ayrıldı ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 96|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 96]]).
 
 ### 1919-06 · Vilayetlerin defterleri
 `id: vilayet_1919` · `tur: zorunlu` · `yer: ankara` · `iplik: anadolu` · `alternatif`
@@ -882,7 +933,9 @@ Hepsinin son sayfasında birbirinin aynı bir istek var: Vergiyi toplayan, okulu
 ### 1919-07 · Erzurum'da bir mektep salonu
 `id: erzurum_1919` · `tur: zorunlu` · `yer: erzurum` · `iplik: anadolu`
 `kosul: mutareke = mondros & tutan.erzurum = OS`
-Elli altı murahhas [[Erzurum Congress (1919)|Erzurum]]'da, 1915'ten beri boş duran bir Ermeni mektebinin salonunda toplandı. Kapının üstündeki Ermenice kitabeyi kimse indirmemiş, kimse de okumamış.
+Elli altı murahhas [[Erzurum Congress (1919)|Erzurum]]'da, bir Ermeni mektebinin salonunda toplandı.
+[eğer: tehcir = genel | tehcir = sinirli] Mektep 1915'ten beri boş. Kapının üstündeki Ermenice kitabeyi kimse indirmemiş, kimse de okumamış.
+[eğer: tehcir = yok | tehcir = durduruldu] Mektep yaz tatilinde, sıralar talebenin. Müdür anahtarı verirken kitabeyi de tercüme etti, kimse sormadan.
 Kongre, mütareke günü elde olan sınırların bölünmez olduğunu ilan etti. Sonunda padişaha dua edildi. Hükümet, Karabekir'e Mustafa Kemal'in tutuklanması emrini yazıyor; gönderilsin mi?
 [eğer: sec.silah_1919 = 2] Karabekir'in deposunda kırk bin tüfek var. O tüfekleri orada siz bıraktınız.
 [eğer: sec.adana_1918 = 2 | sec.silah_1919 = 3] Kongreye Adana'daki karma jandarmadan bir selam telgrafı geldi. Okunup okunmayacağı yarım saat tartışıldı.
@@ -903,7 +956,7 @@ Kongre, mütareke günü elde olan sınırların bölünmez olduğunu ilan etti.
    `guven ermeni +10; guven kurt +10; guven turk -5; itibar +8; kisi karabekir tutum -4; mesruiyet +3`
    → Mektup okundu. Kürt murahhaslar alkışladı, bir hoca kitabeyi tercüme etmeyi teklif etti; üç Ermeni tüccara sandalye kondu.
    ◦ iz: Erzurum Kongresi'nden Ermenilere ve Kürtlere yer istediniz.
-? Tarihte: Kongre 23 Temmuz 1919'da toplandı; Karabekir tutuklama emrini uygulamadı.
+? Tarihte: Kongre 23 Temmuz 1919'da toplandı; Karabekir tutuklama emrini uygulamadı ([[Son Meşrutiyet (Sina Akşin)#loc. 48|Sina Akşin, *Son Meşrutiyet*, loc. 48]]).
 
 ### 1919-07 · Dört boş sandalye
 `id: gaip_1919` · `tur: tepki` · `yer: istanbul` · `iplik: hesap`
@@ -928,7 +981,7 @@ Divan-ı harp Talat, Enver, Cemal ve Doktor Nazım için gıyaben idam hükmü y
    `guven ermeni +6; itibar +4; mesruiyet +3; iliski IN -5; kisi ahmed_riza tutum +8`
    → Zabıtlar cüzler hâlinde satıldı. İlk cüz iki günde bitti; alanların bir kısmı kendi adını arıyordu.
    ◦ iz: Kaçan paşaların davasında idamı bekletip zabıtları bastırdınız.
-? Tarihte: Gıyabî idam hükümleri 1919 Temmuz'unda verildi; mahkûmlar yurt dışındaydı.
+? Tarihte: Gıyabî idam hükümleri 1919 Temmuz'unda verildi; mahkûmlar yurt dışındaydı ([[The Armenian File (Kâmuran Gürün)#p. 318|Kâmuran Gürün, *The Armenian File*, p. 318]]).
 
 ### 1919-09 · Sivas'tan gelen telgraf
 `id: son_sivas` · `tur: zorunlu` · `yuva: son_1919` · `cipa: C12` · `yer: sivas` · `iplik: anadolu`
@@ -954,7 +1007,7 @@ Elazığ valisi Ali Galip, kongreyi basmak için sizden asker istiyor. Kırk alt
    `mesruiyet -5; olgu anadolu = direnis; kisi mustafa_kemal tutum -5; son`
    → Telgraf cevapsız raflandı. Odacı lambayı söndürürken makineden bir şerit daha çıkıyordu.
    ◦ iz: Sivas'ın telgrafını cevapsız bıraktınız.
-? Tarihte: Ali Galip'in girişimi başarısız oldu; Damat Ferit hükümeti ay sonunda çekildi.
+? Tarihte: Ali Galip'in girişimi başarısız oldu; Damat Ferit hükümeti ay sonunda çekildi ([[Sivas Kongresi (Mahmut Goloğlu)#loc. 81|Mahmut Goloğlu, *Sivas Kongresi*, loc. 81]], [[Sivas Kongresi (Mahmut Goloğlu)#loc. 84|Mahmut Goloğlu, *Sivas Kongresi*, loc. 84]]).
 
 ### 1919-09 · Sivas'ta devletin mührü
 `id: son_devlet` · `tur: zorunlu` · `yuva: son_1919` · `cipa: C12` · `yer: sivas` · `iplik: anadolu` · `alternatif`

@@ -15,6 +15,7 @@ const YILLAR := [[1873, "1873 · Zırhlılar ve borçlar"], [1881, "1881 · Yıl
 	[1908, "1908 · Hürriyet"], [1912, "1912 · Balkan fırtınası"], [1914, "1914 · Büyük Harp"]]
 
 static var hiz := 1.0
+static var tempo := "ozlu"      ## "ozlu": yalnız ağır kararlar masaya gelir · "tam": her evrak
 static var kaynakca := true
 
 var oyunda := false
@@ -32,12 +33,14 @@ static func ayar_oku() -> void:
 	var c := ConfigFile.new()
 	if c.load(AYAR_YOL) == OK:
 		hiz = float(c.get_value("oyun", "hiz", 1.0))
+		tempo = str(c.get_value("oyun", "tempo", "ozlu"))
 		Ses.acik = bool(c.get_value("oyun", "ses", true))
 
 
 static func ayar_yaz() -> void:
 	var c := ConfigFile.new()
 	c.set_value("oyun", "hiz", hiz)
+	c.set_value("oyun", "tempo", tempo)
 	c.set_value("oyun", "ses", Ses.acik)
 	c.save(AYAR_YOL)
 
@@ -113,8 +116,34 @@ func _yeni() -> void:
 		b.pressed.connect(func() -> void: _yil = int(q[0]))
 		_kutu.add_child(b)
 	_kutu.add_child(Tema.ayrac())
+	var satir := Tema.yatay(10)
+	satir.alignment = BoxContainer.ALIGNMENT_CENTER
+	var g2 := ButtonGroup.new()
+	for q: Array in [["ozlu", "Özlü", "Yalnız ağır kararlar masanıza gelir; ufak evrakı kâtip görenekle bitirir. Yaklaşık 2 saat."],
+			["tam", "Ayrıntılı", "Her evrak masanıza gelir. Yaklaşık 5 saat."]]:
+		var t := Tema.dugme(str(q[1]), "pirinc", 17)
+		t.toggle_mode = true
+		t.button_group = g2
+		t.button_pressed = str(q[0]) == tempo
+		t.tooltip_text = str(q[2])
+		t.custom_minimum_size = Vector2(265, 42)
+		var bs := Tema.duz(Tema.KIRMIZI, Tema.PIRINC_ACIK, 3, 8)
+		t.add_theme_stylebox_override("pressed", bs)
+		t.add_theme_stylebox_override("hover_pressed", bs)
+		satir.add_child(t)
+	_kutu.add_child(satir)
+	var not_ := _ortala(Tema.etiket(_tempo_notu(), 15, Tema.SOLUK, "italik", true))
+	_kutu.add_child(not_)
+	g2.pressed.connect(func(b: BaseButton) -> void:
+		tempo = "ozlu" if b.get_index() == 0 else "tam"
+		not_.text = _tempo_notu()
+		ayar_yaz())
 	_dugme("Masaya otur", func() -> void: yeni_oyun.emit(_yil), "muhur").grab_focus()
 	_dugme("Geri", _ana)
+
+
+func _tempo_notu() -> String:
+	return "Yalnız ağır kararlar masanıza gelir; ufak evrakı kâtip bitirir. Aşağı yukarı iki saat." if tempo == "ozlu" else "Her evrak masanıza gelir. Aşağı yukarı beş saat."
 
 
 func _ayarlar() -> void:
@@ -128,6 +157,10 @@ func _ayarlar() -> void:
 		_ayarlar())
 	_dugme("Zamanın akışı: %s" % ("ağır" if hiz < 0.9 else ("olağan" if hiz < 1.5 else "hızlı")), func() -> void:
 		hiz = 1.0 if hiz < 0.9 else (2.0 if hiz < 1.5 else 0.5)
+		ayar_yaz()
+		_ayarlar())
+	_dugme("Tempo: %s" % ("özlü (yalnız ağır kararlar)" if tempo == "ozlu" else "ayrıntılı (her evrak)"), func() -> void:
+		tempo = "tam" if tempo == "ozlu" else "ozlu"
 		ayar_yaz()
 		_ayarlar())
 	var tam := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN

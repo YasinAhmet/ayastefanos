@@ -106,8 +106,10 @@ Enver Bey 3 Ocak'ta mirliva oldu, 8 Ocak'ta Erkân-ı Harbiye reisi. Bugün neza
 Ahmed İzzet Paşa bu listeyi imzalamadı. Koltuğu bırakacağını söylüyor, ama bırakmasını istemenizi bekliyor.
 [eğer: babiali = basildi] Bir yıl önce bu odaya tabancayla girilmişti. Kapının pervazındaki kurşun izi macunla kapatılmış.
 [eğer: balkan_sonuc = bozgun | balkan_sonuc = edirne] Bozgunda taburunu bırakıp kaçanların bazıları listede, bazıları listeyi hazırlayanların yanında.
-💬 enver: "Lüleburgaz'da haritayı ters tutan adam hâlâ alay kumandanı. Bunu bir gecede bitiririm."
-💬 ahmed_izzet: "Bozgunun hesabı yaşa sorulmaz. Bin subayı bir gecede kovan, ertesi gece kimi kovacağını kendi seçer."
+💬 [eğer: rumeli_ordusu != saglam] enver: "Lüleburgaz'da haritayı ters tutan adam hâlâ alay kumandanı. Bunu bir gecede bitiririm."
+💬 [eğer: rumeli_ordusu = saglam] enver: "Hattı, haritayı ters tutan alay kumandanlarına rağmen tuttuk. Bir dahaki harp daha büyük olacak; 'rağmen' yetmez."
+💬 [eğer: rumeli_ordusu = saglam] ahmed_izzet: "Bozulmamış bir ordunun bin subayını kovuyoruz. Bunu Sofya yapamadı, biz bir listeyle yapacağız."
+💬 [eğer: rumeli_ordusu != saglam] ahmed_izzet: "Bozgunun hesabı yaşa sorulmaz. Bin subayı bir gecede kovan, ertesi gece kimi kovacağını kendi seçer."
 💬 liman: "Sözleşmemde Harp Şurası var. Nazır değişebilir; Şura kalmalı."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 105|Bardakçı, *Enver*, p. 105]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 69|Akşin, *Kısa Türkiye Tarihi*, loc. 69]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 21|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 21]]
 1. **Nezareti verin, liste uygulansın.** (tarihî)
@@ -322,20 +324,29 @@ Dahiliye sefaret baştercümanlarını alıp köyleri birlikte gezmeyi öneriyor
 [eğer: sec.muhacir_kisi = 1] Çetelerin çoğu geçen sonbahar bu köylere yolladığımız muhacirler. Onlara "ev bulunuz" demiştik.
 [eğer: sec.muhacir_kisi = 2] Muhacirlerin çoğu Konya hattında tarlasında. Buradaki çeteler az, örgütlü ve kimden emir aldıkları belli.
 [eğer: sec.muhacir_kisi = 3] Muhacirleri Trakya hududuna yerleştirmiştiniz. Buradaki çeteler dışarıdan geldi; sandıkları Bandırma treninden indi.
+[eğer: fener_sozu = imtiyaz] Fener'in papazı iki sandalı geri çevirdi. Elinde imtiyazları teyit eden fermanınız var; "bu kâğıt duruyorsa biz de dururuz" diyor.
+[eğer: fener_sozu = liste] Boşalan mekteplerde muallim yok. Çeteler köylere, vaktiyle Patrik'ten istediğiniz öğretmen listesinin bir suretiyle giriyor.
+[eğer: ada_pazari = kira] Atina'yla imzaladığınız topsuz Ege kâğıdı gazetelerde hatırlatılıyor. Venizelos sayıyı küçülterek okudu; harbi değil, kâğıdı kaybetmek istemiyor.
+[eğer: ada_pazari = takas] Ahali takasını Atina'yla siz konuşmuştunuz. Çeteler konuşulan kasabaların listesini imzadan önce öğrenmiş.
 💬 rahmi: "Bana yetki verin, bir ayda çeteleri toplarım. Yetki vermeyecekseniz İzmir'e vali değil seyirci yollayın."
 💬 [eğer: koltuk = cemiyet] talat: "Baştercümanlar gelsin, görsün. Karşılığında Atina mübadeleyi konuşsun: gidenin yerine gelen otursun."
 💬 cavid: "Üzüm eylülde toplanır. Eylülde kim toplayacak, onu söyleyin."
 > Kaynak: [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 98|Cemal Paşa, *Hatıralar*, p. 98]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 263|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 263]]
 1. **Birlikte tahkikat ve gönüllü mübadele.** (tarihî)
    `nufus rum -90 @aydin goc; iliski YU +6; guven rum -6; asayis aydin +4; olgu ege_rumlari = mubadele`
+   `eger (fener_sozu = imtiyaz): {guven rum +6; asayis aydin +5; nufus rum +20 @aydin goc}; eger (fener_sozu = liste): {guven rum -4; iliski YU -3}`
+   `eger (ada_pazari = kira): {iliski YU +6; asayis aydin +4}; eger (ada_pazari = takas): {guven rum -5; nufus rum -20 @aydin goc}`
    → Tercümanlar fotoğraf çekti, rapor yazıldı, birkaç çeteci tutuklandı. Atina mübadeleyi görüşmeyi kabul etti. "Gönüllü" gidenlerin çoğu çoktan gitmişti.
    ◦ iz: Ege'de sefaretlerle tahkikat yaptınız ve mübadeleyi masaya koydunuz.
 2. **Çeteleri toplayın, dönenleri evine koyun.**
    `guven rum +12; kisi rahmi = gorevde; kisi rahmi tutum +10; guven turk -4; asayis aydin +8; hazine -8; olgu ege_rumlari = dondu; sira izmir_dairesi +2ay`
+   `eger (fener_sozu = imtiyaz): {guven rum +6; asayis aydin +5; nufus rum +20 @aydin goc}; eger (fener_sozu = liste): {guven rum -4; iliski YU -3}`
+   `eger (ada_pazari = kira): {iliski YU +6; asayis aydin +4}; eger (ada_pazari = takas): {guven rum -5; nufus rum -20 @aydin goc}`
    → Rahmi Bey iki yüz kişiyi zincirle Foça'dan yürüttü. Sandallar bu kez dolu dönüyor. Evinden çıkarılan muhacirler vilayet avlusunda yatıyor.
    ◦ iz: Ege'de çeteleri topladınız ve kaçan Rumları evlerine döndürdünüz.
 3. **Görmeyin; kıyı boşalsın.**
    `nufus rum -160 @aydin goc; guven rum -20; iliski YU -18; iliski IN -6; asayis aydin -10; hazine -6; olgu ege_rumlari = kovuldu`
+   `eger (ada_pazari = kira): {iliski YU +6; asayis aydin +4}; eger (ada_pazari = takas): {guven rum -5; nufus rum -20 @aydin goc}`
    → Temmuzda Foça'da ocak tütmüyordu. İzmir borsasında incirin alıcısı var, satıcısı yok. Yolda boğulanların listesini Atina yayımladı; biz tutmadık.
    ◦ iz: Ege Rumlarının zorla kaçırılmasına göz yumdunuz.
 ? Tarihte: Cemal Paşa'nın savunmasına göre baştercümanlarla tahkikat yapıldı ve Atina mübadeleyi görüştü; Yalman kıyı sürgünlerini askerî gerekçeyle yapılmış sayar. [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 98|Cemal Paşa, *Hatıralar*, p. 98]] [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 263|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 263]]
@@ -389,15 +400,18 @@ Alınan muhripler henüz gelmedi. Mayınlar geldi, ama denizin altında; kimse g
 `id: ahd_yemini` · `tur: tepki` · `yer: suriye` · `iplik: arap` · `alternatif`
 Aziz Ali'yi Mısır'a yollamanızın üstünden üç ay geçti. Şam'daki kolordudan bir jurnal: yirmi yedi Arap subay bir evde toplanmış, Mushaf'a ve tabancaya el basmış. Aralarında madalyalı bir topçu yüzbaşısı var. Yeminin metni bulunmamış; yalnız "Aziz Ali'nin akıbetine düşmeden" sözü kulaktan kulağa geçmiş.
 Yüzbaşı bölüğünde seviliyor. Talimde en iyi puanı onun bataryası aldı.
+[eğer: sam_kursusu = arapca] Jurnalin altına kolordu kâtibi bir not düşmüş: yemine çağrılanlardan yedisi gelmemiş. Mahkeme Arapça konuşalı beri dayısının tarlasını geri alanlar.
 💬 [eğer: koltuk = cemiyet] enver: "Yirmi yedisini yirmi yedi ayrı yere dağıtın. Gizli cemiyet posta masrafına dayanmaz."
 💬 faysal: "Yemin eden adam hâlâ bir şey umuyordur. Umudunu kesen yemin etmez, gider."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 764|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 764]]
 1. **Subayları Trakya'ya ve Erzurum'a dağıtın.**
    `ordu o4 guc -4; ordu o1 guc +2; guven arap -5; olgu arap_subaylari = dagitildi`
+   `eger (sam_kursusu = arapca): {guven arap +5; ordu o4 moral +4}`
    → Yüzbaşı Erzurum'da ilk karı gördü. Bataryası Şam'da başka bir kumandana verildi, puanı düştü.
    ◦ iz: El-Ahd'a yemin eden Arap subaylarını Şam'dan dağıttınız.
 2. **Şam'da konuşun: terfi ve lisan sözünü yazıya dökün.**
    `guven arap +8; ordu o4 moral +5; kisi enver tutum -6; olgu arap_siyaseti = rahat; olgu arap_subaylari = kazanildi`
+   `eger (sam_kursusu = arapca): {guven arap +5; ordu o4 moral +4}`
    → Kolordu kumandanı onları tek tek dinledi. On dokuzu yazıyı imzaladı, sekizi "bekleriz" dedi. Beklemek de bir cevaptı.
    ◦ iz: El-Ahd subaylarına terfi ve lisan sözünü yazılı verdiniz.
 3. **Mahkemeye verin.**
@@ -660,7 +674,7 @@ Bağış makbuzları hâlâ halkın cebinde. Her kahvede birisi çıkarıp masay
 ? Tarihte: İki zırhlıya da el kondu ve halkın bağış payı öfkeyi büyüttü. [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 99|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 99]] [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 124|Cemal Paşa, *Hatıralar*, p. 124]]
 
 ### 1914-08 · Bir oğlumuz dünyaya geldi
-`id: goeben` · `tur: zorunlu` · `yer: istanbul` · `iplik: saf`
+`id: goeben` · `tur: zorunlu` · `yer: istanbul` · `iplik: saf` · `yuva: goeben_1914`
 11 Ağustos gecesi.
 [eğer: koltuk = cemiyet] Enver gülerek girdi: "Bir oğlumuz dünyaya geldi."
 [eğer: koltuk != cemiyet] Haberi Boğaz kumandanı verdi. İzni size sormadan, kendi başına vermiş.
@@ -691,7 +705,7 @@ Alman kruvazörleri Goeben ve Breslau, peşlerinde İngiliz filosuyla Çanakkale
 ? Tarihte: Gemiler satın alınmış gösterildi, Souchon donanmanın başına geçti. [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 154|Cemal Paşa, *Hatıralar*, p. 154]]
 
 ### 1914-08 · Üç devletin kâğıdı
-`id: cavid_teminat` · `tur: zorunlu` · `yer: istanbul` · `iplik: saf`
+`id: cavid_teminat` · `tur: zorunlu` · `yer: istanbul` · `iplik: saf` · `yuva: teminat_1914`
 İngiliz, Fransız ve Rus sefirleri ortak bir nota bıraktı. Tarafsız kalırsak toprak bütünlüğümüz yazılı teminat altına girecek; iktisadî ve adlî isteklerimiz "dostane" incelenecek. Karşılığında istedikleri iki şey: Alman mürettebat gitsin, Boğaz ticarete açık kalsın.
 Notada kapitülasyon kelimesi yok. İttifak kelimesi de yok; bizi yanlarında istemiyorlar. Rusya İstanbul'un hesabını kapatmak istemiyor, ötekiler de Rusya'ya bunu soramıyor.
 [eğer: misir = ingiliz] Mısır için de 1882'de "muvakkat" denmişti. O muvakkat otuz iki yaşında.

@@ -23,6 +23,10 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var secimler: Array = []          # [[olay, i]] bu oyunda verilenler
 var masalar: Dictionary = {}      # baris -> "imza" | "kalk" | "kapanmadi"
 var _girisim_ay: int = 0
+var saf: String = ""              # bu oyunda gözettiği saf: alman | itilaf | tarafsiz (dalları taramak için)
+
+## Politikanın 1914'te gözettiği saf: [alman, itilaf, tarafsiz] payı.
+const SAF: Dictionary = {"sahin": [0.6, 0.3, 0.1], "guvercin": [0.15, 0.3, 0.55], "tutumlu": [0.2, 0.3, 0.5], "reformcu": [0.25, 0.45, 0.3]}
 
 
 func _init(o: Variant = null, politika: String = "tarihi", tohum: int = 0) -> void:
@@ -35,6 +39,10 @@ func kur(politika: String, tohum: int) -> void:
 	agirlik = TEMEL.duplicate()
 	agirlik.merge(HUY.get(ad, {}), true)
 	rng.seed = hash("%s/%d" % [ad, tohum])
+	saf = ""
+	if SAF.has(ad):
+		var z: float = rng.randf()
+		saf = "alman" if z < float(SAF[ad][0]) else ("itilaf" if z < float(SAF[ad][0]) + float(SAF[ad][1]) else "tarafsiz")
 	secimler = []
 	masalar = {}
 	_girisim_ay = 0
@@ -137,6 +145,9 @@ func puan(etkiler: Variant) -> float:
 			"il":
 				var w: float = _w("isgal") if bool(e.get("isgal", false)) else _w("il")
 				p += -w if str(e.get("v", "")) == "OS" else w
+			"olgu":
+				if saf != "" and str(e.get("id", "")) == "ittifak":
+					p += 22.0 if str(e.get("v", "")) == saf else -22.0
 			"harp":
 				if str(e.get("v", "")) == "basla":
 					p += _w("harp")

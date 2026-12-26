@@ -206,6 +206,22 @@ func sec(olay_id: String, i: int) -> Dictionary:
 	return _uygula(olay_id, i, durum, liste[i], "")
 
 
+## Özlü tempo: kâtip görenekle (tarihî seçenek, yoksa ihmal, yoksa ilk açık) karar verir.
+func katip(olay_id: String) -> Dictionary:
+	var liste: Array = _secenek_listesi(olay_id)
+	var i: int = -1
+	var ilk: int = -1
+	for x: Dictionary in secenekler(olay_id):
+		if not x.acik: continue
+		if ilk < 0: ilk = x.i
+		if x.tarihi: i = x.i
+	if i < 0: i = maxi(ilk, 0)
+	var s: Dictionary = (liste[i] as Dictionary).duplicate()
+	var iz: String = str(s.get("iz", "")).strip_edges().trim_suffix(".")
+	if iz != "": s["iz"] = iz + " (kâtip eliyle)."
+	return _uygula(olay_id, i, oyun.durum, s, "")
+
+
 func _uygula(olay_id: String, i: int, durum: RefCounted, s: Dictionary, on_iz: String) -> Dictionary:
 	var o: Dictionary = olay[olay_id]
 	var cunku: Array = olay_nedenleri(olay_id).map(func(n: Dictionary) -> int: return n.no)

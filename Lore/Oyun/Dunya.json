@@ -976,7 +976,7 @@
    "id": "y_asar",
    "ad": "Âşar ve ağnam toplandı",
    "kosul": "",
-   "etki": "hazine +10"
+   "etki": "hazine +11"
   },
   {
    "id": "y_hasat",
@@ -1234,13 +1234,13 @@
    "id": "y_moratoryum",
    "ad": "Moratoryum: düşman devletlerin kuponu ödenmedi",
    "kosul": "yil >= 1915 & mutareke = yok & borc >= 40",
-   "etki": "borc -5; hazine +2"
+   "etki": "borc -7; hazine +3"
   },
   {
    "id": "y_tek_hazine",
    "ad": "Tek bütçe: saray emlaki hazineye geçti",
    "kosul": "yil >= 1909 & yil < 1914 & mesrutiyet = acik",
-   "etki": "hazine +4"
+   "etki": "hazine +7"
   },
   {
    "id": "y_harp_yili",

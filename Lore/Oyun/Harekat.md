@@ -146,6 +146,7 @@ Asıl ordu Teselya'da yürürken Narda köprüsünde küçük bir harp dönüyor
 `id: kiyi_1911` · `tur: harekat` · `cephe: trablus` · `yer: trablusgarp` · `iplik: trablus` · `bitis: 1912-02`
 `kosul: harp.trablus = suruyor & hat.trablus >= 2`
 Caneva'nın askeri rıhtımda, zırhlıların topu altında. Şehirden iki saat ötede hurma bahçeleri başlıyor; Neşet Bey'in taburları ve Arap atlıları orada. İtalyanlar kıyı kasabalarını birer birer aldı, içeri adım atmıyor. Kuyu suyu iki yüz kişiye yeter, yanınızda iki bin kişi var. Bu gece bahçelerden sessizce girilebilir; ama gün ağarınca gemiler konuşur.
+[eğer: sunusi_elcisi = hediye | silah] Kabile atlılarının başındaki adam, yıllar önce elçinizi kırk gün misafir eden şeyhin yeğeni. Elçinin adını soruyor.
 💬 fethi: "Gemi topu vahanın sonuna kadar yetişir. Vahanın sonunda biz başlarız."
 > Kaynak: [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 99|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 99]] · *Batılı kaynak*
 1. **Gece vahadan baskın, gün doğmadan çekil.** (tarihî)
@@ -158,6 +159,7 @@ Caneva'nın askeri rıhtımda, zırhlıların topu altında. Şehirden iki saat 
    ◦ iz: Trablus'ta kıyıyı bırakıp kuyuları tuttunuz.
 3. **Şeyhlerle ortak karargâh kur, tüfeği onlar dağıtsın.**
    `guven arap +12; ordu o9 guc +4; cephe trablus +3; hazine -4`
+   `eger (sunusi_elcisi = hediye | sunusi_elcisi = silah): {cephe trablus +6; ordu o9 guc +4}`
    → Her aşiretin bayrağı ayrı, emri bir. Kâğıt parayı kabul ettiler, çünkü üstünde mühür vardı.
    ◦ iz: Trablus'ta şeyhlerle ortak karargâh kurdunuz.
 ? Tarihte: Kıyı kasabaları 21 Ekim'e kadar donanma ateşi altında düştü; iç bölge direndi ([[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 99|Childs, p. 99]]).
@@ -166,15 +168,19 @@ Caneva'nın askeri rıhtımda, zırhlıların topu altında. Şehirden iki saat 
 `id: derne_1912` · `tur: harekat` · `cephe: trablus` · `yer: trablusgarp` · `iplik: trablus` · `bitis: 1912-09`
 `kosul: harp.trablus = suruyor`
 Derne'nin arkasındaki yaylada Enver Bey'in çadırı var; önünde bedevi çocuklarına talim ettirilen bir meydan. Mustafa Kemal Bey haritayı fenerin dibinde, geceleri okuyor. İtalyanlar kasabayı tahkim etti, su yolunu da tuttu. Enver bütün aşiretlerle bir gün hücum etmek istiyor. Mustafa Kemal ise küçük kollarla her gece başka bir sipere vurmayı, suyu kesmeyi öneriyor.
+[eğer: derne_yolu = para] Çölden altın geliyor. Mukavva para kalktı; kabileler artık mührü değil, sesini dinliyor.
+[eğer: derne_yolu = hekim] Yolladığınız on hekim çadırın yanına hastane kurdu. Bedevi, İtalyan yaralısını da getirip kapıya bırakıyor.
 💬 enver: "Bir büyük gün lazım. Bu insanlar bayram gibi bir gün görmeli."
 💬 mustafa_kemal: "Bayramdan sonra tabur sayısı kalmıyor, efendim."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 113|Bardakçı, *Enver*, p. 113]] · *Türk kaynağı* · [[Enver (Murat Bardakçı)#p. 115|Bardakçı, p. 115]] · *Türk kaynağı* · [[Zabit ve Kumandan ile Hasbihal (Mustafa Kemal)#p. 41|Mustafa Kemal, *Zabit ve Kumandan ile Hasbihal*, p. 41]] · *Türk kaynağı*
 1. **Emir Enver'in: talim, para, büyük hücum.** (tarihî)
    `ordu o9 guc -3; ordu o9 moral +8; cephe trablus +5; kisi enver tutum +8; kisi mustafa_kemal tutum -5`
+   `eger (derne_yolu = para): {ordu o9 guc +4; cephe trablus +4}; eger (derne_yolu = hekim): {ordu o9 moral +6; cephe trablus +3}`
    → Hücum siperlerin önünde durdu, ama aşiretler dağılmadı. İki kumandan akşam ayrı çadırlarda yedi.
    ◦ iz: Derne'de sözü Enver'e verdiniz.
 2. **Mustafa Kemal'in planı: su yolu ve gece kolları.**
    `ordu o9 ikmal +6; cephe trablus +9; kisi mustafa_kemal tutum +12; kisi enver tutum -8`
+   `eger (derne_yolu = para): {ordu o9 guc +4; cephe trablus +4}; eger (derne_yolu = hekim): {ordu o9 moral +6; cephe trablus +3}`
    → İtalyanlar suyu gemiden içmeye başladı. Harita, altındaki imzayla Harbiye'ye gitti.
    ◦ iz: Derne'de Mustafa Kemal'in planını seçtiniz.
 3. **İkisini de geri çağırın; Rumeli kurmaysız kalmasın.**
@@ -187,11 +193,13 @@ Derne'nin arkasındaki yaylada Enver Bey'in çadırı var; önünde bedevi çocu
 `id: luleburgaz_1912` · `tur: harekat` · `cephe: trakya` · `yer: edirne` · `iplik: rumeli` · `bitis: 1913-01`
 `kosul: harp.balkan = suruyor & hat.trakya >= 1 & hat.trakya <= 3`
 Kırk kilometrelik cephede dört gündür top sesi. Sağda Mahmud Muhtar Paşa'nın kolordusu Pınarhisar'da yerinde duruyor, hatta ilerledi. Solda ve ortada iki gündür ekmek yok; istasyonda erzak dolu vagon bekliyor, indirecek emir yok. Topçu son sandığı açtı. Abdullah Paşa'nın karargâhı bir köy evi, telgrafı çalışmıyor. Bulgar da yorgun, o da bilmiyor kimin önce kalkacağını.
+[eğer: rampa_isi = rampa] İstasyonda rampa var. Dolu vagonu indirmek için emir değil, on nefer yeter.
 💬 mahmud_muhtar: "Ben buradayım. Solumda kimse kaldı mı, onu söyleyin."
 💬 abdullah_pasa: "Orduya kumanda etmiyorum, seyrediyorum."
 > Kaynak: [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 27|Hochwächter, *Balkan Savaşı Günlüğü*, p. 27]] · *Alman kaynağı* · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 123|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 123]] · *Türk kaynağı*
 1. **Bütün hat Çatalca'ya çekilsin.** (tarihî)
    `cephe trakya -16; ordu o2 guc -8; ordu o2 moral -10`
+   `eger (rampa_isi = rampa): {ordu o2 ikmal +8; cephe trakya +5}`
    → Sağ kanat neden çekildiğini anlamadan yürüdü. Yolda bırakılan toplar yağmurda sayılamadı.
    ◦ iz: Lüleburgaz'dan Çatalca'ya çekildiniz.
 2. **Sağ kanat yürüsün: bütün ihtiyat Mahmud Muhtar'a.** [koşul: ordu.o2.guc >= 35]
@@ -200,6 +208,7 @@ Kırk kilometrelik cephede dört gündür top sesi. Sağda Mahmud Muhtar Paşa'n
    ◦ iz: Lüleburgaz'da ihtiyatı sağ kanada yığdınız.
 3. **Önce vagonları boşaltın: ekmek ve fişek bugün hatta.** [koşul: rumeli_ikmal >= 40]
    `ordu o2 ikmal +12; ordu o2 moral +6; cephe trakya +4; rumeli_ikmal -4`
+   `eger (rampa_isi = rampa): {ordu o2 ikmal +8; cephe trakya +5}`
    → Bir istasyon şefi, üç yüz kağnı, bir gece. Beşinci sabah siperlerde sıcak çorba vardı.
    ◦ iz: Lüleburgaz'da orduyu dördüncü gün doyurdunuz.
 ? Tarihte: Sağ kanat dört gün çarpıştı, merkez ve sol açlık ve cephanesizlikle çözüldü; Bulgarlar takip edemedi ([[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 27|Hochwächter, p. 27]]).
@@ -248,19 +257,23 @@ Rus süvarisi hududu geçti, Köprüköy'de durduruldu. On birinci Kolordu iki g
 ### 1914-12 · Dağa vuran iki tümen
 `id: allahuekber_1914` · `tur: harekat` · `cephe: kafkas` · `yer: erzurum` · `iplik: dogu` · `bitis: 1915-01`
 `kosul: harp.buyuk = suruyor & ordu.o3.guc >= 20 & hat.kafkas >= 3 & sarikamis = yok`
-Onuncu Kolordu yolunu şaşırdı ya da büyüttü; kimse emin değil. Önünde Allahüekber Dağları, arkasında bir günlük ekmek. Nefer paltosunu İd'de bırakmış, hafif yürüsün diye. Dağın öte yanında demiryolu var, Rus'un ambarı da orada. Kılavuz köylü, bu havada koyunu bile çıkarmadığını söylüyor. Bir gece yürünürse şafakta istasyon görünür; yürüyecek adam kalırsa.
+Onuncu Kolordu yolunu şaşırdı ya da büyüttü; kimse emin değil. Önünde Allahüekber Dağları, arkasında bir günlük ekmek. Ağırlıklar İd'de kaldı. Dağın öte yanında demiryolu var, Rus'un ambarı da orada. Kılavuz köylü, bu havada koyunu bile çıkarmadığını söylüyor. Bir gece yürünürse şafakta istasyon görünür; yürüyecek adam kalırsa.
+[eğer: kaput_sayimi = dikim] Erzurum'un kaputları bu kolorduda. Yürüyüş ağır, sırtlar terli; yine de kimse paltosunu yolda bırakmadı.
 💬 hafiz_hakki: "Dağın arkasında ekmek var. Ordu ekmeğe yürür."
 > Kaynak: [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 20|Hafız Hakkı Paşa, *Sarıkamış Günlüğü*, p. 20]] · *Türk kaynağı* · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 66|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 66]] · *Alman kaynağı*
 1. **Yürüsünler; şafakta istasyonda olsunlar.** (tarihî)
    `ordu o3 guc -14; ordu o3 moral -10; ordu o3 ikmal -10; cephe kafkas +4; nufus turk -15 @dogu olum`
+   `eger (kaput_sayimi = dikim): {ordu o3 guc +6; ordu o3 moral +4}`
    → Sabah sırtta oturmuş bölükler vardı. Tüfekleri çatılı, yüzleri doğuya dönük, kimse kalkmadı.
    ◦ iz: İki tümeni kışın Allahüekber Dağları'ndan geçirdiniz.
 2. **Vadi yolundan dolaşsınlar, iki gün geç kalsınlar.**
    `ordu o3 guc -5; ordu o3 ikmal -4; cephe kafkas -4; kisi hafiz_hakki tutum -4`
+   `eger (kaput_sayimi = dikim): {ordu o3 guc +6; ordu o3 moral +4}`
    → Rus trenleri takviyeyi indirdi. Ama akşam yoklamasında herkes adına cevap verdi.
    ◦ iz: Tümenleri Allahüekber'den değil vadiden yürüttünüz.
 3. **Dursunlar: köylere dağılıp ateş yaksınlar.**
    `ordu o3 guc -3; ordu o3 moral +5; cephe kafkas -8; kisi enver tutum -10`
+   `eger (kaput_sayimi = dikim): {ordu o3 guc +6; ordu o3 moral +4}`
    → Harekât orada bitti. Enver Paşa telgrafı iki kez okudu, sonra atını istedi.
    ◦ iz: Allahüekber'in eteğinde yürüyüşü durdurdunuz.
 ? Tarihte: İki tümen dağda kırıldı; harekâttan dönenlerin sayısı üstünde kaynaklar ayrılır ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 66|Liman von Sanders, p. 66]]).
@@ -290,14 +303,17 @@ Birüssebi'de develer yükleniyor: tombaz, su fıçısı, hurma. Kanal'a üç y�
 `id: karanlik_liman_1915` · `tur: harekat` · `cephe: canakkale` · `yer: istanbul` · `iplik: bogaz` · `bitis: 1915-04`
 `kosul: (harp.buyuk = suruyor | harp.tarafsiz = suruyor) & hat.canakkale >= 3`
 Filo her sabah aynı koyda dönüyor: Karanlık Liman. Tabyaların uzun menzilli mermisi sayılı; dış kaleler sustu. Müstahkem Mevki'nin elinde son mayınlar ve eski bir gemi var: Nusret. Gece, projektörlerin arasından geçip mayını kıyıya paralel dökebilir. Alman topçular mayın yerine cephaneyi saklamayı öğütlüyor. Yarın ya da öbür gün büyük hücum gelecek; denizden gelen telsiz artık şifresiz.
+[eğer: bogaz_mayin = gizli] Gizlice döktürdüğünüz hat haritada yok; fırtınadan sonra çoğu yerinde. Bu gece dökülecekler Karadeniz'den toplanmış Rus mayınları. Kaptan bizimkilere çarpmamak için kıyıdan sayarak gidecek.
 💬 liman: "Filo geçse bile kıyıyı tutmadan kalamaz. Ama geçmesin."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 87|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 87]] · *Alman kaynağı* · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 88|Liman von Sanders, p. 88]] · *Alman kaynağı*
 1. **Nusret bu gece çıksın.** (tarihî)
    `cephe canakkale +12; ordu o1 moral +6; donanma -1`
+   `eger (bogaz_mayin = gizli): {cephe canakkale +8}; eger (bogaz_mayin = ilan): {cephe canakkale +3}`
    → Gemi sabaha karşı ışıksız döndü. Süvarisi rapor yazdı, sonra kalbini tuttu.
    ◦ iz: Karanlık Liman'a mayın döktürdünüz.
 2. **Mayını asıl hatta sakla, obüsleri gece yer değiştir.**
    `cephe canakkale +7; ordu o1 ikmal +5`
+   `eger (bogaz_mayin = gizli): {cephe canakkale +8}; eger (bogaz_mayin = ilan): {cephe canakkale +3}`
    → Filo her sabah boş mevzileri dövdü. Her öğleden sonra ateş başka bir dereden geldi.
    ◦ iz: Çanakkale'de obüsleri her gece gezdirdiniz.
 3. **Kıyı bataryalarını Bolayır'a çek, asıl hücum karadan gelir.**
@@ -432,19 +448,23 @@ Sisle geldiler. Anzak süvarisi şehri doğudan dolaştı, suya vardı; Gazze'ni
 `id: birussebi_1917` · `tur: harekat` · `cephe: filistin` · `yer: kudus` · `iplik: arap` · `bitis: 1918-01`
 `kosul: harp.buyuk = suruyor & hat.filistin >= 2`
 Allenby yeni geldi, on tümeni var. Topçusu günlerdir Gazze'yi dövüyor; ama tayyareler doğuda, Birüssebi'ye doğru toz görüyor. Bir İngiliz subayı atından düşüp çantasını bırakmış; içindeki kâğıtlar asıl hücumun Gazze'den geleceğini yazıyor. Fazla düzgün kâğıtlar. Neferin ekmeği yarıya indi, Yıldırım'ın tümenleri hâlâ Halep'te. Kuyular Birüssebi'de; onu alan suyu alır.
+[eğer: toros_vardiya = gece] Gece vardiyasıyla açtırdığınız tünelden üç gündür katar geliyor. Neferin ekmeği yarıya inmişti; bu hafta tama çıktı.
 💬 falkenhayn: "Kâğıt Gazze diyor. Yıldırım gelene kadar inanalım."
 💬 mustafa_kemal: "Kâğıda değil suya bakın."
 > Kaynak: [[İttihadçı'nın Sandığı (Murat Bardakçı)#p. 450|Bardakçı, *İttihadçı'nın Sandığı*, p. 450]] · *Türk kaynağı* · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 309|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 309]] · *Türk kaynağı*
 1. **Asıl kuvvet Gazze'de kalsın.** (tarihî)
    `cephe filistin -18; ordu o4 guc -10; ordu o4 moral -8`
+   `eger (toros_vardiya = gece): {cephe filistin +6; ordu o4 ikmal +6}`
    → Süvari akşamüstü Birüssebi'ye dörtnala girdi, kuyular sağlamdı. Bir hafta sonra Gazze boştu.
    ◦ iz: Birüssebi'yi değil Gazze'yi tahkim ettiniz.
 2. **İhtiyatı Birüssebi'ye kaydır, kuyuları lağımla.**
    `ordu o4 guc -6; cephe filistin +6; ordu o4 ikmal -5; kisi mustafa_kemal tutum +6`
+   `eger (toros_vardiya = gece): {cephe filistin +6; ordu o4 ikmal +6}`
    → Susuz kalan süvari üç gün sonra geri döndü. Gazze'de siperler seyrek, ama hat duruyor.
    ◦ iz: Birüssebi kuyularını korudunuz.
 3. **İki şehri de bırak, Kudüs dağlarında dar bir hat kur.**
    `cephe filistin -10; ordu o4 guc +4; ordu o4 ikmal +8; mesruiyet -4`
+   `eger (toros_vardiya = gece): {cephe filistin +6; ordu o4 ikmal +6}`
    → Allenby boş siperlere hücum etti. Dağ yolunda onu dinlenmiş bir ordu bekliyor.
    ◦ iz: Gazze ve Birüssebi'yi bırakıp Kudüs dağlarına çekildiniz.
 ? Tarihte: 7 Kasım'da Gazze'den çekilindi, 9 Aralık'ta Kudüs elden çıktı ([[İttihadçı'nın Sandığı (Murat Bardakçı)#p. 450|Bardakçı, p. 450]]).
@@ -453,14 +473,17 @@ Allenby yeni geldi, on tümeni var. Topçusu günlerdir Gazze'yi dövüyor; ama 
 `id: medine_1916` · `tur: harekat` · `cephe: hicaz` · `yer: hicaz` · `iplik: arap` · `bitis: 1917-06`
 `kosul: harp.buyuk = suruyor & hicaz = isyan`
 Mekke gitti. Medine'de Fahreddin Paşa surları onarıyor, hurma bahçelerini siper yapıyor. Şam'dan gelen tek ray çölde yetmiş yerden kesilebilir; her köprünün başına bir manga gerek. Bu mangalar Filistin'den alınıyor. Alman kurmaylar şehrin askerî değeri kalmadığını yazıyor. Fahreddin Paşa cevabında harita çizmemiş; Ravza'nın kandillerini kimin yakacağını sormuş.
+[eğer: serif_hesabi = tren] Rayı tutan, isyandan önce yolladığınız zırhlı tren. Sabah Medine'den çıkıyor, akşam delik deşik dönüyor; ama dönüyor.
 💬 fahreddin: "Burası bir mevki değil, bir emanettir. Emanet stratejiyle ölçülmez."
 > Kaynak: [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 206|Cemal Paşa, *Hatıralar*, p. 206]] · *Türk kaynağı* · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 207|Cemal Paşa, p. 207]] · *Türk kaynağı* · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 285|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 285]] · *Alman kaynağı*
 1. **Medine tutulsun, ray sonuna kadar korunsun.** (tarihî)
    `ordu o8 moral +10; cephe hicaz +8; ordu o4 guc -4; guney_ikmal -5; kisi fahreddin tutum +10`
+   `eger (serif_hesabi = tren): {cephe hicaz +6; guney_ikmal +3}`
    → Trenler haftada bir, zırhlı vagonla gidiyor. Dönüşte makinist yeni kesilen rayı da kendisi onarıyor.
    ◦ iz: Medine'yi ne pahasına olursa olsun tuttunuz.
 2. **Rabığ'a yürü, isyanın limanını kapat.** [koşul: ordu.o8.guc >= 14]
    `ordu o8 guc -5; ordu o8 ikmal -8; cephe hicaz +14; iliski IN -4`
+   `eger (serif_hesabi = tren): {cephe hicaz +6; guney_ikmal +3}`
    → Kol kıyıya iki günlük yola kadar indi. İngiliz gemisi projektörünü kumsala çevirdi, su bitti.
    ◦ iz: Fahreddin Paşa'yı Rabığ limanına yürüttünüz.
 3. **Mukaddes emanetleri ve garnizonu Şam'a çek.**
