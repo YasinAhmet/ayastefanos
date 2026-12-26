@@ -45,63 +45,119 @@ func kur(o: RefCounted, h: Control = null) -> void:
 	yenile(false)
 
 
+## Üstte boydan boya şerit yok: solda künye (tarih, koltuk), yanında hesap pusulası, sağda kenardan sarkan dizin etiketleri.
 func _serit() -> void:
-	var p := Tema.panel("ceviz", 9)
-	var st: StyleBox = p.get_theme_stylebox("panel")
-	st.content_margin_left = 24
-	st.content_margin_right = 20
-	p.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	p.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(p)
-	var h := Tema.yatay(18)
-	p.add_child(h)
-	var sol := Tema.dikey(0)
-	sol.custom_minimum_size = Vector2(196, 0)
-	_tarih = Tema.baslik("", 26)
-	_koltuk = Tema.etiket("", 16, Tema.SOLUK, "italik")
+	var kap := Tema.yatay(10)
+	kap.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	kap.offset_left = 16
+	kap.offset_right = -22
+	kap.offset_top = 0
+	kap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(kap)
+
+	# künye
+	var kunye := _kart(12)
+	var kh := Tema.yatay(14)
+	kunye.get_child(0).add_child(kh)
+	var sol := Tema.dikey(-4)
+	sol.custom_minimum_size = Vector2(150, 0)
+	_tarih = Tema.baslik("", 24)
+	_koltuk = Tema.etiket("", 15, Tema.SOLUK, "italik")
 	sol.add_child(_tarih)
 	sol.add_child(_koltuk)
-	h.add_child(sol)
-	_dur = Tema.dugme("Durdur", "pirinc", 15)
-	_dur.custom_minimum_size = Vector2(92, 0)
+	kh.add_child(sol)
+	_dur = Tema.dugme("Durdur", "sade", 14)
+	_dur.custom_minimum_size = Vector2(66, 0)
 	_dur.focus_mode = Control.FOCUS_NONE
 	_dur.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_dur.tooltip_text = "Zamanı durdur ya da yürüt (boşluk)"
 	_dur.pressed.connect(func() -> void: durdur_istendi.emit())
-	h.add_child(_dur)
-	h.add_child(Tema.ayrac(false, true))
+	kh.add_child(_dur)
+	kap.add_child(kunye)
+
+	# hesap pusulası: altı hane, her birinde rakam, ad ve ince çubuk
+	var pusula := _kart(8)
+	var ph := Tema.yatay(0)
+	pusula.get_child(0).add_child(ph)
 	var veri: Dictionary = oyun.get("veri")
+	var ilk := true
 	for k: Dictionary in veri.get("kaynaklar", []):
 		if not bool(k.get("gorunur", true)):
 			continue
 		var id := str(k["id"])
-		var v := Tema.dikey(3)
-		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		v.tooltip_text = str(k.get("aciklama", "")) if str(k.get("aciklama", "")) != "" else str(k["ad"])
-		v.mouse_filter = Control.MOUSE_FILTER_STOP
-		var u := Tema.yatay(5)
-		var ad := Tema.etiket(str(k["ad"]), 17, Tema.SOLUK)
-		ad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		u.add_child(ad)
-		var fark := Tema.etiket("", 15, Tema.SOLUK, "kalin")
-		u.add_child(fark)
-		var sayi := Tema.etiket("0", 20, Tema.ACIK, "kalin")
+		if not ilk:
+			ph.add_child(Tema.ayrac(false, true))
+		ilk = false
+		var ic := MarginContainer.new()
+		ic.add_theme_constant_override("margin_left", 12)
+		ic.add_theme_constant_override("margin_right", 12)
+		ic.mouse_filter = Control.MOUSE_FILTER_STOP
+		ic.tooltip_text = str(k.get("aciklama", "")) if str(k.get("aciklama", "")) != "" else str(k["ad"])
+		var v := Tema.dikey(1)
+		v.custom_minimum_size = Vector2(82, 0)
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var ad := Tema.etiket(str(k["ad"]), 13, Tema.SOLUK, "italik")
+		v.add_child(ad)
+		var u := Tema.yatay(6)
+		u.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var sayi := Tema.etiket("0", 21, Tema.ACIK, "kalin")
 		u.add_child(sayi)
+		var fark := Tema.etiket("", 14, Tema.SOLUK, "kalin")
+		u.add_child(fark)
 		v.add_child(u)
-		var c := Tema.cubuk(0, 100, Tema.kaynak_rengi(id), 7)
+		var c := Tema.cubuk(0, 100, Tema.kaynak_rengi(id), 4)
 		v.add_child(c)
-		h.add_child(v)
+		ic.add_child(v)
+		ph.add_child(ic)
 		_kay[id] = {"sayi": sayi, "cubuk": c, "fark": fark, "deger": 0.0}
-	h.add_child(Tema.ayrac(false, true))
+	kap.add_child(pusula)
+
+	var ara := Tema.esnek()
+	ara.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ara.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	kap.add_child(ara)
+
+	# dizin etiketleri: kâğıdın kenarından sarkan sekmeler
 	for q: Array in [["Defter", "Kararlarınız ve doğurdukları (D)", defter_istendi], ["Payitaht", "Kişiler ve kabine (P)", payitaht_istendi], ["Menü", "Esc", menu_istendi]]:
-		var b := Tema.dugme(str(q[0]), "pirinc", 16)
+		var b := Tema.dugme(str(q[0]), "muhur" if str(q[0]) == "Defter" else "pirinc", 16)
 		b.tooltip_text = str(q[1])
 		b.focus_mode = Control.FOCUS_NONE
-		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var s: Signal = q[2]
-		b.pressed.connect(func() -> void: s.emit())
-		h.add_child(b)
+		b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		b.custom_minimum_size = Vector2(88, 44)
+		for ad2: String in ["normal", "hover", "pressed", "hover_pressed"]:
+			var st := b.get_theme_stylebox(ad2)
+			if st is StyleBoxFlat:
+				var f := (st as StyleBoxFlat).duplicate() as StyleBoxFlat
+				f.border_width_top = 0
+				f.corner_radius_bottom_left = 9
+				f.corner_radius_bottom_right = 9
+				f.content_margin_top = 12
+				b.add_theme_stylebox_override(ad2, f)
+		var sg: Signal = q[2]
+		b.pressed.connect(func() -> void: sg.emit())
+		kap.add_child(b)
+
+
+## Çift mürekkep çizgili küçük kâğıt; içeriği get_child(0)'a eklenir.
+func _kart(ic: int) -> PanelContainer:
+	var dis := PanelContainer.new()
+	var a := Tema.duz(Tema.CEVIZ, Tema.ACIK, 0, 3, 2)
+	a.border_width_top = 0
+	a.shadow_color = Tema.GOLGE
+	a.shadow_size = 6
+	a.content_margin_top = 0
+	dis.add_theme_stylebox_override("panel", a)
+	dis.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	dis.mouse_filter = Control.MOUSE_FILTER_STOP
+	var kenar := PanelContainer.new()
+	var b := Tema.duz(Color.TRANSPARENT, Color(Tema.PIRINC, 0.7), 0, ic, 1)
+	b.border_width_top = 0
+	b.content_margin_top = 7
+	b.content_margin_bottom = 7
+	kenar.add_theme_stylebox_override("panel", b)
+	kenar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dis.add_child(kenar)
+	return dis
 
 
 func _yigin_yap() -> void:
