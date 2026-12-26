@@ -128,6 +128,7 @@ static func yazi(tur := "govde") -> Font:
 		var v := FontVariation.new()   # ince dizgi harfleri ekranda okunaklı dursun
 		v.base_font = f
 		v.variation_embolden = 0.55 if tur == "kalin_italik" else 0.28
+		v.spacing_top = 2
 		f = v
 	_yazilar[tur] = f
 	return f
@@ -263,6 +264,7 @@ static func zengin(bb: String, boy := BOY, renk := MUREKKEP, tur := "govde") -> 
 	r.bbcode_enabled = true
 	r.fit_content = true
 	r.scroll_active = false
+	r.clip_contents = false   # Ü, İ noktaları ilk satırda kesilmesin
 	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	r.mouse_filter = Control.MOUSE_FILTER_PASS

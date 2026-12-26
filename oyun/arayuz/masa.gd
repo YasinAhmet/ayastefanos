@@ -263,6 +263,7 @@ func haber(t: String) -> void:
 	_haberler.append(t)
 	var z := Tema.zengin(Evrak.tirnak(Evrak.bb(oyun, t)), 15, Tema.ACIK)
 	z.custom_minimum_size = Vector2(410, 0)
+	z.clip_contents = false   # ilk satırın başındaki Ü, İ noktaları kesilmesin
 	_haber.add_child(z)
 	Tema.belir(z, 0.5)
 	while _haber.get_child_count() > 3:

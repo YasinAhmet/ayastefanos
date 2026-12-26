@@ -832,7 +832,7 @@ func _hat_ciz() -> void:
 		_cevrele(str(id), Tema.KIRMIZI, w * 2.4)
 	for id: Variant in _vurgu:
 		_cevrele(str(id), _vurgu[id], w * 2.6)
-	_cevrele(ustunde, Color(Tema.PIRINC_ACIK, 0.75), w * 1.8)
+	_cevrele(ustunde, Color(Color("ecd08e"), 0.75), w * 1.8)
 	_cevrele(secili, Color("2a1a10"), w * 5.0)
 	_cevrele(secili, Color("f8e8b4"), w * 2.6)
 
@@ -974,7 +974,7 @@ func _sehir_ciz(dolu: Array[Rect2]) -> Dictionary:
 			for i in 10:
 				yl.append(p + Vector2.from_angle(-PI / 2.0 + i * PI / 5.0) * (9.0 if i % 2 == 0 else 3.8))
 			_ust.draw_circle(p, 10.5, Color(0.13, 0.07, 0.04, 0.85))
-			_ust.draw_colored_polygon(yl, Tema.PIRINC_ACIK)
+			_ust.draw_colored_polygon(yl, Color("f3dc9b"))
 		else:
 			_ust.draw_circle(p, 3.6, Color(0.13, 0.08, 0.05))
 			_ust.draw_circle(p, 2.0, Tema.KAGIT)
@@ -1080,7 +1080,7 @@ func _tas(o: Vector2, renk: Color, ad: String, guc: float, ust: float, moral: fl
 	_ust.draw_string(f, r.position + Vector2(0, b.y * 0.88), str(int(round(guc))), HORIZONTAL_ALIGNMENT_CENTER, b.x, int(17 * minf(_buyut, 1.15)), Color(1, 0.96, 0.86))
 	var oran := clampf(guc / maxf(ust, 1.0), 0.0, 1.0)
 	_ust.draw_rect(Rect2(r.position + Vector2(2, b.y + 1), Vector2(b.x - 4, 3)), Color(0, 0, 0, 0.5))
-	_ust.draw_rect(Rect2(r.position + Vector2(2, b.y + 1), Vector2((b.x - 4) * oran, 3)), Tema.PIRINC_ACIK)
+	_ust.draw_rect(Rect2(r.position + Vector2(2, b.y + 1), Vector2((b.x - 4) * oran, 3)), Color("ecd08e"))
 	if moral >= 0.0:
 		var mr := Tema.YESIL_ACIK if moral >= 50.0 else (Tema.PIRINC if moral >= 30.0 else Tema.KIRMIZI_ACIK)
 		_ust.draw_circle(r.position + Vector2(b.x - 5, 5), 3.0, mr)

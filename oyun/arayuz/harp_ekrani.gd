@@ -129,7 +129,7 @@ class HatCizimi extends Control:
 				draw_rect(kare.grow(-5.0), Tema.ZEMIN)
 			else:
 				draw_circle(p, rr, Tema.PIRINC if bizde else dus)
-				draw_circle(p, rr - 5.0, Tema.PIRINC_ACIK if bizde else dus.lightened(0.3))
+				draw_circle(p, rr - 5.0, Tema.PIRINC_ACIK if bizde else dus.darkened(0.32))
 			var renk: Color = Tema.ACIK if bizde else Tema.SOLUK
 			# adlar bir üstte bir altta: uzun hatlarda çakışmasın
 			var ty := y + 40.0 if i % 2 == 0 or n <= 5 else y + 60.0
@@ -167,7 +167,7 @@ class HatCizimi extends Control:
 		draw_line(Vector2(fx, y + 16), Vector2(fx, y - 68), Tema.PIRINC_ACIK, 3.0)
 		draw_colored_polygon(PackedVector2Array([Vector2(fx, y - 68), Vector2(fx + 40, y - 60 + dal), Vector2(fx, y - 44)]), Tema.KIRMIZI)
 		draw_string(yazi, Vector2(24, 18), "◂ PAYİTAHT", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Tema.SOLUK)
-		draw_string(yazi, Vector2(son - 220, 18), Tema.devlet_adi(kod).replace("i", "İ").replace("ı", "I").to_upper() + " ▸", HORIZONTAL_ALIGNMENT_RIGHT, 220, 14, dus.lightened(0.15))
+		draw_string(yazi, Vector2(son - 220, 18), Tema.devlet_adi(kod).replace("i", "İ").replace("ı", "I").to_upper() + " ▸", HORIZONTAL_ALIGNMENT_RIGHT, 220, 14, dus.darkened(0.32))
 
 
 ## İki tarafın gücü karşı karşıya: ilk bakışta kim ağır basıyor.
@@ -191,7 +191,7 @@ class Denge extends Control:
 		var o := clampf(biz / maxf(biz + dus, 1.0), 0.04, 0.96)
 		var r := Rect2(118, 8, size.x - 262, 20)
 		draw_string(f, Vector2(0, 25), "Biz  %d" % int(biz), HORIZONTAL_ALIGNMENT_RIGHT, 108, 20, Tema.PIRINC_ACIK)
-		draw_string(f, Vector2(size.x - 134, 25), "%d  %s" % [int(dus), ad], HORIZONTAL_ALIGNMENT_LEFT, 134, 20 if ad.length() < 9 else 17, renk.lightened(0.25))
+		draw_string(f, Vector2(size.x - 134, 25), "%d  %s" % [int(dus), ad], HORIZONTAL_ALIGNMENT_LEFT, 134, 20 if ad.length() < 9 else 17, renk.darkened(0.32))
 		draw_rect(r.grow(2.0), Tema.ZEMIN)
 		draw_rect(Rect2(r.position, Vector2(r.size.x * o, r.size.y)), Tema.PIRINC)
 		draw_rect(Rect2(r.position + Vector2(r.size.x * o, 0), Vector2(r.size.x * (1.0 - o), r.size.y)), renk)
@@ -345,6 +345,12 @@ func _kurmay_ayarla(acik: bool) -> void:
 	else:
 		_kurmayda.erase(_anahtar())
 		_soyle("Komuta yine sizde.")
+
+
+## Kurmayın sorduğu harekât cevaplandıysa tura devam eder; oyuncunun kendi açtığı kartta bekler.
+func _kurmay_surdur(harekat: String) -> void:
+	if (_kurmayda.get(_anahtar(), []) as Array).has(harekat):
+		_kurmay_dene()
 
 
 ## Harp kurmaydaysa turu kendiliğinden oynatır; sorulmamış bir harekât varsa önce oyuncuya sorar.
@@ -639,7 +645,7 @@ func _orta_ciz() -> void:
 	sag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var dp := Tema.panel("ince", 12)
 	var dv := Tema.dikey(8)
-	dv.add_child(Tema.etiket("%s  %d" % [str(dus.get("ad", Tema.devlet_adi(str(dus.get("kod", ""))))), int(dus.get("guc", 0))], 19, Tema.devlet_rengi(str(dus.get("kod", ""))).lightened(0.2), "kalin", true))
+	dv.add_child(Tema.etiket("%s  %d" % [str(dus.get("ad", Tema.devlet_adi(str(dus.get("kod", ""))))), int(dus.get("guc", 0))], 19, Tema.devlet_rengi(str(dus.get("kod", ""))).darkened(0.32), "kalin", true))
 	var taar: bool = str(dus.get("niyet", "S")) == "T"
 	dv.add_child(Tema.etiket("⚔ Taarruza hazırlanıyor" if taar else "Mevzide bekliyor", 16, Tema.KIRMIZI_ACIK if taar else Tema.SOLUK, "italik", true))
 	dp.add_child(dv)
@@ -767,6 +773,8 @@ func _alt_ciz() -> void:
 	ck.add_theme_font_size_override("font_size", 15)
 	ck.add_theme_icon_override("unchecked", _kutu_resmi(false))
 	ck.add_theme_icon_override("checked", _kutu_resmi(true))
+	for rk: String in ["font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color", "font_focus_color"]:
+		ck.add_theme_color_override(rk, Tema.ACIK)
 	ck.set_pressed_no_signal(_kurmayda.has(_anahtar()))
 	ck.toggled.connect(_kurmay_ayarla)
 	sag.add_child(ck)
@@ -984,7 +992,7 @@ func _harekat_ac(id: String) -> void:
 	var kap := Tema.dugme("Kararı beklet", "kagit", 16)
 	kap.pressed.connect(func() -> void:
 		_pencere_kapat(v)
-		_kurmay_dene())
+		_kurmay_surdur(id))
 	v.add_child(kap)
 
 
@@ -1002,7 +1010,7 @@ func _harekat_karar(v: VBoxContainer, id: String, i: int) -> void:
 		_pencere_kapat(v)
 		if (oyun.harp.suren() as Array).has(harp_id):
 			_tazele()
-			_kurmay_dene()
+			_kurmay_surdur(id)
 		else:
 			_kurmayda.erase(_anahtar())
 			_kapat())

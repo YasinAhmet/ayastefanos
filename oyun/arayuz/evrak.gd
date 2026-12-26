@@ -379,7 +379,7 @@ static func ipucu_yaz(o: RefCounted, etkiler: Array) -> PackedStringArray:
 			"asayis":
 				ad = il_adi(o, id) + " asayişi" if _il_ad.has(id) else "Asayiş"
 			"cephe":
-				ad = str((o.get("durum") as RefCounted).call("cephe_adi", id)) + " cephesi"
+				ad = str((o.get("durum") as RefCounted).call("cephe_adi", id)).get_slice(" (", 0) + " cephesi"
 			"ordu":
 				ad = str(((veri.get("ordular", {}) as Dictionary).get(id, {}) as Dictionary).get("ad", "Ordu"))
 			"kisi":
@@ -697,6 +697,7 @@ func _asagi_bak() -> void:
 func _baglantili(t: String, boy: int, tur := "govde") -> RichTextLabel:
 	var r := Tema.zengin(t if tur == "daktilo" else tirnak(t), boy, Tema.MUREKKEP, tur)
 	r.meta_underlined = false
+	r.clip_contents = false   # ilk satırın başındaki Ü, İ noktaları kesilmesin
 	r.meta_clicked.connect(func(m: Variant) -> void:
 		sozluk_istendi.emit(str(m).trim_prefix("codex:")))
 	return r

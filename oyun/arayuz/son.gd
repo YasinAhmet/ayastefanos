@@ -25,7 +25,7 @@ const LEVHA := {"mondros_samsun": "Agamemnon_at_Mudros_140da0.jpg", "sessiz_masa
 	"rumeli": "Baghdad_Railway_LOC_04665u_8c183d.jpg", "selanik_kongre": "Baghdad_Railway_LOC_04665u_8c183d.jpg",
 	"alacaklilar": "Bagdadbahn_1903_a9e400.jpg"}
 const EKSEN_RENK := {"rejim": Tema.PIRINC_ACIK, "sinir": Tema.KIRMIZI_ACIK, "egemenlik": Tema.MAVI_ACIK,
-	"toplum": Tema.YESIL_ACIK, "hafiza": Tema.KAGIT_KOYU}
+	"toplum": Tema.YESIL_ACIK, "hafiza": Tema.MOR}
 
 var oyun: Object
 var son: Dictionary = {}
