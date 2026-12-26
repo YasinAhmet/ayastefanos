@@ -5,11 +5,7 @@ const Harp := preload("res://oyun/cekirdek/harp.gd")
 
 class SahteDurum extends RefCounted:
 	var s: Dictionary = {}
-	var ordular: Dictionary = {}
-	var harpler: Dictionary = {}
-	var skor: Dictionary = {}
-	var hat: Dictionary = {}
-	var tohum: int = 1
+	var d: Dictionary = {"ordu": {}, "tohum": 1}
 	func deger(y: String) -> Variant: return s.get(y)
 	func uygula(e: Array, _n: Dictionary) -> Array:
 		for x: Dictionary in e:
@@ -43,7 +39,7 @@ func _initialize() -> void:
 	var tar: Dictionary = {"ordu_reformu": "kagitta", "silah": "depoda", "demiryolu": "alman", "hicaz_hatti": "iane", "hicaz": "isyan", "donanma": 25, "donanma_hal": "halic"}
 	var iyi: Dictionary = {"ordu_reformu": "tam", "silah": "dagitildi", "demiryolu": "anadolu", "hicaz_hatti": "iane", "hicaz": "sadik", "donanma": 50, "donanma_hal": "kucuk"}
 	print("harp / hazırlık       skor  kayıp biz-düşman (bin)  son hatlar (%)")
-	var t1: int = _dizi("rus93 tarihî", "rus93", 1877, 4, {"ordu": 45, "ordu_reformu": "yok"}, iz)
+	var t1: int = _dizi("rus93 tarihî", "rus93", 1877, 4, {"ordu": 45, "ordu_reformu": "yok"}, iz, "", "bot93")
 	var t2: int = _dizi("rus93 hazırlıklı", "rus93", 1877, 4, {"ordu": 62, "ordu_reformu": "mektep", "rumeli_ikmal": 60, "dogu_ikmal": 35}, iz, "tuna")
 	_bekle(t1 < -50 and t2 > t1 + 25, "93: tarihî ağır, hazırlıklı belirgin iyi")
 	t1 = _dizi("yunan97 tarihî", "yunan97", 1897, 4, _k(tar, {"ordu": 45}), iz, "", "taarruz")
@@ -61,8 +57,36 @@ func _initialize() -> void:
 	_dizi("itilaf orta", "itilaf", 1915, 11, _k(tar, {"ordu": 45, "rumeli_ordusu": "dagildi", "tutan.gumulcine": "BU", "sahip.gumulcine": "BU"}), iz, "trakya15")
 	_dizi("itilaf erken giriş", "itilaf", 1914, 11, _k(tar, {"ordu": 45}), iz, "trakya15")
 	_dizi("tarafsiz orta", "tarafsiz", 1916, 3, _k(tar, {"ordu": 50}), iz, "kafkas")
+	_gercek()
 	print("SONUÇ: %s" % ("yeşil" if hata == 0 else "%d HATA" % hata))
 	quit(1 if hata > 0 else 0)
+
+## Gerçek oyun nesnesiyle: harp başlar, duraklar gelir, masa açılır, kayıt gidip döner.
+func _gercek() -> void:
+	if not ResourceLoader.exists("res://oyun/cekirdek/oyun.gd"): return
+	var S: GDScript = load("res://oyun/cekirdek/oyun.gd")
+	if S == null or not S.can_instantiate(): print("  atlandı: oyun.gd derlenmiyor"); return
+	for id: String in veri["harpler"]:
+		var o: Object = S.new()
+		o.call("yukle")
+		var v: Dictionary = o.get("veri"); v["harpler"] = veri["harpler"]; v["cepheler"] = veri["cepheler"]; v["ordular"] = veri["ordular"]; v["olaylar"] = []
+		o.get("akis").call("dizinle"); o.call("yeni", 5)
+		var d: Object = o.get("durum"); var h: Object = o.get("harp")
+		var bas: Array = {"rus93": [1877, 4], "yunan97": [1897, 4], "trablus": [1911, 9], "balkan": [1912, 10], "buyuk": [1914, 8], "itilaf": [1914, 11], "tarafsiz": [1916, 6]}[id]
+		d.get("d")["t"] = (int(bas[0]) - 1873) * 12 + int(bas[1]) - 1
+		d.call("uygula", [{"t": "harp", "id": id, "v": "basla"}, {"t": "cephe", "id": veri["harpler"][id]["cepheler"][0], "d": 10}], {"iz": "deneme"})
+		var tur := 0; var guv := 0
+		while str(d.call("deger", "harp." + id)) == "suruyor" and guv < 400:
+			guv += 1
+			var r: String = o.call("ilerle")
+			if r == "harp":
+				for cid: String in h.call("bilgi", id)["cepheler"]: h.call("emir", cid, h.call("akilli_durus", cid))
+				h.call("tur"); tur += 1
+				if tur == 2:
+					o.call("kaydet", "user://harp_deneme.sav"); _bekle(o.call("ac", "user://harp_deneme.sav"), id + ": kayıt gidip döner")
+			elif r == "son": break
+		print("  gerçek %s: %d tur, bitiş %d.%d, hat.%s = %s, skor %s, masa '%s'" % [id, tur, d.call("yil"), d.call("ay"), veri["harpler"][id]["cepheler"][0], str(d.call("deger", "hat." + str(veri["harpler"][id]["cepheler"][0]))), str(d.call("deger", "skor." + id)), str(o.get("acik_masa"))])
+		_bekle(str(d.call("deger", "harp." + id)) == "bitti", id + ": gerçek oyunda biter"); _bekle(tur >= 3, id + ": en az üç tur oynanır")
 
 func _k(a: Dictionary, b: Dictionary) -> Dictionary:
 	var r: Dictionary = a.duplicate(); r.merge(b, true); return r
@@ -74,7 +98,8 @@ func _bekle(ok: bool, ad: String) -> void:
 func _dizi(ad: String, id: String, y: int, m: int, s: Dictionary, iz: bool, onc := "", bot := "akilli") -> int:
 	var N: int = 40; var sk := 0.0; var kb := 0.0; var kd := 0.0; var son: Dictionary = {}
 	for i: int in N:
-		var o := SahteOyun.new(); o.veri = veri; o.durum.tohum = i + 1
+		var o := SahteOyun.new(); o.veri = veri; o.durum.d["tohum"] = i + 1
+		for oid: String in veri["ordular"]: o.durum.d["ordu"][oid] = (veri["ordular"][oid] as Dictionary).duplicate(true)
 		o.durum.s = {"yil": y, "ay": m, "sahip.kafkasya": "RU", "tutan.kafkasya": "RU", "tutan.nis": "SR", "sahip.nis": "SR", "tutan.tuna": "OS" if y < 1878 else "BU", "sahip.tuna": "OS" if y < 1878 else "BU"}
 		if y > 1878:
 			for q: String in ["kars", "batum"]: o.durum.s["tutan." + q] = "RU"; o.durum.s["sahip." + q] = "RU"
@@ -94,6 +119,7 @@ func _dizi(ad: String, id: String, y: int, m: int, s: Dictionary, iz: bool, onc 
 					match bot:
 						"akilli": d = h.call("akilli_durus", cid)
 						"acemi": d = "taarruz" if t == 0 and cid != "arnavutluk" else "tut"
+						"bot93": d = "taarruz" if (cid == "tuna" and t == 4) or (cid == "kafkas93" and t in [3, 4]) else "tut"
 						"tarihi": d = "taarruz" if cid == "kafkas" and (t == 0 or t >= 9) else "tut"
 					h.call("emir", cid, d)
 					var c: Dictionary = h.call("cephe", cid)

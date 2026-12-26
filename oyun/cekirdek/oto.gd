@@ -230,6 +230,10 @@ func _masa() -> bool:
 	var m: Dictionary = bm.masa(id)
 	if m.is_empty():
 		return false
+	if (ad == "sahin" or ad == "rastgele") and rng.randf() < 0.1:
+		bm.kalk()
+		masalar[id] = "kalk"
+		return true
 	var maddeler: Array = (m.get("maddeler", []) as Array).duplicate()
 	if ad == "rastgele":
 		for i: int in range(maddeler.size() - 1, 0, -1):

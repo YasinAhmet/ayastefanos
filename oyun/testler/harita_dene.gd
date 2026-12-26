@@ -34,7 +34,6 @@ func _kos() -> void:
 	kok.theme = Tema.tema()
 	root.add_child(kok)
 	kok.set_anchors_preset(Control.PRESET_FULL_RECT)
-	kok.size = Vector2(1600, 900)
 	var o := SahteOyun.new()
 	o.veri = JSON.parse_string(FileAccess.get_file_as_string("res://oyun/veri/ornek.json"))
 	o.durum.d["asayis.manastir"] = 15
@@ -44,7 +43,6 @@ func _kos() -> void:
 	var h := Harita.new()
 	kok.add_child(h)
 	h.set_anchors_preset(Control.PRESET_FULL_RECT)
-	h.size = kok.size
 	h.kur(o)
 	for i in 6: await process_frame
 	await _cek(yol + "/h1.png")
@@ -53,7 +51,10 @@ func _kos() -> void:
 	o.durum.d["tutan.selanik"] = "YU"
 	h.sarsinti(8.0)
 	h.guncelle()
-	await create_timer(0.7).timeout
+	print(h._akis.keys())
+	h.onizle({"kosova": "SR"})
+	while h._akis.is_empty() or float(h._akis["dogu_rumeli"]["t"]) < 0.3:
+		await process_frame
 	await _cek(yol + "/h2.png")
 	# belge örneği
 	var b := Tema.belge("irade")

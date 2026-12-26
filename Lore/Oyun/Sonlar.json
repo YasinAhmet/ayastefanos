@@ -1,0 +1,831 @@
+{
+ "eksenler": {
+  "rejim": [
+   {
+    "id": "padisah_meclis",
+    "ad": "Meclisli hanedan",
+    "kosul": "koltuk = saray & mesrutiyet = acik"
+   },
+   {
+    "id": "mutlak",
+    "ad": "Saray idaresi",
+    "kosul": "koltuk = saray"
+   },
+   {
+    "id": "firka",
+    "ad": "Tek fırkanın devleti",
+    "kosul": "koltuk = cemiyet & mesrutiyet != acik"
+   },
+   {
+    "id": "mesruti",
+    "ad": "Seçimli meşrutiyet",
+    "kosul": "mesrutiyet = acik & mutareke != mondros"
+   },
+   {
+    "id": "ikili_meclis",
+    "ad": "Anadolu'da toplanan Meclis",
+    "kosul": "mutareke = mondros & anadolu = devlet"
+   },
+   {
+    "id": "ikili",
+    "ad": "Bir payitaht, bir kongre",
+    "kosul": "mutareke = mondros"
+   },
+   {
+    "id": "gecici",
+    "ad": "Meclisi bekleyen kabine"
+   }
+  ],
+  "sinir": [
+   {
+    "id": "genis",
+    "ad": "Rumeli'den Bağdat'a",
+    "kosul": "tutan.selanik = OS & tutan.suriye = OS & tutan.bagdat = OS"
+   },
+   {
+    "id": "rumelili",
+    "ad": "Rumeli ayağı duran devlet",
+    "kosul": "tutan.selanik = OS"
+   },
+   {
+    "id": "arapli",
+    "ad": "Arap vilayetleri elde",
+    "kosul": "tutan.suriye = OS & tutan.bagdat = OS"
+   },
+   {
+    "id": "dogu",
+    "ad": "Doğu kapısı kapalı",
+    "kosul": "tutan.kars = OS & tutan.istanbul = OS & tutan.aydin = OS"
+   },
+   {
+    "id": "anadolu",
+    "ad": "Anadolu ve Trakya",
+    "kosul": "tutan.istanbul = OS & tutan.aydin = OS"
+   },
+   {
+    "id": "isgal",
+    "ad": "İşgal altında Anadolu"
+   }
+  ],
+  "egemenlik": [
+   {
+    "id": "tam",
+    "ad": "Kendi gümrüğü, kendi Boğaz'ı",
+    "kosul": "mutareke != mondros & borc_idare != duyun & borc_idare != sert & bogaz != acik"
+   },
+   {
+    "id": "pazarlikli",
+    "ad": "Boğaz'ı ortak, hükmü kendinde",
+    "kosul": "mutareke != mondros & borc_idare != duyun & borc_idare != sert"
+   },
+   {
+    "id": "alacakli",
+    "ad": "Hazinesi alacaklının elinde",
+    "kosul": "mutareke != mondros"
+   },
+   {
+    "id": "anadoluda",
+    "ad": "Hükmü payitahtın dışında yürüyen",
+    "kosul": "anadolu = devlet"
+   },
+   {
+    "id": "komiser",
+    "ad": "Yüksek komiserlerin altında"
+   }
+  ],
+  "toplum": [
+   {
+    "id": "birlikte",
+    "ad": "Birlikte kalanlar",
+    "kosul": "tehcir != genel & guven.ermeni >= 45 & guven.arap >= 45 & guven.rum >= 40"
+   },
+   {
+    "id": "yarali",
+    "ad": "Eksilenlerin memleketi",
+    "kosul": "tehcir = genel & sec.geri_donus_1919 = 2"
+   },
+   {
+    "id": "bos",
+    "ad": "Boş evlerin memleketi",
+    "kosul": "tehcir = genel"
+   },
+   {
+    "id": "kirgin",
+    "ad": "Kırgın vilayetler",
+    "kosul": "guven.arap < 30 | guven.ermeni < 30 | guven.kurt < 30"
+   },
+   {
+    "id": "temkinli",
+    "ad": "Temkinli komşular"
+   }
+  ],
+  "hafiza": [
+   {
+    "id": "yuzlesen",
+    "ad": "Defterini açık tutan",
+    "kosul": "sec.adalet_genel = 2 | sec.son_baris = 1 | sec.adalet_dosya = 1"
+   },
+   {
+    "id": "yarim",
+    "ad": "Hükmü yarım kalan",
+    "kosul": "tehcir = genel & (sec.adalet_genel = 1 | sec.gaip_1919 = 3)"
+   },
+   {
+    "id": "ortulu",
+    "ad": "Evrakı mühürlü",
+    "kosul": "sec.adalet_genel = 3 | sec.adalet_dosya = 3 | sec.son_baris = 2"
+   },
+   {
+    "id": "anit",
+    "ad": "Taşı dikilmiş",
+    "kosul": "sec.adalet_dosya = 2"
+   },
+   {
+    "id": "anlatilan",
+    "ad": "Kahvelerde anlatılan"
+   }
+  ]
+ },
+ "sonlar": [
+  {
+   "id": "galip_defter",
+   "ad": "Zaferin Altındaki Defter",
+   "sira": 1,
+   "metin": "Galiplerin salonunda bayrağınız vardı. Salonun kapısında ise Ermeni heyetinin dağıttığı fotoğraflar. Hiçbir madde o fotoğrafları geri toplatmadı. Memleket kazandığı harbin ders kitabını yazarken bir bölümün başlığını boş bıraktı; o başlığı sonra başkaları koydu.",
+   "kosul": "mutareke = galip & tehcir = genel"
+  },
+  {
+   "id": "galip_mesruti",
+   "ad": "Kazanan Meclis",
+   "sira": 2,
+   "metin": "Harpten galip çıkan orduyu, terhis kanununu görüşen bir Meclis karşıladı. İlk kavga geçit resminin masrafı yüzünden çıktı. Zafer takının tahtaları o kış mekteplere soba odunu oldu; kimse bunu ayıp saymadı.",
+   "kosul": "mutareke = galip & mesrutiyet = acik & mesruiyet >= 45"
+  },
+  {
+   "id": "galip_eksik",
+   "ad": "Müttefikin İştahı",
+   "sira": 3,
+   "metin": "Harbi doğru tarafta bitirdiniz. Müttefikleriniz teşekkür telgrafının ardından petrol heyeti yolladı. Harita duruyor, kenarlarında kurşun kalemle yazılmış yabancı adlar var.",
+   "kosul": "mutareke = galip"
+  },
+  {
+   "id": "ayakta_eksik",
+   "ad": "Ayakta Kalan, Eksik Kalan",
+   "sira": 4,
+   "metin": "İmparatorluk ayakta kaldı. 1915'te boşalan kasabalarda ayakta kalanın ne olduğunu kimse aynı kelimeyle söylemiyor. Çeşmelerin kitabesini okuyacak kimse kalmamış. Devletin en iyi korunan sınırları, artık bu sessizliğin etrafından geçiyor.",
+   "kosul": "mutareke != mondros & tehcir = genel"
+  },
+  {
+   "id": "vilayetler",
+   "ad": "Vilayetler Birliği",
+   "sira": 5,
+   "metin": "Şam bütçesini kendi yazıyor, Bağdat kendi mühendisini seçiyor. İstanbul'daki Meclis'te tercüman kürsüsü hiç boş kalmadı. İmparatorluk kelimesi resmî evrakta seyrekleşti; vergi ise ilk defa vaktinde geldi.",
+   "kosul": "mutareke != mondros & arap_siyaseti = ozerk & mesrutiyet = acik"
+  },
+  {
+   "id": "rumeli",
+   "ad": "Rumeli Duruyor",
+   "sira": 6,
+   "metin": "Selanik treni hâlâ Sirkeci'den kalkıyor. 1912'de tutulan hat, büyük harbin sonunda da haritanın batı kenarı oldu. Bir kuşak muhacirlik kelimesini büyüklerinden öğrendi; kendisi hiç yola çıkmadı.",
+   "kosul": "mutareke != mondros & balkan_sonuc = zafer & tutan.selanik = OS"
+  },
+  {
+   "id": "dogu_kapisi",
+   "ad": "Kars Kapısı",
+   "sira": 7,
+   "metin": "1878'de kaybedilen kalenin anahtarı kırk yıl sonra geri geldi. Kalede artık üç dilde nöbet emri okunuyor. Rusya'nın ne olacağını bilen yok; anahtar bu yüzden her akşam sayılıyor.",
+   "kosul": "mutareke != mondros & tutan.kars = OS & elviye != osmanli"
+  },
+  {
+   "id": "hanedan_meclis",
+   "ad": "Meclisli Hanedan",
+   "sira": 8,
+   "metin": "Çar, Kayzer ve Avusturya imparatoru gitti. İstanbul'da hükümdar kasım ayında Meclis'i açtı, nutkunu kabine yazmıştı. Taht yerinde kaldı; anahtarı başkasında duruyor.",
+   "kosul": "mutareke != mondros & koltuk = saray & mesrutiyet = acik"
+  },
+  {
+   "id": "yildiz",
+   "ad": "Yıldız'ın Uzun Sonbaharı",
+   "sira": 9,
+   "metin": "Harp geçti, saray aynı saatte uyandı. Jurnaller azaldı, dilekçeler arttı. Yıldız'ın bahçesinde yapraklar toplanırken bahçıvanlar, bekçilerin sayısını konuşuyor.",
+   "kosul": "mutareke != mondros & koltuk = saray"
+  },
+  {
+   "id": "kisla",
+   "ad": "Kışla Barışı",
+   "sira": 10,
+   "metin": "Ordu dağılmadı, siyaset ordunun yanına taşındı. Tatbikat günleri gazetede hava durumunun yanında basılıyor. Sınırlar sakin. Kahvede yüksek sesle konuşan önce etrafına bakıyor.",
+   "kosul": "mutareke != mondros & ordu >= 50 & mesrutiyet != acik"
+  },
+  {
+   "id": "alacaklilar",
+   "ad": "Alacaklıların İmparatorluğu",
+   "sira": 11,
+   "metin": "Toprak kaldı, gelirleri rehinde kaldı. 1875'te başlayan hesap yeni bir faizle yenilendi. Boğaz'dan geçen geminin bayrağını siz selamlıyorsunuz, resmini başkası topluyor.",
+   "kosul": "mutareke != mondros & (borc_idare = sert | borc >= 75)"
+  },
+  {
+   "id": "erken",
+   "ad": "Harpten Erken İnenler",
+   "sira": 12,
+   "metin": "Ötekiler son iki taarruzu yaparken sizin askeriniz hasada yetişti. Tarih kitapları bu barışı iki satırla geçti. O iki satırın arasında yaşayan yüz binlerce adam var.",
+   "kosul": "mutareke = erken"
+  },
+  {
+   "id": "tarafsiz",
+   "ad": "Fırtınanın Kıyısı",
+   "sira": 13,
+   "metin": "Kendi seçmediğiniz bir harbi kendi hududunuzda karşıladınız. Paris'te size mağlup demek için bir madde bulunamadı. Tarafsızlığın mezarlıkları da var; ötekilerden küçük, baharda yine de bakım istiyor.",
+   "kosul": "ittifak = tarafsiz & mutareke != mondros"
+  },
+  {
+   "id": "ayakta",
+   "ad": "Ayakta İmza",
+   "sira": 14,
+   "metin": "İmza atılırken murahhas sandalyesini geri itti ve ayağa kalktı. Fotoğrafta bu yüzden bulanık çıktı. İmparatorluk küçüldü, borçlandı, yoruldu; ertesi sabah yine kendi postasını dağıttı.",
+   "kosul": "mutareke != mondros"
+  },
+  {
+   "id": "payitaht_yolda",
+   "ad": "Payitaht Yolda",
+   "sira": 15,
+   "metin": "İki sandık evrakla İzmit'i geçtiniz. İstanbul'da saray muhafızı üç gün boş odaları bekledi. Ankara'da hükümdara ayrılan mektep odasının sobası tütüyordu; ilk irade pencere açıkken yazıldı.",
+   "kosul": "sec.son_devlet = 2"
+  },
+  {
+   "id": "millet_muhru",
+   "ad": "Milletin Mührü",
+   "sira": 16,
+   "metin": "Mühür kâğıda ters basıldı. O kâğıtla Ankara'da bir Meclis toplandı, kaçırılan tüfekler sandıklardan çıktı. İşgal sürüyor. Bu defa karşısında, emri kimin verdiğini bilen bir memleket var.",
+   "kosul": "sec.son_devlet = 1"
+  },
+  {
+   "id": "gizli_el",
+   "ad": "İmzasız Yardım",
+   "sira": 17,
+   "metin": "Un yazılı sandıklar Anadolu'ya gitmeye devam etti. Kimse kimin gönderdiğini açıkça sormadı. Zafer günü kürsüde adınız geçmedi; depo müdürünün çekmecesinde ise bütün makbuzlar duruyordu.",
+   "kosul": "sec.son_devlet = 3"
+  },
+  {
+   "id": "sivas_barisi",
+   "ad": "Sivas'la Konuşan İstanbul",
+   "sira": 18,
+   "metin": "Telgraf hattı yeniden iki yönlü çalıştı. Seçim sandıkları işgal askerlerinin önünden geçirilerek taşındı. Payitaht ile Anadolu birbirine güvenmiyor, aynı listeye oy veriyor.",
+   "kosul": "sec.son_sivas = 2"
+  },
+  {
+   "id": "manda",
+   "ad": "Uzaktaki Vasi",
+   "sira": 19,
+   "metin": "Mektubunuza Vaşington'dan bir komisyon geldi, ceviz sandıklarla rapor götürdü. Senato raporu okumadı. Memleket vasisini beklerken Anadolu, beklemekten vazgeçenlerin sesini duymaya başladı.",
+   "kosul": "mutareke = mondros & sec.wilson_1918 = 1 & borc_idare = sert"
+  },
+  {
+   "id": "sessiz_masa",
+   "ad": "Cevapsız Telgraf",
+   "sira": 20,
+   "metin": "Sivas'ın son telgrafı makineden çıktı, yere değdi. Payitahtta kimse eğilip almadı. Ertesi gün daireler açıldı, memurlar yerlerine oturdu; memleketin işi başka bir şehirde görülüyordu.",
+   "kosul": "sec.son_sivas = 3"
+  },
+  {
+   "id": "mondros_samsun",
+   "ad": "Mondros'tan Samsun'a",
+   "sira": 21,
+   "metin": "Yirmi beş maddelik mütareke, altmış bir gemilik donanma, İzmir rıhtımında bir sabah. Ardından Samsun'a yanaşan eski bir vapur. İmparatorluğun 1873'te bu masada başlayan hikâyesi, masadan kalkıp giden bir müfettişle kapandı. Gerisi başka bir memleketin kitabıdır."
+  }
+ ],
+ "kartlar": [
+  {
+   "id": "k_rejim_1",
+   "eksen": "rejim",
+   "baslik": "Örtülü sıralar",
+   "metin": "Meclis'in sıraları çarşafla örtüldü. Hademe toz alıyor, anahtarı kimin istediğini her cuma deftere yazıyor.",
+   "kosul": "mesrutiyet = tatil"
+  },
+  {
+   "id": "k_rejim_2",
+   "eksen": "rejim",
+   "baslik": "Açık kürsü",
+   "metin": "Meclis çalışıyor. Zabıt kâtipleri bağırışları da yazıyor; ciltler her yıl kalınlaşıyor.",
+   "kosul": "mesrutiyet = acik"
+  },
+  {
+   "id": "k_rejim_3",
+   "eksen": "rejim",
+   "baslik": "Yarım kapı",
+   "metin": "Meclis binasının kapısı açık, bütçe odası kilitli. Mebuslar hangi soruyu soramayacaklarını biliyor.",
+   "kosul": "mesrutiyet = kisitli"
+  },
+  {
+   "id": "k_rejim_4",
+   "eksen": "rejim",
+   "baslik": "Taif'teki oda",
+   "metin": "Midhat Paşa'nın Taif'te öldüğü odanın penceresi 1918'de hâlâ demirliydi. Kanunu yaşadı, kendisi mahkemesini görmedi.",
+   "kosul": "midhat = taif"
+  },
+  {
+   "id": "k_rejim_5",
+   "eksen": "rejim",
+   "baslik": "Midhat Paşa'nın taslağı",
+   "metin": "Midhat Paşa'nın kenarına not düştüğü 1876 taslağı Meclis kütüphanesinde. Mebuslar kavga ederken onu açıyor.",
+   "kosul": "midhat = itibarli"
+  },
+  {
+   "id": "k_rejim_6",
+   "eksen": "rejim",
+   "baslik": "1908'in susanları",
+   "metin": "Bastırılan subayların kimi Büyük Harp'te öldü, kimi paşa oldu. Aynı dilekçenin iki nüshası iki ayrı mezardan çıktı.",
+   "kosul": "devrim_1908 = bastirildi"
+  },
+  {
+   "id": "k_rejim_7",
+   "eksen": "rejim",
+   "baslik": "Padişahın ilanı",
+   "metin": "1908'de kapıyı kırılmadan açtınız. Manastır'da dağa çıkacak olanlar, istasyonda bayrak sallayanların arasına karıştı.",
+   "kosul": "devrim_1908 = onden"
+  },
+  {
+   "id": "k_rejim_8",
+   "eksen": "rejim",
+   "baslik": "Resne dağları",
+   "metin": "1908 yazında bir kolağasının dağa çıkışı bütün kabinelere hatıra kaldı. Sonraki on yıl herkes dağa bakan pencereden korktu.",
+   "kosul": "devrim_1908 = ilan"
+  },
+  {
+   "id": "k_rejim_9",
+   "eksen": "rejim",
+   "baslik": "Hareket Ordusu",
+   "metin": "1909'da Selanik'ten gelen trenler dönüş biletlerini kullanmadı. Ordu payitahtta oturmayı öğrendi.",
+   "kosul": "mart_31 = hareket"
+  },
+  {
+   "id": "k_rejim_10",
+   "eksen": "rejim",
+   "baslik": "Atılmayan kurşun",
+   "metin": "1909'da Ayasofya Meydanı'nda pazarlıkla dağılan alaylar vardı. O gün ölmeyenlerin adını kimse bilmiyor.",
+   "kosul": "mart_31 = uzlasi"
+  },
+  {
+   "id": "k_rejim_11",
+   "eksen": "rejim",
+   "baslik": "Merdivendeki kan",
+   "metin": "1913'te Babıâli merdiveninde Nâzım Paşa öldürüldü. Taş yıkandı; sonraki kabineler aynı basamağa basmadan çıktı.",
+   "kosul": "babiali = basildi"
+  },
+  {
+   "id": "k_rejim_12",
+   "eksen": "rejim",
+   "baslik": "Kapıda duran atlı",
+   "metin": "1913'te Babıâli'nin kapısı tutuldu. O günden sonra hükümetler takrirle düştü, tabancayla düşen olmadı.",
+   "kosul": "babiali = onlendi"
+  },
+  {
+   "id": "k_rejim_13",
+   "eksen": "rejim",
+   "baslik": "Jurnal sandıkları",
+   "metin": "Yıldız'dan çıkan jurnaller yıllarca okundu. En çok aranan şey, okuyanın kendi adıydı.",
+   "kosul": "istihbarat = jurnal"
+  },
+  {
+   "id": "k_rejim_14",
+   "eksen": "rejim",
+   "baslik": "Kütüphanesi açık kuşak",
+   "metin": "Mekteplerde kitabı saklamadan okuyan bir kuşak yetişti. Harpte telgraf başında, Meclis'te kürsüde onlar vardı.",
+   "kosul": "mektepler = acik"
+  },
+  {
+   "id": "k_sinir_15",
+   "eksen": "sinir",
+   "baslik": "Yeşilköy'deki abide",
+   "metin": "Ruslar 1878'de Yeşilköy'e kadar geldi, sonra oraya bir abide diktiler. Abide 1914'te yıkıldı; yaşlılar yerini hâlâ gösterebiliyor.",
+   "kosul": "hat_93 = ayastefanos"
+  },
+  {
+   "id": "k_sinir_16",
+   "eksen": "sinir",
+   "baslik": "Geçitte duran kar",
+   "metin": "1877'de Balkan geçitleri tutuldu. Şıpka'nın adını taşıyan alaylar kırk yıl sonra hâlâ kışlık kaputuyla övünüyordu.",
+   "kosul": "hat_93 = balkan"
+  },
+  {
+   "id": "k_sinir_17",
+   "eksen": "sinir",
+   "baslik": "Kırk yıllık sınır",
+   "metin": "Kars 1878'de Rusya'ya geçti. Kırk yıl boyunca sınırın iki yanında aynı düğünün davetiyesi iki ayrı pulla gitti.",
+   "kosul": "elviye = rus"
+  },
+  {
+   "id": "k_sinir_18",
+   "eksen": "sinir",
+   "baslik": "Kiralanan ada",
+   "metin": "1878'de Kıbrıs'ın idaresini verdiniz. Kira hesabı yıllarca borç senedine sayıldı, ada geri sayılmadı.",
+   "kosul": "kibris = kira"
+  },
+  {
+   "id": "k_sinir_19",
+   "eksen": "sinir",
+   "baslik": "Kalan ada",
+   "metin": "Kıbrıs'ı 1878'de vermediniz. Magosa limanındaki kömür deposu Londra'nın haritasında boş bir daire olarak kaldı.",
+   "kosul": "kibris = osmanli | kibris = reddedildi"
+  },
+  {
+   "id": "k_sinir_20",
+   "eksen": "sinir",
+   "baslik": "Kahire'deki kışla",
+   "metin": "1882'de Mısır'a giren İngiliz askeri çıkmadı. 1917'de Kudüs'e yürüyen orduların ekmeği Kahire'de pişti.",
+   "kosul": "misir = ingiliz"
+  },
+  {
+   "id": "k_sinir_21",
+   "eksen": "sinir",
+   "baslik": "İskenderiye'ye giden vapur",
+   "metin": "1882'de Mısır'a kendi askeriniz çıktı. Kanal'ın iki kıyısında çocuklar yıllarca aynı kışla borusuna uyandı.",
+   "kosul": "misir = osmanli"
+  },
+  {
+   "id": "k_sinir_22",
+   "eksen": "sinir",
+   "baslik": "Çöldeki zabitler",
+   "metin": "Trablus'un iç bölgesinde birkaç zabit, harp bittikten sonra da maaş bordrosu tuttu. Bordroyu ödeyen çıkmadı.",
+   "kosul": "trablus = direnis"
+  },
+  {
+   "id": "k_sinir_23",
+   "eksen": "sinir",
+   "baslik": "Son Afrika sancağı",
+   "metin": "Trablusgarp İtalya'ya kaldı. Mebusları Meclis'te bir süre daha oturdu, sonra sıraları kaldırıldı.",
+   "kosul": "trablus = italya"
+  },
+  {
+   "id": "k_sinir_24",
+   "eksen": "sinir",
+   "baslik": "Rumeli'nin anahtarları",
+   "metin": "1912 kışında kaçan ailelerin kilitlediği evler var. Anahtarların bir kısmı İstanbul'da torunlara verildi.",
+   "kosul": "balkan_sonuc = bozgun"
+  },
+  {
+   "id": "k_sinir_25",
+   "eksen": "sinir",
+   "baslik": "Edirne'ye dönüş",
+   "metin": "Edirne 1913'te geri alındı. Selimiye'nin kubbesinde bir gülle izi bırakıldı, tamir edenler dokunmadı.",
+   "kosul": "balkan_sonuc = edirne"
+  },
+  {
+   "id": "k_sinir_26",
+   "eksen": "sinir",
+   "baslik": "1912'nin telgrafı",
+   "metin": "Balkan harbini kazandınız. Sofya, Atina ve Belgrad iki yıl sonra yeniden hesap yaparken sizi masanın başına yazdı.",
+   "kosul": "balkan_sonuc = zafer"
+  },
+  {
+   "id": "k_sinir_27",
+   "eksen": "sinir",
+   "baslik": "Hanya'dan gelenler",
+   "metin": "Girit'ten gelenler Ayvalık'a kendi dilleriyle yerleşti. Komşuları Rumca konuştukları için onlara 'gâvur' dedi; camiye birlikte gittiler.",
+   "kosul": "girit = yunan"
+  },
+  {
+   "id": "k_sinir_28",
+   "eksen": "sinir",
+   "baslik": "İmzadan sonra giden şehir",
+   "metin": "Musul imzadan sonra işgal edildi. Protesto numarası yıllarca yeni notaların altına yazıldı.",
+   "kosul": "tutan.musul = IN"
+  },
+  {
+   "id": "k_sinir_29",
+   "eksen": "sinir",
+   "baslik": "Kordon'daki sabah",
+   "metin": "15 Mayıs 1919'da İzmir rıhtımında üç yüzü aşkın insan öldü. Şehrin saat kulesi o gün de her saat başı çaldı.",
+   "kosul": "tutan.aydin = YU"
+  },
+  {
+   "id": "k_sinir_30",
+   "eksen": "sinir",
+   "baslik": "Selanik treni",
+   "metin": "Selanik'ten Sirkeci'ye tren vaktinde geliyor. Yataklıda Ladino konuşan bir tüccar pencereye vuran yağmuru dinliyor.",
+   "kosul": "tutan.selanik = OS"
+  },
+  {
+   "id": "k_egemenlik_31",
+   "eksen": "egemenlik",
+   "baslik": "Yarım kupon",
+   "metin": "1875'te faizleri tek taraflı yarıya indirdiniz. Londra'daki dul bir senet sahibi 1919'da hâlâ öteki yarıyı soruyordu.",
+   "kosul": "iflas = tek_tarafli"
+  },
+  {
+   "id": "k_egemenlik_32",
+   "eksen": "egemenlik",
+   "baslik": "Sarayın eksilen sofrası",
+   "metin": "1875'te kesintiye saraydan başladınız. Alacaklılar bunu bir daha hiçbir hükümdarda görmediklerini yazdı.",
+   "kosul": "iflas = ic_kesinti"
+  },
+  {
+   "id": "k_egemenlik_33",
+   "eksen": "egemenlik",
+   "baslik": "Altı bin memur",
+   "metin": "Düyun-u Umumiye'nin memurları mütarekede de vergi topladı. İstanbul'un en iyi ısınan dairesi orasıydı.",
+   "kosul": "borc_idare = duyun"
+  },
+  {
+   "id": "k_egemenlik_34",
+   "eksen": "egemenlik",
+   "baslik": "Kendi hesap defteri",
+   "metin": "Borç idaresini Osmanlı kâtipleri tuttu. Yanlış da yaptılar; düzeltmek için kimseden izin istemediler.",
+   "kosul": "borc_idare = yerli"
+  },
+  {
+   "id": "k_egemenlik_35",
+   "eksen": "egemenlik",
+   "baslik": "Mühürlü gümrük",
+   "metin": "Gümrük hasılatı kasaya girmeden sayılıyor. Sayan memurun maaşı, valinin maaşından yüksek.",
+   "kosul": "borc_idare = sert"
+  },
+  {
+   "id": "k_egemenlik_36",
+   "eksen": "egemenlik",
+   "baslik": "Kolcunun kurşunu",
+   "metin": "Reji kolcularıyla kaçakçılar arasında binlerce köylü öldü. Karadeniz'de tütün türkülerinin çoğunda bir kolcunun adı geçer.",
+   "kosul": "tutun = reji"
+  },
+  {
+   "id": "k_egemenlik_37",
+   "eksen": "egemenlik",
+   "baslik": "Kendi tütünü",
+   "metin": "Tütün milli idareye geçti. Samsun'da denkler iskeleye inerken tartıyı köylünün oğlu tutuyor.",
+   "kosul": "tutun = milli"
+  },
+  {
+   "id": "k_egemenlik_38",
+   "eksen": "egemenlik",
+   "baslik": "Pozantı'daki aktarma",
+   "metin": "Bağdat hattı Toros'ta yarım kaldı. Harp boyunca asker orada trenden inip dağı yürüdü, öbür yanda yeniden bindi.",
+   "kosul": "demiryolu = alman"
+  },
+  {
+   "id": "k_egemenlik_39",
+   "eksen": "egemenlik",
+   "baslik": "Erzurum'a giden tren",
+   "metin": "Rayı önce Anadolu'ya döşediniz. 1914 kışında Erzurum istasyonunda bekleyen kaputlar, hangi yıl döşendiğini sordurmadı.",
+   "kosul": "demiryolu = anadolu"
+  },
+  {
+   "id": "k_egemenlik_40",
+   "eksen": "egemenlik",
+   "baslik": "Çanakkale'nin suyu",
+   "metin": "Donanma 1915'te Boğaz'ı geçemedi. Yamaçlarda iki tarafın çocukları birbirine birkaç metre uzakta yatıyor.",
+   "kosul": "bogaz != gecildi & ittifak = alman"
+  },
+  {
+   "id": "k_egemenlik_41",
+   "eksen": "egemenlik",
+   "baslik": "Haliç'in pası",
+   "metin": "Zırhlılar yıllarca Haliç'te yattı. Mütarekede işgal gemileri demirlerken, paslı zincirler hâlâ aynı şamandıradaydı.",
+   "kosul": "donanma_hal = halic"
+  },
+  {
+   "id": "k_egemenlik_42",
+   "eksen": "egemenlik",
+   "baslik": "Goltz'un raporu",
+   "metin": "Alman müşavirin raporu 1880'lerden beri dolaptaydı. Bir kurmay onu 1913'te, bozgunu yazarken buldu.",
+   "kosul": "ordu_reformu = kagitta"
+  },
+  {
+   "id": "k_egemenlik_43",
+   "eksen": "egemenlik",
+   "baslik": "Vaktinde gelen vagon",
+   "metin": "Manevralar gerçekten yapıldı. Harpte tümenler, haritada yazan yerde ve yazan günde bulundu.",
+   "kosul": "ordu_reformu = tam"
+  },
+  {
+   "id": "k_toplum_44",
+   "eksen": "toplum",
+   "baslik": "1915",
+   "metin": "Yola çıkarılanların yüz binlercesi dönmedi. Türk kaynaklarındaki tahminler iki yüz binden başlıyor, Ermeni kaynakları bir milyonu aşan sayılar veriyor. Sayılar tartışılırken Harput'ta bir anahtar üç neslin cebinde dolaştı.",
+   "kosul": "tehcir = genel"
+  },
+  {
+   "id": "k_toplum_45",
+   "eksen": "toplum",
+   "baslik": "Yarım dönen kafileler",
+   "metin": "1915'te sevk sınırlı kaldı. Üç kafilenin listesi yine de elde; isimlerin karşısında tarih var, varış yeri yok.",
+   "kosul": "tehcir = sinirli"
+  },
+  {
+   "id": "k_toplum_46",
+   "eksen": "toplum",
+   "baslik": "Geri çekilen emir",
+   "metin": "1915'te emri durdurdunuz, failleri yargıladınız. O yıl doğan çocukların vaftiz ve sünnet kayıtları aynı kasabada tutuldu.",
+   "kosul": "tehcir = durduruldu"
+  },
+  {
+   "id": "k_toplum_47",
+   "eksen": "toplum",
+   "baslik": "1895 kışı",
+   "metin": "1894–96'da on binlerce Ermeni öldürüldü. Diyarbakır'da bir kapıdaki balta izi, kapı değişmediği için kaldı.",
+   "kosul": "dogu_1895 = katliam"
+  },
+  {
+   "id": "k_toplum_48",
+   "eksen": "toplum",
+   "baslik": "Kapıdaki nöbetçi",
+   "metin": "1895 kışında bazı valiler çarşıya vaktinde asker çıkardı. O kış açık kalan dükkânların hesabı bugün hâlâ aynı defterde.",
+   "kosul": "dogu_1895 = onlendi"
+  },
+  {
+   "id": "k_toplum_49",
+   "eksen": "toplum",
+   "baslik": "Sason'un hükmü",
+   "metin": "Sason'da ateş emrini verenlere hesap soruldu. Muş'ta köylüler mahkeme gününü tarih başlangıcı gibi kullandı.",
+   "kosul": "sason = hesap"
+  },
+  {
+   "id": "k_toplum_50",
+   "eksen": "toplum",
+   "baslik": "Dönen anahtar",
+   "metin": "Harput'ta anahtar kapıyı açtı. Evden çıkan muhacir ailesine kasabanın kenarında iki göz oda yapıldı; iki kadın bir süre sonra aynı fırını kullandı.",
+   "kosul": "sec.geri_donus_1919 = 2"
+  },
+  {
+   "id": "k_toplum_51",
+   "eksen": "toplum",
+   "baslik": "Cami avluları",
+   "metin": "Muhacirler kışı cami avlularında geçirdi. Kayıtları tutulmadığı için ölenlerin sayısını imamlar tahmin etti.",
+   "kosul": "muhacir = basibos"
+  },
+  {
+   "id": "k_toplum_52",
+   "eksen": "toplum",
+   "baslik": "Yeni köylerin adı",
+   "metin": "Muhacirler planlı yerleştirildi. Yeni köylerin adları Rumeli'den ve Kafkas'tan geldi; bazılarının altında daha eski bir ad da vardı.",
+   "kosul": "muhacir = iskan"
+  },
+  {
+   "id": "k_toplum_53",
+   "eksen": "toplum",
+   "baslik": "Beyrut'un meydanı",
+   "metin": "1916'da Beyrut ve Şam'da aydınlar asıldı. Meydana sonra Şehitler adı verildi; mübaşir listesi hâlâ Türkçe.",
+   "kosul": "arap_siyaseti = daragaci"
+  },
+  {
+   "id": "k_toplum_54",
+   "eksen": "toplum",
+   "baslik": "Şam bütçesi",
+   "metin": "Şam kendi bütçesini yazdı. İlk yılın açığı kadar ilk yılın kavgası da kendisinindi.",
+   "kosul": "arap_siyaseti = ozerk"
+  },
+  {
+   "id": "k_toplum_55",
+   "eksen": "toplum",
+   "baslik": "Raydaki dinamit",
+   "metin": "Hicaz hattı iane ile yapıldı, dinamitle söküldü. Çölde devrilmiş lokomotifin altında bir Hind kuruşu bulundu.",
+   "kosul": "hicaz = isyan"
+  },
+  {
+   "id": "k_toplum_56",
+   "eksen": "toplum",
+   "baslik": "Şerif'in mektubu",
+   "metin": "Şerif'le anlaşma tutuldu. Medine trenine harp yıllarında da hacı bindi; vagonlarda asker onlara yer verdi.",
+   "kosul": "hicaz = anlasma"
+  },
+  {
+   "id": "k_toplum_57",
+   "eksen": "toplum",
+   "baslik": "Batak'ın kilisesi",
+   "metin": "1876'da Batak'ta kiliseye sığınanlar öldürüldü. Avrupa'nın 1877'de Rusya'yı durdurmamasının bir sebebi o kilisedir.",
+   "kosul": "bulgar_1876 = kiyim"
+  },
+  {
+   "id": "k_toplum_58",
+   "eksen": "toplum",
+   "baslik": "İki dilli karar",
+   "metin": "Kürt aşiretleriyle yapılan toprak anlaşmaları iki dilde okundu. Van'da kaymakam kapısında artık tercüman bekletilmiyor.",
+   "kosul": "guven.kurt >= 60"
+  },
+  {
+   "id": "k_hafiza_59",
+   "eksen": "hafiza",
+   "baslik": "Karda kalan ordu",
+   "metin": "Sarıkamış'ta on binlerce asker donarak öldü. Bahar gelince köylüler düğmeleri topladı, bazılarını muhtara getirdi.",
+   "kosul": "sarikamis = felaket"
+  },
+  {
+   "id": "k_hafiza_60",
+   "eksen": "hafiza",
+   "baslik": "Bahara kalan ordu",
+   "metin": "1914 kışında taarruzu ertelediniz. Üçüncü Ordu'nun o kışki en büyük işi kaput dikmek ve ekmek pişirmekti.",
+   "kosul": "sarikamis = ertelendi"
+  },
+  {
+   "id": "k_hafiza_61",
+   "eksen": "hafiza",
+   "baslik": "Karadeniz'deki ilk top",
+   "metin": "Harbe bir baskınla girildi. Kabinedekilerin bir kısmı bunu gazeteden öğrendi, hatıralarında da öyle yazdı.",
+   "kosul": "harbe_giris = baskin"
+  },
+  {
+   "id": "k_hafiza_62",
+   "eksen": "hafiza",
+   "baslik": "Saldıranın telgrafı",
+   "metin": "Harbe saldırıya uğrayarak girdiniz. O günün telgrafı bütün barış masalarına sizinle geldi.",
+   "kosul": "harbe_giris = saldiri"
+  },
+  {
+   "id": "k_hafiza_63",
+   "eksen": "hafiza",
+   "baslik": "Osman Paşa'nın kılıcı",
+   "metin": "Plevne'nin adı marşta kaldı. Harp mekteplerinde ise her yıl aynı soru soruldu: Yardım neden vaktinde gelmedi?",
+   "kosul": "plevne = huruc | plevne = tuttu"
+  },
+  {
+   "id": "k_hafiza_64",
+   "eksen": "hafiza",
+   "baslik": "İstimbotun saati",
+   "metin": "Paşalar bir Alman gemisiyle kaçtı. Talat 1921'de Berlin'de, Cemal 1922'de Tiflis'te vuruldu; Enver aynı yaz Türkistan'da öldü.",
+   "kosul": "sec.kacis_1918 = 1"
+  },
+  {
+   "id": "k_hafiza_65",
+   "eksen": "hafiza",
+   "baslik": "Dolu sandalyeler",
+   "metin": "Harbi açanlar kendi memleketlerinde yargılandı. Celse zabıtları mekteplerde okutulmaya başlandığında bazı sayfalar uzun süre tartışıldı.",
+   "kosul": "sec.kacis_1918 = 2"
+  },
+  {
+   "id": "k_hafiza_66",
+   "eksen": "hafiza",
+   "baslik": "Kaymakamın mezarı",
+   "metin": "Boğazlıyan kaymakamı kimilerinin defterinde şehit, kimilerininkinde katil diye yazılı. Ölen köylülerin adlarını iki defter de baştan sona yazmadı.",
+   "kosul": "sec.adalet_genel = 1 | sec.kemal_bey = 1"
+  },
+  {
+   "id": "k_hafiza_67",
+   "eksen": "hafiza",
+   "baslik": "Yozgatlı kadının ifadesi",
+   "metin": "Oğlunun adını söyleyen kadının ifadesi zabta geçti. Adı, dosyanın ilk sayfasında duruyor.",
+   "kosul": "sec.adalet_genel = 2"
+  },
+  {
+   "id": "k_hafiza_68",
+   "eksen": "hafiza",
+   "baslik": "Mühürlü sandıklar",
+   "metin": "1915'in evrakı mühürlendi. Sandıkların sayısı her devirde yeniden sayıldı, hiçbir sayım ötekini tutmadı.",
+   "kosul": "sec.adalet_genel = 3"
+  },
+  {
+   "id": "k_hafiza_69",
+   "eksen": "hafiza",
+   "baslik": "Ortak liste",
+   "metin": "On yedi köyün adı iki listede de vardı. Heyet onları tek sayfaya yazdı; sayfayı her iki taraftan da imzalayan çıktı.",
+   "kosul": "sec.adalet_dosya = 1"
+  },
+  {
+   "id": "k_hafiza_70",
+   "eksen": "hafiza",
+   "baslik": "Medine'nin defteri",
+   "metin": "Revir defterindeki yedi yüz on iki isim İstanbul'a geldi. Ailelere giden mektuplarda tarih doğru yazıldı, sebep yazılmadı.",
+   "kosul": "sec.medine_1919 = 3"
+  },
+  {
+   "id": "k_hafiza_71",
+   "eksen": "hafiza",
+   "baslik": "Bakü'de bir buçuk ay",
+   "metin": "1918 güzünde ordunuz Bakü'ye girdi, bir buçuk ay kaldı. Aynı hafta Filistin cephesi çöktü.",
+   "kosul": "rus_1917 = ileri"
+  },
+  {
+   "id": "k_hafiza_72",
+   "eksen": "hafiza",
+   "baslik": "Kars'a dönen bayrak",
+   "metin": "1918'de Brest'te alınan çizgide durdunuz. Doğudaki tümenlerin yarısı başka bir cephede sabahı gördü.",
+   "kosul": "rus_1917 = brest"
+  },
+  {
+   "id": "k_hafiza_73",
+   "eksen": "hafiza",
+   "baslik": "Yağlı sandıklar",
+   "metin": "1890'ların Mauserleri depoda yıllarca bekledi. Bazıları 1919'da ilk defa yağından çıkarıldı.",
+   "kosul": "silah = depoda"
+  },
+  {
+   "id": "k_hafiza_74",
+   "eksen": "hafiza",
+   "baslik": "Dömeke'nin hesabı",
+   "metin": "1897'de Yunan ordusunu yendiniz, masada Girit'i tutamadınız. Dömeke marşı uzun süre çalındı; ikinci kıtasını bilen azdı.",
+   "kosul": "harp_1897 = bos_zafer"
+  },
+  {
+   "id": "k_hafiza_75",
+   "eksen": "hafiza",
+   "baslik": "Bandırma'nın seyir defteri",
+   "metin": "Mayıs 1919'da Samsun'a yanaşan vapurun kaptanı yolcu sayısını yazdı, havayı yazdı. Olacakları yazacak sütun yoktu.",
+   "kosul": "anadolu = direnis"
+  },
+  {
+   "id": "k_hafiza_76",
+   "eksen": "hafiza",
+   "baslik": "Un sandıkları",
+   "metin": "Anadolu'daki silahın bir kısmı devletin kendi eliyle saklandı. Sandıkların birinde hakikaten un vardı; o da yendi.",
+   "kosul": "anadolu = devlet"
+  }
+ ]
+}

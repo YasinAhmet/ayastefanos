@@ -87,7 +87,11 @@
    "azami_tur": 8,
    "ordu_ref": 38,
    "sevk": [],
-   "katilim": []
+   "katilim": [],
+   "mola": {
+    "tur": 4,
+    "ay": 2
+   }
   },
   "buyuk": {
    "ad": "Harb-i Umumî",
@@ -665,7 +669,10 @@
      "kale": {
       "omur": 9,
       "garnizon": 13,
-      "bag": 0.2
+      "bag": 0.2,
+      "acik": [
+       "gumulcine"
+      ]
      }
     },
     {

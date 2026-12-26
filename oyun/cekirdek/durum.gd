@@ -26,10 +26,23 @@ const BOS: Array = []
 var oyun: RefCounted
 var d: Dictionary = {}
 var _yollar: Dictionary = {}   # yol -> PackedStringArray
+# Modüllerin doğrudan okuduğu ortak sözlükler (aynı nesne, kopya değil).
+var tohum: int: get = _tohum
+var ordular: Dictionary: get = _ordu_d
+var harpler: Dictionary: get = _harp_d
+var skor: Dictionary: get = _skor_d
+var hat: Dictionary: get = _hat_d
 
 
 func _init(o: RefCounted = null) -> void:
 	oyun = o
+
+
+func _tohum() -> int: return int(d.get("tohum", 0))
+func _ordu_d() -> Dictionary: return d.get("ordu", {})
+func _harp_d() -> Dictionary: return d.get("harp", {})
+func _skor_d() -> Dictionary: return d.get("skor", {})
+func _hat_d() -> Dictionary: return d.get("hat", {})
 
 
 # ---------------------------------------------------------------- kuruluş
@@ -231,7 +244,13 @@ func _kayit_ac(neden: Dictionary) -> int:
 		if not cunku.has(int(n)): cunku.append(int(n))
 	if neden.get("kosul") is Dictionary:
 		_cunku_ekle(cunku, neden.kosul)
-	d.kayit.append({"no": d.kayit.size(), "olay": str(neden.get("olay", "")), "secenek": int(neden.get("secenek", -1)),
+	var olay_id: String = str(neden.get("olay", ""))
+	var sec_no: int = int(neden.get("secenek", -1))
+	if d.harp.has(olay_id):   # harp turunun kendi sonucu: oyuncu kararı değil, onu hazırlayan kararların ürünü
+		sec_no = -1
+		for n: int in _harp_sebepleri(olay_id):
+			if not cunku.has(n): cunku.append(n)
+	d.kayit.append({"no": d.kayit.size(), "olay": olay_id, "secenek": sec_no,
 		"iz": str(neden.get("iz", "")), "y": int(neden.get("y", yil())), "m": int(neden.get("m", ay())),
 		"baslik": str(neden.get("baslik", "")), "tarihi": bool(neden.get("tarihi", false)), "cunku": cunku, "degisim": []})
 	return d.kayit.size() - 1
@@ -243,6 +262,30 @@ func _kayit_kapat(no: int) -> Array:
 	if k.iz == "" and k.degisim.is_empty() and no == d.kayit.size() - 1:
 		d.kayit.pop_back()
 	return (k.degisim as Array).duplicate(true)
+
+
+const HAZIRLIK: Array = ["ordu_reformu", "silah", "rumeli_ordusu", "demiryolu", "hicaz_hatti", "donanma_hal"]
+const HARP_IKMAL: Dictionary = {"rus93": "rumeli_ikmal", "yunan97": "rumeli_ikmal", "balkan": "rumeli_ikmal", "trablus": "guney_ikmal", "buyuk": "dogu_ikmal"}
+
+## Bir harbin gidişini hazırlayan izler: cepheye verilen son kararlar, harbi başlatan karar, ordu hazırlığı.
+func _harp_sebepleri(harp_id: String) -> Array:
+	var r: Array = []
+	var yollar: Array = []
+	var h: Variant = oyun.veri.get("harpler", {}).get(harp_id, {})
+	if h is Dictionary:
+		for c: Variant in _liste(h.get("cepheler", [])): yollar.append("baski." + str(c).get_slice("@", 0))
+	yollar.append("harp." + harp_id)
+	yollar.append_array(HAZIRLIK)
+	if HARP_IKMAL.has(harp_id): yollar.append(HARP_IKMAL[harp_id])
+	for y: String in yollar:
+		var l: Array = d.iz.get(y, BOS)
+		for i: int in range(l.size() - 1, -1, -1):
+			var k: Dictionary = d.kayit[l[i][0]]
+			if k.iz != "" and k.olay != harp_id:
+				if not r.has(k.no): r.append(k.no)
+				break
+		if r.size() >= 6: break
+	return r
 
 
 func _cunku_ekle(cunku: Array, k: Variant) -> void:
@@ -334,13 +377,11 @@ func _etki(e: Dictionary, no: int) -> void:
 		"harp": _harp(no, id, str(e.get("v", "basla")))
 		"cephe":
 			var once: float = _sayi(deger("baski." + id))
+			var fark: float = _sayi(e.get("d", 0))
 			var h: Variant = oyun.harp
-			if h != null and h.has_method("baski_ekle"):
-				h.baski_ekle(id, _sayi(e.get("d", 0)))
-				_izle(no, "baski." + id, once, deger("baski." + id))
-			else: _artir(no, "baski." + id, _sayi(e.get("d", 0)), -100, 100)
-			# Cephe hattını etkileyen karar, hattın sonraki yerinin de sebebidir.
-			if not d.iz.has("hat." + id): d.iz["hat." + id] = [[no, deger("hat." + id), deger("hat." + id)]]
+			if h != null and h.has_method("cephe_etki"): h.cephe_etki(id, fark)
+			_ata("baski." + id, clampf(once + fark, -100, 100))   # olaylardan gelen toplam baskı; cephedeki anlık baskı harp.gd'dedir
+			_izle(no, "baski." + id, once, deger("baski." + id))
 		"baris": oyun.masa_ac(id, no)
 		"son": oyun.son_iste(no)
 		"nufus": _nufus(no, e)
@@ -367,13 +408,15 @@ func _harp(no: int, id: String, v: String) -> void:
 	var h: Variant = oyun.harp
 	if v == "basla" or v == "suruyor":
 		if eski == "suruyor": return
-		if h != null and h.has_method("basla"): h.basla(id)
-		_ata(yol, "suruyor")
-		_izle(no, yol, eski, "suruyor")
+		if h != null and h.has_method("basla"):
+			h.basla(id)
+			# Tablosu eksik harp hiç başlamaz; "suruyor" yazıp oyunu yanıltmayalım.
+			_ata(yol, "suruyor" if (h.suren() as Array).has(id) else "bitti")
+		else: _ata(yol, "suruyor")
 	else:
 		if h != null and h.has_method("dur"): h.dur(id)
-		if eski == "suruyor" or h == null: _ata(yol, "bitti")
-		if deger(yol) != eski: _izle(no, yol, eski, deger(yol))
+		if eski == "suruyor": _ata(yol, "bitti")
+	if deger(yol) != eski: _izle(no, yol, eski, deger(yol))
 
 
 func _nufus(no: int, e: Dictionary) -> void:
@@ -475,6 +518,7 @@ func _yaprak_nedeni(k: Dictionary, tuttu: bool) -> Dictionary:
 			if d.kayit[i].olay == yol.trim_prefix("sec.") and d.kayit[i].iz != "":
 				return _neden_yap(yol, [i, 0, d.kayit[i].secenek])
 		return {}
+	if yol.begins_with("hat.") or yol.begins_with("skor."): return _harp_nedeni(yol)
 	var l: Array = d.iz.get(yol, BOS)
 	if l.is_empty(): return {}
 	if not _sayi_mi(k.sag) or str(k.c) in ["=", "==", "!="]:
@@ -489,6 +533,25 @@ func _yaprak_nedeni(k: Dictionary, tuttu: bool) -> Dictionary:
 			agirlik = absf(fark)
 			en = l[i]
 	return {} if en.is_empty() or agirlik < 2.0 else _neden_yap(yol, en)
+
+
+## Cephe hattının ya da harp skorunun sebebi: cephede son düşen/alınan yer, yoksa cepheye verilen son karar, yoksa harbi başlatan karar.
+func _harp_nedeni(yol: String) -> Dictionary:
+	var id: String = yol.get_slice(".", 1)
+	var harp_id: String = id
+	var ad: String = ""
+	if yol.begins_with("hat."):
+		harp_id = ""
+		ad = cephe_adi(id)
+		for h: String in oyun.veri.get("harpler", {}):
+			var t: Variant = oyun.veri.harpler[h]
+			if t is Dictionary and deger("harp." + h) != "yok" and _liste(t.get("cepheler", [])).any(func(c: Variant) -> bool: return str(c).get_slice("@", 0) == id):
+				if harp_id == "" or deger("harp." + h) == "suruyor": harp_id = h
+	for i: int in range(d.kayit.size() - 1, -1, -1):
+		var k: Dictionary = d.kayit[i]
+		if k.olay == harp_id and k.iz != "" and harp_id != "" and (ad == "" or (k.iz as String).begins_with(ad)): return _neden_yap(yol, [i, 0, deger(yol)])
+	var n: Dictionary = son_neden("baski." + id)
+	return n if not n.is_empty() else son_neden("harp." + harp_id)
 
 
 func _neden_yap(yol: String, g: Array) -> Dictionary:

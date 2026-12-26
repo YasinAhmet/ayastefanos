@@ -1,0 +1,79 @@
+{
+ "layard": {
+  "ad": "Sir Henry Layard",
+  "unvan": "İngiltere'nin İstanbul elçisi",
+  "savunur": "Londra'nın Boğazlar ve Akdeniz çıkarını",
+  "tutum": 50,
+  "durum": "gorevde",
+  "donem": [
+   1876,
+   1882
+  ]
+ },
+ "sehremini": {
+  "ad": "Şehremini",
+  "unvan": "İstanbul şehremaneti",
+  "savunur": "Şehrin sağlığını ve asayişini",
+  "tutum": 50,
+  "durum": "gorevde",
+  "donem": [
+   1876,
+   1882
+  ]
+ },
+ "imam_muhacir": {
+  "ad": "Osmanpazarlı imam",
+  "unvan": "Muhacir köyünün imamı",
+  "savunur": "Köyünün dağılmamasını",
+  "tutum": 50,
+  "durum": "gorevde",
+  "donem": [
+   1876,
+   1882
+  ]
+ },
+ "karatodori": {
+  "ad": "Aleksandr Karatodori Paşa",
+  "unvan": "Berlin Kongresi'nde birinci murahhas",
+  "savunur": "Masada kurtarılabilecek toprağı",
+  "tutum": 50,
+  "durum": "gorevde",
+  "donem": [
+   1876,
+   1882
+  ]
+ },
+ "bismarck": {
+  "ad": "Otto von Bismarck",
+  "unvan": "Almanya şansölyesi, kongre reisi",
+  "savunur": "Avrupa barışını ve Berlin'in hakemliğini",
+  "tutum": 50,
+  "durum": "gorevde",
+  "donem": [
+   1876,
+   1882
+  ]
+ },
+ "bey_van": {
+  "ad": "Vanlı aşiret beyi",
+  "unvan": "Aşiret reisi",
+  "savunur": "Aşiretin dağdaki hükmünü",
+  "tutum": 50,
+  "durum": "gorevde",
+  "donem": [
+   1876,
+   1882
+  ]
+ },
+ "abdul_frasheri": {
+  "ad": "Abdül Fraşeri",
+  "unvan": "Prizren birliğinin sözcüsü",
+  "savunur": "Arnavut topraklarının bölünmemesini",
+  "tutum": 50,
+  "durum": "gorevde",
+  "donem": [
+   1876,
+   1882
+  ]
+ }
+}

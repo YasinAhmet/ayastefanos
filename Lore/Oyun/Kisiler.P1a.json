@@ -1,0 +1,38 @@
+{
+ "rustu_pasa": {
+  "ad": "Rüştü Paşa",
+  "unvan": "Sadrazam",
+  "savunur": "Beklemek ve kimseyi kızdırmamak",
+  "tutum": 50,
+  "durum": "gorevde",
+  "donem": [
+   1873,
+   1882
+  ],
+  "metin": ""
+ },
+ "cerkes_reisi": {
+  "ad": "Çerkes çete reisi",
+  "unvan": "Rumeli muhacirlerinden",
+  "savunur": "Kendi adamlarının yargılanmaması",
+  "tutum": 50,
+  "durum": "gorevde",
+  "donem": [
+   1873,
+   1878
+  ],
+  "metin": ""
+ },
+ "seyhulislam": {
+  "ad": "Şeyhülislam",
+  "unvan": "Bab-ı Meşihat",
+  "savunur": "Ulemanın itibarı",
+  "tutum": 50,
+  "durum": "gorevde",
+  "donem": [
+   1873,
+   1880
+  ],
+  "metin": ""
+ }
+}

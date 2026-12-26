@@ -47,8 +47,9 @@ for b,c in botson.items(): print(f'  {b}:',yz(c,5))
 for k,c in eks.items(): print(f'  eksen {k}:',yz(c))
 print('ÇIPA SÜRÜMLERİ:'); 
 for k,c in sorted(cipa.items(),key=lambda x:min(x[1])): print(f'  {k} {sum(c.values())} ({min(c)}…{max(c)})')
+tc=Counter(k for o in O if o['bot']=='tarihi' for k in o['cipalar']); print('  tarihi bot:',yz(tc))
 print('HARPLER:')
-for k,a in harp.items(): print(f'  {k}: {len(a)} oyun, skor %10/50/90 = {q(a,.1)}/{q(a,.5)}/{q(a,.9)}, durum {dict(hd[k])}')
+for k,a in harp.items(): print(f'  {k}: {len(a)} oyun, skor %10/50/90 = {q(a,.1)}/{q(a,.5)}/{q(a,.9)}, en iyi {max(a)}, durum {dict(hd[k])}, bot ortancası', {b:q([o['harpler'][k][1] for o in O if o['bot']==b and k in o['harpler']] or [0],.5) for b in botson})
 print('MASALAR:',{k:dict(v) for k,v in masa.items()})
 print('KAYNAK EĞRİSİ (%10/50/90): yıl hazine borc ordu donanma mesruiyet itibar')
 for y in sorted(egri):

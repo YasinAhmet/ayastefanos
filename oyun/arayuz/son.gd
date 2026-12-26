@@ -147,67 +147,83 @@ func _hukum() -> Control:
 
 # ------------------------------------------------------------------ 2: harita
 
+const DEVLET_EK := {"MI": "Mısır Hıdivliği", "AR": "Arap emirlikleri", "ER": "Ermenistan", "KU": "Kuveyt"}
+
+
+func _devlet(kod: String) -> String:
+	return str(DEVLET_EK.get(kod, Tema.devlet_adi(kod)))
+
+
 func _harita_sayfasi() -> Control:
-	var v: VBoxContainer = Tema.dikey(8)
+	var v: VBoxContainer = Tema.dikey(10)
 	var eski: Dictionary = {}
 	var yeni: Dictionary = {}
 	var isgal: Dictionary = {}
-	var giden: Array[String] = []
-	var tutulan := 0
+	var giden: Dictionary = {}       # devlet -> [il adı]
+	var kazanc: Array[String] = []
+	var giden_n := 0
+	var elde := 0
 	var d: Object = oyun.get("durum") as Object
 	for x: Variant in Defter._dizi(Defter._sozluk(oyun.get("veri")).get("iller")):
-		if not (x is Dictionary):
-			continue
-		var p: Dictionary = x
+		var p: Dictionary = Defter._sozluk(x)
 		var id: String = str(p.get("id", ""))
 		var s0: String = str(p.get("sahip", "OS"))
+		var t0: String = str(p.get("tutan", s0))
 		var s1: String = _yol(d, "sahip." + id, s0)
 		var t1: String = _yol(d, "tutan." + id, s1)
-		eski[id] = str(p.get("tutan", s0))
+		eski[id] = t0
 		yeni[id] = t1
-		if s1 != t1:
+		if s1 != t1 and t0 == "OS":
 			isgal[id] = true
-		if s0 == "OS":
-			if t1 == "OS":
-				tutulan += 1
-			else:
-				giden.append(str(p.get("ad", id)))
-	var u: HBoxContainer = Tema.yatay(18)
-	u.add_child(Tema.baslik("Ne devraldınız, ne bırakıyorsunuz", 28))
-	u.add_child(Tema.esnek())
-	var oz: Label = Tema.etiket("%d vilayet elde · %d vilayet elden çıktı" % [tutulan, giden.size()], 19, Tema.ACIK, "kalin")
-	oz.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	u.add_child(oz)
-	v.add_child(u)
+		if t1 == "OS":
+			elde += 1
+			if t0 != "OS":
+				kazanc.append(str(p.get("ad", id)))
+		elif t0 == "OS" or (s0 == "OS" and s1 != "OS"):
+			giden_n += 1
+			if not giden.has(t1):
+				giden[t1] = []
+			(giden[t1] as Array).append(str(p.get("ad", id)) + (" (işgal)" if isgal.has(id) else ""))
+	v.add_child(Tema.baslik("Ne devraldınız, ne bırakıyorsunuz", 28))
+	var h: HBoxContainer = Tema.yatay(22)
+	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(h)
 	var cerceve: PanelContainer = Tema.panel("ince", 5)
-	cerceve.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	v.add_child(cerceve)
+	cerceve.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cerceve.size_flags_stretch_ratio = 2.3
+	h.add_child(cerceve)
 	var k := Karsilastirma.new()
 	k.hazirla(eski, yeni, isgal, _yil())
 	cerceve.add_child(k)
-	var alt: HBoxContainer = Tema.yatay(18)
-	alt.add_child(Tema.etiket("Pirinç çizgiyi sürükleyin.", 16, Tema.SOLUK, "italik"))
-	var devletler: Dictionary = {}
-	for id2: Variant in yeni:
-		devletler[yeni[id2]] = true
-	for kod: Variant in devletler:
-		var kutu: HBoxContainer = Tema.yatay(5)
-		var c := ColorRect.new()
-		c.color = Tema.devlet_rengi(str(kod))
-		c.custom_minimum_size = Vector2(14, 14)
-		c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		kutu.add_child(c)
-		kutu.add_child(Tema.etiket(Tema.devlet_adi(str(kod)), 15, Tema.ACIK))
-		alt.add_child(kutu)
-	v.add_child(alt)
-	if not giden.is_empty():
-		var gl: Label = Tema.etiket("Elden çıkanlar: " + ", ".join(giden) + ".", 16, Tema.SOLUK, "govde", true)
-		gl.max_lines_visible = 2
-		gl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		gl.tooltip_text = ", ".join(giden)
-		gl.mouse_filter = Control.MOUSE_FILTER_PASS
-		v.add_child(gl)
+	var yan: PanelContainer = Tema.belge("rapor", 28)
+	yan.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(yan)
+	var l: VBoxContainer = Tema.dikey(8)
+	yan.add_child(Tema.kaydirma(l))
+	l.add_child(Tema.baslik("%d vilayet elde" % elde, 24, Tema.MUREKKEP))
+	l.add_child(Tema.etiket("%d vilayet elden çıktı" % giden_n if giden_n > 0 else "Hiçbir vilayet elden çıkmadı", 19, Tema.KIRMIZI if giden_n > 0 else Tema.YESIL, "kalin", true))
+	l.add_child(Tema.ayrac(true))
+	var kodlar: Array = giden.keys()
+	kodlar.sort_custom(func(a: Variant, b: Variant) -> bool: return (giden[a] as Array).size() > (giden[b] as Array).size())
+	for kod: Variant in kodlar:
+		l.add_child(_devlet_satiri(str(kod), _devlet(str(kod)) if str(kod) != "OS" else "Osmanlı"))
+		l.add_child(Tema.etiket(", ".join(PackedStringArray(giden[kod] as Array)), 16, Tema.MUREKKEP_SOLUK, "govde", true))
+	if not kazanc.is_empty():
+		l.add_child(_devlet_satiri("OS", "Yeniden bizde"))
+		l.add_child(Tema.etiket(", ".join(PackedStringArray(kazanc)), 16, Tema.MUREKKEP_SOLUK, "govde", true))
+	v.add_child(Tema.etiket("Pirinç çizgiyi sürükleyin: solu 1873, sağı %d. Taralı yerler işgal altındadır." % _yil(), 16, Tema.SOLUK, "italik"))
 	return v
+
+
+func _devlet_satiri(kod: String, ad: String) -> Control:
+	var r: HBoxContainer = Tema.yatay(8)
+	var c := ColorRect.new()
+	c.color = Tema.devlet_rengi(kod)
+	c.custom_minimum_size = Vector2(15, 15)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	r.add_child(c)
+	r.add_child(Tema.etiket(ad, 18, Tema.MUREKKEP, "kalin"))
+	return r
 
 
 func _yol(d: Object, yol: String, yedek: String) -> String:
@@ -343,8 +359,12 @@ class Karsilastirma extends Control:
 		yz.draw_rect(Rect2(Vector2.ZERO, yz.size), T.DENIZ)
 		if _kutu.size.x <= 0.0 or yz.size.x <= 0.0:
 			return
-		var ol: float = minf(yz.size.x / _kutu.size.x, yz.size.y / _kutu.size.y) * 0.98
-		var ot: Vector2 = yz.size / 2.0 - _kutu.get_center() * ol
+		# Çerçeveyi doldur, 1873 imparatorluğunun ortasına bak (33.5 D, 30 K).
+		var ol: float = maxf(yz.size.x / _kutu.size.x, yz.size.y / _kutu.size.y)
+		var od := Vector2(31.0 * cos(deg_to_rad(38.0)), -31.0)
+		var ot: Vector2 = yz.size / 2.0 - od * ol
+		ot.x = clampf(ot.x, yz.size.x - _kutu.end.x * ol, -_kutu.position.x * ol)
+		ot.y = clampf(ot.y, yz.size.y - _kutu.end.y * ol, -_kutu.position.y * ol)
 		var tr := Transform2D(0.0, Vector2(ol, ol), 0.0, ot)
 		for n: PackedVector2Array in _notr:
 			_boya(yz, tr * n, T.KARA)
@@ -365,6 +385,19 @@ class Karsilastirma extends Control:
 				var kk: PackedVector2Array = tr * k
 				kk.append(kk[0])
 				yz.draw_polyline(kk, Color(T.SINIR, 0.55), 1.0, true)
+				if simdi and isgal.has(id2):
+					_tara(yz, kk)
+
+	## İşgal altındaki ile çapraz tarama.
+	func _tara(yz: Control, kk: PackedVector2Array) -> void:
+		var kt := Rect2(kk[0], Vector2.ZERO)
+		for q: Vector2 in kk:
+			kt = kt.expand(q)
+		var x: float = kt.position.x - kt.size.y
+		while x < kt.end.x:
+			for parca: PackedVector2Array in Geometry2D.intersect_polyline_with_polygon(PackedVector2Array([Vector2(x, kt.end.y), Vector2(x + kt.size.y, kt.position.y)]), kk):
+				yz.draw_polyline(parca, Color(T.KIRMIZI, 0.6), 1.5, true)
+			x += 9.0
 
 	func _boya(yz: Control, u: PackedVector2Array, r: Color) -> void:
 		if u.size() < 3:
@@ -383,9 +416,9 @@ class Karsilastirma extends Control:
 		var f: Font = T.yazi("gazete")
 		var s2: String = str(yil)
 		if x > 110:
-			_sag.draw_string(f, Vector2(x - 24 - f.get_string_size("1873", 0, -1, 38).x, 50), "1873", 0, -1, 38, T.MUREKKEP)
+			_sag.draw_string(f, Vector2(x - 24 - f.get_string_size("1873", 0, -1, 38).x, size.y - 24), "1873", 0, -1, 38, T.MUREKKEP)
 		if size.x - x > 110:
-			_sag.draw_string(f, Vector2(x + 24, 50), s2, 0, -1, 38, T.KIRMIZI)
+			_sag.draw_string(f, Vector2(x + 24, size.y - 24), s2, 0, -1, 38, T.KIRMIZI)
 
 
 # ------------------------------------------------------------------ 3: zincir
@@ -561,4 +594,24 @@ func _bin(n: float) -> String:
 
 
 func _kayip_verisi() -> Dictionary:
-	return {"olum": {}, "goc": {}, "harp": []}
+	var olum: Dictionary = {}
+	var goc: Dictionary = {}
+	var harpler: Array = []
+	var du: Object = oyun.get("durum") as Object
+	var d: Dictionary = Defter._sozluk(du.get("d")) if du != null else {}
+	for cift: Array in [["olu", olum], ["goc", goc]]:
+		var kaynak: Dictionary = Defter._sozluk(d.get(cift[0]))
+		var adlar: Array = kaynak.keys()
+		adlar.sort_custom(func(a: Variant, b: Variant) -> bool: return absf(float(kaynak[a])) > absf(float(kaynak[b])))
+		for g: Variant in adlar:
+			if absf(float(kaynak[g])) >= 0.5:
+				(cift[1] as Dictionary)[g] = absf(float(kaynak[g]))
+	var hp: Object = oyun.get("harp") as Object
+	if hp != null and hp.has_method("bilgi"):
+		for id: Variant in Defter._sozluk(Defter._sozluk(oyun.get("veri")).get("harpler")):
+			if _yol(du, "harp." + str(id), "yok") == "yok":
+				continue
+			var b: Dictionary = Defter._sozluk(hp.call("bilgi", str(id)))
+			if float(b.get("kayip_biz", 0)) > 0.0:
+				harpler.append({"ad": str(b.get("ad", id)), "n": float(b["kayip_biz"]) / 1000.0})
+	return {"olum": olum, "goc": goc, "harp": harpler}

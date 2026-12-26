@@ -14,6 +14,7 @@ const DURUM_AD := {"gorevde": "", "bosta": "Görevde değil", "surgun": "Sürgü
 var oyun: Object
 var _veri: Dictionary = {}
 var _kisiler: Dictionary = {}
+var _gorevler: Dictionary = {}
 var _y := 1873
 var _m := 1
 var _kararlar: Array = []
@@ -72,6 +73,8 @@ func kur(o: Object, _harita: Control = null) -> void:
 	orta.add_child(sk)
 
 	var kabine: Dictionary = _kabine()
+	for g0: Variant in kabine:
+		_gorevler[kabine[g0]] = str(GOREV_AD.get(g0, g0))
 	var ilk := ""
 	if not kabine.is_empty():
 		sol.add_child(Tema.baslik("Masadakiler", 21, Tema.PIRINC))
@@ -96,7 +99,7 @@ func kur(o: Object, _harita: Control = null) -> void:
 		var l: Array = gruplar[g3]
 		if l.is_empty():
 			continue
-		l.sort_custom(func(a: Variant, b: Variant) -> bool: return absf(_tutum(str(a)) - 50.0) > absf(_tutum(str(b)) - 50.0))
+		l.sort_custom(func(a: Variant, b: Variant) -> bool: return _agirlik(str(a)) > _agirlik(str(b)))
 		sol.add_child(Tema.baslik(str(baslik_[g3]), 21, Tema.PIRINC))
 		var ak2: HFlowContainer = _akis()
 		sol.add_child(ak2)
@@ -117,6 +120,11 @@ func kur(o: Object, _harita: Control = null) -> void:
 	Tema.belir(self, 0.25)
 
 
+## Yüzü bilinenler ve tutumu keskin olanlar öne.
+func _agirlik(id: String) -> float:
+	return absf(_tutum(id) - 50.0) + (60.0 if _portre_yolu(_kisiler[id]) != "" else 0.0)
+
+
 func _akis() -> HFlowContainer:
 	var h := HFlowContainer.new()
 	h.add_theme_constant_override("h_separation", 10)
@@ -133,24 +141,13 @@ func _deger(yol: String, yedek: Variant) -> Variant:
 
 
 func _kabine() -> Dictionary:
+	if not oyun.has_method("kabine"):
+		return {}
 	var c: Dictionary = {}
-	var liste: Variant = _veri.get("kabine", _kisiler.get("_kabine", []))
-	var simdi: int = _y * 12 + _m
-	var d: Object = oyun.get("durum") as Object
-	for v: Variant in Defter._dizi(liste):
-		if not (v is Dictionary):
-			continue
-		var k: Dictionary = v
-		var g: String = str(k.get("gorev", ""))
-		var kid: String = str(k.get("kisi", ""))
-		if c.has(g) or not _kisiler.has(kid) or _durum(kid) in ["surgun", "oldu"]:
-			continue
-		if simdi < int(k.get("y1", 0)) * 12 + int(k.get("m1", 1)) or simdi > int(k.get("y2", 9999)) * 12 + int(k.get("m2", 12)):
-			continue
-		var ko: Variant = k.get("kosul", k.get("k"))
-		if ko is Dictionary and d != null and not bool(d.call("tutar", ko)):
-			continue
-		c[g] = kid
+	var ham: Dictionary = Defter._sozluk(oyun.call("kabine"))
+	for g: Variant in ham:
+		if _kisiler.has(ham[g]) and not (_durum(str(ham[g])) in ["surgun", "oldu"]):
+			c[str(g)] = str(ham[g])
 	return c
 
 
@@ -190,14 +187,14 @@ func _kart(id: String, gorev: String) -> Control:
 	var k: Dictionary = _kisiler[id]
 	var b := Button.new()
 	Tema.dugme_giydir(b)
-	b.custom_minimum_size = Vector2(262, 104)
+	b.custom_minimum_size = Vector2(250, 114)
 	b.toggle_mode = true
 	b.pressed.connect(_sec.bind(id))
 	_kartlar[id] = b
 	var h: HBoxContainer = Tema.yatay(10)
 	h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
 	b.add_child(h)
-	h.add_child(Tema.portre(_portre_yolu(k), str(k.get("ad", id)), Vector2(68, 86)))
+	h.add_child(Tema.portre(_portre_yolu(k), str(k.get("ad", id)), Vector2(72, 94)))
 	var v: VBoxContainer = Tema.dikey(2)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -244,8 +241,8 @@ func _sec(id: String) -> void:
 	var unvan: String = str(k.get("unvan", ""))
 	if unvan != "" and unvan != ad:
 		v.add_child(Tema.etiket(unvan, 16, Tema.MUREKKEP_SOLUK, "italik", true))
-	var du: String = str(DURUM_AD.get(_durum(id), ""))
-	if du != "":
+	var du: String = str(_gorevler.get(id, DURUM_AD.get(_durum(id), "")))
+	if du != "" and du != unvan:
 		v.add_child(Tema.etiket(du, 16, Tema.KIRMIZI, "kalin"))
 	if _durum(id) != "oldu":
 		var t: float = _tutum(id)
@@ -277,10 +274,14 @@ func _kisi_izleri(id: String) -> Array:
 	var c: Array = []
 	for i: int in range(_kararlar.size() - 1, -1, -1):
 		var k: Dictionary = _kararlar[i]
-		for e: Variant in (k["etki"] as Array):
-			if e is Dictionary and str((e as Dictionary).get("t", "")) == "kisi" and str((e as Dictionary).get("id", "")) == id:
-				var d: Variant = (e as Dictionary).get("d", 0)
-				c.append({"y": k["y"], "t": k["iz"], "yon": signi(int(d)) if d is int or d is float else 0})
+		for x: Variant in (k["degisim"] as Array):
+			var d: Dictionary = Defter._sozluk(x)
+			var yol: String = str(d.get("yol", ""))
+			if yol == "kisi." + id or yol == "kisi.%s.tutum" % id:
+				var yon := 0
+				if yol.ends_with(".tutum"):
+					yon = signi(int(d.get("yeni", 0)) - int(d.get("eski", 0)))
+				c.append({"y": k["y"], "t": k["iz"], "yon": yon})
 				break
 		if c.size() >= 4:
 			break

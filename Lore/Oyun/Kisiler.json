@@ -1296,7 +1296,7 @@
   "metin": "Kasım 1915'te Selman-ı Pak'ta Townshend'i durdurur, Kut'ta kuşatır. Yerine Goltz ve ardından Halil getirilir. 1919 başında İzmir'de vali ve kumandandır.",
   "donem": [
    1912,
-   1919
+   1917
   ]
  },
  "halil_kut": {
@@ -1517,7 +1517,7 @@
   "metin": "Mediha Sultan'ın kocasıdır; 1911'de Hürriyet ve İtilaf'ın ilk reisi olur. Mart 1919'da sadrazam yapılır. Haziranda Paris'te Onlar Meclisi'nde konuşur, sertçe geri çevrilir.",
   "donem": [
    1886,
-   1919
+   1913
   ]
  },
  "halide_edib": {
@@ -1920,6 +1920,175 @@
   "metin": "Aydın valisiyken 30 Ekim 1912'de Kâmil Paşa'nın kabinesine girer. Muhacir kafileleri İstanbul'a dolarken Dahiliye ondadır.",
   "donem": [
    1908,
+   1919
+  ]
+ },
+ "damat_ferit": {
+  "ad": "Damat Ferid Paşa",
+  "unvan": "Sadrazam Damat Ferid Paşa",
+  "gorsel": "Damad Ferid Pasha 1919.jpg",
+  "tutum": 40,
+  "durum": "bosta",
+  "savunur": "İngiltere'nin merhametine sığınmayı tek siyaset sayar.",
+  "metin": "Mediha Sultan'ın kocası, padişahın eniştesidir. Mart 1919'da sadrazam yapılır. Haziranda Paris'te Onlar Meclisi'nde konuşur, sertçe geri çevrilir.",
+  "donem": [
+   1914,
+   1919
+  ]
+ },
+ "nurettin": {
+  "ad": "Nureddin Paşa",
+  "unvan": "Nureddin Paşa",
+  "gorsel": null,
+  "tutum": 50,
+  "durum": "bosta",
+  "savunur": "Silahın terhisle birlikte depodan çıkarılıp verilmemesini ister.",
+  "metin": "1915'te Kut'u ilk kuşatan kumandandır. 1919 başında İzmir'de vali ve kumandandır; işgalden önce görevden alınır. Elindeki askerin sayısını bilir, sayının yetmediğini de.",
+  "donem": [
+   1918,
+   1919
+  ]
+ },
+ "karabekir": {
+  "ad": "Kâzım Karabekir",
+  "unvan": "Kâzım Karabekir Paşa, 15. Kolordu",
+  "gorsel": "Kiazim Karabekir Pasha with Djemaliye.jpg",
+  "tutum": 55,
+  "durum": "bosta",
+  "savunur": "Doğudaki kolordunun terhis edilmemesini ister.",
+  "metin": "1918'de Erzincan'dan Kars'a yürüyen kolordunun başındadır. Nisan 1919'da Erzurum'a gelir, topların kamalarını teslim etmekte acele etmez. Mustafa Kemal'in tutuklanması istendiğinde emri uygulamaz.",
+  "donem": [
+   1906,
+   1919
+  ]
+ },
+ "kurt_esrafi": {
+  "ad": "Kürt eşrafı",
+  "unvan": "Kürt eşrafı",
+  "gorsel": null,
+  "tutum": 45,
+  "durum": "gorevde",
+  "savunur": "Yaylasına, köyüne ve tüfeğine dokunulmamasını ister.",
+  "metin": "Vergiyi de askeri de o toplar, istediği kadar. Hudut değişince kapısını iki devlet birden çalar. Ölülerinin sayılmadığından yakınır.",
+  "donem": [
+   1878,
+   1919
+  ]
+ },
+ "kurt_ismail": {
+  "ad": "Kurt İsmail Paşa",
+  "unvan": "Kurt İsmail Paşa, Erzurum valisi",
+  "gorsel": null,
+  "tutum": 50,
+  "durum": "gorevde",
+  "savunur": "Aşiret atlısını orduya katmak, vilayetin zahiresini elinde tutmak ister.",
+  "metin": "93 Harbi'nde Erzurum'un idaresindedir. Kars düştükten sonra şehir kışı kuşatma altında, tifüsle geçirir. Topladığı aşiret süvarisi yağmaya dağılınca hesabı da ondan sorulur.",
+  "donem": [
+   1873,
+   1885
+  ]
+ },
+ "valide_sultan": {
+  "ad": "Valide Sultan",
+  "unvan": "Pertevniyal Valide Sultan",
+  "gorsel": null,
+  "tutum": 60,
+  "durum": "gorevde",
+  "savunur": "Oğlunun tahtını, kendi hazinesini ve Aksaray'daki camisini korumak ister.",
+  "metin": "Abdülaziz'in annesidir. Sarayın kapalı kapılarında sadrazam adı onun yanında konuşulur. Oğlu indirildiği gece mücevherlerini ve tahvillerini kaybeder.",
+  "donem": [
+   1873,
+   1883
+  ]
+ },
+ "bosna_agasi": {
+  "ad": "Bosna ağası",
+  "unvan": "Bosna ağası",
+  "gorsel": null,
+  "tutum": 45,
+  "durum": "gorevde",
+  "savunur": "Köylünün üçte bir hakkını indirmeyen bir ıslahat ister.",
+  "metin": "Hersek köylüsü 1875 yazında aşarcıya ayaklanınca çiftliği ilk yanandır. İstanbul'dan asker, asker gelince de vergi istemez.",
+  "donem": [
+   1873,
+   1878
+  ]
+ },
+ "banka_muduru": {
+  "ad": "Osmanlı Bankası müdürü",
+  "unvan": "Osmanlı Bankası müdürü",
+  "gorsel": null,
+  "tutum": 50,
+  "durum": "gorevde",
+  "savunur": "Kuponun günü geçmesin, gümrük geliri kasasına aksın ister.",
+  "metin": "Banka İngiliz ve Fransız sermayesiyledir, devletin parasını o basar. Avans vermeden önce Paris'e telgraf çeker.",
+  "donem": [
+   1873,
+   1914
+  ]
+ },
+ "londra_elcisi": {
+  "ad": "Londra sefiri",
+  "unvan": "Osmanlı'nın Londra sefiri",
+  "gorsel": null,
+  "tutum": 55,
+  "durum": "gorevde",
+  "savunur": "Tahvil sahipleriyle görüşülmesini, gazetelere cevap yetiştirilmesini ister.",
+  "metin": "İstanbul'da bir satırlık irade, Londra'da bir haftalık manşet olur. O manşetleri keser, tercüme eder, yollar.",
+  "donem": [
+   1873,
+   1914
+  ]
+ },
+ "edirne_valisi": {
+  "ad": "Edirne valisi",
+  "unvan": "Edirne valisi",
+  "gorsel": null,
+  "tutum": 50,
+  "durum": "gorevde",
+  "savunur": "Başıbozuk yerine nizami tabur ister; gelmezse eldekini kullanır.",
+  "metin": "1876 baharında Bulgar köylerinden gelen haberler onun masasında toplanır. Telgrafında asker ister, yanıt beklerken gönüllü yazılır.",
+  "donem": [
+   1873,
+   1912
+  ]
+ },
+ "mebus_erzurum": {
+  "ad": "Erzurum mebusu",
+  "unvan": "Erzurum mebusu",
+  "gorsel": null,
+  "tutum": 50,
+  "durum": "bosta",
+  "savunur": "Kars'ın hâlinin ve paranın nereye gittiğinin kürsüde sorulmasını ister.",
+  "metin": "1877'de ilk Meclis'e hudut vilayetinden gelir. Harp hesabını nazırlardan açık oturumda ister. Meclis tatil edilince memleketine yollanır.",
+  "donem": [
+   1877,
+   1878
+  ]
+ },
+ "nafia_zabiti": {
+  "ad": "Nafia zabiti",
+  "unvan": "Nafia zabiti",
+  "gorsel": null,
+  "tutum": 50,
+  "durum": "gorevde",
+  "savunur": "Köprünün keresteye, rayın traverse bağlandığının anlaşılmasını ister.",
+  "metin": "Yolun kaç günde yürüneceğini adımla ölçmüştür. Paşalar taarruzu konuşurken o çamuru ve öküz sayısını söyler.",
+  "donem": [
+   1873,
+   1914
+  ]
+ },
+ "mabeyinci": {
+  "ad": "Mabeyinci",
+  "unvan": "Mabeyinci",
+  "gorsel": null,
+  "tutum": 60,
+  "durum": "gorevde",
+  "savunur": "Taburun saraydan uzaklaşmamasını, kötü haberin sabaha kalmasını ister.",
+  "metin": "Padişahın kapısında bekler; kimin içeri gireceğini, hangi telgrafın önce okunacağını o ayarlar. Adını kimse sormaz, selamını herkes bekler.",
+  "donem": [
+   1873,
    1919
   ]
  },
@@ -2349,7 +2518,7 @@
   },
   {
    "gorev": "sadrazam",
-   "kisi": "damat_ferid",
+   "kisi": "damat_ferit",
    "y1": 1919,
    "m1": 3,
    "y2": 1919,

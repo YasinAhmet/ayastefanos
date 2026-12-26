@@ -188,11 +188,9 @@ func _yigin_yenile() -> void:
 		_yigin.add_child(Tema.etiket("Masadaki dosyalar", 16, Tema.PIRINC, "kalin"))
 	for e: Dictionary in satir.slice(0, 5):
 		var alt := ""
-		var bit: Variant = e.get("bitis")
-		if bit is Array and (bit as Array).size() >= 2:
-			var kalan := int((bit as Array)[0]) * 12 + int((bit as Array)[1]) - simdi
-			if kalan < 60:
-				alt = "  ·  %d ay" % maxi(kalan, 0)
+		var kalan := int(akis.call("kalan_ay", str(e["id"])))
+		if kalan >= 0:
+			alt = "  ·  %d ay" % kalan if kalan > 0 else "  ·  son ay"
 		_yigin.add_child(_dosya(str(e["baslik"]) + alt, str(e["id"]), "kagit"))
 	if not gir.is_empty():
 		_yigin.add_child(Tema.etiket("Elinizdeki teşebbüsler", 16, Tema.PIRINC, "kalin"))

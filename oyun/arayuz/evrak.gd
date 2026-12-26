@@ -53,7 +53,7 @@ func kur(o: RefCounted, h: Control = null) -> void:
 	_yap()
 	resized.connect(_yerles)
 	await get_tree().process_frame
-	_yerles()
+	await _yerles()
 	Tema.sagdan_gel(belge)
 	Ses.cal(self, "telgraf" if belge_turu(olay) == "telgraf" else "kagit")
 	if harita != null and harita.has_method("odaklan") and olay.get("yer") != null and str(olay["yer"]) != "":
@@ -103,7 +103,7 @@ static func belge_turu(e: Dictionary) -> String:
 	return "irade" if e.get("cipa") != null else "mektup"
 
 
-static func belge_basligi(tur: String, koltuk: String) -> String:
+static func belge_basligi(tur: String, koltuk: String, ay := 99999) -> String:
 	match tur:
 		"telgraf":
 			return "TELGRAFNAME  ·  ACELE"
@@ -114,7 +114,7 @@ static func belge_basligi(tur: String, koltuk: String) -> String:
 		"gazete":
 			return "HAVADİS"
 		"irade":
-			return "YILDIZ  ·  İRADE LÂYİHASI" if koltuk == "saray" else "MECLİS-İ VÜKELÂ  ·  KARAR LÂYİHASI"
+			return ("DOLMABAHÇE" if ay < 1876 * 12 + 8 else "YILDIZ") + "  ·  İRADE LÂYİHASI" if koltuk == "saray" else "MECLİS-İ VÜKELÂ  ·  KARAR LÂYİHASI"
 	return "MAHREM  ·  MEKTUP"
 
 
@@ -374,17 +374,17 @@ func _yap() -> void:
 	var tur := belge_turu(olay)
 	var koltuk := str(durum.call("deger", "koltuk"))
 	belge = Tema.belge(tur, 30)
-	belge.visible = false
+	belge.modulate.a = 0.0
 	add_child(belge)
 	var v := Tema.dikey(8)
 	belge.add_child(v)
 
 	var ust := Tema.yatay(10)
 	v.add_child(ust)
-	ust.add_child(Tema.etiket(belge_basligi(tur, koltuk), 15, Tema.KIRMIZI, "daktilo_kalin" if tur == "telgraf" else "kalin"))
-	ust.add_child(Tema.esnek())
 	var y := int(durum.call("deger", "yil"))
 	var m := int(durum.call("deger", "ay"))
+	ust.add_child(Tema.etiket(belge_basligi(tur, koltuk, y * 12 + m - 1), 15, Tema.KIRMIZI, "daktilo_kalin" if tur == "telgraf" else "kalin"))
+	ust.add_child(Tema.esnek())
 	ust.add_child(Tema.etiket("%s %d" % [AYLAR[clampi(m, 0, 12)], y], 16, Tema.MUREKKEP_SOLUK, "daktilo" if tur == "telgraf" else "italik"))
 	if ertelenebilir:
 		var x := Tema.dugme("Sonra", "kagit", 14)
@@ -402,8 +402,12 @@ func _yap() -> void:
 	v.add_child(_kaydir)
 
 	var gorulen := {}
-	for s: String in _cunku(olay.get("kosul"), gorulen).slice(0, 3):
-		_govde.add_child(Tema.zengin(s, 16))
+	var akis: RefCounted = oyun.get("akis")
+	for n: Dictionary in (akis.call("olay_nedenleri", olay_id) as Array).slice(0, 3):
+		var iz := str(n.get("iz", "")).strip_edges()
+		if iz != "" and not gorulen.has(iz):
+			gorulen[iz] = true
+			_govde.add_child(Tema.zengin(cunku_yaz(n), 17))
 	var resim := Tema.resim(gorsel_yolu(olay.get("gorsel")))
 	if resim != null:
 		var c := PanelContainer.new()
@@ -489,6 +493,8 @@ func _secenekleri_yaz(gorulen: Dictionary) -> void:
 		var etki: Array = hs.get("etki", [])
 		if acik:
 			var ip := ipucu_yaz(oyun, etki)
+			if bool(s.get("borca", false)):
+				ip += "   [color=#%s]bedeli borca yazılır[/color]" % Tema.KIRMIZI.to_html(false)
 			var goster := func() -> void: _ipucu.text = ip if ip != "" else "[i]Sonucu kestirilemiyor.[/i]"
 			b.mouse_entered.connect(goster)
 			b.focus_entered.connect(goster)
@@ -497,18 +503,8 @@ func _secenekleri_yaz(gorulen: Dictionary) -> void:
 			for c: String in _cunku(hs.get("k"), gorulen).slice(0, 1):
 				sat.add_child(Tema.zengin("     " + c, 14))
 		else:
-			var kn: Variant = s.get("kilit_nedeni", "")
-			var kt := ""
-			if kn is Array:
-				var par: PackedStringArray = []
-				for q: Variant in kn:
-					par.append(str((q as Dictionary).get("iz", "")) if q is Dictionary else str(q))
-				kt = " ".join(par)
-			else:
-				kt = str(kn)
-			if kt.strip_edges() != "" and not kt.contains("◂"):
-				kt = "◂ " + kt
-			sat.add_child(Tema.zengin("     [color=#%s][i]%s[/i][/color]" % [Tema.KIRMIZI.to_html(false), kt if kt != "" else "◂ Bu yol bugün kapalı."], 14))
+			var kt := str(s.get("kilit_nedeni", "")).strip_edges().replace("\n", "   ")
+			sat.add_child(Tema.zengin("     [color=#%s][i]%s[/i][/color]" % [Tema.KIRMIZI.to_html(false), ("Kapalı: " + kt) if kt != "" else "Bu yol bugün kapalı."], 14))
 		_dugmeler.append(b)
 		_satirlar.append(sat)
 		_alt.add_child(sat)
@@ -537,8 +533,17 @@ func _yerles() -> void:
 		return
 	var en := clampf(size.x * 0.45, 600.0, 760.0)
 	var ust := 88.0
-	belge.size = Vector2(en, size.y - ust - 32.0)
-	belge.position = Vector2(size.x - en - 36.0, ust)
+	var azami := size.y - ust - 32.0
+	belge.size = Vector2(en, azami)
+	if not _kapaniyor and belge.rotation == 0.0:
+		belge.position = Vector2(size.x - en - 36.0, ust)
+	# kısa evrak kısa kâğıda yazılır
+	await get_tree().process_frame
+	if not is_instance_valid(belge) or _kapaniyor:
+		return
+	var fazla := _kaydir.size.y - _govde.get_combined_minimum_size().y - 14.0
+	if fazla > 0.0:
+		belge.size.y = maxf(azami - fazla, minf(470.0, azami))
 
 
 # ---------------------------------------------------------------- karar
@@ -572,6 +577,7 @@ func _sec(i: int, b: Button) -> void:
 	bitti = true
 	var deg: Array = r.get("degisimler", [])
 	_sonucu_yaz(i, r, deg)
+	_yerles()
 	secildi.emit(deg)
 	_kilit = false
 
@@ -641,9 +647,12 @@ func _devam_dugmesi() -> Button:
 func tarihi_ac() -> void:
 	if _tarih_kutu == null or not is_instance_valid(_tarih_kutu):
 		return
+	if _tarih_kutu.visible:
+		return
 	_tarih_dugme.visible = false
 	Tema.belir(_tarih_kutu, 0.3)
 	Ses.cal(self, "sayfa")
+	_yerles()
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if is_instance_valid(_tarih_kutu):

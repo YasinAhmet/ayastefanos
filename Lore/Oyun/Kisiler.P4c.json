@@ -1,0 +1,98 @@
+{
+ "sihhiye_muduru": {
+  "ad": "Sıhhiye Müdürü",
+  "unvan": "Harbiye Nezareti Sıhhiye Dairesi",
+  "tutum": 5,
+  "durum": "gorevde",
+  "savunur": "Karantina ve askerin sağlığı",
+  "metin": "",
+  "donem": [
+   1908,
+   1919
+  ]
+ },
+ "hasan_tahsin": {
+  "ad": "Hasan Tahsin Paşa",
+  "unvan": "Selanik kumandanı",
+  "tutum": 0,
+  "durum": "gorevde",
+  "savunur": "Şehrin yakılmaması",
+  "metin": "",
+  "donem": [
+   1908,
+   1919
+  ]
+ },
+ "halepli_zeki": {
+  "ad": "Zeki Paşa",
+  "unvan": "Garp Ordusu, Vardar kumandanı",
+  "tutum": 0,
+  "durum": "gorevde",
+  "savunur": "Meydan muharebesi",
+  "metin": "",
+  "donem": [
+   1908,
+   1919
+  ]
+ },
+ "hahambasi": {
+  "ad": "Hahambaşı",
+  "unvan": "Selanik Musevi cemaati",
+  "tutum": 5,
+  "durum": "gorevde",
+  "savunur": "Cemaatin ve mahallelerin selameti",
+  "metin": "",
+  "donem": [
+   1908,
+   1919
+  ]
+ },
+ "weyl": {
+  "ad": "Mösyö Weyl",
+  "unvan": "Reji Umum Müdürü",
+  "tutum": 0,
+  "durum": "gorevde",
+  "savunur": "Reji imtiyazının uzatılması",
+  "metin": "",
+  "donem": [
+   1908,
+   1919
+  ]
+ },
+ "savof": {
+  "ad": "General Savof",
+  "unvan": "Bulgar heyeti",
+  "tutum": 0,
+  "durum": "bosta",
+  "savunur": "Osmanlı–Bulgar ittifakı",
+  "metin": "",
+  "donem": [
+   1908,
+   1919
+  ]
+ },
+ "mabeyinci": {
+  "ad": "Mabeyinci",
+  "unvan": "Yıldız Sarayı",
+  "tutum": 20,
+  "durum": "gorevde",
+  "savunur": "Sarayın selameti",
+  "metin": "",
+  "donem": [
+   1908,
+   1919
+  ]
+ },
+ "damat_salih": {
+  "ad": "Damat Salih Paşa",
+  "unvan": "Tunuslu Hayreddin Paşa'nın oğlu",
+  "tutum": -20,
+  "durum": "bosta",
+  "savunur": "Hürriyet ve İtilaf çizgisi",
+  "metin": "",
+  "donem": [
+   1908,
+   1919
+  ]
+ }
+}

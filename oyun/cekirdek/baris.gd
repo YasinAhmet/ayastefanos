@@ -24,13 +24,48 @@ const DOSTLAR: Dictionary = {
 }
 
 var _oyun: Object = null
-var _id: String = ""
-var _kararlar: Dictionary = {}      # madde_id -> kabul | yumusak | ret
-var _koz: int = 0                   # masa açılırken donar
-var _kirilim: Array = []
-var _kapanan: Dictionary = {}       # masa_id -> "imza" | "dayatma"
-var _kalkis: Dictionary = {}        # masa_id -> kaç kez kalkıldı
-var _defter: Array = []             # imzalananların özeti: [{id, ad, y, m, sonuc, maddeler}]
+var _yedek: Dictionary = {}         # durum yokken (sınama) kullanılan sözlük
+
+# Değişken durumun tamamı durum.d["baris_masa"] içindedir; kayıt dosyasına kendiliğinden girer.
+var _s: Dictionary:
+	get:
+		var d: Object = _parca("durum")
+		var kok: Variant = d.get("d") if d != null else null
+		if not (kok is Dictionary):
+			if _yedek.is_empty():
+				_yedek = _bos()
+			return _yedek
+		var k: Dictionary = kok
+		if not (k.get("baris_masa") is Dictionary):
+			k["baris_masa"] = _bos()
+		return k["baris_masa"]
+var _id: String:
+	get: return String(_s["id"])
+	set(v): _s["id"] = v
+var _kararlar: Dictionary:          # madde_id -> kabul | yumusak | ret
+	get: return _s["kararlar"]
+	set(v): _s["kararlar"] = v
+var _koz: int:                      # masa açılırken donar
+	get: return int(_s["koz"])
+	set(v): _s["koz"] = v
+var _kirilim: Array:
+	get: return _s["kirilim"]
+	set(v): _s["kirilim"] = v
+var _kapanan: Dictionary:           # masa_id -> "imza" | "dayatma" | "kalkildi"
+	get: return _s["kapanan"]
+var _kalkis: Dictionary:            # masa_id -> kaç kez kalkıldı
+	get: return _s["kalkis"]
+var _defter: Array:                 # imzalananların özeti: [{id, ad, y, m, sonuc, maddeler}]
+	get: return _s["defter"]
+
+
+func _bos() -> Dictionary:
+	return {"id": "", "kararlar": {}, "koz": 0, "kirilim": [], "kapanan": {}, "kalkis": {}, "defter": []}
+
+
+## Yeni oyun: masalar temizlenir.
+func yeni() -> void:
+	yukle({})
 
 
 func kur(oyun) -> void:
@@ -60,7 +95,7 @@ func acik() -> String:
 	return _id
 
 
-## Bir masa daha önce kapandı mı: "" | "imza" | "dayatma"
+## Bir masa daha önce kapandı mı: "" | "imza" | "dayatma" | "kalkildi" (harp sürüyor)
 func sonuc(id: String) -> String:
 	return String(_kapanan.get(id, ""))
 
@@ -153,6 +188,7 @@ func kalk() -> Dictionary:
 	var iz: String = "%s %s masasından kalktınız." % [_yil_eki(y), String(b.get("ad", id))]
 	var degisim: Array = _uygula(b.get("devril_etki"), iz, id, "kalk")
 	if surer:
+		_kapanan[id] = "kalkildi"
 		_id = ""
 		_kararlar = {}
 		return {"ok": true, "sonuc": "harp", "id": id, "ad": String(b.get("ad", id)), "iz": iz, "degisimler": degisim, "maddeler": [],
@@ -167,18 +203,17 @@ func kalk() -> Dictionary:
 # --- kayıt ------------------------------------------------------------------
 
 func kaydet() -> Dictionary:
-	return {"id": _id, "kararlar": _kararlar.duplicate(true), "koz": _koz, "kirilim": _kirilim.duplicate(true),
-		"kapanan": _kapanan.duplicate(true), "kalkis": _kalkis.duplicate(true), "defter": _defter.duplicate(true)}
+	return _s.duplicate(true)
 
 
 func yukle(d: Dictionary) -> void:
-	_id = String(d.get("id", ""))
-	_kararlar = _sozluk(d.get("kararlar")).duplicate(true)
-	_koz = int(d.get("koz", 0))
-	_kirilim = _dizi(d.get("kirilim")).duplicate(true)
-	_kapanan = _sozluk(d.get("kapanan")).duplicate(true)
-	_kalkis = _sozluk(d.get("kalkis")).duplicate(true)
-	_defter = _dizi(d.get("defter")).duplicate(true)
+	var y: Dictionary = _bos()
+	for k: String in y:
+		if d.has(k) and typeof(d[k]) == typeof(y[k]):
+			y[k] = d[k].duplicate(true) if (d[k] is Dictionary or d[k] is Array) else d[k]
+	var s: Dictionary = _s
+	for k: String in y:
+		s[k] = y[k]
 
 
 # --- içeride ----------------------------------------------------------------

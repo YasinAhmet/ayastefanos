@@ -1,0 +1,42 @@
+{
+ "limpus": {
+  "ad": "Arthur Limpus",
+  "unvan": "İngiliz bahriye heyeti reisi",
+  "savunur": "İngiliz donanma siparişlerini",
+  "tutum": 50,
+  "donem": [
+   1908,
+   1919
+  ]
+ },
+ "aziz_ali": {
+  "ad": "Aziz Ali Bey",
+  "unvan": "Binbaşı, el-Ahd kurucusu",
+  "savunur": "Arap subayları",
+  "tutum": 40,
+  "donem": [
+   1908,
+   1919
+  ]
+ },
+ "hoff": {
+  "ad": "Binbaşı Hoff",
+  "unvan": "Doğu umumi müfettişi",
+  "savunur": "Sözleşmesindeki yetkiyi",
+  "tutum": 50,
+  "donem": [
+   1908,
+   1919
+  ]
+ },
+ "tosef": {
+  "ad": "Toşef",
+  "unvan": "Bulgaristan sefiri",
+  "savunur": "Sofya'nın bekleyişini",
+  "tutum": 50,
+  "donem": [
+   1908,
+   1919
+  ]
+ }
+}

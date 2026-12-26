@@ -30,61 +30,62 @@ MUREKKEP = np.array([40, 26, 16], np.float32)
 # id: (dosya, yüz kutusu, ad, ayarlar)
 # yüz kutusu: (cx, cy, genişlik) görüntü oranı; None = haar ile bul.
 # ayarlar: sapka=(üst, yarı en, kayma) serpuşun kesin kişi alanı (yüz genişliği biriminde),
-#          yan = baş hizasında arka planın başladığı yer, oran = yüzün kadrajdaki payı, yum = ek yumuşatma.
+#          yan = baş hizasında arka planın başladığı yer, omuz = omuz çizgisinin aşağı kayması, tavan = üstü kesin arka plan,
+#          oran = yüzün kadrajdaki payı, eri = alttan kâğıda erime aralığı, yum = ek yumuşatma.
 KISILER = {
     # sultanlar ve hanedan
-    "abdulaziz": ("Abdulaziz (Sultan of the Ottoman Empire).jpg", None, "Sultan Abdülaziz", dict(yan=.70)),
-    "abdulhamid": ("Abdülhamid II of Turkey.jpg", (.380, .213, .150), "Sultan II. Abdülhamid", dict(sapka=(1.0, .42, .02), oran=.31)),
-    "vahdettin": ("1909 10 Resimli Kitab Vahdettin.jpg", (.515, .342, .320), "Sultan VI. Mehmed Vahdettin", dict(sapka=(1.0, .42, -.13), yan=.80)),
+    "abdulaziz": ("Abdulaziz (Sultan of the Ottoman Empire).jpg", None, "Sultan Abdülaziz", dict(yan=.55)),
+    "abdulhamid": ("Abdülhamid II of Turkey.jpg", (.380, .213, .150), "Sultan II. Abdülhamid", dict(sapka=(1.0, .44, .02), oran=.31, yan=.60)),
+    "vahdettin": ("1909 10 Resimli Kitab Vahdettin.jpg", (.515, .342, .320), "Sultan VI. Mehmed Vahdettin", dict(sapka=(.93, .42, -.13), yan=.80)),
     "yusuf_izzeddin": ("1908 10 01 Resimli Kitab Yusuf Izzeddin Efendi.jpg", (.530, .352, .340), "Yusuf İzzeddin Efendi", dict(sapka=(1.0, .42, -.05))),
     # Tanzimat sonu ve '93 Harbi
-    "midhat": ("Nadar - Portrait of Midhat Pasha.jpg", None, "Midhat Paşa", dict(yan=.72)),
+    "midhat": ("Nadar - Portrait of Midhat Pasha.jpg", None, "Midhat Paşa", dict(sapka=(.93, .46, .08), yan=.74)),
     "huseyin_avni": ("Huseyin avni pasha.jpg", None, "Hüseyin Avni Paşa", {}),
     "hobart": ("Augustus Charles Hobart-Hampden - Project Gutenberg eText 16296.jpg", None, "Hobart Paşa", dict(sapka=(.80, .40, 0))),
     "osman_pasa": ("GhaziOsmanPasha.jpg", None, "Gazi Osman Paşa", {}),
-    "ahmed_muhtar": ("Ahmet muhtar.jpg", (.510, .205, .215), "Gazi Ahmed Muhtar Paşa", dict(sapka=(1.05, .44, 0))),
+    "ahmed_muhtar": ("Ahmet muhtar.jpg", (.510, .205, .215), "Gazi Ahmed Muhtar Paşa", dict(sapka=(1.08, .50, 0))),
     "ali_suavi": ("Ali Suavi-2.jpg", (.455, .315, .440), "Ali Suavi", dict(yum=2.6, yan=.75)),
-    "hayreddin": ("Hayreddin pasa.jpg", (.514, .245, .300), "Tunuslu Hayreddin Paşa", dict(sapka=(.98, .44, 0))),
+    "hayreddin": ("Hayreddin pasa.jpg", (.514, .245, .300), "Tunuslu Hayreddin Paşa", dict(sapka=(.84, .38, 0))),
     "ignatiyev": ("General Nikolay Ignatev.jpg", None, "General İgnatiyev", {}),
     "disraeli": ("Benjamin Disraeli by Cornelius Jabez Hughes, 1878.jpg", None, "Benjamin Disraeli", dict(yan=1.15)),
     "bismarck": ("Bundesarchiv Bild 146-2005-0057, Otto von Bismarck.jpg", (.450, .360, .480), "Otto von Bismarck", dict(sapka=(.62, .46, .12))),
     # Hamidiye
     "kamil": ("Mehmed Kamil Pasha.jpg", None, "Kıbrıslı Kâmil Paşa", dict(yan=.72)),
-    "goltz": ("Goltz-portrait.jpg", None, "Colmar von der Goltz", dict(yan=.62)),
-    "edhem_pasa": ("Edhem Pasha with aides-de-camp, 1897.jpg", (.540, .272, .120), "Edhem Paşa", dict(sapka=(.92, .42, 0), oran=.27)),
-    "tevfik_pasa": ("Ahmed Tevfik Pasha.jpg", (.571, .200, .122), "Ahmed Tevfik Paşa", dict(sapka=(1.0, .42, 0), oran=.29)),
+    "goltz": ("Goltz-portrait.jpg", None, "Colmar von der Goltz", dict(sapka=(.86, .34, -.08), yan=.56, omuz=.30)),
+    "edhem_pasa": ("Edhem Pasha with aides-de-camp, 1897.jpg", (0.54, 0.31, 0.12), "Edhem Paşa", dict(sapka=(.80, .40, 0), oran=.31, yan=.58, omuz=.22)),
+    "tevfik_pasa": ("Ahmed Tevfik Pasha.jpg", (.571, .200, .122), "Ahmed Tevfik Paşa", dict(sapka=(.90, .38, 0), oran=.38, eri=(.64, .83))),
     "ahmed_riza": ("Ahmed Riza Bey.jpg", None, "Ahmed Rıza Bey", {}),
-    "sabahaddin": ("1946 Prince Sabahaddin.jpg", None, "Prens Sabahaddin", {}),
+    "sabahaddin": ("1946 Prince Sabahaddin.jpg", (0.605, 0.405, 0.36), "Prens Sabahaddin", dict(yan=.62, omuz=.10)),
     # Meşrutiyet
     "niyazi": ("Ahmed Niyazi Bey.jpg", None, "Resneli Niyazi", dict(yan=1.25)),
-    "enver": ("ENPER PASHA WARMINISTER.jpg", None, "Enver Paşa", dict(sapka=(1.22, .50, 0))),
-    "talat": ("Idman19140528TalatBey.jpg", None, "Talat Paşa", dict(yan=.72)),
+    "enver": ("ENPER PASHA WARMINISTER.jpg", (0.48, 0.249, 0.209), "Enver Paşa", dict(sapka=(1.14, .46, -.12), yan=.62, omuz=.12)),
+    "talat": ("Idman19140528TalatBey.jpg", (0.53, 0.335, 0.28), "Talat Paşa", dict(sapka=(.74, .42, .04), yan=.60, omuz=.24)),
     "cemal": ("Djemal Pasha2.png", (.540, .350, .330), "Cemal Paşa", dict(sapka=(1.2, .58, -.17))),
     "cavid": ("Djavid Bey.png", None, "Cavid Bey", {}),
-    "mustafa_kemal": ("Mustafa Kemal, 1916.png", None, "Mustafa Kemal", {}),
+    "mustafa_kemal": ("Mustafa Kemal, 1916.png", None, "Mustafa Kemal", dict(sapka=(1.27, .66, -.08), yan=1.0)),
     "huseyin_cahid": ("Huseyin cahid.jpg", (.484, .190, .275), "Hüseyin Cahid Bey", {}),
     "mahmud_sevket": ("Mahmud Shevket Pasha.png", None, "Mahmud Şevket Paşa", {}),
     "ahmed_izzet": ("Ahmet İzzet Paşa.jpg", None, "Ahmed İzzet Paşa", {}),
     "fethi": ("Ali Fethy Bey.jpg", (.478, .312, .205), "Fethi Bey", {}),
-    "said_halim": ("Großwezir Prinz Said Halim Pascha 1915 C. Pietzner.png", (.505, .330, .290), "Said Halim Paşa", dict(sapka=(1.12, .48, -.02))),
+    "said_halim": ("Großwezir Prinz Said Halim Pascha 1915 C. Pietzner.png", (.505, .330, .290), "Said Halim Paşa", dict(sapka=(1.10, .48, .04), tavan=1.19, yan=.70)),
     "halil_mentese": ("Halil Mentese.jpg", (.480, .245, .350), "Halil Bey (Menteşe)", {}),
     # Cihan Harbi
     "liman": ("Bundesarchiv Bild 183-R02991, Otto Liman von Sanders.jpg", (.600, .268, .280), "Liman von Sanders", dict(sapka=(1.2, .50, -.03))),
     "falkenhayn": ("Erich von Falkenhayn-retouched.jpg", (.555, .278, .360), "Falkenhayn", {}),
-    "hafiz_hakki": ("Hafiz Hakki Pasha.jpg", (.500, .228, .310), "Hafız Hakkı Paşa", dict(sapka=(.98, .46, 0))),
+    "hafiz_hakki": ("Hafiz Hakki Pasha.jpg", (.500, .228, .310), "Hafız Hakkı Paşa", dict(sapka=(.95, .48, 0), yan=.60, omuz=.26)),
     "halil_kut": ("Halil Pasha.jpg", (.604, .198, .295), "Halil Paşa (Kut)", dict(sapka=(1.0, .46, 0))),
     "fahreddin": ("Ömer Fahreddin Paşa.jpg", None, "Fahreddin Paşa", {}),
     "yakup_cemil": ("1934 11 01 Halkin Sesi Yakub Cemil.jpg", (.445, .495, .690), "Yakup Cemil", dict(sapka=(1.0, .52, .05))),
-    "kitchener": ("Horatio Herbert Kitchener, 1st Earl Kitchener of Khartoum, 1901.jpg", None, "Lord Kitchener", dict(sapka=(1.15, .62, 0), yan=1.0)),
+    "kitchener": ("Horatio Herbert Kitchener, 1st Earl Kitchener of Khartoum, 1901.jpg", None, "Lord Kitchener", dict(sapka=(.96, .58, 0), yan=1.0)),
     "serif_huseyin": ("Hussein bin Ali, Sharif of Mecca.jpg", (.545, .240, .160), "Şerif Hüseyin", dict(oran=.25, yan=.9)),
     "faysal": ("1307109799 king-faisal-i-of-iraq-kopiya.jpg", None, "Emir Faysal", {}),
     # Mütareke
-    "damat_ferid": ("Damad Ferid Pasha 1919.jpg", None, "Damat Ferid Paşa", dict(yan=.72)),
+    "damat_ferid": ("Damad Ferid Pasha 1919.jpg", None, "Damat Ferid Paşa", dict(yan=.60)),
     "rauf": ("Hüseyin Rauf Orbay.jpg", None, "Rauf Bey", {}),
-    "ismet": ("Binbashi Ismet Bey.jpg", (.410, .205, .270), "İsmet Bey", dict(sapka=(1.1, .56, 0))),
+    "ismet": ("Binbashi Ismet Bey.jpg", (.410, .205, .270), "İsmet Bey", dict(sapka=(1.05, .54, -.08), yan=.62, omuz=.12)),
     "karabekir": ("Kiazim Karabekir Pasha with Djemaliye.jpg", None, "Kâzım Karabekir", dict(yan=.85)),
-    "halide_edib": ("Edib Halide.jpg", (.505, .345, .330), "Halide Edib", {}),
-    "salih_pasa": ("Hulusi bey.jpg", (.580, .250, .350), "Salih Hulusi Paşa", dict(sapka=(.95, .42, -.13))),
+    "halide_edib": ("Edib Halide.jpg", (.505, .345, .330), "Halide Edib", dict(sapka=(1.12, .54, .03))),
+    "salih_pasa": ("Hulusi bey.jpg", (0.5, 0.255, 0.36), "Salih Hulusi Paşa", dict(sapka=(.84, .44, -.20), yan=.62, omuz=.24)),
     "ali_riza_pasa": ("Ali riza pasa.jpg", (.507, .230, .215), "Ali Rıza Paşa", dict(sapka=(.98, .42, 0))),
 }
 
@@ -142,7 +143,7 @@ def cizgi(faz, kalin, periyot):
     return m * np.clip(kalin * periyot / 1.0, 0, 1)
 
 
-def ozne_maskesi(rgb, cx, cy, yw, sapka=None, yan=.92):
+def ozne_maskesi(rgb, cx, cy, yw, sapka=None, yan=.92, omuz=0, tavan=None):
     """GrabCut ile kişi/arka plan ayrımı (yumuşak kenar)."""
     h, w = rgb.shape[:2]
     k = 0.25
@@ -161,12 +162,14 @@ def ozne_maskesi(rgb, cx, cy, yw, sapka=None, yan=.92):
     # kesin arka plan: başın iki yanı ve omuz çizgisinin üstü
     for yon, ucu in ((-1, 0), (1, ww)):
         xa = x + yon * f * yan
-        cv2.fillPoly(m, [np.array([[ucu, 0], [xa, 0], [xa, y + f * .30], [x + yon * f * (yan + .25), y + f * .72],
-                                   [x + yon * f * 2.1, y + f * 1.12], [ucu, y + f * 1.12]], np.int32)], cv2.GC_BGD)
+        cv2.fillPoly(m, [np.array([[ucu, 0], [xa, 0], [xa, y + f * (.30 + omuz)], [x + yon * f * (yan + .25), y + f * (.72 + omuz)],
+                                   [x + yon * f * 2.1, y + f * (1.12 + omuz)], [ucu, y + f * (1.12 + omuz)]], np.int32)], cv2.GC_BGD)
+    if tavan:
+        m[:int(max(y - f * tavan, 0))] = cv2.GC_BGD
     if sapka:                          # serpuş: kesin kişi
         ust, en, kay = sapka
         sx = x + kay * f
-        cv2.fillPoly(m, [np.array([[sx - f * en, y - f * .30], [sx - f * en * .92, y - f * ust], [sx + f * en * .92, y - f * ust],
+        cv2.fillPoly(m, [np.array([[sx - f * en, y - f * .30], [sx - f * en * .85, y - f * ust], [sx + f * en * .85, y - f * ust],
                                    [sx + f * en, y - f * .30]], np.int32)], cv2.GC_FGD)
     try:
         cv2.grabCut(kc, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_MASK)
@@ -250,7 +253,7 @@ def zemin_tonu(h, w):
     return .36 * (1 - basamak(.35, 1.02, r)) + .06
 
 
-def bas(ton, maske, var=None):
+def bas(ton, maske, erime=(.80, .985)):
     """Ton ve maskeden büyük ve küçük baskıyı üretir."""
     h, w = ton.shape
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -261,7 +264,7 @@ def bas(ton, maske, var=None):
     arka = np.clip(arka - hale * .42, 0, 1)
     d = d * maske + arka * (1 - maske)
     # alta ve kenarlara doğru kâğıda eriyen büst
-    eri = 1 - basamak(.80, .985, yy / h + .10 * (np.abs(xx / w - .5) * 2) ** 2)
+    eri = 1 - basamak(erime[0], erime[1], yy / h + .10 * (np.abs(xx / w - .5) * 2) ** 2)
     kenar = basamak(.030, .085, np.minimum(np.minimum(xx, w - xx) / w, np.minimum(yy, h - yy) / h * 1.2))
     d = d * eri * kenar
     sonuc = []
@@ -298,6 +301,13 @@ def cerceve(img, w, h):
     return im
 
 
+def yaz(im, ad):
+    """Tek renk ailesi olduğundan 64 renkli paletli PNG yeter (dosya ~1/3)."""
+    hedef = os.path.join(CIKTI, ad)
+    im.quantize(64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(hedef + ".gecici", format="PNG", optimize=True)
+    os.replace(hedef + ".gecici", hedef)
+
+
 def portre(kid):
     dosya, kutu, ad, ayar = KISILER[kid]
     p = yol(dosya)
@@ -313,11 +323,14 @@ def portre(kid):
             return kid, "yüz bulunamadı"
     oran = ayar.get("oran", ORAN)
     k, var, ol = kadraj(rgb, kt, oran)
-    m = ozne_maskesi(k, W * S * .5, H * S * YCY, W * S * oran, ayar.get("sapka"), ayar.get("yan", .92))
-    m = m * basamak(.2, .9, yumusat(var, 6))
-    b, s = bas(tonla(k, ol, m, ayar.get("yum", 0)), m)
-    b.save(os.path.join(CIKTI, kid + ".png"), optimize=True)
-    s.save(os.path.join(CIKTI, kid + "_k.png"), optimize=True)
+    m = ozne_maskesi(k, W * S * .5, H * S * YCY, W * S * oran, ayar.get("sapka"),
+                     ayar.get("yan", .92), ayar.get("omuz", 0), ayar.get("tavan"))
+    yc = int(H * S * YCY)              # fotoğrafın yan/alt kenarı: keskin kesik yerine kâğıda erisin
+    var[:yc] = var[yc]
+    m = m * basamak(.5, .98, yumusat(var, 42))
+    b, s = bas(tonla(k, ol, m, ayar.get("yum", 0)), m, ayar.get("eri", (.80, .985)))
+    yaz(b, kid + ".png")
+    yaz(s, kid + "_k.png")
     return kid, "tamam yüz=(%.3f, %.3f, %.3f) büyütme=%.1f" % (kt[0] / ww, kt[1] / hh, kt[2] / ww, ol)
 
 
@@ -334,11 +347,11 @@ def siluet(tur):
                (cx - f * 1.46, h), (cx - f * 1.36, y0 + f * 1.60), (cx - f * 1.18, y0 + f * 1.24), (cx - f * .80, y0 + f * 1.06), (cx - f * .33, y0 + f * .88)], fill=255)
     bs = kat()
     s = ImageDraw.Draw(bs)
-    s.ellipse((cx - f * .44, y0 - f * .66, cx + f * .44, y0 + f * .44), fill=255)
-    s.polygon([(cx - f * .42, y0), (cx + f * .42, y0), (cx + f * .22, y0 + f * .64), (cx - f * .22, y0 + f * .64)], fill=255)
-    s.ellipse((cx - f * .24, y0 + f * .40, cx + f * .24, y0 + f * .70), fill=255)
+    s.ellipse((cx - f * .40, y0 - f * .66, cx + f * .40, y0 + f * .44), fill=255)
+    s.polygon([(cx - f * .39, y0), (cx + f * .39, y0), (cx + f * .35, y0 + f * .30), (cx + f * .19, y0 + f * .62), (cx - f * .19, y0 + f * .62), (cx - f * .35, y0 + f * .30)], fill=255)
+    s.ellipse((cx - f * .22, y0 + f * .42, cx + f * .22, y0 + f * .68), fill=255)
     for yon in (-1, 1):
-        s.ellipse((cx + yon * f * .46 - f * .07, y0 - f * .14, cx + yon * f * .46 + f * .07, y0 + f * .16), fill=255)
+        s.ellipse((cx + yon * f * .41 - f * .05, y0 - f * .08, cx + yon * f * .41 + f * .05, y0 + f * .17), fill=255)
     sap = kat()
     s = ImageDraw.Draw(sap)
     if tur in ("pasa", "sivil"):                 # fes
@@ -390,8 +403,8 @@ def siluet(tur):
         ton = ton + np.clip(kiv / kiv.std(), -1.5, 2) * .085 * sm
     ton = np.clip(ton + dizi(ay, 1.6) * .55 * ma, 0, 1)
     b, k = bas(ton, ma)
-    b.save(os.path.join(CIKTI, f"_siluet_{tur}.png"), optimize=True)
-    k.save(os.path.join(CIKTI, f"_siluet_{tur}_k.png"), optimize=True)
+    yaz(b, f"_siluet_{tur}.png")
+    yaz(k, f"_siluet_{tur}_k.png")
 
 
 def kunye():

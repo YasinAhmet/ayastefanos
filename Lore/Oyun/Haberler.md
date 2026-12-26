@@ -244,11 +244,13 @@ Lüleburgaz'dan çekilen araba, top ve asker aynı çamurda. Alman müşavir gü
 `id: h_tanin_kapali` · `tur: haber` · `yer: istanbul`
 `kosul: koltuk = ahrar`
 Cemiyet'in kulüplerine mühür vuruldu, elli beş kişi tutuldu. Tanin mürettipleri harfleri evlerine taşıdı.
+> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 54|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 54]]
 
 ### 1913-02 · Müdafaa-i Milliye
 `id: h_mudafaa_i_milliye` · `tur: haber` · `yer: istanbul`
 `kosul: babiali = basildi`
 Cemiyet, müdafaa için bir cemiyet daha kurdu. Kapısında kadınlar çorap ve yüzük bırakıyor; makbuz kesen genç, dün Babıâli merdivenindeydi.
+> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 56|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 56]]
 
 ### 1913-05 · Selanik'ten son vapur
 `id: h_selanikten_vapur` · `tur: haber` · `yer: selanik`
@@ -339,6 +341,7 @@ Toplar denize bakıyordu, develer çölden geldi. Akabe'de sancak indi. Medine'd
 `id: h_haydarpasa` · `tur: haber` · `yer: istanbul`
 `kosul: harp.buyuk = suruyor`
 Cephane vagonları garda tutuştu, Kadıköy'ün camları indi. Filistin'e gidecek mermiler üç saat İstanbul'a yağdı.
+> Kaynak: [[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 11|David Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 11]]
 
 ### 1917-11 · Nikâhta memur
 `id: h_aile_kararnamesi` · `tur: haber` · `yer: istanbul`
@@ -349,6 +352,7 @@ Hukuk-ı Aile Kararnamesi çıktı: nikâh hâkimin defterine yazılacak, kadın
 `id: h_ic_istikraz` · `tur: haber` · `yer: istanbul`
 `kosul: harp.buyuk = suruyor`
 Devlet ilk defa Galata'dan ya da Paris'ten değil, kendi halkından borç istedi. Afişte asker var. Tahvili en çok harp zengini aldı, resmi en çok dul kesti.
+> Kaynak: [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 64|Zafer Toprak, *Türkiye'de Milli İktisat*, p. 64]]
 
 ### 1918-07 · Reşad'ın cenazesi
 `id: h_resad_oldu` · `tur: haber` · `yer: istanbul`

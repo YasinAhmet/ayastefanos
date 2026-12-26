@@ -17,12 +17,13 @@ const KUMANDAN := {
 	"liman": [0, 14, 2], "cemal": [0, 5, 5], "fahreddin": [0, 16, 2], "halil_pasa": [4, 5, 0], "goltz": [5, 8, 8], "ahmed_izzet": [3, 12, 8],
 	"mahmud_sevket": [5, 6, 6], "nazim_pasa": [-4, -5, -6], "ali_riza_pasa": [-5, 0, -5], "mahmud_muhtar": [2, 4, 0], "abdullah_pasa": [-5, -5, -5],
 	"huseyin_avni": [6, 6, 4], "riza_pasa": [0, 4, 2], "falkenhayn": [6, -4, 0], "hafiz_hakki": [8, 2, -4], "hasan_izzet": [2, 8, 3], "recep_pasa": [2, 10, 4],
-	"kazim_karabekir": [10, 10, 4], "esad_pasa": [0, 14, 0], "vehib": [3, 10, 0]}
+	"karabekir": [10, 10, 4], "suleyman_pasa": [10, 0, 0], "abdulkerim_nadir": [-10, -8, 0], "sukru_pasa": [0, 14, 0], "kress": [4, 8, 4],
+	"nuri_pasa": [8, 4, 0], "dervis_pasa": [0, 8, 0], "suleyman_askeri": [4, -6, -4], "semsi_pasa": [6, 2, 0]}
 
 var oyun: Object
 var durum: Object
-var hal: Dictionary = {}
-var _yedek_ordular: Dictionary = {}
+var hal: Dictionary:
+	get: return _ortak("harp_ic")
 
 func _init(o: Object = null) -> void:
 	if o != null: bagla(o)
@@ -30,7 +31,9 @@ func _init(o: Object = null) -> void:
 func bagla(o: Object) -> void:
 	oyun = o
 	durum = o.get("durum")
-	hal = {}
+
+func yeni() -> void: pass
+func acildi() -> void: pass
 
 # ───────────── durum köprüsü ─────────────
 func _veri(ad: String) -> Dictionary:
@@ -40,25 +43,13 @@ func _veri(ad: String) -> Dictionary:
 		if t is Dictionary: return t
 	return {}
 
+## Durum sözlüğünün bir bölümü (durum.d.ordu, .harp, .hat, .skor, .baski, .harp_ic).
 func _ortak(ad: String) -> Dictionary:
-	if durum != null:
-		var v: Variant = durum.get(ad)
-		if v is Dictionary: return v
-		for kok: String in ["d", "s", "veri", "hal"]:
-			var u: Variant = durum.get(kok)
-			if u is Dictionary:
-				if not (u as Dictionary).get(ad) is Dictionary: u[ad] = {}
-				return u[ad]
-	return {}
+	var d: Dictionary = durum.get("d")
+	if not d.get(ad) is Dictionary: d[ad] = {}
+	return d[ad]
 
-func _ordular() -> Dictionary:
-	var o: Dictionary = _ortak("ordular") if durum != null else _yedek_ordular
-	if o.is_empty():
-		var t: Dictionary = _veri("ordular")
-		for id: String in t:
-			var b: Dictionary = t[id]
-			o[id] = {"guc": float(b.get("guc", 30)), "moral": float(b.get("moral", 50)), "ikmal": float(b.get("ikmal", 40)), "yer": b.get("yer", ""), "kumandan": b.get("kumandan", "")}
-	return o
+func _ordular() -> Dictionary: return _ortak("ordu")
 
 func _oku(yol: String, yoksa: Variant = null) -> Variant:
 	if durum == null or not durum.has_method("deger"): return yoksa
@@ -73,8 +64,19 @@ func _olgu(ad: String) -> String:
 	return str(_oku(ad, ""))
 
 func _uygula(etki: Array, iz: String, kaynak: String) -> void:
-	if durum != null and durum.has_method("uygula") and not etki.is_empty():
-		durum.call("uygula", etki, {"olay": kaynak, "secenek": 0, "iz": iz, "y": int(_say("yil", 1873)), "m": int(_say("ay", 1))})
+	if not etki.is_empty(): durum.call("uygula", etki, _neden(iz, kaynak))
+
+## Harbin yazdığı her iz, harbe girilen hazırlığı kuran kararlara bağlanır.
+func _neden(iz: String, hid: String) -> Dictionary:
+	return {"olay": hid, "secenek": -1, "iz": iz, "baslik": str(_tanim(hid).get("ad", "")), "cunku": _h(hid).get("cunku", [])}
+
+func _kararlar(haz: Dictionary) -> Array:
+	var r: Array = []
+	if not durum.has_method("nedenler"): return r
+	for n: Array in haz["nedenler"]:
+		for k: Variant in durum.call("nedenler", {"op": "cmp", "c": "=", "sol": n[0], "sag": _oku(n[0], "")}):
+			if k is Dictionary and (k as Dictionary).has("no") and not r.has(k["no"]): r.append(k["no"])
+	return r
 
 func _simdi() -> int:
 	return int(_say("yil", 1873)) * 12 + int(_say("ay", 1)) - 1
@@ -84,9 +86,6 @@ func _olgu_koy(ad: String, deger: String, iz: String, kaynak: String) -> void:
 	if t.has(ad) and (t[ad] as Dictionary).get("degerler", {}).has(deger) and _olgu(ad) == str(t[ad].get("baslangic", "")):
 		_uygula([{"t": "olgu", "id": ad, "v": deger}], iz, kaynak)
 
-# ───────────── kayıt ─────────────
-func kayit() -> Dictionary: return hal
-func kayit_ac(d: Dictionary) -> void: hal = d
 
 # ───────────── sorgular ─────────────
 func _h(id: String) -> Dictionary: return hal.get(id, {})
@@ -119,11 +118,13 @@ func _harbi(cid: String) -> String:
 			son = id
 	return son
 
-## Bu ay turu gelmiş harpler.
+## Bu ay emir bekleyen harpler. Son turu bitmiş harp, adımının sonu gelince burada kapanır ve masasını açtırır.
 func hazir() -> Array:
 	var r: Array = []
 	for id: String in suren():
-		if int(floor(float(hal[id]["sonraki"]) + 0.001)) <= _simdi(): r.append(id)
+		if int(floor(float(hal[id]["sonraki"]) + 0.001)) > _simdi(): continue
+		if hal[id]["son"]: bitir(id)
+		else: r.append(id)
 	return r
 
 # ───────────── harbin başı ─────────────
@@ -133,7 +134,7 @@ func basla(id: String) -> bool:
 	var simdi: int = _simdi()
 	var haz: Dictionary = _hazirlik(id, W)
 	var h: Dictionary = {"durum": "suruyor", "t": 0, "t0": 0, "bas": simdi, "sonraki": float(simdi), "havuz_ref": float(W.get("ordu_ref", 45)),
-		"kayip_biz": 0.0, "kayip_dusman": 0.0, "skor": 0.0, "oncelik": "", "cephe": {}, "borc_ordu": 0.0, "defter": [], "haz": haz, "son": false}
+		"cunku": _kararlar(haz), "kayip_biz": 0.0, "kayip_dusman": 0.0, "skor": 0.0, "oncelik": "", "cephe": {}, "borc_ordu": 0.0, "defter": [], "haz": haz, "son": false}
 	if W.has("epok"):
 		var e: int = int(W["epok"][0]) * 12 + int(W["epok"][1]) - 1
 		if simdi < e: h["sonraki"] = float(e)
@@ -143,7 +144,7 @@ func basla(id: String) -> bool:
 	for cid: String in W["cepheler"]:
 		var f: Dictionary = _ctanim(cid, id)
 		var b: int = _bas_hat(f)
-		h["cephe"][cid] = {"hat": b, "bas": b, "baski": 0.0, "hasar": 0.0, "kusatma": [], "dc": float(haz["dus"].get(cid, 1.0)), "ik": float(haz["ik"].get(cid, 0.0)),
+		h["cephe"][cid] = {"hat": b, "bas": b, "baski": clampf(float(_ortak("baski").get(cid, 0.0)), -80, 80), "hasar": 0.0, "kusatma": [], "dc": float(haz["dus"].get(cid, 1.0)), "ik": float(haz["ik"].get(cid, 0.0)),
 			"siper": 0.0, "durus": "tut", "tarih": [], "kapali": false, "acildi": false, "sonhat": false, "cokus": false}
 	var O: Dictionary = _ordular()
 	var T: Dictionary = _veri("ordular")
@@ -351,8 +352,7 @@ func _kayiplar(W: Dictionary, f: Dictionary, x: Dictionary, durus: String) -> Ar
 
 func _rng(hid: String, cid: String, t: int) -> RandomNumberGenerator:
 	var r := RandomNumberGenerator.new()
-	var toh: Variant = durum.get("tohum") if durum != null else 0
-	if toh == null: toh = _oku("tohum", 0)
+	var toh: Variant = (durum.get("d") as Dictionary).get("tohum", 0)
 	r.seed = hash("%s|%s|%s|%d" % [str(toh), hid, cid, t])
 	return r
 
@@ -389,6 +389,7 @@ func _cephe_turu(hid: String, W: Dictionary, cid: String, f: Dictionary, H: Dict
 			g["guc"] = float(g["guc"]) - p
 			(H["kusatma"] as Array).append({"durak": i, "ad": du["ad"], "guc": p, "kalan": int(kale["omur"]) + (2 if float(g["ikmal"]) >= 50 else 0), "bag": float(kale["bag"])})
 			olay.append("%s kuşatıldı; içeride %s nefer var." % [du["ad"], _sayi(p * BIN)])
+			if kale.has("acik"): _isgal(f, {"ad": du["ad"], "iller": kale["acik"]}, false, hid)
 		else:
 			olay.append("%s elden çıktı, hat %s önünde kuruluyor." % [du["ad"], L[i - 1]["ad"]])
 			_isgal(f, du, false, hid)
@@ -446,7 +447,7 @@ func _rapor_metni(f: Dictionary, H: Dictionary, adim: int, d: float, durus: Stri
 	var on: String = f["duraklar"][mini(int(H["hat"]) + 1, (f["duraklar"] as Array).size() - 1)]["ad"]
 	var dus: String = DEVLET.get(str(f.get("dusman", "")), "Düşman")
 	var s: String
-	if H["cokus"]: s = "Hat tutmadı. Kıtalar dağınık halde geri akıyor; %s önünü kesen kalmadı." % dus
+	if H["cokus"]: s = "Hat tutmadı. Kıtalar dağınık halde geri akıyor; %s için yol açık." % dus
 	elif adim <= -2: s = "%s iki günde aşılmaz denen mevzileri aştı. Ordu ancak %s önünde durabildi." % [dus, yer]
 	elif adim < 0: s = "%s bastırdı, hat bozuldu. Yeni hat %s." % [dus, yer]
 	elif adim >= 2: s = "Düşman çözüldü; süvari önde, ordu %s hattına vardı." % yer
@@ -536,6 +537,8 @@ func _harp_turu(hid: String) -> Array:
 	_takviye(h, W, hid, O)
 	h["t"] = t + 1
 	h["sonraki"] = float(h["sonraki"]) + float(W["ay"])
+	var mola: Dictionary = W.get("mola", {})  # kış mütarekesi
+	if not mola.is_empty() and int(h["t"]) == int(mola["tur"]): h["sonraki"] = float(h["sonraki"]) + float(mola["ay"])
 	_skorla(hid)
 	(h["defter"] as Array).append({"t": t, "y": int(_say("yil", 0)), "m": int(_say("ay", 0)), "rapor": r})
 	if (h["defter"] as Array).size() > 12: (h["defter"] as Array).pop_front()
@@ -595,8 +598,6 @@ func dur(id: String) -> void: bitir(id, false)
 func bitir(id: String, masa := true) -> void:
 	if hali(id) != "suruyor": return
 	var h: Dictionary = hal[id]; var W: Dictionary = _tanim(id)
-	for cid: String in h["cephe"]:  # kuşatmadaki kaleler masaya elimizde gelir
-		if not h["cephe"][cid]["acildi"]: continue
 	_skorla(id)
 	h["durum"] = "bitti"; h["bitis"] = _simdi()
 	var O: Dictionary = _ordular()
@@ -609,8 +610,21 @@ func bitir(id: String, masa := true) -> void:
 		a["taban_kumandan"] = a["kumandan"]
 		a["harp"] = ""; a["cephe"] = ""; a["hedef"] = ""; a["yol"] = 0
 	_yaz_durum(id)
-	_sonuc_olgulari(id, h)
-	if masa and str(W.get("baris", "")) != "" and oyun != null and oyun.has_method("masa_ac"): oyun.call("masa_ac", str(W["baris"]))
+	if not masa: return
+	# Hikâyenin kendi hesap olayı bu masayı ileride açacaksa söz onundur; yoksa masa hemen kurulur.
+	var hikaye: bool = _hikaye_acar(str(W.get("baris", "")))
+	if not (hikaye and id == "balkan"): _sonuc_olgulari(id, h)
+	if not hikaye and str(W.get("baris", "")) != "" and oyun.has_method("masa_ac"): oyun.call("masa_ac", str(W["baris"]))
+
+func _hikaye_acar(baris: String) -> bool:
+	var simdi: int = _simdi()
+	for e: Variant in (oyun.get("veri") as Dictionary).get("olaylar", []):
+		if not (e is Dictionary) or (e as Dictionary).get("tur", "") != "zorunlu" or e.get("y") == null: continue
+		if int(e["y"]) * 12 + int(e.get("m", 1)) - 1 < simdi: continue
+		for s: Variant in e.get("secenek", []):
+			for x: Variant in (s as Dictionary).get("etki", []):
+				if x is Dictionary and x.get("t", "") == "baris" and x.get("id", x.get("v", "")) == baris: return true
+	return false
 
 func _sonuc_olgulari(id: String, h: Dictionary) -> void:
 	var sk: int = skor(id)
@@ -622,17 +636,23 @@ func _sonuc_olgulari(id: String, h: Dictionary) -> void:
 		"yunan97":
 			if sk < 0: _olgu_koy("harp_1897", "yenilgi", "Teselya'da yenildik.", id)
 		"balkan":
-			_olgu_koy("balkan_sonuc", "zafer" if sk >= 20 else ("beraberlik" if sk >= -35 else "bozgun"), "Balkan Harbi'nde ordunun hattı burada durdu.", id)
-			var iyi: bool = sk >= -35
-			if (iyi and _olgu("rumeli_ordusu") != "saglam") or (not iyi and _olgu("rumeli_ordusu") != "dagildi"):
-				_uygula([{"t": "olgu", "id": "rumeli_ordusu", "v": "saglam" if iyi else "dagildi"}], "Rumeli orduları Balkan Harbi'nden sağlam çıktı." if iyi else "Rumeli orduları bozgunda dağıldı.", id)
+			var tr: int = int(h["cephe"]["trakya"]["hat"]); var mk: int = int(h["cephe"]["makedonya"]["hat"])
+			var iyi: bool = tr >= 2 or (mk >= 2 and tr >= 1)
+			_olgu_koy("balkan_sonuc", "zafer" if sk >= 25 and tr >= 3 and mk >= 2 else ("beraberlik" if iyi else "bozgun"), "Balkan Harbi'nde ordunun hattı burada durdu.", id)
+			var hal_: String = "saglam" if iyi else "dagildi"
+			if _olgu("rumeli_ordusu") != hal_:
+				_uygula([{"t": "olgu", "id": "rumeli_ordusu", "v": hal_}], "Rumeli orduları Balkan Harbi'nden sağlam çıktı." if iyi else "Rumeli orduları bozgunda dağıldı.", id)
 
 func _yaz_durum(id: String) -> void:
-	if durum == null: return
-	var hs: Dictionary = _ortak("harpler"); hs[id] = hali(id)
-	var ss: Dictionary = _ortak("skor"); ss[id] = skor(id)
-	var ht: Dictionary = _ortak("hat")
-	for cid: String in hal[id]["cephe"]: ht[cid] = int(hal[id]["cephe"][cid]["hat"])
+	_ortak("harp")[id] = hali(id)
+	_ortak("skor")[id] = skor(id)
+	for cid: String in hal[id]["cephe"]:
+		var H: Dictionary = hal[id]["cephe"][cid]
+		_ortak("baski")[cid] = roundi(float(H["baski"])) if hali(id) == "suruyor" else 0
+		var v: int = int(H["hat"]); var ht: Dictionary = _ortak("hat")
+		if ht.get(cid) != v:
+			if ht.has(cid) and durum.has_method("yaz"): durum.call("yaz", "hat." + cid, v, _neden("", id))
+			else: ht[cid] = v
 
 func _yer_yaz(hid: String, a: Dictionary) -> void:
 	var cid: String = str(a.get("cephe", ""))
@@ -647,11 +667,14 @@ func emir(cephe_id: String, durus: String) -> void:
 	if hid != "" and DUR.has(durus): hal[hid]["cephe"][cephe_id]["durus"] = durus
 
 ## Olaydan gelen baskı: + bizim lehimize.
-func cephe_etki(cephe_id: String, d: float) -> void:
+func baski_ekle(cephe_id: String, d: float) -> void:
 	var hid: String = _harbi(cephe_id)
-	if hid == "" or hali(hid) != "suruyor": return
+	if hid == "" or hali(hid) != "suruyor":  # harp başlamadıysa ilk günün hesabına yazılır
+		_ortak("baski")[cephe_id] = clampi(int(_ortak("baski").get(cephe_id, 0)) + roundi(d), -80, 80)
+		return
 	var H: Dictionary = hal[hid]["cephe"][cephe_id]
 	H["baski"] = clampf(float(H["baski"]) + d, -99, 99)
+	_ortak("baski")[cephe_id] = roundi(float(H["baski"]))
 
 func ordu_kaydir(ordu_id: String, cephe_id: String) -> int:
 	var a: Dictionary = _ordular().get(ordu_id, {})
@@ -692,7 +715,9 @@ func kumandan_adaylari(_ordu_id := "") -> Array:
 	return r
 const KDONEM := {"osman_pasa": [1873, 1898], "ahmed_muhtar": [1873, 1912], "edhem_pasa": [1890, 1908], "enver": [1908, 1918], "mustafa_kemal": [1911, 1919], "liman": [1914, 1918], "cemal": [1911, 1918],
 	"fahreddin": [1911, 1919], "halil_pasa": [1912, 1918], "goltz": [1885, 1916], "ahmed_izzet": [1900, 1919], "mahmud_sevket": [1900, 1913], "nazim_pasa": [1900, 1913], "ali_riza_pasa": [1900, 1919],
-	"mahmud_muhtar": [1897, 1914], "abdullah_pasa": [1900, 1914], "huseyin_avni": [1873, 1876], "riza_pasa": [1885, 1908], "falkenhayn": [1917, 1918], "hafiz_hakki": [1911, 1915], "hasan_izzet": [1908, 1914], "recep_pasa": [1890, 1908]}
+	"mahmud_muhtar": [1897, 1914], "abdullah_pasa": [1900, 1914], "huseyin_avni": [1873, 1876], "riza_pasa": [1885, 1908], "falkenhayn": [1917, 1918], "hafiz_hakki": [1911, 1915], "hasan_izzet": [1908, 1914], "recep_pasa": [1890, 1908],
+	"karabekir": [1912, 1919], "suleyman_pasa": [1873, 1878], "abdulkerim_nadir": [1873, 1878], "sukru_pasa": [1905, 1913], "kress": [1914, 1918], "nuri_pasa": [1914, 1919],
+	"dervis_pasa": [1873, 1890], "suleyman_askeri": [1911, 1915], "semsi_pasa": [1900, 1908]}
 
 func ikmal_onceligi(cephe_id: String) -> void:
 	var hid: String = _harbi(cephe_id)
@@ -741,7 +766,7 @@ func tahmin(id: String, durus: String) -> Dictionary:
 	var kk: Array = _kayiplar(W, f, x, durus); var d: float = x["d"]; var b: float = float(H["baski"]); var L: Array = f["duraklar"]; var i: int = int(H["hat"])
 	var yon := "tutunma"; var s: String
 	var ust: float = 100.0 if durus == "taarruz" else 60.0
-	if d <= -12:
+	if d <= -12 and x["niyet"] == "T":
 		yon = "geri"
 		var n: int = maxi(1, ceili((100.0 + b) / -d))
 		s = ("%s %s düşer." if i > 0 else "%s son hat %s yarılır.") % [_sure(n * float(W["ay"])), L[i]["ad"]]

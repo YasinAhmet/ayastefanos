@@ -370,7 +370,7 @@ Ruslar Kars hastanesindeki iki bin yaralıyı yola çıkardı; her birine bir ba
    ◦ iz: Erzurum'dan sivil kafilesini kara çıkardınız.
 2. **Kimse çıkmasın; ambarlar orduyla halka eşit açılsın.**
    `ordu o3 ikmal -10; ordu o3 guc -4; guven ermeni +5; mesruiyet +8; olgu erzurum_kafilesi = sehirde`
-   → Tüccar Pastırmacıyan'ın kapısında paşa ile hamal aynı kuyruğa girdi. Tifüs kışlaya da konağa da uğradı.
+   → Tüccar ambarının kapısında paşa ile hamal aynı kuyruğa girdi. Tifüs kışlaya da konağa da uğradı.
    ◦ iz: Erzurum'da ambarları askerle halka eşit açtırdınız.
 3. **Melikof'la hastalar için kısa bir ateşkes yapın.**
    `iliski RU +5; itibar +5; kisi ahmed_muhtar tutum -5; olgu erzurum_kafilesi = ateskes; asayis erzurum +4`
@@ -440,7 +440,7 @@ Bunu ekimde kazılan altı ambara borçlusunuz. Şimdi kış ortasındasınız v
    `olgu plevne = tuttu; cephe tuna +18; ordu o7 guc -12; ordu o5 moral +8`
    → İki ordunun karakolları karda buluştu. Rus kolordusu Tırnova'ya çekilirken toplarını gömdü.
    ◦ iz: Plevne'den çıkıp Balkan hattını birleştirdiniz.
-3. **Bu günü bekleyin dediğiniz gün geldi: mütareke isteyin.**
+3. **Kale ayaktayken mütareke isteyin.**
    `olgu plevne = tuttu; cephe tuna +8; hazine +4; iliski RU +5; itibar +6; kisi osman_pasa tutum -4`
    → Çar cevabı üç hafta geciktirdi. Bu üç haftada kimse ölmedi, kimse de çekilmedi.
    ◦ iz: Plevne düşmeden mütareke istediniz.
@@ -510,7 +510,402 @@ Aralıkta orduyu ona vermemiştiniz. Savcı şimdi ordunun neden dağıldığın
    → Üç celse telgraf okundu. Redif Paşa dördüncü celseye gelmedi, Rodos vapurundaydı.
    ◦ iz: 93 Harbi'nin çelişen emirlerini mahkemede okuttunuz.
 3. **Davayı düşürün, onu Harbiye'nin başına verin.** [koşul: kisi.suleyman_pasa.tutum >= 30]
-   `kisi suleyman_pasa = gorevde; kisi suleyman_pasa tutum +15; subay -5; olgu mektepler = acik; kisi redif_pasa tutum -12`
+   `kisi suleyman_pasa = gorevde; kisi suleyman_pasa tutum +15; subay -8; kisi redif_pasa tutum -12`
    → İlk dersi Şıpka oldu. Kendi hatasını tahtaya kendisi çizdi.
    ◦ iz: Süleyman Paşa'yı yargılamayıp Harbiye'nin başına getirdiniz.
 ? Tarihte: Süleyman Paşa divan-ı harpte yargılandı ve sürüldü ([[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 18|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 18]]).
+
+### 1878-01 · Geçitlerde imza
+`id: mutareke_balkan` · `tur: zorunlu` · `yer: dogu_rumeli` · `iplik: rumeli` · `yuva: mutareke` · `cipa: C4` · `alternatif`
+`kosul: hat.tuna >= 3`
+Rus karargâhı Tırnova'da kışlıyor. Şıpka'nın iki yamacında askerler aynı pınardan su alıyor, nöbet saatlerini birbirine göre ayarlamışlar. Mütareke teklifi yukarıdan aşağı, beyaz bayraklı bir kızakla geldi.
+[eğer: plevne = tuttu] Plevne'nin adı imza kâğıdının ilk satırında: kale açılmamış, garnizon silahını saklıyor.
+[eğer: sipka_kisi = hazir] Hattı ağustosta doldurduğunuz ambarlar tuttu; Rus subayı kızaktan inince önce odun yığınına baktı.
+Yine de kuzeydeki iki yüz bin kişi yerinden oldu. Tuna'yı geri almaya ne ordunuz yeter ne paranız.
+💬 suleyman_pasa: "Bahara kadar imza atmayın. Karda onlar bizden çok ölüyor."
+💬 saffet_pasa: "Bismarck aracılık öneriyor. Bu hattan daha iyi bir hatta bizi kimse masaya oturtmaz."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 642|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 642]] gerçek tarihler: Ruslar ocakta Edirne'ye girdi; bu sürüm hattın Balkan'da tutulduğu haldir (tasarım) · [[Bir Amerikan Diplomatının İstanbul Anıları (Samuel S. Cox)#p. 740|Samuel S. Cox, *Bir Amerikan Diplomatının İstanbul Anıları*, p. 740]] yerinden olan Müslüman ve Bulgar halk
+1. **İmzalayın, hattı koruyun.**
+   `harp rus93 dur; olgu hat_93 = balkan; mesruiyet +8; nufus turk -4% @tuna olum; nufus turk +130 @anadolu goc; nufus bulgar -2% @tuna olum`
+   → İki taraf da siperini bir adım geriye aldı. Pınarın başında kimse ateş etmedi.
+   ◦ iz: Mütarekeyi Balkan geçitlerinde imzaladınız.
+2. **İmzalayın, İngiliz filosunu yine de Marmara'ya çağırın.**
+   `harp rus93 dur; olgu hat_93 = balkan; iliski IN +10; iliski RU -10; itibar -3; nufus turk -4% @tuna olum; nufus turk +130 @anadolu goc; nufus bulgar -2% @tuna olum`
+   → Amiral Hornby Çanakkale'den geçti. Bir ordusu ayakta duran devletin niye filo çağırdığını Viyana gazeteleri sordu.
+   ◦ iz: Balkan'ı tutarken bile İngiliz filosunu Marmara'ya çağırdınız.
+3. **Bir ay daha dayanın; Bismarck'ın takvimini bekleyin.**
+   `harp rus93 dur; olgu hat_93 = balkan; ordu o5 guc -10; itibar +10; iliski AL +8; hazine -5; nufus turk -5% @tuna olum; nufus turk +150 @anadolu goc; nufus bulgar -2% @tuna olum`
+   → Şubat ortasında çar kendi generallerinden önce Berlin'e yazdı. O ay geçitlerde dokuz bin kişi dondu.
+   ◦ iz: Mütarekeyi geçitlerde bir ay beklettiniz.
+
+### 1878-01 · Edirne'nin siperleri
+`id: mutareke_edirne` · `tur: zorunlu` · `yer: edirne` · `iplik: rumeli` · `yuva: mutareke` · `cipa: C4` · `alternatif`
+`kosul: hat.tuna >= 1`
+Ruslar Filibe'yi geçti, Edirne'nin önünde durdu. Şehirde medrese talebesi, Yahudi esnaf, Rum kayıkçı aynı hendeği kazıyor; Selimiye'nin minaresinde bir istihkâm zabiti dürbünle bekliyor. Tren hâlâ işliyor. Her katar şehre fişek getirip çocuk götürüyor.
+[eğer: sec.plevne_dustu = 2] Süleyman Paşa altmış taburuyla Meriç'te. Onu görevde tutmanız bugün şehrin duvarı oldu.
+[eğer: plevne = huruc] Vid'den çıkan taburlar tabyaların en açık yerini istedi.
+💬 saffet_pasa: "Edirne düşmeden imzalanan mütareke ile düştükten sonraki arasında bir vilayet var."
+💬 nafia_zabiti: "Şehri iki hafta tutarım. Üçüncü hafta için ekmek de fişek de yok."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 642|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 642]] gerçekte Edirne 20 Ocak'ta düştü, ateşkes 31 Ocak · [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 19|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 19]] video dökümü: Ruslar teklifi kabul edip ilerlemeyi sürdürdü. Edirne savunması tasarımdır.
+1. **İmzalayın.**
+   `harp rus93 dur; olgu hat_93 = edirne; mesruiyet -3; nufus turk -8% @tuna olum; nufus turk +270 @anadolu goc; nufus bulgar -3% @tuna olum`
+   → Rus karargâhı şehrin batısındaki bir çiftliğe yerleşti. Selimiye'de cuma namazı kılındı, dışarıda iki ordunun nöbetçisi durdu.
+   ◦ iz: Mütarekeyi Edirne önünde imzaladınız.
+2. **İmzalayın ve İngiliz filosunu Marmara'ya çağırın.**
+   `harp rus93 dur; olgu hat_93 = edirne; iliski IN +10; iliski RU -10; nufus turk -8% @tuna olum; nufus turk +270 @anadolu goc; nufus bulgar -3% @tuna olum`
+   → Zırhlılar Adalar önünde demirledi. Edirne'deki Rus generali haritada kıyıyı parmağıyla ölçtü ve yerinde kaldı.
+   ◦ iz: Edirne'de imza atarken İngiliz filosunu çağırdınız.
+3. **Hattı tutun, on beş gün pazarlık edin.** [koşul: ordu.o5.guc >= 30 | ordu.o2.guc >= 40]
+   `harp rus93 dur; olgu hat_93 = edirne; ordu o2 guc -8; ordu o5 guc -5; mesruiyet +10; itibar +6; nufus turk -9% @tuna olum; nufus turk +280 @anadolu goc; nufus bulgar -3% @tuna olum; eger (hat.tuna = 2): olgu hat_93 = balkan`
+   → On beşinci gün Ruslar haritadan bir ırmak geri çekildi. O ırmak için iki bin kişi gömüldü.
+   ◦ iz: Edirne önünde on beş gün dövüşerek pazarlık ettiniz.
+
+### 1878-01 · Kaç günlük yol
+`id: edirne_mutarekesi` · `tur: zorunlu` · `yer: edirne` · `iplik: rumeli` · `yuva: mutareke` · `cipa: C4`
+Sofya 3 Ocak'ta, Edirne 20 Ocak'ta gitti. Edirne garnizonu cephaneliği havaya uçurdu, Eski Saray da onunla uçtu. Mütareke istediniz; Rus kolları evet dedi ve yürümeye devam etti. İstanbul'da haritacılar artık fersah değil saat hesabı yapıyor.
+[eğer: sec.plevne_dustu = 3] Çatalca'daki hendekler dolu: gölden denize siper, arkasında tekerleği sökülmüş sahra topları.
+[eğer: sec.plevne_dustu = 1] Aralıkta parça parça çektiğiniz taburlar Sirkeci'de iniyor. Hiçbirinin kumandanı ötekinin yerini bilmiyor.
+[eğer: ermeni_askeri = soz] Patrikhane'den kısa bir tezkere geldi: asker verme kararı bozuldu. Aralıkta silahı ertelemiştiniz, artık isteyen kalmadı.
+💬 redif_pasa: "Çatalca'da bir hafta tutunuruz. Bir hafta, masada bir şehir eder."
+💬 saffet_pasa: "Bir hafta sonra imzalayacak şehir bulamayabiliriz efendimiz."
+💬 layard: "Majestelerinin filosu Beşike'de. Çağırırsanız gelir. Şartını sonra konuşuruz."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 642|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 642]] Sofya, Edirne ve 31 Ocak ateşkesi · [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 19|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 19]] Rusların teklifi kabul edip ilerlemesi · [[Bir Amerikan Diplomatının İstanbul Anıları (Samuel S. Cox)#p. 740|Samuel S. Cox, *Bir Amerikan Diplomatının İstanbul Anıları*, p. 740]] 700.000 Müslümanın mülkünden ayrılması, 300.000 Bulgarın evini terki · [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 18|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 18]] 400.000 Müslüman ölüsü (dökümün kendisi tartışmalı der) · [[The Armenian File (Kâmuran Gürün)#p. 121|Kâmuran Gürün, *The Armenian File*, p. 121]] Ermeni kararının geri alınışı
+1. **İmzalayın.** (tarihî)
+   `harp rus93 dur; olgu hat_93 = ayastefanos; mesruiyet -5; nufus turk -12% @tuna olum; nufus turk -8% @dogu_rumeli olum; nufus turk +400 @anadolu goc; nufus bulgar -4% @tuna olum; eger (ermeni_askeri = soz & plevne = dustu): guven ermeni -8`
+   → Murahhaslar 31 Ocak gecesi imzaladı. Rus öncüleri ertesi hafta Marmara'yı gördü, bazıları çizmesini suya soktu.
+   ◦ iz: Ruslar payitahtın kapısına gelince mütarekeyi imzaladınız.
+2. **İmzalayın ve İngiliz filosunu Marmara'ya çağırın.**
+   `harp rus93 dur; olgu hat_93 = ayastefanos; iliski IN +10; iliski RU -10; itibar +4; nufus turk -12% @tuna olum; nufus turk -8% @dogu_rumeli olum; nufus turk +400 @anadolu goc; nufus bulgar -4% @tuna olum; eger (ermeni_askeri = soz & plevne = dustu): guven ermeni -8`
+   → Filo Boğaz'dan izinli geçti. Grandük de aynı gün karargâhını Yeşilköy'e, denizin kıyısına indirdi.
+   ◦ iz: Mütareke gecesi İngiliz filosunu Marmara'ya çağırdınız.
+3. **Hattı tutun, on beş gün pazarlık edin.** [koşul: ordu.o5.guc >= 30 | ordu.o2.guc >= 40]
+   `harp rus93 dur; olgu hat_93 = ayastefanos; ordu o2 guc -10; mesruiyet +8; nufus turk -13% @tuna olum; nufus turk -8% @dogu_rumeli olum; nufus turk +400 @anadolu goc; nufus bulgar -4% @tuna olum; eger (ermeni_askeri = soz & plevne = dustu): guven ermeni -8; eger (sec.plevne_dustu = 3): olgu hat_93 = edirne; itibar +8`
+   → Çatalca'da iki gece top sesi duyuldu. İstanbul'da damlara çıkanlar şimşek sandı, sonra saymaya başladı.
+   ◦ iz: Payitahtın önünde on beş gün daha dayandınız.
+? Tarihte: Ateşkes 31 Ocak 1878'de Edirne'de imzalandı; Ruslar şubatta Ayastefanos'a yerleşti ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 642|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 642]]).
+
+### 1878-02 · Sirkeci
+`id: rumeli_muhacirleri` · `tur: zorunlu` · `yer: istanbul` · `iplik: rumeli`
+Açık vagonlardan insan indiriliyor. Bazısı kalkmıyor; onları ayrı arabaya koyuyorlar. Ayasofya'da on bin kişi yatıyor, medreselerde tifüs var. Şumnu'dan gelen bir kadının elinde evinin anahtarı, Osmanpazarı'ndan gelen imamın elinde köyün nüfus defteri duruyor. İmam her sabah defterden isim çiziyor.
+[eğer: hat_93 = balkan] Edirne ovası tutulduğu için kafile korkulandan küçük. Tuna köylerinden gelenler yine kapıda.
+[eğer: hat_93 = ayastefanos] Edirne'den Çatalca'ya kadar yol boyu kırık araba. Bu kış kimse kesin sayı veremiyor.
+[eğer: sec.rumeli_hatti = 2] Şartnameye koydurduğunuz askerî madde sayesinde bütün katarlar tahliyede çalışıyor.
+[eğer: sec.harp_akcesi = 1] İskân parası kaimeyle ödeniyor; Bursa'da öküz satan kaime almıyor.
+💬 sehremini: "Şehirden çıksınlar, nereye olursa. Bir hafta sonra hastalık Beyoğlu'nda olur."
+💬 imam_muhacir: "Bizi dağıtmayın. Köyüm burada, defterde. Bir dere gösterin, gidip kuralım."
+💬 redif_pasa: "Delikanlıları bana verin, tabur olsunlar. Aileleri de hududa; toprağı canla beklerler."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 674|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 674]] en büyük dalga ve Muhacirin Komisyonu (Mantran komisyonu olgu sayar; oyunda tarihî yol geç ve parçalı iskândır) · [[Plevne'de Bir Avustralyalı (Charles S. Ryan)#p. 317|Charles S. Ryan, *Plevne'de Bir Avustralyalı*, p. 317]] İngiliz yardımı, şehre dolan hasta ve açlar · [[İstanbul'da Ramazan (François Georgeon)#p. 81|François Georgeon, *İstanbul'da Ramazan*, p. 81]] fitrenin muhacire toplanması · [[19. Yüzyılda Osmanlı Ekonomisi (Tevfik Güran)#p. 111|Tevfik Güran, *19. Yüzyılda Osmanlı Ekonomisi*, p. 111]] iskânda hane başına toprak ve sermaye. İmam ile şehremininin sözleri tasarımdır.
+1. **Camileri açın, iane toplayın; iskânı vilayetlere bırakın.** (tarihî)
+   `olgu muhacir = basibos; iliski IN +5; hazine -5; nufus turk -2% @istanbul olum; asayis hudavendigar -8`
+   → İngiliz hanımları çorba dağıttı. Bursa ovasında boş sanılan tarlaların sahipleri çıktı, sopalar da.
+   ◦ iz: Rumeli muhacirlerini vilayetlerin insafına bıraktınız.
+2. **Komisyon kurun: köy köy, tren boyuna, toprak ve tohumla.**
+   `olgu muhacir = iskan; hazine -10; borc +5; sanayi +5; asayis hudavendigar +4; guven turk +8; eger (sec.harp_akcesi = 1): hazine -6`
+   → İmamın köyü Eskişehir yakınında bir dere buldu. Eski adını yeni tabelaya yazdılar.
+   ◦ iz: Muhacirleri köy köy, toprak vererek yerleştirdiniz.
+3. **Gençler tabura, aileler yeni sınır boyuna.**
+   `olgu muhacir = sinir; ordu o5 guc +10; mesruiyet +4; guven bulgar -10; guven ermeni -8; asayis erzurum -4`
+   → Yeni köyler hududun iki kilometre gerisinde kuruldu. Komşu köy o gece kapısına kol demiri taktı.
+   ◦ iz: Muhacirleri sınır boylarına yerleştirdiniz.
+? Tarihte: 1876–79 arasında imparatorluğun en büyük göç dalgası yaşandı; 1878'de bir Muhacirin Komisyonu kuruldu ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 674|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 674]]).
+
+### 1878-02 · Astarcılar kethüdasının sorusu
+`id: meclis_tatili` · `tur: zorunlu` · `yer: istanbul` · `iplik: taht`
+İngiliz filosu için fikir sormak üzere mebusları saraya çağırdınız. Astarcılar kethüdası Naci Ahmed Efendi ayağa kalktı: harpten önce, kaleler dururken neden kendilerine sorulmadığını sordu. Odada kimse öksürmedi. Siz çıktınız, kapı arkanızdan kapandı.
+[eğer: mesrutiyet = kisitli] Mart ayında harbi kürsüye kapatmıştınız. Kethüda cümlesine oradan başladı.
+[eğer: kumanda_93 = meclis] Harbi bu heyetle birlikte yürüttünüz. Soruyu soranın bile imzası var; bazıları bunu ona hatırlattı.
+[eğer: (sec.kanun_esasi = 2 | sec.kanun_genis = 1 | sec.kanun_genis = 3)] Kanunda sizi rahatlatacak madde yok: Meclis'i dağıtmak seçimi üç ay içinde yenilemek demek.
+💬 said_pasa: "Kürsü açık kaldıkça Ruslar bizim mecalsizliğimizi zabıttan okur. Tatil, lağv sayılmaz."
+💬 ahmed_vefik: "Bu adamlar size kızdı, çünkü sizi ciddiye alıyor. Yarın susarlarsa ondan korkun."
+💬 mebus_erzurum: "Barışa biz de imza atalım. Vebal bölününce hafifler."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 642|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 642]] 13 Şubat tatili ve Naci Ahmed'in sözü · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 28|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 28]] Akşin: 1880'e kadar meşrutiyet sürüyormuş gibi davranıldı · [[Enver (Murat Bardakçı)#p. 64|Murat Bardakçı, *Enver*, p. 64]] Bardakçı tatili haklı bulur · [[Türkiye'de Hükümetler (İhsan Güneş)#p. 37|İhsan Güneş, *Türkiye'de Hükümetler*, p. 37]] Güneş: padişah harp psikolojisini kullandı. Barış encümeni tasarımdır.
+1. **Meclis'i tatil edin.** (tarihî)
+   `olgu mesrutiyet = tatil; mesruiyet -8; hazine +4; guven ermeni -4; guven rum -4; kisi midhat tutum -8; eger ((sec.kanun_esasi = 2 | sec.kanun_genis = 1 | sec.kanun_genis = 3)): mesruiyet -8; itibar -6`
+   → Mebuslara yol harcırahı dağıtıldı. Naci Ahmed Efendi harcırahını almadan dükkânına döndü.
+   ◦ iz: Meclis'i tatil edip mebusları evlerine yolladınız.
+2. **Tatil etmeyin; oturumlar kapalı olsun.**
+   `olgu mesrutiyet = kisitli; mesruiyet +5; itibar +4; kisi said_pasa tutum -5; hazine -3`
+   → Zabıtlar kasaya kondu. Her karar üç gün geç çıkıyor, ama arkasında yüz imza oluyor.
+   ◦ iz: Meclis'i kapatmadınız, kapısını kapattınız.
+3. **Barış encümeni kurun; imzaya mebus da girsin.**
+   `olgu mesrutiyet = acik; mesruiyet +16; itibar +4; kisi midhat tutum +5; kisi redif_pasa tutum -10; kisi said_pasa tutum -8`
+   → Kethüda bu kez murahhasların masasında oturdu. Rus kâtibi onun unvanını iki kere sordu.
+   ◦ iz: Barışın yükünü Meclis'le paylaştınız.
+? Tarihte: Meclis 13 Şubat 1878'de tatil edildi ve otuz yıl toplanmadı ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 642|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 642]]).
+
+### 1878-03 · Edirne ön barışı
+`id: on_baris_balkan` · `tur: zorunlu` · `yer: edirne` · `iplik: rumeli` · `yuva: on_baris` · `cipa: C4` · `alternatif`
+`kosul: hat_93 = balkan`
+Murahhaslar Edirne'de, eski bir konağın selamlığında oturuyor. İgnatiyev haritasında Bulgaristan'ı yine Ege'ye kadar boyamış; ama boyarken Osmanlı askerinin durduğu tepeleri de boyamak zorunda kaldı. Bunu odadaki herkes gördü.
+Asıl kavga başka yerde: dört yüz milyon ruble ve doğuda üç sancak. Yeşilköy'de yazlıklar mayısta açılacak, kimse o kasabanın adını öğrenmedi.
+[eğer: tutan.kars = RU] Kars'ın anahtarı onların cebinde.
+[eğer: tutan.kars = OS] Muhtar Paşa hâlâ Kars'ta. İgnatiyev üç sancağı kâğıtta istiyor.
+💬 saffet_pasa: "Bulgar haritası pazarlık payıdır. Israrı tazminatta, ayağını orada kıracağız."
+💬 ignatiyev: "Majesteleri bir kış kazandı. Çar harbi kazandı. İkisini aynı terazide tartalım."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 643|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 643]] gerçek ön barışın şartları; Balkan hattındaki masa tasarımdır
+1. **İmzalayın.** (tarihî)
+   `baris ayastefanos; iliski RU +5; mesruiyet -8`
+   → Murahhaslar kalemi hokkaya batırdı. Pazarlık şimdi madde madde yapılacak.
+   ◦ iz: Rusya'nın önünüze koyduğu barış masasına itirazsız oturdunuz.
+2. **Oturun; aynı gece şartları Londra'ya ve Viyana'ya bildirin.**
+   `baris ayastefanos; iliski IN +10; iliski AV +5; iliski RU -10; itibar +4`
+   → Telgrafhane sabaha kadar çalıştı. Lord Salisbury haritayı kahvaltı masasına açtırmış.
+   ◦ iz: Ayastefanos şartlarını aynı gece Londra'ya telgrafladınız.
+3. **Rusya'yla ayrı hesap açın: ticaret ve tazminat karşılığı doğuyu sonraya bırakın.**
+   `baris ayastefanos; iliski RU +18; iliski IN -16; borc +8; kisi ignatiyev tutum +10; dogu_ikmal +3`
+   → İgnatiyev ilk defa çay ısmarladı. İngiliz elçisi o akşam yemeğe gelmedi.
+   ◦ iz: Barışta Rusya'yla ayrı bir hesap açtınız.
+
+### 1878-03 · Edirne'de karargâh, masada sessizlik
+`id: on_baris_edirne` · `tur: zorunlu` · `yer: edirne` · `iplik: rumeli` · `yuva: on_baris` · `cipa: C4` · `alternatif`
+`kosul: hat_93 = edirne`
+Grandük karargâhını İstanbul'un yakınına indiremedi. Masada kimsenin okumadığı bir madde var: Rusların payitahta kaç günde varacağı. İgnatiyev altı der, sizin zabitler yirmi. İkisi de İngiliz filosunun yerini bilerek konuşuyor.
+Önünüzde Ege'ye inen bir Bulgaristan, üç doğu sancağı, tazminat ve Ermenilerin oturduğu vilayetlerde ıslahatı tahliyeye bağlayan bir 16. madde duruyor.
+[eğer: ermeni_askeri = tabur] Nerses 16. maddeyi Rus karargâhında aramadı. Size yazdı: "Bunu siz yapın, onların kâğıdına kalmasın."
+[eğer: ermeni_askeri = bedel] Patrikhane'den bir heyetin Rus karargâhında görüldüğü söyleniyor. Aralıkta onlardan asker değil para istemiştiniz.
+💬 saffet_pasa: "Edirne'yi haritada bizde bırakıyorlar. Demek ki korktukları bir şey var."
+💬 ignatiyev: "Kâğıt soğumadan imzalayalım. Haziranda bu kadar az devlet olmaz masada."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 643|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 643]] şartlar · [[The Armenian File (Kâmuran Gürün)#p. 146|Kâmuran Gürün, *The Armenian File*, p. 146]] 16. madde ve Patrik; Gürün, Ermeni kaynaklarının Nerses'in bizzat gidişini yazmadığını not eder. Kasada Ermeni yazarlı kaynak yok.
+1. **İmzalayın.** (tarihî)
+   `baris ayastefanos; iliski RU +5; mesruiyet -8`
+   → Murahhaslar kalemi hokkaya batırdı. Pazarlık şimdi madde madde yapılacak.
+   ◦ iz: Rusya'nın önünüze koyduğu barış masasına itirazsız oturdunuz.
+2. **Oturun; aynı gece şartları Londra'ya ve Viyana'ya bildirin.**
+   `baris ayastefanos; iliski IN +10; iliski AV +5; iliski RU -10; itibar +4`
+   → Telgrafhane sabaha kadar çalıştı. Lord Salisbury haritayı kahvaltı masasına açtırmış.
+   ◦ iz: Ayastefanos şartlarını aynı gece Londra'ya telgrafladınız.
+3. **Rusya'yla ayrı hesap açın: ticaret ve tazminat karşılığı doğuyu sonraya bırakın.**
+   `baris ayastefanos; iliski RU +18; iliski IN -16; borc +8; kisi ignatiyev tutum +10; dogu_ikmal +3`
+   → İgnatiyev ilk defa çay ısmarladı. İngiliz elçisi o akşam yemeğe gelmedi.
+   ◦ iz: Barışta Rusya'yla ayrı bir hesap açtınız.
+
+### 1878-03 · Yeşilköy'de imza
+`id: ayastefanos` · `tur: zorunlu` · `yer: istanbul` · `iplik: rumeli` · `yuva: on_baris` · `cipa: C4`
+Grandük Nikola banliyö istasyonunun yanındaki bir yalıda oturuyor. 3 Mart, çarın tahta çıkış günü; Rus alayları çayırda dizilmiş, haber bekliyor. Önünüzdeki kâğıtta Ege'ye inen bir Bulgaristan, Kars, Ardahan, Batum, dört yüz milyon rublelik tazminat var. İgnatiyev en ufak bir ödün vermeyeceğini söyledi.
+16. madde Ermenilerin oturduğu vilayetlerde ıslahat istiyor ve Rus askerinin çekilişini ona bağlıyor.
+[eğer: ermeni_askeri = tabur] Nerses size yazdı: karma tabur dağılmadı, ıslahatı devletten bekliyor.
+[eğer: ermeni_askeri = bedel] Patrikhane'den bir heyetin bu istasyonda trenden indiği söyleniyor. Aralıkta asker verecektiler, siz para istediniz.
+[eğer: erzurum_kafilesi = ateskes] Doğudaki hasta ateşkesini imzalayan Rus albayı da burada. Selam verdi, adınızla.
+[eğer: sec.harp_akcesi = 1] Galata'da altın lira üç yüz elli kuruş kaime.
+💬 saffet_pasa: "İmzalayalım. Mürekkep kurumadan Londra'da okunsun; bu haritayı onlar da istemez."
+💬 galata_bankeri: "Tazminatı ödeyemezsiniz. Ödeyemediğinizi de toprakla isterler."
+💬 ignatiyev: "Dışarıda on bin adam hurra demek için bekliyor. Onları üşütmeyelim."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 643|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 643]] şartlar, 3 Mart, "en ufak bir ödün" tutumu · [[The Armenian File (Kâmuran Gürün)#p. 146|Kâmuran Gürün, *The Armenian File*, p. 146]] 16. madde ve Patrik; Gürün, Ermeni kaynaklarının bizzat gidişi yazmadığını not eder · [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 20|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 20]] şartların dökümü · [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 395|Zafer Toprak, *Türkiye'de Milli İktisat*, p. 395]] kaimenin değeri. Kasada Ermeni yazarlı kaynak yok.
+1. **İmzalayın.** (tarihî)
+   `baris ayastefanos; iliski RU +5; mesruiyet -8`
+   → Murahhaslar kalemi hokkaya batırdı. Pazarlık şimdi madde madde yapılacak.
+   ◦ iz: Rusya'nın önünüze koyduğu barış masasına itirazsız oturdunuz.
+2. **Oturun; aynı gece şartları Londra'ya ve Viyana'ya bildirin.**
+   `baris ayastefanos; iliski IN +10; iliski AV +5; iliski RU -10; itibar +4`
+   → Telgrafhane sabaha kadar çalıştı. Lord Salisbury haritayı kahvaltı masasına açtırmış.
+   ◦ iz: Ayastefanos şartlarını aynı gece Londra'ya telgrafladınız.
+3. **Rusya'yla ayrı hesap açın: ticaret ve tazminat karşılığı doğuyu sonraya bırakın.**
+   `baris ayastefanos; iliski RU +18; iliski IN -16; borc +8; kisi ignatiyev tutum +10; dogu_ikmal +3`
+   → İgnatiyev ilk defa çay ısmarladı. İngiliz elçisi o akşam yemeğe gelmedi.
+   ◦ iz: Barışta Rusya'yla ayrı bir hesap açtınız.
+? Tarihte: Ön barış 3 Mart 1878'de Ayastefanos'ta imzalandı; dört ay sonra Berlin'de değiştirildi ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 643|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 643]], [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 644|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 644]]).
+
+### 1878-05 · Ali Suavi
+`id: ciragan_baskini` · `tur: zorunlu` · `yer: istanbul` · `iplik: taht`
+20 Mayıs sabahı Ali Suavi mavnalarla Çırağan'a çıktı. Arkasında muhacir kılığında yüzü aşkın adam vardı. Murad'ı koluna girip merdivene kadar getirdiler. Beşiktaş muhafızı Hasan Paşa sopasını kaldırdı; Suavi orada öldü. Yerde yirmiden fazla ölü kaldı.
+[eğer: muhacir = basibos] Ölülerin çoğunun ayağında çarık bile yok. Üçünün cebinden aynı caminin ekmek fişi çıktı.
+[eğer: muhacir = iskan] Komisyon defterinde ölülerden yalnız dördünün adı var; ötekiler yer bekleyen listedeydi.
+[eğer: muhacir = sinir] Hududa gitmek istemeyen gençler baskından bir hafta önce taburdan kaçmış.
+[eğer: mesrutiyet = tatil] Suavi'nin koynunda bir de bildiri vardı: Meclis'in kapısına asılacakmış.
+💬 redif_pasa: "Hangi konakta ne konuşuluyor bilmiyoruz. Bilmemiz için her konakta birimiz olmalı."
+💬 [eğer: plevne = dustu] osman_pasa: "Bu adamları siperden tanırım. Aç adam ilk bağıranın peşine gider."
+💬 ahmed_vefik: "Mahkeme kurun. Kapalı kapı ardında asılan adam üç ay sonra evliya olur."
+> Kaynak: [[Enver (Murat Bardakçı)#p. 72|Murat Bardakçı, *Enver*, p. 72]] Hasan Paşa'nın müdahalesi · [[Enver (Murat Bardakçı)#p. 68|Murat Bardakçı, *Enver*, p. 68]] Bardakçı: yirmiden fazla ölü; baskın padişahın vehmini artırdı · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 55|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 55]] Yalman: hafiye teşkilatının mantığı. Kalabalığın muhacir kökeni ve ekmek fişleri tasarımdır.
+1. **Baskıncıları sürün, Murad'ı kapatın, haber işini saraya bağlayın.** (tarihî)
+   `kisi ali_suavi = oldu; kisi murad_v tutum -10; mesruiyet -4; kisi redif_pasa tutum +5; olgu ciragan = kapali; subay +3`
+   → Çırağan'ın denize bakan pencereleri tahtayla örtüldü. O hafta Yıldız'a on bir imzasız mektup geldi, hepsi okundu.
+   ◦ iz: Çırağan baskınından sonra Murad'ı kapatıp konakları dinletmeye başladınız.
+2. **Açık mahkeme kurun; muhacir mahallesine aşevi ve komiser gönderin.**
+   `kisi ali_suavi = oldu; mesruiyet +10; itibar +5; hazine -4; asayis istanbul +6; olgu ciragan = mahkeme`
+   → Sanıklardan biri ekmek istediğini söyledi. Zabıt kâtibi bunu yazıp yazmayacağını reise sordu; yazıldı.
+   ◦ iz: Çırağan baskıncılarını açık mahkemede yargılattınız.
+3. **Murad'ı Topkapı'ya alın; ailesi ve hekimi yanında olsun.**
+   `kisi ali_suavi = oldu; kisi murad_v tutum +12; kisi redif_pasa tutum -5; mesruiyet -3; itibar +4; olgu ciragan = topkapi`
+   → Murad ilk hafta yalnız piyano istedi. Topkapı surunun önünden geçenler şimdi başını kaldırıp bakıyor.
+   ◦ iz: Baskından sonra ağabeyiniz Murad'ı Topkapı'da ailesiyle yaşattınız.
+? Tarihte: Ali Suavi 20 Mayıs 1878'de Çırağan'da öldürüldü; Murad ölünceye kadar sarayda kapalı tutuldu ([[Enver (Murat Bardakçı)#p. 72|Murat Bardakçı, *Enver*, p. 72]]).
+
+### 1878-06 · Bir ada, bir garanti
+`id: kibris_sozlesmesi` · `tur: zorunlu` · `yer: kibris` · `iplik: dogu`
+Sir Henry Layard iki maddelik bir kâğıt getirdi, cevabı kırk sekiz saatte istiyor. Rusya Batum, Kars ve Ardahan'dan öteye geçerse İngiltere silahla yardım edecek. Karşılığında Kıbrıs İngiliz idaresine girecek; siz de doğu vilayetlerinde ıslahat sözünü bu kez Londra'ya vereceksiniz.
+[eğer: (sec.edirne_mutarekesi = 2 | sec.mutareke_edirne = 2 | sec.mutareke_balkan = 2)] Filo ocaktan beri Adalar'ın önünde. Layard faturayı getirdiğini saklamıyor.
+[eğer: (sec.ayastefanos = 2 | sec.on_baris_edirne = 2 | sec.on_baris_balkan = 2)] Mart gecesi çektiğiniz telgraf Londra'da kapıları açtı; Salisbury size borçlu konuşmasa da kibar konuşuyor.
+[eğer: (sec.ayastefanos = 3 | sec.on_baris_edirne = 3 | sec.on_baris_balkan = 3)] İgnatiyev'le ayrı hesap açtığınızı biliyorlar. Kâğıdın kenarında kurşun kalemle "son teklif" yazıyor.
+[eğer: iflas = tek_tarafli] Layard, 1875'te kuponu yarım kalan tahvil sahiplerinden de söz açtı.
+💬 saffet_pasa: "On gün sonra Berlin'de oturacağız. Salisbury'siz oturursak ayakta kalırız."
+💬 layard: "Geçici bir idare, Majesteleri. Ruslar Kars'tan çıkınca biz de adadan."
+💬 galata_bankeri: "Vergi fazlasını yazdırın. Yazılmayan para adada kalır."
+> Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 154|Kâmuran Gürün, *The Armenian File*, p. 154]] 4 Haziran sözleşmesi, iki madde ve ıslahat taahhüdü · [[Enver (Murat Bardakçı)#p. 63|Murat Bardakçı, *Enver*, p. 63]] Bardakçı: güya geçici, aslında tamamen · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 644|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 644]] desteğin bedeli ada oldu. Kömür istasyonu tasarımdır.
+1. **İmzalayın.** (tarihî)
+   `olgu kibris = kira; il kibris ~IN; iliski IN +16; kisi salisbury tutum +10; itibar -4; eger (iflas = tek_tarafli): iliski IN -6`
+   → Temmuzda Larnaka'da bayrak değişti. Adadaki kadı maaşını artık hangi hazineden alacağını soruyor.
+   ◦ iz: Kıbrıs'ı garanti karşılığında İngiliz idaresine verdiniz.
+2. **Ada kalsın; Magosa'da süreli kömür istasyonu verin.** [koşul: hat_93 != ayastefanos | sec.tersane_konferansi = 2]
+   `olgu kibris = osmanli; iliski IN +5; hazine +5; kisi salisbury tutum -3; olgu magosa = istasyon`
+   → Kira yirmi yıllığına yazıldı, ıslahat sözü "imkân dairesinde" diye geçti. Garanti maddesinde silah kelimesi yok.
+   ◦ iz: Kıbrıs'ı vermeyip İngilizlere Magosa'da kömür istasyonu kiraladınız.
+3. **Reddedin.**
+   `olgu kibris = reddedildi; iliski IN -18; kisi salisbury tutum -15; mesruiyet +10; iliski AV +4`
+   → Layard şapkasını aldı, eldivenini unuttu. Berlin trenine murahhaslarınız kimsenin refakati olmadan bindi.
+   ◦ iz: İngiltere'nin Kıbrıs teklifini reddettiniz.
+? Tarihte: Sözleşme 4 Haziran 1878'de imzalandı, ada İngiliz idaresine geçti ([[The Armenian File (Kâmuran Gürün)#p. 154|Kâmuran Gürün, *The Armenian File*, p. 154]]).
+
+### 1878-06 · Haritayı siz açtınız
+`id: berlin_direnen` · `tur: zorunlu` · `yer: almanya` · `iplik: rumeli` · `yuva: berlin` · `cipa: C4` · `alternatif`
+`kosul: (hat_93 = balkan | plevne = tuttu) & kibris != reddedildi`
+Karatodori Paşa ilk oturumda ayağa kalktı, haritayı kendisi serdi. Osmanlı ordusunun durduğu yerler kırmızı iğneyle işaretli. Bismarck sigarasını bırakıp iğneleri saydı. Rusya kazanmış bir harp ve kaybedilmiş bir kışla gelmişti; masadakiler ikisini de biliyor.
+Büyük Bulgaristan'ın öldüğü belli. Tartışma Balkan'ın güneyinde kimin valisinin oturacağında.
+[eğer: plevne = tuttu] Osman Paşa'nın adı geçince Gorçakov lafı doğuya çevirdi.
+[eğer: tutan.kars = OS] Kars'ta hâlâ sizin garnizonunuz var; Ruslar onu masadan istiyor.
+💬 karatodori: "Bana bir vilayet seçin efendimiz. İki vilayet isteyen burada ikisini de kaybediyor."
+💬 ahmed_muhtar: "Rumeli'yi Avusturya zaten Ruslara yedirmez. Sizin derdiniz Batum olsun."
+💬 salisbury: "Balkan hattı işimize gelir. Kars hakkında bir vaadim yok."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 644|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 644]] kongre ve maddeler · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 28|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 28]] Şarki Rumeli ile Makedonya'nın iadesi; güçlü masa tasarımdır
+1. **Salisbury'yle yürüyün: Balkan'ın güneyi Osmanlı valisiyle kalsın.**
+   `baris berlin; kisi salisbury tutum +5; iliski IN +5; sira dogu_sozu +1ay; sira berlin_teslimleri +2ay`
+   → İki murahhas haritayı aynı parmakla gösterdi. Gorçakov hastalandı, ertesi oturuma yatakta hazırlandı.
+   ◦ iz: Berlin'de Salisbury'yle birlikte Rumeli için pazarlık ettiniz.
+2. **Bütün gücü doğuya yığın: Kars ve Batum.**
+   `baris berlin; iliski RU -10; iliski IN -4; dogu_ikmal +4; kisi ahmed_muhtar tutum +10; sira dogu_sozu +1ay; sira berlin_teslimleri +2ay`
+   → Batum için üç oturum yapıldı. Rumeli maddeleri bu arada Avusturya'nın kalemiyle yazıldı.
+   ◦ iz: Berlin'de ağırlığınızı Kars ve Batum'a koydunuz.
+3. **Viyana'yla ayrı oturun: Bosna süreli idareye, oyları Rumeli'de size.**
+   `baris berlin; iliski AV +10; iliski SR -10; olgu bosna_kaydi = sureli; sira dogu_sozu +1ay; sira berlin_teslimleri +2ay`
+   → Andrássy imzadan önce süre kelimesini iki kere okudu. Sırp temsilcisi koridorda kapıyı çarptı.
+   ◦ iz: Bosna'yı süreli idareye bırakıp Berlin'de Viyana'nın oyunu aldınız.
+
+### 1878-06 · Boş iskemle
+`id: berlin_yalniz` · `tur: zorunlu` · `yer: almanya` · `iplik: rumeli` · `yuva: berlin` · `cipa: C4` · `alternatif`
+`kosul: kibris = reddedildi`
+İngiliz murahhası sizi selamladı ve yanınızdaki iskemleyi boş bıraktı. Kıbrıs'ı reddettiğinizden beri Salisbury yalnız kendi Akdeniz'ini konuşuyor. Avusturya ile Rusya Rumeli'yi aralarında tartışıyor, size kararları kâtip bildiriyor.
+Büyük Bulgaristan yine bölünecek; Viyana komşusunda öyle bir devlet istemez. Makedonya'nın ise size mi, bir Rus komiserine mi kalacağı belirsiz.
+[eğer: mesrutiyet = acik] İstanbul'da mebuslar reddinizi hâlâ alkışlıyor. Berlin'de alkış duyulmuyor.
+💬 karatodori: "Bugün bana bir kişi soru sordu. Saati sordu."
+💬 bismarck: "Burada Türklerin saadeti için toplanmadık. Avrupa'nın barışı için toplandık. Ödeyebileceğiniz bir takvim getirin."
+💬 saffet_pasa: "Viyana kapısı açık. Bosna'yı zaten alacaklar, bari parasını verdirelim."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 644|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 644]] kongrede Osmanlı'nın yalnızlığı ve maddeler · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 645|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 645]] tazminat hesabı. İngiliz desteği olmadan masa ve Bismarck'ın sözleri tasarımdır.
+1. **Yine de Makedonya için sonuna kadar konuşun.**
+   `baris berlin; mesruiyet +5; itibar -4; sira dogu_sozu +1ay; sira berlin_teslimleri +2ay`
+   → Karatodori Paşa kırk dakika konuştu. Bismarck sözünü bitirmesini bekledi, başka kimse beklemedi.
+   ◦ iz: Berlin'de yalnız başınıza Makedonya'yı istediniz.
+2. **Rumeli'den ümidi kesin, doğudaki sancaklara yüklenin.**
+   `baris berlin; iliski RU -10; guven bulgar -4; dogu_ikmal +4; kisi ahmed_muhtar tutum +8; sira dogu_sozu +1ay; sira berlin_teslimleri +2ay`
+   → Gorçakov Batum'un limon bahçelerini övdü ve vermedi. Bir hudut köyü için bütün gün harcandı.
+   ◦ iz: Berlin'de yalnızken doğu sancaklarına yüklendiniz.
+3. **Viyana'ya gidin: Bosna'nın idaresi karşılığında oyunu alın.**
+   `baris berlin; iliski AV +14; iliski SR -8; olgu bosna_kaydi = sureli; itibar +3; sira dogu_sozu +1ay; sira berlin_teslimleri +2ay`
+   → Andrássy yanınızdaki boş iskemleye oturdu. Kâtipler o andan sonra kararları size de getirmeye başladı.
+   ◦ iz: Berlin'de yalnız kalınca Bosna'yla Viyana'nın oyunu aldınız.
+
+### 1878-06 · Bismarck'ın masası
+`id: berlin_kongresi` · `tur: zorunlu` · `yer: almanya` · `iplik: rumeli` · `yuva: berlin` · `cipa: C4`
+13 Haziran, Radziwill Sarayı. Avusturya ordusu yarı seferber, Rusya bu yüzden burada. Ayastefanos'taki Bulgaristan üçe bölünecek. Osmanlı murahhasları bir Rum paşa, bir Alman asıllı müşir ve şair bir sefir; sözleri bir oturuma sığdırıldı.
+[eğer: kibris = kira] Kıbrıs kâğıdı Salisbury'nin çantasında, henüz kimseye göstermedi. Adanın bedelini bu masada isteyeceksiniz.
+[eğer: magosa = istasyon] Salisbury Magosa'daki istasyondan memnun, fazlasını borçlu hissetmiyor.
+[eğer: sec.bulgar_ayaklanmasi = 1] Müslüman ölülerin defterini masaya koydunuz. İngiliz murahhası 1876 Bulgar köylerini sordu, defter kapandı.
+[eğer: !sec.bulgar_ayaklanmasi = 1 & sec.bulgar_ayaklanmasi >= 2] 1876'da başıbozuğu salmamıştınız. Bu yüzden Müslüman kurbanların defteri sonuna kadar okundu.
+[eğer: tutan.kars = OS] Kars sizde. Ruslar tek kurşun atmadan almak istiyor.
+💬 karatodori: "Makedonya'yı kurtarabilirim. Batum'u da isterseniz ikisini tehlikeye atarım."
+💬 ahmed_muhtar: "Üç sancak giderse Erzurum'un kapısı kalmaz. Yirmi yıl sonra bunu konuşursunuz."
+💬 salisbury: "Balkan'ın güneyinde bir Rus limanı görmeyeceğiz. Gerisi Majestelerinin tercihi."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 644|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 644]] kongre ve maddeler · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 645|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 645]] tazminatın indirilmesi; hesabın en büyük payını Osmanlı ödedi · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 28|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 28]] küçük Bulgaristan, Filibe merkezli Şarki Rumeli, Makedonya'nın iadesi · [[Avrupa ve Biz (İlber Ortaylı)#p. 170|İlber Ortaylı, *Avrupa ve Biz*, p. 170]] Bosna için "geçici" işgal ve idare. Danışman sözleri tasarımdır.
+1. **Salisbury'nin arkasında durun, Makedonya'yı kurtarın.** (tarihî)
+   `baris berlin; kisi salisbury tutum +5; iliski IN +3; sira dogu_sozu +1ay; sira berlin_teslimleri +2ay`
+   → Karatodori Paşa Selanik ve Manastır adlarını tek tek yazdırdı. Doğu maddeleri okunurken önüne baktı.
+   ◦ iz: Berlin'de Makedonya için İngiltere'nin arkasında durdunuz.
+2. **Bütün gücü doğuya yığın; Kars olmazsa Batum.**
+   `baris berlin; iliski RU -10; kisi salisbury tutum -5; dogu_ikmal +4; kisi ahmed_muhtar tutum +10; sira dogu_sozu +1ay; sira berlin_teslimleri +2ay`
+   → Batum haritada küçük bir nokta; üstünde üç gün konuşuldu. Rumeli maddeleri aceleye geldi.
+   ◦ iz: Berlin'de ağırlığınızı doğu sancaklarına verdiniz.
+3. **Viyana'yla ayrı oturun: Bosna süreli idareye, oy Rumeli'de.**
+   `baris berlin; iliski AV +10; iliski SR -10; olgu bosna_kaydi = sureli; sira dogu_sozu +1ay; sira berlin_teslimleri +2ay`
+   → Andrássy kâğıda "geçici" yazdı, süreyi boş bıraktı. Siz ısrar ettiniz, otuz yazdı.
+   ◦ iz: Bosna'yı süreli idareye bırakıp Viyana'nın oyunu aldınız.
+? Tarihte: Berlin Antlaşması 13 Temmuz 1878'de imzalandı; Makedonya iade edildi, Kars, Ardahan ve Batum Rusya'da kaldı ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 644|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 644]]).
+
+### 1878-07 · Altmış birinci madde
+`id: dogu_sozu` · `tur: tepki` · `yer: van` · `iplik: dogu`
+Kongre Ayastefanos'un 16. maddesini 61'e çevirdi. Rus askerinin çekilişi şart olmaktan çıktı: Ermenilerin oturduğu vilayetlerde ıslahatı siz yapacaksınız, altı devlet gözetecek. Hrimyan'ın heyeti Berlin'den bir randevu bile alamadan döndü.
+Van'da bir köylü maddeyi papaza okutup kaç jandarma geleceğini sormuş. Aynı hafta bir aşiret beyi valiye, bu jandarmanın kime karşı geldiğini sordu. İkisi de cevap bekliyor.
+[eğer: kibris = kira] Aynı sözü haziranda Londra'ya da verdiniz. Layard kâğıdın tarihini hatırlatıyor.
+[eğer: ermeni_askeri = tabur] Aralıkta kurduğunuz karma taburdan kırk er Van'da jandarma olmak için dilekçe verdi.
+[eğer: muhacir = sinir] Muhacir köyleri tam bu vilayetlerin hududuna kuruluyor. Komşuları hangi tapunun geçeceğini bilmiyor.
+💬 patrik_nerses: "Rusya'ya da İngiltere'ye de minnet etmek istemem. Bana bir mahkeme ve maaşı ödenen bir jandarma verin."
+💬 bey_van: "Dağda düzeni biz tutarız. Jandarma ovada kalsın, vergi de konuşulur."
+💬 galata_bankeri: "Maaşı yazılıp ödenmeyen jandarma eşkıyadan pahalıya gelir."
+> Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 155|Kâmuran Gürün, *The Armenian File*, p. 155]] madde metni, heyetin özerklik almadan dönüşü · [[The Armenian File (Kâmuran Gürün)#p. 149|Kâmuran Gürün, *The Armenian File*, p. 149]] Hrimyan ve Narbey'in gidişi · [[Bir Amerikan Diplomatının İstanbul Anıları (Samuel S. Cox)#p. 699|Samuel S. Cox, *Bir Amerikan Diplomatının İstanbul Anıları*, p. 699]] Cox: on yıl sonra uygulanmış bir şey yoktu · [[Osmanlı Ortadoğu'sunu Yeniden Düşünmek (Cem Emrence)#p. 99|Cem Emrence, *Osmanlı Ortadoğu'sunu Yeniden Düşünmek*, p. 99]] Emrence: 1878 vaadinin yerelde müdahale gerekçesi olarak okunması. Köylü ve bey sözleri tasarımdır; kasada Ermeni yazarlı kaynak yok.
+1. **İmzalayın, dosyayı vilayetlere havale edin.** (tarihî)
+   `olgu dogu_sozu = avrupa; guven ermeni -10; guven kurt +5; itibar -4; eger (tutan.kars = RU & tutan.batum = RU & elviye = osmanli): olgu elviye = rus`
+   → Dosya Van'a eylülde vardı. Vali üstüne "görülmüştür" yazıp dolaba koydu.
+   ◦ iz: Doğu ıslahatı sözünü vilayetlerin dolabına havale ettiniz.
+2. **Kendi programınızı yazın: karma mahkeme, okul, maaşlı jandarma.**
+   `olgu dogu_sozu = kendi; guven ermeni +12; guven kurt -10; hazine -10; asayis van +5; asayis erzurum +5; eger (muhacir = sinir): hazine -5; eger (tutan.kars = RU & tutan.batum = RU & elviye = osmanli): olgu elviye = rus`
+   → İlk karma mahkeme Erzurum'da bir su davasına baktı. Kararı iki taraf da beğenmedi, ikisi de uydu.
+   ◦ iz: Doğuda karma mahkeme ve maaşlı jandarmayı kendiniz kurdunuz.
+3. **Islahatı İngiliz subay ve konsoloslarına bırakın.** [koşul: kibris = kira]
+   `olgu dogu_sozu = ingiliz; iliski IN +5; itibar +4; iliski RU -6; guven kurt -5; guven ermeni +4; eger (tutan.kars = RU & tutan.batum = RU & elviye = osmanli): olgu elviye = rus`
+   → Binbaşı Trotter Diyarbakır'dan haftada bir rapor yazıyor. Raporlar önce Londra'ya, sonra size geliyor.
+   ◦ iz: Doğu ıslahatını İngiliz konsoloslarına bıraktınız.
+? Tarihte: 61. madde uygulanmadı; Amerikan elçisi Cox on yıl sonra yapılmış bir şey görmediğini yazdı ([[Bir Amerikan Diplomatının İstanbul Anıları (Samuel S. Cox)#p. 699|Samuel S. Cox, *Bir Amerikan Diplomatının İstanbul Anıları*, p. 699]]).
+
+### 1878-08 · Anahtar teslimi
+`id: berlin_teslimleri` · `tur: tepki` · `yer: bosna` · `iplik: rumeli`
+Berlin'de çizilen çizgi köylerden geçmeye başladı. Avusturya alayları Bosna'ya giriyor. Niş'te kale kumandanı anahtarı Sırp albayına verdi, albay makbuz yazdı. Tuna kalelerinden toplar vapura yükleniyor.
+Prizren'de Arnavut beyleri bir medresede toplandı, birlik kurdu: toprak bırakmayacaklarını size de, devletlere de yazdılar. İmza atanların arasında Ortodokslar var.
+[eğer: bosna_kaydi = sureli] Viyana'yla yazdığınız süre maddesi çantanızda. Avusturyalı general onu hiç duymadığını söylüyor.
+[eğer: sec.hersek_isyani = 2 | sec.hersek_isyani = 3] Hersek'te 1875'te köylüden yana verdiğiniz karar hatırlanıyor; bazı köyler Avusturya'ya kapısını açmadı.
+💬 abdul_frasheri: "Bize tüfek ve maaş verin. İmzayı siz attınız, biz atmadık."
+💬 saffet_pasa: "Bir köy teslim edilmezse kongre bir daha toplanır. İkincisine kiramız yetmez."
+💬 karatodori: "Avusturya'ya bayrağı sorun. Bayrak kalırsa hukuk da kalır."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 644|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 644]] Niş, Dobruca ve Bosna · [[Osmanlı'da Milletler ve Diplomasi (İlber Ortaylı)#loc. 24|İlber Ortaylı, *Osmanlı'da Milletler ve Diplomasi*, loc. 24]] Arnavut birliği; Ortodoks Arnavutların da katılması · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 660|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 660]] birliğin 1880'den sonra dağıtılması. Bosna'da yerel direnişe dair kasada kaynak yok; sözler tasarımdır.
+1. **Maddeleri uygulayın, Prizren'e göz yumun.** (tarihî)
+   `il bosna ~AV; iliski AV +5; guven arnavut +5; hazine -4; olgu prizren = goz_yumuldu`
+   → Bosna'dan dönen kadılar Sirkeci'de muhacirlerle aynı kuyruğa girdi. Prizren'den gelen mektuplara cevap yazılmadı.
+   ◦ iz: Berlin'in çizdiği sınırları uyguladınız, Prizren'i görmezden geldiniz.
+2. **Prizren'e silah ve maaş verin; sınırı onlar tutsun.**
+   `il bosna ~AV; guven arnavut +12; ordu o5 guc +5; iliski SR -5; iliski AV -5; asayis kosova -5; olgu prizren = silahli`
+   → Üç bin tüfek İşkodra'dan içeri taşındı. Beyler devlete borçlandı; tüfekleri geri almak için kimse gelmedi.
+   ◦ iz: Prizren birliğine silah ve maaş verdiniz.
+3. **Bosna'da Osmanlı memuru ve bayrağı kalsın diye bastırın.** [koşul: bosna_kaydi = sureli | iliski.AV >= 20]
+   `il bosna ~AV; iliski AV -4; itibar +8; mesruiyet +8; hazine -4; olgu bosna_kaydi = bayrak; olgu prizren = goz_yumuldu`
+   → Saraybosna'da iki bayrak yan yana çekildi. Direklerin boyu için bir hafta yazışıldı.
+   ◦ iz: Bosna'da Osmanlı bayrağını ve memurunu tuttunuz.
+? Tarihte: Avusturya Bosna'yı işgal etti; Prizren birliği 1880'den sonra Babıâli eliyle dağıtıldı ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 660|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 660]]).
+
+### 1878-11 · Harpten sonraki kış
+`id: ilk_kis` · `tur: zorunlu` · `yer: istanbul` · `iplik: para`
+Yıldız'da soba yandı. Masanızda bir harita var; iki yüz bin kilometrekaresi başka renge boyanmış, beş buçuk milyon insan o renklerin altında kaldı. Tunuslu Hayreddin Paşa kapıda bekliyor. Elinde dört yılın hesabını tutan ince bir defter.
+[eğer: berlin = hafif] Defterin ilk satırı iyi haber: harita korkulduğundan geniş.
+[eğer: berlin = agir] Defterin ilk satırında Makedonya var; şehirlerin yanına soru işareti konmuş.
+[eğer: hat_93 = ayastefanos] Pencereden Marmara görünüyor. Mart ayında o kıyıda başkasının ordusu dua ediyordu.
+[eğer: hat_93 = balkan] Balkan'dan dönen taburlar geçen cuma şehirden bandoyla geçti.
+[eğer: muhacir = basibos] Bursa'dan ve Aydın'dan aynı mektup geliyor: muhacir aç, köylü silahlı.
+[eğer: muhacir = iskan] Komisyon yeni köylerin listesini yolladı; adların yarısı Rumeli'den.
+[eğer: midhat = surgun] Midhat Paşa Londra'dan yazıyor. Mektupta sitem yok, bu sizi daha çok rahatsız ediyor.
+[eğer: mesrutiyet = tatil] Meclis salonunun anahtarı Hazine-i Hassa'da, bir çivide asılı.
+💬 hayreddin: "Bana hesap sorabilen bir kabine verin. Benden de hesap sorsun."
+💬 [eğer: plevne != yok] osman_pasa: "Kışı ordu gördü. Dersini mektep yazsın, yoksa bir daha görürüz."
+💬 galata_bankeri: "Çarşıda dolaşan kâğıdı yakın. Külünü görmeden size kimse altın getirmez."
+> Kaynak: [[Sultanın Paşaları (Olivier Bouquet)#p. 94|Olivier Bouquet, *Sultanın Paşaları*, p. 94]] 210.000 km² ve 5,5 milyon uyruk; Hayreddin'in Kasım 1878'de sadareti · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 645|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 645]] harbin bilançosu · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 29|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 29]] Midhat'ın affı ve Suriye valiliği · [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 395|Zafer Toprak, *Türkiye'de Milli İktisat*, p. 395]] kaimenin toplanıp yakılması · [[Enver (Murat Bardakçı)#p. 69|Murat Bardakçı, *Enver*, p. 69]] Osman Paşa'nın mabeyn müşirliği. Danışman sözleri tasarımdır.
+1. **Hayreddin'i sadrazam yapın, ama karar Yıldız'da toplansın.** (tarihî)
+   `kisi hayreddin = gorevde; mesruiyet +4; olgu ilk_emir = yildiz; subay +3; eger (midhat = surgun): kisi midhat = gorevde; kisi midhat tutum +8; guven arap +3`
+   → Paşa mührü aldı, odasına geçti. Yarım saat sonra ilk tezkere Yıldız'dan geldi, cevabı da içindeydi.
+   ◦ iz: Harpten sonra kararı Yıldız'da topladınız.
+2. **Hayreddin'e hesap soran bir kabine verin.**
+   `kisi hayreddin = gorevde; kisi hayreddin tutum +20; itibar +10; borc -5; mesruiyet -5; olgu ilk_emir = kabine; eger (mesrutiyet = tatil): olgu mesrutiyet = kisitli`
+   → İlk kabine toplantısında Yıldız'ın mutfak masrafı okundu. Kimse size bakmadı, rakam indi.
+   ◦ iz: Harpten sonra sadrazama size de hesap soran bir kabine verdiniz.
+3. **Önce ordu: Osman Paşa serasker olsun, kalan para mektebe ve talime.** [koşul: plevne != yok]
+   `kisi osman_pasa = gorevde; kisi osman_pasa tutum +12; subay -8; ordu +10; hazine -8; borc +5; olgu ilk_emir = ordu`
+   → Paşa Seraskerlikte önce kürek siparişi verdi. Harbiye'de Plevne tabyasının modeli kuruldu.
+   ◦ iz: Harpten sonra ilk parayı orduya ve mektebe verdiniz.
+4. **Önce para: kaimeyi toplayın, meydanda yakın.** [koşul: borc >= 20]
+   `borc -10; itibar +5; mesruiyet -4; ordu -4; asayis istanbul +5; kisi galata_bankeri tutum +10; olgu ilk_emir = para`
+   → Beyazıt'ta demir kafeste kâğıt yakıldı. Halk alkışladı, birkaç kişi cebindekine baktı.
+   ◦ iz: Harp kaimesini toplayıp Beyazıt'ta yaktırdınız.
+? Tarihte: Hayreddin Paşa Kasım 1878'de sadrazam oldu; karar Yıldız'da toplandı ([[Sultanın Paşaları (Olivier Bouquet)#p. 94|Olivier Bouquet, *Sultanın Paşaları*, p. 94]]).

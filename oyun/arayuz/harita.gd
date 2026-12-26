@@ -336,6 +336,14 @@ func guncelle(ani := false) -> void:
 	_ust.queue_redraw()
 
 
+func yenile() -> void:
+	guncelle()
+
+
+func genel() -> void:
+	genel_gorunum()
+
+
 func _akit(id: String, eski: String, yeni: String) -> void:
 	var p: Dictionary = iller[id]
 	var m: Vector2 = p["etiket"]
@@ -388,7 +396,13 @@ func _cephe_oku(ani: bool) -> void:
 	var yeni: Dictionary = {}
 	var h: Variant = oyun.get("harp") if oyun != null else null
 	if h != null and (h as Object).has_method("suren") and (h as Object).has_method("bilgi"):
-		for hid: Variant in h.suren():
+		# suren() yalnız sırası gelen harbi verir; harita turlar arasında da cepheyi göstermeli
+		var hler: Array = h.suren()
+		if oyun.get("veri") is Dictionary:
+			for k: Variant in (oyun.veri as Dictionary).get("harpler", {}):
+				if not hler.has(k) and str(_oku("harp." + str(k), "yok")) == "suruyor":
+					hler.append(k)
+		for hid: Variant in hler:
 			var bi: Variant = h.bilgi(hid)
 			if not (bi is Dictionary):
 				continue
@@ -475,7 +489,10 @@ func odaklan(yer: Variant, sure := 0.9, yakinlik := 2.0) -> void:
 	_genel_hedef()
 	_oynadi = true
 	var z := clampf(_genel_zoom * yakinlik, _en_az_zoom(), 9.0)
-	_hedefe([z, _alan().get_center() - dunya(ll) * z], sure)
+	var orta := _alan().get_center()
+	if _pay == [0.0, 0.0, 0.0, 0.0]:
+		orta.x = size.x * 0.27   # pay verilmediyse sağ yarıda evrak var sayılır
+	_hedefe([z, orta - dunya(ll) * z], sure)
 
 
 func _hedefe(h: Array, sure: float) -> void:
@@ -537,7 +554,7 @@ func _process(dt: float) -> void:
 		_kamera_uygula()
 	if not _akis.is_empty():
 		for id: String in _akis.keys():
-			_akis[id]["t"] = float(_akis[id]["t"]) + dt / AKIS_SURE
+			_akis[id]["t"] = float(_akis[id]["t"]) + minf(dt, 0.05) / AKIS_SURE  # takılan kare akışı yutmasın
 			if float(_akis[id]["t"]) >= 1.0:
 				_akis.erase(id)
 		_kara.queue_redraw()
@@ -722,13 +739,13 @@ func _kara_ciz() -> void:
 			if kab != null:
 				_boya(rid, pts, uc, Color.WHITE, kab, DOKU_OLCEK)
 			if tar != null and _sahip.get(id, t) != t and _sahip[id] != "" and ak.is_empty():
-				_boya(rid, pts, uc, Color(_il_rengi(_sahip[id]).darkened(0.12), 0.85), tar, 1.0 / 5.0)
+				_boya(rid, pts, uc, Color(_il_rengi(_sahip[id]).darkened(0.12), 0.8), tar, 1.0 / 2.6)
 			if tar != null and _onizle.has(id):
-				_boya(rid, pts, uc, Color(_il_rengi(str(_onizle[id])).darkened(0.05), 0.95), tar, 1.0 / 6.0)
+				_boya(rid, pts, uc, Color(_il_rengi(str(_onizle[id])).darkened(0.05), 0.95), tar, 1.0 / 3.2)
 			# asayiş 50'nin altına indikçe koyulaşan çarpılar (yalnız bizim iller)
 			var d := float(_asayis.get(id, 60.0))
 			if asa != null and t == "OS" and d < 50.0:
-				_boya(rid, pts, uc, Color(0.24, 0.07, 0.04, clampf((50.0 - d) / 50.0, 0.08, 1.0) * 0.6), asa, 1.0 / 16.0)
+				_boya(rid, pts, uc, Color(0.24, 0.07, 0.04, clampf((50.0 - d) / 50.0, 0.08, 1.0) * 0.6), asa, 1.0 / 11.0)
 
 
 ## Yeni renk, girdiği noktadan dalgalı bir kenarla yayılır.

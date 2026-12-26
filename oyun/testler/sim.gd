@@ -102,6 +102,8 @@ func _oyna(oyun: Variant, oto: Variant, tohum: int, bot: String, bas: int, cipa_
 			break
 	if durak != "son" and takilma == "":
 		takilma = "adım sınırı: " + onceki
+	for id: Variant in oyun.durum.d.get("gorulen", {}): # haberler sinyal vermez
+		gelen[str(id)] = 1
 	var harpler: Dictionary = {}
 	for h: Variant in oyun.veri.get("harpler", {}):
 		var hd: String = str(oyun.durum.deger("harp." + str(h)))

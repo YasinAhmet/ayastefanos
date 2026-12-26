@@ -170,7 +170,7 @@ Bursa ve Bandırma yollarında jandarma artık gündüz geziyor. Dağdaki adam g
 İngiliz konsolosu nazik bir mektup getirdi. Majestelerinin hükûmeti, müttefik sıfatıyla Basra'dan Dicle boyunca yukarı asker geçirmek istiyor. "Yalnız geçiş" kelimesinin altı çizili.
 Bağdat çarşısında kumaş tüccarı şimdiden İngilizce etiket bastırmış.
 [eğer: misir = ingiliz] 1882'de Mısır'a da düzeni sağlayıp gitmek üzere gelmişlerdi. Otuz beş yıl oldu.
-💬 halil_pasa: "Bir kere geçen kolordu kömür deposu kurar. Depoyu bekleyen tabur da gitmez."
+💬 halil_kut: "Bir kere geçen kolordu kömür deposu kurar. Depoyu bekleyen tabur da gitmez."
 💬 tevfik_pasa: "Reddedersek Londra bunu galibiyet günü hatırlar. Mukavele yazalım, her satırına tarih koyalım."
 > Kaynak: [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 460|Ali A. Allawi, *Irak Kralı I. Faysal*, p. 460]] (1917'de Bağdat; müttefiklik sürümü tasarımdır)
 1. **Mukaveleyle geçişe izin verin.**
@@ -192,7 +192,7 @@ Bağdat çarşısında kumaş tüccarı şimdiden İngilizce etiket bastırmış
 Dicle'nin suyu yükseldi. Karşı taraf köprüsünü kuramadan geri çekildi. Kışla Meydanı'ndaki saat kulesi doğru işliyor, altında çay satılıyor.
 Irak ordusunun elinde bu bahar bir fırsat var. Yaza kalırsa sıcak, düşmandan çok adam götürür.
 [eğer: ordu.o6.guc >= 55] 6. Ordu'yu dağıtmamanız tuttu: subay tam, top atı semiz.
-💬 halil_pasa: "Kut'u bir defa aldım. Yol bilinir, asker de yolu bilir."
+💬 halil_kut: "Kut'u bir defa aldım. Yol bilinir, asker de yolu bilir."
 💬 ahmed_izzet: "Kazanılmış cephe asker biriktirmek içindir. Filistin'e bir kolordu inerse iki şehri birden kurtarırız."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 221|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 221]] (Irak ve İran'daki kuvvetlerin dağılımı; şehrin tutulduğu sürüm tasarımdır)
 1. **Kut'a yürüyün.**
@@ -215,7 +215,7 @@ Irak ordusunun elinde bu bahar bir fırsat var. Yaza kalırsa sıcak, düşmanda
 Vali kasaları trene yüklüyor. Bağdat ve Kazımiye'de otorite kalkınca ne olacağını çarşı biliyor; dükkânlar içeriden sürgüleniyor.
 [eğer: sec.kabine_1917 = 2] Bu defa kabine haberi gazeteden önce aldı. Haftalık raporun üçüncü maddesiydi.
 [eğer: sec.kabine_1917 = 1] Kabineden kimse sormadı. Çünkü kimse bilmiyor.
-💬 halil_pasa: "Orduyu kurtarırsam şehri geri alırım. İkisini birden kaybedersem Musul'u da siz düşünün."
+💬 halil_kut: "Orduyu kurtarırsam şehri geri alırım. İkisini birden kaybedersem Musul'u da siz düşünün."
 💬 enver: "İran'daki kolordu ağır ağır dönsün. Orada attığımız adımı geri almak kötü görünür."
 💬 ahmed_riza: "Meclis'te Bağdat mebusu oturuyor. Ona ne diyeceğinizi şimdiden yazın."
 > Kaynak: [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 460|Ali A. Allawi, *Irak Kralı I. Faysal*, p. 460]] (tahliye, yağma ve 11 Mart) · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 221|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 221]] (13. Kolordu'nun Hemedan'dan geç dönüşü) · [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 162|Erol Şadi Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 162]] (mebusların sorusu ve saklanan haber)
@@ -640,4 +640,581 @@ Rus askeri sözleşmeyi beklemiyor, evine gidiyor. Bıraktığı şehirlerde sil
    → Takvim yavaş, imza çok. Her kasabada son Rus bölüğüyle ilk Osmanlı bölüğü bir gece aynı karakolda kaldı.
    ◦ iz: Doğu şehirlerinin boş kalmaması için karma kol şartı koydunuz.
 ? Tarihte: Ateşkes Aralık 1917'de yapıldı, barış müttefiklerle birlikte Brest-Litovsk'ta görüşüldü.
+
+### 1918-01 · Yalnız sulhe dair görüşmek isteyen İngiliz
+`id: bern_1918` · `tur: zorunlu` · `yer: istanbul` · `iplik: sulh`
+`kosul: ittifak != itilaf & mutareke = yok`
+Muhtar Bey Bern'e esir mübadelesi için gitmişti. Bir İngiliz murahhası onu kenara çekip yalnız sulh konuşmak istediğini söyledi. Teklif getirmedi, kapıyı araladı.
+5 Ocak'ta Lloyd George, Türkiye'yi başkentinden, Trakya'dan ve Anadolu'dan yoksun bırakmak için dövüşmediklerini açıkladı. Arap vilayetlerini o cümleye koymadı.
+[eğer: tehcir = genel] Muhtar Bey'in telinde bir satır daha var: "Bana önce Ermenileri sordular."
+[eğer: misir = ingiliz | kibris = kira] Masadaki ilk iki isim Mısır'la Kıbrıs olmuş. Murahhas ikisini de geri verilecek şey gibi değil, unutulacak şey gibi anmış.
+[eğer: tutan.kudus = OS] Kudüs hâlâ elinizde olduğu için murahhasın sesi yumuşakmış.
+💬 cavid: "Amerika girdi, bu harbin sonu belli. Bugün satılan yarın alınamaz, bugün verilen de yarın verilmez."
+💬 enver: "Rusya çöktü. Kırk yıldır beklediğimiz yıl bu, siz İngiliz'e randevu veriyorsunuz."
+💬 [eğer: sec.kabine_1917 = 2 | sec.rapor_1917 = 2] ahmed_izzet: "Raporları kabineye okuttunuz. Bu odada artık kimse 'bilmiyorduk' diyemez."
+> Kaynak: [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 198|Erol Şadi Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 198]] (Muhtar Bey'in Bern teması ve uygun görülmeyişi) · [[Son Meşrutiyet (Sina Akşin)#loc. 292|Sina Akşin, *Son Meşrutiyet*, loc. 292]] (Lloyd George'un açıklaması) · [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 163|Erol Şadi Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 163]] (Ahmed Şükrü'nün karşı ifadesi: ciddi teklif yoktu) · [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 38|Sina Akşin, *100. Yılında Jön Türk Devrimi*, p. 38]] (Milner'in pazarlıklı barış düşüncesi)
+1. **Görüşmeyi uygun görmeyin.** (tarihî)
+   `iliski AL +6; kisi enver tutum +6; kisi cavid tutum -8`
+   → Muhtar Bey esir listelerini imzalayıp döndü. Murahhasın kartviziti dosyaya iğnelendi.
+   ◦ iz: Bern'de sulh konuşmak isteyen İngiliz'i geri çevirdiniz.
+2. **Muhtar Bey'e gizli talimat yollayın.**
+   `kisi cavid tutum +12; sira bern_cevap +2ay; eger (sec.kabine_1917 != 2 & sec.rapor_1917 != 2): iliski AL -4`
+   → Talimat iki cümleydi: dinle, yazılı iste. Zarf diplomatik kuryeyle değil, bir tütün tüccarının bavulunda gitti.
+   ◦ iz: Bern'de Londra'yla gizli sulh teması kurdunuz.
+3. **Mektubu Berlin'e gösterin, fiyatı artırın.**
+   `hazine +12; iliski AL +10; iliski IN -12; dogu_ikmal +4`
+   → Alman sefiri mektubu iki defa okudu, sonra kömür miktarını sordu. Bern'deki murahhas otelden ayrıldı.
+   ◦ iz: İngiliz sulh mektubunu Berlin'e gösterip kömür aldınız.
+? Tarihte: Temas uygun görülmedi. Nesimi Bey bunu sonradan Meclis soruşturmasında anlattı; Ahmed Şükrü Bey ise ciddi bir teklif gelmediğini söyledi.
+
+### 1918-02 · Erzincan'ın kuyuları
+`id: kuyular_1918` · `tur: zorunlu` · `yer: erzurum` · `iplik: evler`
+`kosul: tutan.erzurum = RU & ittifak != itilaf`
+Vehip Paşa'nın öncüsü Erzincan'da kuyulardan cenaze çıkarıyor. Rus askeri çekilirken silahlı Ermeni çeteleri silahsız Müslümanları öldürmüş. Rus topçu subayı Tverdohlebof Erzurum'da gördüklerini gün gün yazmış.
+Kaç kişi, kimse bilmiyor. Yalman toplam sayının kırk bini geçmediğini yazar; Cemal Paşa'nın bir buçuk milyonunu büyük ölçüde abartılı bulur. Aynı sayfada 1915'te sürülen Ermenilerin ölüleri de durur; tahminler iki yüz binden başlar.
+Yolun ilerisindeki köylerde hâlâ insan var. Öndeki alaylarda da ailesini kuyudan çıkarmış askerler.
+[eğer: tehcir = genel] Çetelerdeki adamların çoğu 1915'te yola çıkardığınız kafilelerden geriye kalanlar. Bu, kuyudakilerin suçu değildi.
+[eğer: tehcir = durduruldu | tehcir = sinirli] Bazı köylerde komşu Ermeniler Müslüman aileleri ahırlarında saklamış. Zabıtlarda adları var.
+[eğer: sec.dogu_mutareke = 3] Karma kol giren kasabalarda ölü yok ya da pek az. Kol yetişmeyen yerde kuyular dolu.
+[eğer: dogu_1895 = katliam] İhtiyarlar 1895'te de aynı sokağın kapandığını hatırlıyor; o gün kapının öbür yanında kalanları da.
+💬 vehip: "Her saat bir köydür. Emir verin, bu gece yürüyeyim."
+💬 ahmed_riza: "Aynı kuyuyu biz kazmayalım. Emri yazılı verin, altına da cezayı yazın."
+> Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 277|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 277]] (Yalman'ın sayıları ve Cemal Paşa'nın rakamına itirazı) · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 276|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 276]] (Tverdohlebof'un anlatısı) · [[The Armenian File (Kâmuran Gürün)#p. 311|Kâmuran Gürün, *The Armenian File*, p. 311]] (Erzincan, Trabzon ve Erzurum'a giriş)
+1. **Yürüyün, geride tahkik heyeti bırakın.** (tarihî)
+   `il erzurum OS; il trabzon OS; il van OS; il bitlis OS; nufus turk -20 @erzurum olum; guven ermeni -8; ordu o3 guc -4`
+   → Trabzon'a şubat bitmeden, Erzurum'a martta girildi. Heyet fotoğraf çekti, isim yazdı; yazılan isimlerin çoğunun soyadı hanesi boştu.
+   ◦ iz: Doğuda yürüyüşe geçip arkada tahkik heyeti bıraktınız.
+2. **Önce yazılı emir: misilleme eden divana, her köyde tanıklı zabıt.**
+   `il erzurum OS; il trabzon OS; il van OS; il bitlis OS; nufus turk -22 @erzurum olum; guven ermeni +4; ordu o3 moral -4; itibar +6`
+   → Emri yazdırmak iki gün aldı; bir köy o iki günde yandı. İlk divan-ı harp kendi yüzbaşımızı mahkûm etti, alay ses çıkarmadı.
+   ◦ iz: Doğuda misillemeyi yazılı emirle yasaklayıp zabıt tutturdunuz.
+3. **En hızlı yürüyüş, emir beklemeden.**
+   `il erzurum OS; il trabzon OS; il van OS; il bitlis OS; nufus turk -14 @erzurum olum; nufus ermeni -10% @dogu olum; guven ermeni -18; itibar -10; mesruiyet -5`
+   → Birkaç köye yetişildi. Arkadan gelenler yol üstündeki Ermeni köylerini yaktı; kadınların ve çocukların adlarını kimse zabta geçirmedi. Komutanlar "görmedik" yazdı.
+   ◦ iz: Doğuda askeri emirsiz yürüttünüz, misillemede Ermeni köylüler öldürüldü.
+? Tarihte: 3. Ordu 13 Şubat'ta Erzincan'a, ay sonunda Trabzon'a, ardından Erzurum'a girdi.
+
+### 1918-03 · Londra'nın zarfı
+`id: bern_cevap` · `tur: tepki` · `yer: istanbul` · `iplik: sulh` · `alternatif`
+`kosul: mutareke = yok`
+Tütün tüccarı döndü. Bavulun astarından çıkan kâğıtta imza yok, ama maddeler numaralı: Boğaz açılacak, Arap vilayetleri kendi idaresini kuracak, Alman heyeti evine gidecek. Karşılığında İstanbul, Trakya ve Anadolu sizin.
+Aynı sabah Alman sefiri geldi. Masanıza koyduğu kopyada sizin mektubunuz da var.
+[eğer: tehcir = genel] İlk maddeden önce bir cümle: 1915'in sorumluları için ayrıca konuşulacak.
+[eğer: tehcir = durduruldu] Kâğıdın altında, 1915'te faillerini yargılayan bir hükûmetle konuşmanın kolay olduğu yazılı.
+[eğer: bogaz = gecilmedi] Londra, Çanakkale'de geçemediği kapının anahtarını kâğıtla istiyor. Fiyatı bu yüzden yüksek.
+[eğer: hicaz = anlasma] Arap maddesi yumuşak yazılmış. Şerif'le anlaştığınızı biliyorlar.
+[eğer: tutan.kudus = OS] Kudüs'te hâlâ sizin nöbetçiniz durduğu için şehrin adı parantez içinde geçiyor.
+💬 cavid: "Bu kâğıt on sekiz ay sonra önümüze konacak olanın en iyi hali. İmzalayın, bana küfretsinler."
+💬 enver: "Alman'ın süngüsüyle Kars'a gireceğiz diye beklerken arkadan bıçak vuruyorsunuz."
+💬 liman: "Askerim müttefiki olduğu şehirde esir düşmesin. Kararınızı ne olursa olsun önce bana söyleyin."
+> Kaynak: [[Son Meşrutiyet (Sina Akşin)#loc. 292|Sina Akşin, *Son Meşrutiyet*, loc. 292]] (Lloyd George'un çerçevesi) · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 159|Ali A. Allawi, *Irak Kralı I. Faysal*, p. 159]] (Boğaz'ın masadaki yeri; şartların kendisi tasarımdır)
+1. **Masaya oturun: ayrı barış.** [koşul: (tehcir != genel & (bogaz = gecilmedi | bogaz = acik | sarikamis = zafer | tutan.kudus = OS | hicaz = anlasma)) | (tehcir = genel & tutan.kudus = OS & hicaz = anlasma)]
+   `olgu mutareke = erken; olgu arap_siyaseti = ozerk; iliski AL -20; iliski IN +15; kisi cavid tutum +15; kisi enver tutum -25; harp buyuk dur; harp tarafsiz dur; sira yavuz_1918 +1ay`
+   → İmza bir göl vapurunda atıldı. İstanbul haberi gece aldı; sabah fırının önündeki kuyrukta biri ağladı, sırasını kaybetmedi.
+   ◦ iz: Harbin bitmesini beklemeden İngiltere'yle ayrı barış yaptınız.
+2. **Viyana'ya ve Sofya'ya haber verin, birlikte isteyelim.**
+   `iliski AV +10; iliski BU +10; iliski AL -10; kisi cavid tutum +4`
+   → Viyana üç gün sustu, sonra aynı kâğıttan kendisinde de olduğunu yazdı.
+   ◦ iz: Londra'nın şartlarını Viyana ve Sofya'yla paylaştınız.
+3. **Kapatın, Alman sefirine "Biz sizden önce sorduk" deyin.**
+   `iliski AL -8; iliski IN +3; mesruiyet +4; kisi cavid tutum -10`
+   → Sefir bu cevabı beklemiyordu. Zarf yandı, külü değil ama kopyası Berlin'e gitti.
+   ◦ iz: Londra'nın şartlarını ağır bulup kapıyı kapattınız.
+4. **Pahalı da olsa kabul edin: Boğaz'ı açın, Arap ordusunu çekin.** [koşul: ordu.o7.guc < 30 | hazine < 10]
+   `olgu mutareke = erken; olgu bogaz = acik; il suriye ~IN; il beyrut ~FR; il kudus ~IN; ordu o7 guc +6; mesruiyet -8; iliski AL -20; iliski IN +10; harp buyuk dur; harp tarafsiz dur; sira yavuz_1918 +1ay`
+   → Şam garnizonu bandosuz çıktı. Trenlerin içinde aç, hasta, hayatta yirmi bin asker vardı.
+   ◦ iz: Tükenen orduyu kurtarmak için Arap vilayetlerini bırakıp barış aldınız.
+
+### 1918-03 · Kendi senedimiz
+`id: brest_1918_ayri` · `tur: zorunlu` · `yer: kars` · `iplik: dogu` · `cipa: C11` · `yuva: brest_1918` · `alternatif`
+`kosul: rus_1917 = ayri`
+Almanlar Brest'te Rusya'nın önüne ağır bir kâğıt koydu. Sizin Aralık'ta bitirdiğiniz işi yeniden pazarlığa açtılar: Kars, Ardahan, Batum isterseniz imzanıza yer var.
+Erzurum'da halk çatısını onarıyor. Senedinizde sınır 1914'ün sınırı.
+[eğer: elviye = rus] Kars 1878'de gitmişti. Kırk yıldır her haritada bu köşe başka renge boyanır.
+💬 enver: "Kapı ardına kadar açık, siz eşikte 'imza verdim' diyorsunuz."
+💬 cavid: "Almanya'nın yazdırdığı senet Almanya'yla yaşar. Bizimkinin ömrü daha uzun."
+> Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 309|Kâmuran Gürün, *The Armenian File*, p. 309]] (3 Mart 1918, üç sancağın tahliyesi maddesi) · [[The Armenian File (Kâmuran Gürün)#p. 310|Kâmuran Gürün, *The Armenian File*, p. 310]] (1877 öncesi sınır; ayrı barış sürümü tasarımdır)
+1. **Senedinizde durun.**
+   `ordu o3 yer = erzurum; iliski RU +6; ordu o3 moral +5; itibar +5`
+   → Moskova'dan gelen telde ilk defa "komşu" kelimesi geçti. Kars'a giden yolda karakol yerine gümrük kuruldu.
+   ◦ iz: Brest'te toprak teklif edildiğinde kendi sınır senedinizde durdunuz.
+2. **Üç sancak için halk oyu isteyin.**
+   `olgu elviye = bolunmus; il kars OS; guven ermeni +5; iliski RU -4`
+   → Kars kalabalıkla size, Batum bir avuç farkla kendine oy verdi. Sandık başında üç dilde itiraz yazıldı.
+   ◦ iz: Kars'ı sandıkla geri aldınız.
+3. **Brest'e de imza atın, üç sancağı alın.**
+   `olgu rus_1917 = brest; olgu elviye = osmanli; il kars OS; il batum OS; iliski RU -10; guven ermeni -5`
+   → Aynı devletle üç ayda iki senet. Moskova ikincisini imzaladı, birincisini sakladı.
+   ◦ iz: Kendi barışınızın üstüne Brest'i de imzalayıp Kars'ı aldınız.
+
+### 1918-03 · Müttefikin bıraktığı boşluk
+`id: brest_1918_itilaf` · `tur: zorunlu` · `yer: kars` · `iplik: dogu` · `cipa: C11` · `yuva: brest_1918` · `alternatif`
+`kosul: ittifak = itilaf`
+Rusya Brest'te Almanya'yla barış yaptı. Kars'la Batum'un kime kaldığı hiçbir kâğıtta yazmıyor. Tiflis'te üç millet aynı binada üç ayrı cumhuriyet hazırlıyor.
+Londra "Kafkasya'yı Alman'a bırakmayın" diyor; "alın" demiyor.
+[eğer: sec.rus_ihtilali_itilaf = 3] Kars garnizonu kapıyı içeriden açabilir. Bir yıldır ekmeği bizden yiyor.
+[eğer: sec.gizli_antlasma_itilaf = 3] Gizli harita çıktığında Arap vilayetleri için sustunuz, karşılığında Kars'ı istediniz. Londra sözünü bu sabah hatırlattı.
+[eğer: elviye = rus] Kırk yıllık Rus kışlasının üstünde bayrak direği boş.
+💬 vehip: "Boş direğe ilk bayrağı kim çekerse harita ona göre basılır."
+💬 hadisyan: "Bizi tanıyan ilk devlet olun. Kars'ı sonra, iki komşu gibi konuşuruz."
+> Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 309|Kâmuran Gürün, *The Armenian File*, p. 309]] (Brest'in üç sancak maddesi) · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 79|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 79]] (Kafkas cephesinde Rus boşluğu; müttefiklik sürümü tasarımdır)
+1. **Kars'a müttefikler adına girin.**
+   `olgu rus_1917 = ileri; il kars ~OS; il batum ~OS; guven ermeni -6; eger (sec.gizli_antlasma_itilaf != 3): iliski IN -5`
+   → Kaleye iki bayrak çekildi, bizimki biraz daha yüksek. Paris'e giden raporda bu ayrıntı yoktu.
+   ◦ iz: Rusya'dan boşalan Kars ve Batum'a müttefikler adına girdiniz.
+2. **Sınırda durun, karar Paris'in olsun.**
+   `olgu rus_1917 = brest; iliski IN +8; iliski FR +4; ordu o3 moral -4`
+   → Subaylar dürbünle Kars kalesine baktı. Vehip Paşa raporuna tek satır ekledi: "Görülüyor."
+   ◦ iz: Kars boşken sınırda durup kararı Paris'e bıraktınız.
+3. **Kafkas cumhuriyetlerini ilk siz tanıyın.**
+   `olgu rus_1917 = brest; guven ermeni +12; kisi hadisyan = gorevde; iliski FR +5; dogu_ikmal +4`
+   → Üç sefir aynı gün geldi, hangisinin önce gireceği yarım saat tartışıldı. Kapıyı iki kanat açtırdınız.
+   ◦ iz: Ermeni, Gürcü ve Azerbaycan cumhuriyetlerini ilk siz tanıdınız.
+
+### 1918-03 · Kâğıt askere yetişiyor
+`id: brest_1918_kars` · `tur: zorunlu` · `yer: kars` · `iplik: dogu` · `cipa: C11` · `yuva: brest_1918` · `alternatif`
+`kosul: elviye = osmanli | tutan.kars = OS`
+Brest'te Kars'ın Osmanlı'ya bırakılması yazılıyor. Kars'taki kumandan telgrafı okuyup yan odadaki nöbetçiyi gösterdi: biz zaten buradayız.
+Şimdi soru haritanın nerede duracağı. Berlin ordunun kalanını başka yerde görmek istiyor.
+[eğer: sarikamis = zafer] Sarıkamış'ta kazandığınız harp, bugün masada bir virgüle dönüşüyor: "hâlen işgal altındaki".
+[eğer: hat_93 = balkan] 1877'de Balkan geçitlerinde duran ordunun torunları bu defa doğuda sınırı kendileri çizdi.
+💬 enver: "Gümrü'den Culfa'ya demiryolu var. Yolu olmayan sınır sınır değildir."
+💬 ahmed_izzet: "Ordunuz sağlamken durmayı bilirseniz bu ordu bütün masalarda oturur."
+> Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 309|Kâmuran Gürün, *The Armenian File*, p. 309]] (üç sancak maddesi) · [[The Armenian File (Kâmuran Gürün)#p. 310|Kâmuran Gürün, *The Armenian File*, p. 310]] (sınırın 1877 öncesine çekilmesi; ileri hat sürümü tasarımdır)
+1. **Sınırı kâğıda geçirin.**
+   `olgu rus_1917 = brest; olgu elviye = osmanli; il kars OS; il batum OS; mesruiyet +6`
+   → Haritacılar taşları numaraladı. 1877'den kalan üç taş toprağın altından çıktı.
+   ◦ iz: Kars ve Batum'u Brest'te senede bağladınız.
+2. **Gümrü–Culfa hattını da isteyin.**
+   `olgu rus_1917 = ileri; olgu elviye = osmanli; il kars OS; il batum OS; ordu o3 guc -8; guven ermeni -10; iliski AL -6`
+   → Gümrü istasyonunda tren vardı, makinist yoktu. Ermeni taburları istasyonun arkasındaki tepede yedi gün dayandı.
+   ◦ iz: Kars'la yetinmeyip Gümrü–Culfa hattına yürüdünüz.
+3. **Doğu ordusunu terhise hazırlayın.**
+   `olgu rus_1917 = brest; hazine +8; ordu o3 guc -10; ordu o7 guc +12; guven kurt +5`
+   → İki sınıf evine, bir kolordu Filistin'e gitti. Erzurum'da bahar sürümü için üç yıldan beri ilk defa erkek vardı.
+   ◦ iz: Doğuda sınır kapanınca orduyu terhis edip kalanını güneye indirdiniz.
+
+### 1918-03 · 1876'nın sınırı
+`id: brest_1918` · `tur: zorunlu` · `yer: kars` · `iplik: dogu` · `cipa: C11` · `yuva: brest_1918`
+3 Mart'ta Brest'te imza atıldı. Rusya Kars'ı, Ardahan'ı, Batum'u boşaltacak; sınır 1877'den önceki çizgiye dönüyor. Kırk yıl önce tazminat diye verilen üç sancak bu.
+Kâğıt Rusya'yı bağlıyor. Kars kalesinde ise artık Rus yok, Ermeni askeri var; o bu masada oturmadı.
+[eğer: hat_93 = ayastefanos] 1878'de Rus ordusu Yeşilköy'deydi, siz de bu üç sancağı orada yazmıştınız. O kâğıdı bilen iki yaşlı kâtip bugün dairede ayağa kalktı.
+[eğer: tutan.erzurum = OS & sec.kuyular_1918 = 2] Doğuda tutturduğunuz zabıtlar Kars'taki Ermeni kumandanına da ulaşmış. Görüşme için bir subay yolladı.
+[eğer: sec.kuyular_1918 = 3] Kars yolundaki Ermeni köyleri boş. Yakılan köylerin haberi askerden önce varmış.
+💬 enver: "Babalarımızın kaybettiğini aldık. Aynı yürüyüşle Bakü'ye varılır."
+💬 vehip: "Kars'ı alırım. Ondan sonrası için bana yeni ordu verin, bu ordu yalın ayak."
+💬 cavid: "Bu sınırı Almanya imzaladı. Almanya yenilirse sınırı kime göstereceğiz?"
+> Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 309|Kâmuran Gürün, *The Armenian File*, p. 309]] (3 Mart; Kars, Ardahan, Batum) · [[The Armenian File (Kâmuran Gürün)#p. 310|Kâmuran Gürün, *The Armenian File*, p. 310]] (1877 öncesi çizgi) · [[The Armenian File (Kâmuran Gürün)#p. 311|Kâmuran Gürün, *The Armenian File*, p. 311]] (doğuda ilerleyiş tarihleri) · [[Enver (Murat Bardakçı)#p. 157|Murat Bardakçı, *Enver*, p. 157]] (üç sancağın dönüşü ve Kafkasya hevesi)
+1. **Kars'a yürüyün.** (tarihî)
+   `olgu rus_1917 = brest; olgu elviye = osmanli; il kars OS; il batum OS; ordu o3 guc -6; guven ermeni -5; mesruiyet +6`
+   → Kalenin topları nisanda sustu. İstanbul'da camilerde mevlit okundu, Halep'ten gelen kömür teli okunmadı.
+   ◦ iz: Kars'a yürüyüp 1877 sınırına döndünüz.
+2. **Kars'ı alın, Batum'u Gürcülerle ortak liman yapın.**
+   `olgu rus_1917 = brest; olgu elviye = bolunmus; il kars OS; iliski AL +6; hazine +5; ordu o3 guc -3`
+   → Batum gümrüğünde iki kasa, tek kantar var. Petrol trenleri ilk hafta gecikmesiz geldi.
+   ◦ iz: Kars'ı alıp Batum'u Gürcülerle paylaştınız.
+3. **Sınırı kâğıtta bırakın, orduyu güneye indirin.**
+   `olgu rus_1917 = brest; ordu o3 guc -14; ordu o7 guc +15; guven ermeni +6; kisi enver tutum -12`
+   → Kars'ın adı haritada bizim renkte, kalesi değil. Üç tümen Halep'e doğru yola çıktı; Liman Paşa trenleri istasyonda bekledi.
+   ◦ iz: Kars'ı kâğıtta bırakıp orduyu Filistin'e indirdiniz.
+? Tarihte: Üç sancak nisanda alındı; ordu Mayıs'ta Brest sınırını da aşıp Kafkasya'ya ilerledi.
+
+### 1918-04 · Haliç'te iki bayrak
+`id: yavuz_1918` · `tur: tepki` · `yer: istanbul` · `iplik: sulh` · `alternatif`
+`kosul: mutareke = erken`
+Barış imzalandı, Alman hâlâ burada. Karargâhlarda, tersanede, Haydarpaşa'da yüzlerce subay var. Yavuz'un direğinde sizin bayrağınız, kazan dairesinde onların mürettebatı.
+Liman Paşa üniformasıyla geldi ve oturmadı. Adamlarının esir edilmeden evine dönmesini istiyor.
+[eğer: harbe_giris = baskin] Bizi harbe bu gemi sokmuştu. Kaptan köşkünde o gecenin seyir defteri hâlâ duruyor.
+[eğer: donanma_hal = halic] Yıllarca Haliç'te çürüyen filonun yanında bu tek gemi bir donanma eder.
+💬 liman: "Beş yıl bu ordunun ekmeğini yedim. Beni İngiliz'e teslim ederseniz kendi askeriniz utanır."
+💬 rauf: "Gemi bizim. Mürettebatı gitsin, makineyi üç ayda öğreniriz."
+💬 enver: "Dün müttefikim olan adama bugün kapıyı gösteremem."
+> Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 237|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 237]] (İstanbul'daki Alman teşkilatı; ayrı barış sonrası tasarımdır)
+1. **Alman heyetini törenle uğurlayın, gemi kalsın.**
+   `iliski AL -4; donanma +8; ordu o1 moral +4; hazine -6; kisi rauf = gorevde`
+   → Sirkeci'de iki bando aynı marşı çaldı. Yavuz'un ilk Türk çarkçısı kazanı ancak ikinci gün yaktı.
+   ◦ iz: Almanları törenle uğurlayıp Yavuz'u elinizde tuttunuz.
+2. **Gemiyi göz hapsine alın, Boğaz'ı bu gece açın.**
+   `olgu bogaz = acik; iliski AL -20; iliski IN +12; donanma -4`
+   → Mayın gemileri fenerle çalıştı. Sabah Marmara'ya giren ilk gemi un taşıyordu, arkasındaki muhrip taşımıyordu.
+   ◦ iz: Ayrı barıştan sonra Boğaz'ı İngiliz donanmasına açtınız.
+3. **Enver'i Harbiye'den alın, yerine İzzet Paşa.**
+   `kisi enver = bosta; kisi ahmed_izzet = gorevde; subay +12; eger (koltuk = cemiyet): mesruiyet -5`
+   → Enver Paşa mührü masaya bıraktı, haritalarını istedi. İzzet Paşa haritaların kopyasını verdi.
+   ◦ iz: Ayrı barışı korumak için Enver'i Harbiye'den aldınız.
+
+### 1918-04 · Bir milyon kişi yola çıktı
+`id: donus_1918` · `tur: zorunlu` · `yer: sivas` · `iplik: evler`
+`kosul: rus_1917 != yok & tutan.erzurum = OS & sarikamis != zafer`
+Rus işgalinden kaçan Türk ve Kürt köylüler geri dönüyor. Yalman bu göçün bir milyonu bulduğunu, 1918'de dönenlerin yarısının açlıktan ve hastalıktan öldüğünü yazar.
+Sivas yolunda insanlar kapılarını sırtlarında taşıyor. Köyde duvar kalmamış, tohumluk iki kış önce yenmiş.
+[eğer: tehcir = genel] Yol üstünde boş evler var. Kapılarında 1915'in mühürleri duruyor; içeride tencere bile yerinde.
+[eğer: muhacir = iskan] İskân defterleri hazır, kâtipleri yetişmiş. Kimin nereye gideceğini bilen bir daire var.
+[eğer: demiryolu = anadolu] Sivas'a tren geliyor. Tohum vagonla gelirse harmana yetişir.
+💬 karabekir: "Bırakırsanız yolda ölecekler. Sayısını da ancak karlar eriyince öğreneceğiz."
+💬 patrik_vekili: "O evler boş değildir, sahipleri uzaktadır. Birini yerleştirirken ötekini bir daha sürmeyin."
+💬 maliye_nazir: "Harmana kadar yüz bin ağız doyurmak, bir kolordunun bütçesidir."
+> Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 306|Ahmet Emin Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 306]] (göçün büyüklüğü ve dönüşte ölüm oranı; oyundaki sayılar küçültülmüş tasarımdır) · [[Talât Paşa'nın Evrak-ı Metrukesi (Murat Bardakçı)#p. 48|Murat Bardakçı, *Talât Paşa'nın Evrak-ı Metrukesi*, p. 48]] (yetimlerin vilayetlere dağılımı)
+1. **Bırakın, herkes köyüne gitsin.** (tarihî)
+   `nufus turk -60 @dogu olum; nufus kurt -40 @dogu olum; guven kurt -6; asayis bitlis -8`
+   → Mayıs yağmurunda tifüs kafilelerden hızlı yürüdü. Muş ovasına varan bir köylü, komşularının adını sayarken on dörtte durdu.
+   ◦ iz: Dönen muhacirleri tohumsuz ve evsiz köylerine bıraktınız.
+2. **Harmana kadar Sivas ve Harput'ta tutun, tohum verin.**
+   `hazine -7; guven kurt +10; nufus turk -20 @dogu olum; asayis sivas -6; eger (demiryolu != anadolu): hazine -7`
+   → Medreseler, hanlar, kışlalar doldu. Şehirli homurdandı, tohum haziranda dağıtıldı. Ölüm bitmedi, azaldı.
+   ◦ iz: Dönen muhacirleri harmana kadar şehirlerde doyurup tohum verdiniz.
+3. **Boş Ermeni evlerine yerleştirin.** [koşul: tehcir = genel | tehcir = sinirli]
+   `olgu muhacir = iskan; guven ermeni -15; nufus turk -25 @dogu olum; itibar -5`
+   → Mühürler kırıldı. Bir ailenin çocuğu duvarda kurşun kalemle çizilmiş boy çizgileri buldu, altındaki isimleri okuyamadı.
+   ◦ iz: Dönen muhacirleri sürülen Ermenilerin evlerine yerleştirdiniz.
+? Tarihte: Dönüş büyük ölçüde kendi haline kaldı; Yalman'a göre 1918'de dönenlerin yarısı öldü.
+
+### 1918-06 · Kömür bir yöne yeter
+`id: alti_tumen` · `tur: zorunlu` · `yer: istanbul` · `iplik: ordu` · `yuva: alti_tumen`
+`kosul: ittifak = alman & mutareke = yok`
+Doğuda işi biten altı tümen var; toplam elli dört bin asker. Bu, imparatorluğun son sağlam kuvveti.
+Haydarpaşa'daki kömür ya Batum vapurlarına ya Halep trenlerine yeter. Suriye'den gelen her raporun sonunda aynı iki kelime var: kömür yok.
+[eğer: sec.bern_1918 = 3] Bern mektubunu gösterince Berlin kömürü artırmıştı. Bu yüzden seçtiğiniz yöne bir tümen fazla gidebilir.
+[eğer: sec.brest_1918 = 3] Doğudan üç tümeni zaten indirdiniz. Geri kalan altısı üzerine kavga bu defa daha sert.
+[eğer: guven.ermeni >= 45] Erivan'dan gelen heyet Bakü yolunun kendi topraklarından geçmemesini rica etti. Ricanın yanında bir harita vardı.
+[eğer: rumeli_ordusu = saglam] Trakya'da 1912'den kalma sağlam bir çekirdek var; İstanbul'un önü tamamen boş değil.
+💬 enver: "Bakü petroldür, oradaki kardeşlerimiz de bizi bekliyor. Bu kapı yüz yılda bir açılır."
+💬 liman: "Nablus'ta altı aydır siperden çıkmayan alaylar var. O tümenleri bana söz vermiştiniz."
+💬 ahmed_izzet: "Selanik yarılırsa İstanbul'un önünde jandarmadan başka kimse yok. İkiniz de batıya bakmıyorsunuz."
+> Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 354|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 354]] (Kafkasya'daki altı tümen ve Filistin'e gitmeyen asker) · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 355|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 355]] (Halep ve Şam'da kömürsüzlük) · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 83|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 83]] (güney cephesinin zayıflaması)
+1. **Bakü'ye.** (tarihî)
+   `olgu rus_1917 = ileri; ordu o3 yer = kafkasya; cephe filistin -15; iliski AL -10; kisi enver tutum +12; sira baku_1918 +3ay; eger (sec.bern_1918 = 3): ordu o3 guc +4`
+   → Vapurlar Batum'a akşam vardı. Nuri Paşa'nın İslam Ordusu dağ yoluna girdiğinde Liman Paşa'nın teli hâlâ cevapsızdı.
+   ◦ iz: Son altı tümeni ve kömürü Bakü'ye harcadınız.
+2. **Nablus'a.**
+   `ordu o7 guc +18; cephe filistin +18; kisi enver tutum -15; kisi mustafa_kemal tutum +6; eger (sec.bern_1918 = 3): ordu o7 guc +4`
+   → Tümenler Temmuz sıcağında gece yürüdü. Siperden altı ay sonra ilk defa geri alınan bir alay Şeria'da çamaşır yıkadı.
+   ◦ iz: Son altı tümeni Filistin'e, Nablus önüne indirdiniz.
+3. **Hiçbiri: Trakya'da ve Halep'te ihtiyat tutun.**
+   `ordu o1 guc +12; ordu o6 guc +6; iliski AL -6; kisi enver tutum -8; kisi ahmed_izzet tutum +10`
+   → Berlin "bu ordu kime saklanıyor?" diye sordu. Cevabı nezaketle geciktirdiniz.
+   ◦ iz: Son altı tümeni harcamayıp Trakya'da ve Halep'te sakladınız.
+? Tarihte: Kuvvet Kafkasya'ya gitti; Liman von Sanders Filistin'in bu yüzden takviyesiz kaldığını yazar.
+
+### 1918-06 · Sofya yolu
+`id: alti_tumen_itilaf` · `tur: zorunlu` · `yer: edirne` · `iplik: ordu` · `yuva: alti_tumen` · `alternatif`
+`kosul: ittifak = itilaf`
+Selanik'teki müttefik ordusu yaz sonunda Bulgar hattına yüklenecek. Bizden Meriç kolunu soruyorlar. Aynı hafta Tiflis'ten asker, Konya'dan izin isteyen iki heyet geldi.
+Askerin bir kısmı dört yıldır silah altında. Hasat on gün sonra.
+[eğer: balkan_sonuc = zafer | balkan_sonuc = beraberlik] 1913'te Bulgar'ı kendi hattında durdurmuştunuz. Selanik'teki Fransız generali bu yüzden sizin haritanızı istiyor.
+[eğer: balkan_sonuc = bozgun] Çatalca'nın altında kalanların oğulları bu defa ters yöne bakıyor.
+[eğer: sec.yildirim_1917_itilaf = 3] Geçen yaz asker vermemiştiniz. Ataşe bu defa ricasını yazılı getirdi.
+💬 ahmed_izzet: "Gümülcine'ye müttefik olarak girersek çıkarmaları için bizimle konuşmaları gerekir."
+💬 hadisyan: "Kafkasya'da Alman var. Bize tabur yollarsanız masada iki kardeş ses olur."
+> Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 354|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 354]] (1918 yazında ihtiyat tümenleri meselesi; müttefiklik sürümü tasarımdır)
+1. **Selanik'ten gelenlerle Sofya'ya.**
+   `il edirne OS; il gumulcine ~OS; iliski FR +10; iliski BU -10; ordu o1 guc -8`
+   → Gümülcine'de ezan ve kilise çanı aynı anda çaldı. Fransız generali kahveyi Edirne usulü içti.
+   ◦ iz: Müttefiklerle Gümülcine'ye girip Sofya yolunu açtınız.
+2. **Batum üzerinden Kafkas cumhuriyetlerine.**
+   `olgu rus_1917 = ileri; ordu o3 guc -6; iliski IN -6; guven ermeni +4`
+   → Tiflis garında taburu üç bayrak karşıladı. Londra, askerin ne zaman döneceğini sordu.
+   ◦ iz: Kafkas cumhuriyetlerine Osmanlı askeri yolladınız.
+3. **Askeri hasada yollayın.**
+   `hazine +8; guven turk +8; iliski FR -8; ordu o1 guc -5`
+   → Konya'da ekin bu yıl yere dökülmedi. Selanik'teki taarruz haritasında Meriç kolu silindi.
+   ◦ iz: Sofya taarruzu yerine askeri hasada yolladınız.
+
+### 1918-06 · Silahı bırakmadan çift sürmek
+`id: alti_tumen_sulh` · `tur: zorunlu` · `yer: sivas` · `iplik: ordu` · `yuva: alti_tumen` · `alternatif`
+Avrupa'da harp sürüyor, sizin cephelerinizde silah sustu. Elinizde altı tümenlik boş el var. Kimi yol istiyor, kimi toprak, kimi sınırda bekleyen asker.
+Bir jandarma raporu Sivas'ta tarla başına üç kadın düştüğünü yazıyor.
+[eğer: mutareke = erken] Ayrı barışı erken yaptınız; komşularınızın hepsi hâlâ silahlı.
+[eğer: muhacir = basibos] Yol kenarındaki çadırlarda 1878'den beri üçüncü kuşak doğdu. Tapu isteyenlerin başında onlar var.
+💬 ahmed_izzet: "Harp bizde bitti. Trakya'da bekleyen bir kolordu, sulh masasında sandalyedir."
+💬 halide_edib: "Dönen askere madalya değil öküz verin. Karısı dört yıldır sabanı kendisi çekiyor."
+> Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 354|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 354]] (altı tümenin mevcudu; sulh sürümü tasarımdır)
+1. **Doğuda imar kolorduları kurun.**
+   `dogu_ikmal +10; guven kurt +6; asayis erzurum +8; ordu o3 moral +3`
+   → Asker Erzurum yolunda taş kırdı, köprü kurdu. Bir köprüye şehit çavuşun adı verildi.
+   ◦ iz: Son sağlam tümenlere doğuda yol ve köprü yaptırdınız.
+2. **Trakya'da bekletin.**
+   `ordu o1 guc +10; asayis edirne +5; iliski BU -4`
+   → Meriç boyunda çadırlar sıra sıra. Sofya her hafta bu çadırları saydırıyor.
+   ◦ iz: Barıştan sonra da ihtiyatı Trakya'da silah altında tuttunuz.
+3. **Terhis edin, toprak dağıtın.**
+   `hazine +6; olgu muhacir = iskan; ordu o1 guc -10; guven turk +8`
+   → Terhis kâğıdının arkasına tapu numarası basıldı. İlk kışı atlatanların kapısında yeni öküz bağlıydı.
+   ◦ iz: Askeri terhis edip topraksızlara tarla dağıttınız.
+
+### 1918-07 · İstihareye yatan şehzade
+`id: culus_1918` · `tur: zorunlu` · `yer: istanbul` · `iplik: rejim` · `yuva: culus_1918`
+`kosul: koltuk = cemiyet`
+Sultan Reşad öldü. Biat için gidilen Vahdettin bir gece düşünmek istedi, sabah kabul etti. Elini öperken yüzünüze değil, arkanızdaki kalabalığa baktı.
+Yeni padişah Cemiyet'i sevmiyor. Bunu söylemiyor; daha ilk gün Harbiye Nazırı'nın unvanlarını saydırdı.
+[eğer: mesrutiyet = acik] Meclis yemin metnini hazırlamış. Bu defa salon dolu olacak.
+[eğer: mart_31 = hareket] Biraderi Abdülhamid'i 1909'da indiren heyetten iki kişi biat sırasında. Vahdettin ikisinin de elini tutmadan geçti.
+💬 vahdettin: "Ağabeyim imza attı, ben okuyup atacağım. Başkumandan bensem vekilim neden benden önce konuşuyor?"
+💬 enver: "Saray bir haftada iktidar istedi. Vekâleti verirsek arkasından Harbiye'yi ister."
+> Kaynak: [[Enver (Murat Bardakçı)#p. 156|Murat Bardakçı, *Enver*, p. 156]] (bir gece düşünmesi, Başkumandan Vekâleti'nin kaldırılması) · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 84|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 84]] (Vahdettin'in İttihatçılara bakışı) · [[Talât Paşa'nın Evrak-ı Metrukesi (Murat Bardakçı)#p. 87|Murat Bardakçı, *Talât Paşa'nın Evrak-ı Metrukesi*, p. 87]] (8 Temmuz hatt-ı hümayunu)
+1. **İstifayı sunun, hatt-ı hümayunla devam edin.** (tarihî)
+   `olgu taht = vahdettin; kisi vahdettin = gorevde; kisi vahdettin tutum -5; mesruiyet +3`
+   → Hatt-ı hümayun kabineyi yerinde bıraktı. İçinde "şimdilik" kelimesi yoktu; herkes varmış gibi okudu.
+   ◦ iz: Vahdettin'in cülusunda kabineyi değiştirmeden devam ettiniz.
+2. **Enver'in Başkumandan Vekâletini kendiniz geri verin.**
+   `olgu taht = vahdettin; kisi vahdettin = gorevde; kisi vahdettin tutum +10; kisi enver tutum -12; subay +5`
+   → Kılıç bir atlas kutuda saraya gitti. Enver o hafta kabineye gelmedi, yerine eldivenleri geldi: masada unutmuştu.
+   ◦ iz: Enver'in Başkumandan Vekâletini yeni padişaha geri verdiniz.
+3. **Biatten önce Meclis'te yemin ettirin.**
+   `olgu taht = vahdettin; olgu mesrutiyet = acik; kisi vahdettin = gorevde; kisi vahdettin tutum -15; kisi ahmed_riza tutum +10`
+   → Yemini alçak sesle okudu, stenograf iki kelimeyi sormak zorunda kaldı. Meclis ayakta alkışladı.
+   ◦ iz: Vahdettin'e tahta çıkmadan Meclis'te yemin ettirdiniz.
+? Tarihte: Kabine yerinde kaldı; padişah ağustosta Başkumandan Vekâleti unvanını kaldırdı.
+
+### 1918-07 · Aynı oda, yeni sahip
+`id: culus_1918_saray` · `tur: zorunlu` · `yer: istanbul` · `iplik: rejim` · `yuva: culus_1918` · `alternatif`
+`kosul: koltuk = saray`
+Sizden öncekinin kalemi hâlâ masada. Dün gece bir karar istediler, bir gece istediniz; sabah biat aldınız. Artık bu odadaki dosyalar size hitap ediyor.
+İlk dosya harp, ikincisi borç. Üçüncüsünü enişteniz Damat Ferid getirdi, kendi yazmış.
+[eğer: devrim_1908 = bastirildi] 1908'de bastırılan subayların affı on yıldır çekmecede bekliyor. Kalem onun üstünde duruyordu.
+[eğer: mesrutiyet = tatil] Meclis binasını toz tutmuş. Anahtarı size bir hademe verdi.
+💬 damat_ferid: "İngiliz beni tanır. Bir mektup yazayım, üç ay sonra harbi konuşmazlar, sizi konuşurlar."
+💬 ahmed_riza: "Milletin karşısına önce Meclis'le çıkın. Tahtın ömrü bu kapıdan geçer."
+> Kaynak: [[Enver (Murat Bardakçı)#p. 156|Murat Bardakçı, *Enver*, p. 156]] (Vahdettin'in bir gece düşünmesi) · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 84|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 84]] (kuşkuculuğu; saray sürümü tasarımdır)
+1. **Eski kabineyle devam edin.**
+   `olgu taht = vahdettin; kisi vahdettin = gorevde; subay +6; ordu o7 moral +2`
+   → Nazırlar tek tek girdi, aynı sırayla çıktı. Akşama kadar istifa dedikodusu bitti.
+   ◦ iz: Yeni padişah olarak eski kabineyle devam ettiniz.
+2. **Meclis'i açarak başlayın.**
+   `olgu taht = vahdettin; olgu mesrutiyet = acik; kisi vahdettin = gorevde; mesruiyet +8; kisi damat_ferid tutum -15`
+   → Açılış nutkunu kendiniz okudunuz. Kürsüden inince bir mebus kolunuzu tuttu: "Oğlum nerede, efendimiz?"
+   ◦ iz: Saltanatınıza Meclis'i açarak başladınız.
+3. **Enişteniz Ferid'i dinleyin.**
+   `olgu taht = vahdettin; olgu mesrutiyet = kisitli; kisi vahdettin = gorevde; kisi damat_ferid = gorevde; iliski IN +6; subay -5`
+   → Ferid Paşa bir hafta sonra saraya yazı masası getirtti. Mektup gitti, cevap olarak bir selam geldi.
+   ◦ iz: Damat Ferid'i saraya sokup İngiltere'ye mektup yazdırdınız.
+
+### 1918-07 · Yemini kim yazacak
+`id: culus_1918_ahrar` · `tur: zorunlu` · `yer: istanbul` · `iplik: rejim` · `yuva: culus_1918` · `alternatif`
+Sultan öldü, yeni padişah Vahdettin. Partiler dışı duran, az konuşan, herkesten şüphe eden bir adam. Bir gece düşünüp kabul etti.
+Kabinenin önünde iş basit görünüyor: kılıç alayı, yemin, hatt-ı hümayun. Fakat hatt-ı hümayunu kimin yazacağı, gelecek on yılın kavgasıdır.
+[eğer: mesrutiyet = kisitli] Örfî idare sürüyor. Yeni padişah bunu kimin için istediğinizi sordu.
+[eğer: taht = hamid] Abdülhamid'in uzun saltanatından sonra saray kâtipleri kabineye danışmayı bilmiyor.
+💬 vahdettin: "Kanunu okudum. Bana imza bırakmışsınız, söz bırakmamışsınız."
+💬 tevfik_pasa: "İngiliz sefirine yazılacak mektup hanedandan gelirse açılır. Bizden gelirse dosyalanır."
+> Kaynak: [[Enver (Murat Bardakçı)#p. 156|Murat Bardakçı, *Enver*, p. 156]] (cülus gecesi) · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 84|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 84]] (Vahdettin'in mizacı; hükûmet sürümü tasarımdır)
+1. **Meşrutî hükümdar protokolünü imzalatın.**
+   `olgu taht = vahdettin; olgu mesrutiyet = acik; kisi vahdettin = gorevde; kisi vahdettin tutum -4; mesruiyet +5`
+   → Protokol dokuz madde. Padişah yedincisinde durdu, gözlüğünü sildi, imzaladı.
+   ◦ iz: Vahdettin'e meşrutî hükümdar protokolünü imzalattınız.
+2. **Hanedanı arabulucu yapın: İngiltere'ye mektup.**
+   `olgu taht = vahdettin; kisi vahdettin = gorevde; iliski IN +8; kisi vahdettin tutum +10; iliski AL -5`
+   → Mektup Kopenhag üzerinden gitti. Vahdettin ilk defa bir kabineye teşekkür yazdı.
+   ◦ iz: Vahdettin'i İngiltere'yle arabulucu yaptınız.
+3. **Yetkisini kanunla daraltın.**
+   `olgu taht = vahdettin; kisi vahdettin = gorevde; olgu mesrutiyet = acik; kisi vahdettin tutum -15; mesruiyet +4; subay +4`
+   → Kanun iki celsede geçti. Sarayda o akşam lambalar erken söndürüldü.
+   ◦ iz: Vahdettin'in yetkilerini cülus haftasında kanunla daralttınız.
+
+### 1918-08 · Çöldeki ikinci mektup
+`id: vahida_1918` · `tur: tepki` · `yer: suriye` · `iplik: arap`
+`kosul: hicaz = isyan & ittifak = alman & mutareke = yok & tutan.suriye = OS`
+Cezayirli Emir Said, Küçük Cemal Paşa'nın mektubunu Vahida'ya götürdü. Faysal babasıyla bozuşmuş, çadırında yalnız. Cevabı bu defa kendi elinden.
+Ordunuzun yok olma tehlikesi altında olduğunu yazıyor. Teklifi açık: Arabistan Bavyera, siz Prusya olursunuz.
+[eğer: guven.arap >= 50] Şam'da mektubun lafı dolaşıyor; dükkâncılar iki tarafın da kazanmasını istiyor.
+[eğer: sec.faysal_cevap = 4] Medine'yi geçen kış vermiştiniz. Faysal bunu ilk cümlede anıyor ve teşekkür etmiyor.
+[eğer: arap_siyaseti = ozerk] Özerklik kanunu bir yıldır yürürlükte. "Kanunu yazan askerini de çeksin" diyor.
+💬 cemal: "Alın bunu. Şam'ı ben tuttum, tutulamayacağını da en iyi ben bilirim."
+💬 enver: "Asla. Ordu Bakü önündeyken çölde bir emire boyun eğmeyiz."
+💬 vahdettin: "Bu kâğıdı bana neden Emir Said'den sonra gösteriyorsunuz? Ben olsam imzalardım."
+> Kaynak: [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 197|Ali A. Allawi, *Irak Kralı I. Faysal*, p. 197]] (Emir Said'in aracılığı, Faysal ile Hüseyin'in kopuşu) · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 198|Ali A. Allawi, *Irak Kralı I. Faysal*, p. 198]] (12 Ağustos görüşmesi; padişahın kabul, Enver ve Talat'ın reddi Emir Said'in tek taraflı iddiasıdır)
+1. **Reddedin.** (tarihî)
+   `guven arap -5; kisi enver tutum +5; kisi vahdettin tutum -6`
+   → Emir Said atını Şam'a eli boş sürdü. Faysal o hafta kuzeye, Ezrak'a taşındı.
+   ◦ iz: Faysal'ın Bavyera–Prusya teklifini reddettiniz.
+2. **Kabul edin: Şam'da Arap hükûmeti, ordu geride.**
+   `olgu hicaz = anlasma; olgu arap_siyaseti = ozerk; guven arap +15; kisi enver tutum -15; kisi faysal = gorevde; iliski IN -8`
+   → Şam konağına ikinci bir masa kondu. Şeria'nın doğusunda hat onarıldı, rayı sökenler bu defa çakıyordu.
+   ◦ iz: Faysal'la anlaşıp Şam'da Arap hükûmeti kurdurdunuz.
+3. **Maan ve Medine'yi verin, dört haftalık ateşkes alın.**
+   `il hicaz ~IN; mesruiyet -8; ordu o7 guc +10; kisi fahreddin tutum -20; cephe filistin +4`
+   → Dört hafta kâğıtta yirmi sekiz gün, çölde yirmi üç gün sürdü. O arada iki tümen siper değiştirdi.
+   ◦ iz: Medine ve Maan'ı dört haftalık ateşkese verdiniz.
+? Tarihte: Temas sonuçsuz kaldı; Emir Said'e göre padişah razıydı, Enver ve Talat değildi.
+
+### 1918-08 · Sofya'dan üçlü teklif
+`id: malinof_1918` · `tur: zorunlu` · `yer: istanbul` · `iplik: sulh`
+`kosul: ittifak = alman & mutareke = yok`
+Bulgaristan'ın yeni başvekili Malinof harbi seçmedi, devraldı. Viyana da ekmeğini Budapeşte'den istiyor. Hariciye nazırınızın hazırladığı plan şu: üç devlet Berlin'i sulhe zorlasın, Berlin istemezse üçü birlikte teklif versin.
+Bulgar askeri siperde ayakkabısını yiyor. Bu plan bir ay bekleyebilir mi, kimse bilmiyor.
+[eğer: sec.rapor_1917 = 2] Mustafa Kemal'in raporu kabinede okunmuştu. Bu defa ordunun halini kimse sormadı.
+[eğer: sec.bern_cevap = 2] Londra'nın şartlarını baharda Viyana ve Sofya'yla paylaşmıştınız. İki başkent bu yüzden sizi arıyor.
+[eğer: sec.bern_1918 = 1] Bern'deki kapıyı Ocak'ta kapatmıştınız; bu defa kapıyı çalacak olan sizsiniz.
+[eğer: sec.alti_tumen = 1] Bakü'ye giden tümenlerin dönüşü, yola çıktıkları kadar sürer.
+💬 cavid: "Bugün üç kişiyiz. Eylülde iki, ekimde tek başımıza isteriz."
+💬 enver: "Bakü'den sonra konuşun. Elinde şehir olan adamın sesi başka çıkar."
+💬 talat: "Berlin'in arkasından iş yapmam. Yüzüne söylerim, sonra yaparım."
+> Kaynak: [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 198|Erol Şadi Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 198]] (Nesimi'nin ortak sulh planı ve Bulgar bozgunuyla akim kalması) · [[İttihad ve Terakki Yargılamaları III (Erol Şadi Erdinç)#p. 49|Erol Şadi Erdinç, *İttihad ve Terakki Yargılamaları III*, p. 49]] (Talat'ın Berlin seyahati) · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 788|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 788]] (Kafkasya üzerinde Berlin'le çekişme)
+1. **Teklifi üçlü yapın, eylülü beklemeyin.**
+   `iliski BU +12; iliski AV +12; itibar +6; iliski AL -7; eger (sec.bern_cevap != 2): iliski AL -8`
+   → Üç imzalı kâğıt Lahey'e gitti. Cevap gelmedi, ama Sofya kendi askerine "konuşuyoruz" diyebildi.
+   ◦ iz: Sofya ve Viyana'yla ortak sulh teklifi yaptınız.
+2. **Önce Berlin'e gidin, izin isteyin.** (tarihî)
+   `iliski AL +4; hazine +4; iliski BU -5; kisi cavid tutum -5`
+   → Berlin'de yemek uzun, konuşma kısaydı. Dönüş treni Sofya'dan geçerken istasyonda silahsız Bulgar askerleri vardı.
+   ◦ iz: Ortak sulh teklifini Berlin'in iznine bıraktınız.
+3. **Orduyu mütareke hattına göre dağıtın.**
+   `ordu o7 moral +6; ordu o6 moral +6; kisi mustafa_kemal tutum +8; ordu o6 yer = musul`
+   → Emirde "mütareke" kelimesi yoktu. Kumandanlar kışlık yerlerini görünce anladı.
+   ◦ iz: Mütarekeyi önceden hesaplayıp orduyu duracağı yere yerleştirdiniz.
+? Tarihte: Talat Paşa eylülde Berlin'e gitti; Bulgar cephesi o dönerken çöktü.
+
+### 1918-09 · Hazar'da bir bayrak
+`id: baku_1918` · `tur: tepki` · `yer: kafkasya` · `iplik: dogu`
+`kosul: sec.alti_tumen = 1 & mutareke = yok`
+İslam Ordusu Bakü'ye girdi. İstanbul'da fener alayı var, gazeteler Hazar'ı ilk sayfaya bastı. Aynı hafta Filistin karargâhından tel gelmiyor.
+Nuri Paşa Derbent'i istiyor. Alman sefiri petrol boru hattının anahtarını soruyor. Şehrin Ermeni mahallesinden gelen iki satırlık telgrafta ise yalnız nöbetçi isteniyor.
+[eğer: guven.ermeni >= 45] Telgrafı yazan, yazın sizden yol için rica eden heyetin başkanı.
+[eğer: tehcir = genel] Mahalle 1915'ten kaçanlarla dolu. Osmanlı üniformasını ikinci defa görüyorlar.
+💬 nuri_pasa: "Derbent'e dört günlük yol. Durursak burada niye bulunduğumuzu kimseye anlatamayız."
+💬 liman: "Tümenlerim nerede? Haritada Hazar'ı gösteriyorlar. Ben Nablus'tayım."
+💬 cavid: "Petrol bize değil, taşıyacak gemisi olana yarar. Bölüşün, para gelsin."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 788|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 788]] (16 Eylül'de Bakü haberi ve İstanbul'daki coşku) · [[Enver (Murat Bardakçı)#p. 157|Murat Bardakçı, *Enver*, p. 157]] (Almanya'yla çatışmaya varan anlaşmazlık) · [[Enver (Murat Bardakçı)#p. 158|Murat Bardakçı, *Enver*, p. 158]] (Nuri Paşa Bakü'de) · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 370|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 370]] (Liman'ın takviye itirazı)
+1. **Azerbaycan hükûmetini koruyun, kuzeye yürüyün.** (tarihî)
+   `ordu o3 guc -8; iliski AL -10; kisi nuri_pasa tutum +10; guven ermeni -8; olgu rus_1917 = ileri`
+   → Alay Derbent yoluna çıktı. Şehre giren kuvvete ilk gün için yazılı emir verilmemişti; mahalleden gelen ikinci telgraf yarım kaldı.
+   ◦ iz: Bakü'den kuzeye yürüdünüz, şehirdeki mahalleleri emirsiz bıraktınız.
+2. **Mahallelere nöbetçi dikin, petrolü Berlin'le bölüşün.**
+   `hazine +12; iliski AL +10; kisi enver tutum -8; guven ermeni +4`
+   → İlk emir tek sayfaydı: her sokağa karma nöbet. İkinci sayfada varil başına fiyat vardı.
+   ◦ iz: Bakü'de mahalleleri korutup petrolü Almanya'yla bölüştünüz.
+3. **Şehri Azerbaycan'a bırakın, tümenleri Batum'a çekin.**
+   `ordu o1 guc +8; ordu o3 guc -4; olgu rus_1917 = brest; kisi enver tutum -12; kisi nuri_pasa tutum -15; guven ermeni +4`
+   → Belediye önünde nöbet devredildi, mahallelere Azerbaycan jandarması girdi. Tümenler Batum rıhtımında İstanbul vapurunu bekliyor.
+   ◦ iz: Bakü'yü Azerbaycan'a bırakıp tümenleri geri çektiniz.
+? Tarihte: Kuvvetler Bakü'de ve kuzeyinde kaldı; Mondros'tan sonra çekildiler.
+
+### 1918-09 · Hat tuttu
+`id: nablus_1918_tuttu` · `tur: zorunlu` · `yer: kudus` · `iplik: ordu` · `yuva: nablus_1918` · `alternatif`
+`kosul: ittifak = alman & mutareke = yok & tutan.suriye = OS & ordu.o7.guc >= 60 & (sec.alti_tumen = 2 | hat.filistin >= 3)`
+19 Eylül sabahı İngiliz topu bir saatte bir ayın mermisini attı. Öğleden sonra kıyıdaki yarık kapandı. Süvarileri geçmek için açtıkları aralıktan geçemedi.
+Ordu ayakta, ama siper kan içinde. İkinci taarruz için karşı tarafın da adam sayması gerekecek.
+[eğer: sec.alti_tumen = 2] Kapanan yarığın arkasında, Bakü yerine buraya indirdiğiniz tümenler vardı.
+[eğer: hicaz = anlasma] Şeria'nın doğusundan haber: Arap süvarisi İngiliz kolunu değil, bizim telgraf hattını koruyor.
+💬 liman: "Yerimizde kalırsak ikinci vuruşu burada yeriz. Yine de geri adımın nerede duracağını bilmeden atılmasını istemem."
+💬 mustafa_kemal: "Bugün tutan ordu yarın masada oturur. Onu bir tepe için harcamayın."
+> Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 374|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 374]] (19 Eylül öncesinde tümenlerin hali) · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 83|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 83]] (çekilme kararının gerekçesi; hattın tuttuğu sürüm tasarımdır)
+1. **Kuzeye küçük adımla çekilin.**
+   `ordu o7 guc -8; ordu o7 moral +4; cephe filistin -5`
+   → Her gece bir hat, her sabah boş siper. İngiliz üç gün boyunca kimsesiz tepeyi bombaladı.
+   ◦ iz: Nablus'ta tutan orduyu düzenle kuzeye çektiniz.
+2. **Olduğunuz yerde kalın.**
+   `ordu o7 guc -14; cephe filistin +8; mesruiyet +5`
+   → İkinci taarruz da kırıldı. Hastane çadırları siperden kalabalık.
+   ◦ iz: Nablus hattını bir karış vermeden tuttunuz.
+3. **Kumandanlar arasında yerel ateşkes teklif edin.**
+   `iliski IN +10; ordu o7 guc -5; iliski AL -8; itibar +5`
+   → İki subay beyaz bayrakla çeşme başında buluştu. Ölüler toplandı; kimse saatini kurup vaktin bittiğini söylemedi.
+   ◦ iz: Nablus'ta düşman kumandanıyla yerel ateşkes yaptınız.
+
+### 1918-09 · Arkadan vurulmayan ordu
+`id: nablus_1918_duzenli` · `tur: zorunlu` · `yer: suriye` · `iplik: ordu` · `yuva: nablus_1918` · `alternatif`
+`kosul: ittifak = alman & mutareke = yok & tutan.suriye = OS & (hicaz = anlasma | ordu.o7.kumandan = mustafa_kemal)`
+19 Eylül'de kıyı yarıldı. İngiliz süvarisi akşama Nasıra yolundaydı. Fakat 7. Ordu kuşatılmadan Şeria'yı geçti; birlikler hâlâ numaralarıyla anılıyor.
+Şam'da kalmak da mümkün, Halep'e yürümek de. İkisinin arasında üç yüz kilometre ve kırk bin çift yaralı ayak var.
+[eğer: hicaz = anlasma] Şeria'nın doğusunda ateş eden yok. Arap süvarisi kuyuların başında nöbet tutuyor, su veriyor.
+[eğer: sec.rapor_1917 = 3] Geçen eylülde mareşali gönderip orduyu bir raporun sahibine vermiştiniz. Çekiliş emri onun kaleminden, dokuz satır.
+[eğer: sec.firari_1917 = 2] Affettiğiniz firarilerden kurulu tabur geçitte artçı kaldı.
+💬 mustafa_kemal: "Şam'ı savunursam Anadolu'yu savunacak asker kalmaz. Halep'in kuzeyi sınırdır."
+💬 faysal: "Şam'a kim dost olarak girerse şehir onun misafirliğini hatırlar."
+> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 83|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 83]] (Halep'e çekilme kararı ve gerekçesi) · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 203|Ali A. Allawi, *Irak Kralı I. Faysal*, p. 203]] (gerçekte çekilen askerin uğradığı saldırılar; düzenli çekiliş tasarımdır)
+1. **Şam'da durun.**
+   `il kudus ~IN; ordu o7 guc -14; mesruiyet +4; cephe filistin +4`
+   → Barada boyunda bir hafta savaşıldı. Bahçe duvarları siper oldu, meyveler dalında kaldı.
+   ◦ iz: Filistin'den çekilen orduyu Şam önünde durdurdunuz.
+2. **Halep'e kadar kesintisiz çekilin.**
+   `il kudus ~IN; il beyrut ~FR; ordu o7 guc -10; kisi mustafa_kemal tutum +8`
+   → Yürüyüş kolunda sancak hep öndeydi. Halep'e gelenler yoklamada adlarını kendileri söyledi.
+   ◦ iz: 7. Ordu'yu dağılmadan Halep'e çektiniz.
+3. **Şam'ı Faysal'a dostça bırakın.** [koşul: hicaz = anlasma]
+   `il kudus ~IN; olgu arap_siyaseti = ozerk; kisi faysal = gorevde; guven arap +12; ordu o7 guc -6; iliski IN -8`
+   → Konağın kapısında iki bayrak birden indi, biri yeniden çekildi. Faysal son taburu şehir dışına kadar atla uğurladı.
+   ◦ iz: Şam'ı savaşmadan Faysal'ın hükûmetine bıraktınız.
+
+### 1918-09 · On dokuz Eylül
+`id: nablus_1918` · `tur: zorunlu` · `yer: suriye` · `iplik: ordu` · `yuva: nablus_1918`
+`kosul: ittifak = alman & mutareke = yok & tutan.suriye = OS`
+Sabah dört buçukta kıyı hattı açıldı. Akşam İngiliz süvarisi karargâhların arkasındaydı. Altı aydır siperden çıkmamış tümenler bir günde yok oldu; takviye diye söz verilen tren hiç gelmemişti.
+Yollarda iki ordunun kalanı yürüyor. Tafas'ta Arap süvarisi ve köylüler, köylerinde yapılan kıyımın ardından esir almadı; çekilen Osmanlı askerleri teslim olmuşken öldürüldü.
+[eğer: sec.alti_tumen = 1] Aynı hafta İstanbul'da Bakü için fener alayı yapılmıştı. Burada beklenen tümenler oradaydı.
+[eğer: sec.yildirim_1917 = 2] Cemal'in üç hattından ikisi sayesinde yarma bir gün gecikti; hastanelerin bir kısmı o günde boşaldı.
+[eğer: sec.firari_1917 = 1] Müfrezelerin zorla geri getirdiği taburlar ilk dağılanlar oldu.
+[eğer: sarikamis = felaket] Kayıp listelerinde Sarıkamış'ın alay numaraları var. Numara aynı, çocuklar başka.
+💬 liman: "Şam'ın güneyinde durulacak. Emir budur, geri kalanı mazerettir."
+💬 mustafa_kemal: "Duracak ordu yok. Olan adamı Halep'in kuzeyinde toplarsam bir ordu olur."
+> Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 374|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 374]] (istirahatsiz tümenler, gelmeyen takviye) · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 203|Ali A. Allawi, *Irak Kralı I. Faysal*, p. 203]] (ricat ve soyulan askerler) · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 204|Ali A. Allawi, *Irak Kralı I. Faysal*, p. 204]] (Tafas) · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 83|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 83]] (Mustafa Kemal'in Halep kararı)
+1. **Halep'in kuzeyinde toplanın.** (tarihî)
+   `il kudus ~IN; il suriye ~IN; il beyrut ~FR; ordu o7 guc -28; ordu o7 kumandan = mustafa_kemal; kisi mustafa_kemal = gorevde; kisi mustafa_kemal tutum +6`
+   → Katma istasyonunda yoklama yapıldı. Bölük diye gelenler on, on iki kişiydi; yine de sıraya girdiler.
+   ◦ iz: Dağılan orduyu Halep'in kuzeyinde topladınız.
+2. **Şam'ın güneyinde tutun.**
+   `il kudus ~IN; il suriye ~IN; il beyrut ~FR; ordu o7 guc -40; iliski AL +4; kisi mustafa_kemal tutum -8`
+   → Emir hattın yarısına ulaştı. Ulaşan yarısı durdu ve esir düştü.
+   ◦ iz: Dağılan orduya Şam'ın güneyinde durmasını emrettiniz.
+3. **Trenleri hastaneye verin, Şam'ı eşrafa devredin.**
+   `il kudus ~IN; il suriye ~IN; il beyrut ~FR; ordu o7 guc -32; guven arap +10; itibar +4`
+   → Yedi tren yaralıyla kalktı, toplar istasyonda kaldı. Eşraf hastaneye bıraktığınız doktorlara dokundurmadı.
+   ◦ iz: Şam'dan çekilirken trenleri yaralılara verdiniz.
+? Tarihte: Cephe 19 Eylül'de çöktü; Mustafa Kemal kalan kuvveti Halep'in kuzeyine çekti.
+
+### 1918-09 · Son harp eylülü
+`id: nablus_1918_oteki` · `tur: zorunlu` · `yer: halep` · `iplik: ordu` · `yuva: nablus_1918` · `alternatif`
+Selanik'te Bulgar hattı çatırdıyor, Fransa'da Alman ordusu geri yürüyor. Bir ay içinde herkes bulunduğu yerde duracak. O gün askerin nerede olduğu, haritanın nereden katlanacağını gösterir.
+Suriye yolunda son kollar Halep'te toplanıyor; kumandanlar kışlık yer soruyor.
+[eğer: mutareke = erken] Sizin için harp baharda bitti. Komşular masaya otururken siz ambarınızı dolduruyorsunuz.
+[eğer: tutan.suriye != OS] Şam çoktan gitti. Oradan gelen askerin yarısı Şamlı; dönsün mü kalsın mı, soruyorlar.
+[eğer: ittifak = itilaf] Müttefik ataşeleri galibiyet haritasını şimdiden dağıtıyor. Bizim nüshada iki yerde silgi izi var.
+💬 mustafa_kemal: "Asker nerede yoklama veriyorsa hudut orasıdır. Kalanları dağıtmayın."
+💬 maliye_nazir: "Silah altında her gün, kışın eksik bir ekmek demektir. Bitmiş harbin askerini kim besleyecek?"
+> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 83|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 83]] (Halep'in kuzeyinde toplanma düşüncesi; bu sürüm tasarımdır)
+1. **Kalan askeri Halep'in kuzeyinde toplayın.**
+   `ordu o7 yer = halep; ordu o7 moral +8; ordu o7 kumandan = mustafa_kemal; kisi mustafa_kemal = gorevde; hazine -4`
+   → Yoklama istasyonda yapıldı. Eksikler çoktu, ama defter yeniden tutulmaya başladı.
+   ◦ iz: Harbin son ayında orduyu Halep'in kuzeyinde topladınız.
+2. **Arap askerini evine yollayın.**
+   `guven arap +10; ordu o7 guc -6; ordu o4 guc -4; itibar +3`
+   → Terhis kâğıtları iki dilde yazıldı. Giden taburun çavuşu sancağı öpüp kalana verdi.
+   ◦ iz: Arap askerlerini harp bitmeden evlerine yolladınız.
+3. **Trenleri yaralıya ve muhacire ayırın.**
+   `ordu o7 moral +5; guven turk +6; guney_ikmal -5; asayis halep +6; hazine -4`
+   → Vagonlardan top indirildi, sedye bindi. Adana garında bir ay boyunca her gece çorba kaynadı.
+   ◦ iz: Son harp ayında trenleri yaralıya ve muhacire ayırdınız.
+
+### 1917-04 · Washington harp ilan etti
+`id: amerika_1917` · `tur: haber` · `yer: istanbul` · `iplik: sulh`
+Amerika Almanya'ya harp ilan etti. Cavid Bey kabinede bunun harbin sonunu tayin edeceğini söyledi; haritada okyanusun genişliğini gösterip güldüler.
+> Kaynak: [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 315|Erol Şadi Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 315]]
+
+### 1917-07 · Akabe düştü
+`id: akabe_1917` · `tur: haber` · `yer: hicaz` · `iplik: arap`
+`kosul: hicaz = isyan`
+Kaleler denize bakıyordu, Arap süvarisi çölden geldi. Kızıldeniz'in ucundaki liman artık Faysal'ın ve ona altın taşıyan gemilerin.
+> Kaynak: [[Arap İsyanı 1916-1918 (David Murphy)#p. 12|David Murphy, *Arap İsyanı 1916-1918*, p. 12]]
+
+### 1917-09 · Haydarpaşa'da patlama
+`id: haydarpasa_1917` · `tur: haber` · `yer: istanbul` · `iplik: ordu`
+`kosul: ittifak = alman`
+Yıldırım için bekleyen mühimmat İstanbul'da havaya uçtu. Kadıköy'de sağlam cam kalmadı. Halep'teki ordu sandıkları bekliyor.
+> Kaynak: [[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 11|David Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 11]]
+
+### 1917-11 · Aile kararnamesi
+`id: aile_1917` · `tur: haber` · `yer: istanbul` · `iplik: toplum`
+Hukuk-ı Aile Kararnamesi yürürlükte. Nikâh artık devletin defterine de yazılacak. Fetvahane sustu, kuyruktaki kadınlar maddeleri birbirine okuttu.
+> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 82|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 82]]
+
+### 1918-05 · Kendi milletinden borç
+`id: istikraz_1918` · `tur: haber` · `yer: istanbul` · `iplik: toplum`
+İlk iç istikraz açıldı. Devlet kırk yıldan sonra ilk defa Galata'dan önce kendi mahallesine borçlandı. En büyük alıcılar vagon tüccarı.
+> Kaynak: [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 64|Zafer Toprak, *Türkiye'de Milli İktisat*, p. 64]]
+
+### 1918-07 · Bandırma treni soyuldu
+`id: cete_1918` · `tur: haber` · `yer: hudavendigar` · `iplik: ordu`
+`kosul: sec.firari_1917 = 1`
+Dağdaki silahlı kaçaklar treni durdurdu. Yolcular eşkıyanın ordu üniforması giydiğini, aralarındaki çavuşun yoklama aldığını anlattı.
+> Kaynak: [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 28|Sina Akşin, *100. Yılında Jön Türk Devrimi*, p. 28]]
 

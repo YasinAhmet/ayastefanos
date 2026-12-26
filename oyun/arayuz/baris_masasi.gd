@@ -21,6 +21,7 @@ const MURAHHAS := {
 	"hesap_galip": ["İtilaf murahhasları", "Bu defa onlar bekliyor", []],
 	"hesap_tarafsiz": ["Büyük devletlerin murahhasları", "Harbe girmeyenin hesabı", []],
 }
+const KAYNAK_AD := {"hazine": "Hazine", "borc": "Borç", "ordu": "Ordu", "donanma": "Donanma", "mesruiyet": "Meşruiyet", "itibar": "İtibar"}
 const IPUCU := [
 	["Masada ne var?", "Karşı taraf maddelerini koydu. Dokunmadığınız madde kabul edilmiş sayılır; bedeli, sağdaki haritada görünür."],
 	["Kozunuzu harcayın", "Soldaki kese kozunuzdur: cephedeki hattan, itibardan ve dost devletlerden gelir. Bir maddeyi yumuşatmak az, reddetmek çok koz ister."],
@@ -39,11 +40,13 @@ var _kaydirma: ScrollContainer
 var _onizleme: Onizleme
 var _imza: Button
 var _ozet: Label
+var _bedel: RichTextLabel
 var _bitti := false
 
 
 # ------------------------------------------------------------------ harita önizlemesi
 class Onizleme extends Control:
+	var komsu: Array = []           # tarafsız komşu topraklar
 	var iller: Dictionary = {}      # id -> [PackedVector2Array]
 	var etiketler: Dictionary = {}
 	var sahip: Dictionary = {}      # id -> bugünkü devlet
@@ -54,12 +57,16 @@ class Onizleme extends Control:
 
 	func _init(yol: String) -> void:
 		clip_contents = true
-		size_flags_vertical = Control.SIZE_EXPAND_FILL
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		custom_minimum_size = Vector2(400, 330)
+		custom_minimum_size = Vector2(400, 440)
 		var v: Variant = JSON.parse_string(FileAccess.get_file_as_string(yol)) if FileAccess.file_exists(yol) else null
 		if not v is Dictionary:
 			return
+		for poli: Array in (v as Dictionary).get("neutral", []):
+			var k := PackedVector2Array()
+			for n: Array in poli:
+				k.append(Vector2(float(n[0]), _merk(float(n[1]))))
+			komsu.append(k)
 		var iller_v: Dictionary = (v as Dictionary).get("provinces", {})
 		for pid: Variant in iller_v:
 			var p: Dictionary = iller_v[pid]
@@ -90,7 +97,7 @@ class Onizleme extends Control:
 						r = r.expand(n)
 		if ilk:
 			r = Rect2(Vector2(19, _merk(43.0)), Vector2(26, _merk(33.0) - _merk(43.0)))
-		kutu = r.grow(clampf(maxf(r.size.x, r.size.y) * 0.22, 1.5, 4.0))
+		kutu = r.grow(clampf(maxf(r.size.x, r.size.y) * 0.16, 1.2, 3.0))
 
 	func _process(d: float) -> void:
 		_z += d
@@ -102,9 +109,14 @@ class Onizleme extends Control:
 			return
 		var o := minf(size.x / kutu.size.x, size.y / kutu.size.y)
 		var kay := size / 2.0 - kutu.get_center() * o
+		# çerçeve haritanın kuzey ve güney kenarından taşmasın
+		kay.y = clampf(kay.y, size.y - _merk(11.5) * o, -_merk(53.3) * o) if size.y < (_merk(11.5) - _merk(53.3)) * o else kay.y
 		draw_set_transform(kay, 0.0, Vector2(o, o))
 		var nab := 0.5 + 0.5 * sin(_z * 4.0)
 		var gorunen := Rect2(-kay / o, size / o)
+		for a: PackedVector2Array in komsu:
+			if a.size() > 2 and gorunen.intersects(_kutu(a)):
+				draw_colored_polygon(a, Tema.KARA)
 		for pid: String in iller:
 			var es: String = str(sahip.get(pid, "OS"))
 			var ye: String = str(yeni.get(pid, es))
@@ -123,10 +135,20 @@ class Onizleme extends Control:
 				draw_polyline(c, Tema.KIRMIZI if vur or ye != es else Color(Tema.SINIR, 0.6), (2.6 if vur else (1.8 if ye != es else 0.9)) / o)
 		draw_set_transform(Vector2.ZERO)
 		var f: Font = Tema.yazi("kalin")
+		var dolu: Array = []
 		for pid: String in etiketler:
 			if vurgu.has(pid) or (yeni.has(pid) and str(yeni[pid]) != str(sahip.get(pid, "OS"))):
 				var p: Vector2 = (etiketler[pid] as Vector2) * o + kay
-				var ad: String = str(get_meta("adlar", {}).get(pid, pid))
+				var ad: String = str((get_meta("adlar", {}) as Dictionary).get(pid, pid)).get_slice(" (", 0)
+				var en := f.get_string_size(ad, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+				p.x = clampf(p.x, en / 2.0 + 4.0, size.x - en / 2.0 - 4.0)
+				var yer := Rect2(p - Vector2(en / 2.0, 11), Vector2(en, 17))
+				for _k in 6:
+					for d: Rect2 in dolu:
+						if d.intersects(yer):
+							yer.position.y = d.end.y + 1.0
+				p.y = yer.position.y + 11.0
+				dolu.append(yer)
 				draw_string_outline(f, p - Vector2(80, -5), ad, HORIZONTAL_ALIGNMENT_CENTER, 160, 15, 5, Tema.KAGIT)
 				draw_string(f, p - Vector2(80, -5), ad, HORIZONTAL_ALIGNMENT_CENTER, 160, 15, Tema.MUREKKEP)
 		draw_rect(Rect2(Vector2.ZERO, size), Tema.PIRINC_KOYU, false, 3.0)
@@ -185,7 +207,7 @@ func _sol_kur() -> Control:
 	var mu: Array = MURAHHAS.get(id, [str(_m.get("karsi_ad", "Karşı murahhas")), "Karşı murahhas", []])
 	var t: Dictionary = (oyun.veri as Dictionary).get("kisiler", {})
 	var gorsel := ""
-	for a: Variant in [_m.get("murahhas", "")] + (mu[2] as Array):
+	for a: Variant in ([_m.get("murahhas", "")] as Array) + (mu[2] as Array):
 		if t.get(str(a)) is Dictionary and (t[str(a)] as Dictionary).get("gorsel") != null:
 			gorsel = str((t[str(a)] as Dictionary)["gorsel"])
 			break
@@ -214,9 +236,17 @@ func _sol_kur() -> Control:
 	v.add_child(kh)
 	_koz_cubuk = Tema.cubuk(_kalan(), maxf(1.0, float(_m.get("koz", 1))), Tema.PIRINC, 14)
 	v.add_child(_koz_cubuk)
-	v.add_child(Tema.etiket("Cephenin durduğu yer, itibarınız ve dost devletler bu keseyi doldurdu. Harcanmayan koz bir işe yaramaz.", 16, Tema.SOLUK, "italik", true))
+	var kir: Array = _m.get("koz_kirilimi", []) if _m.get("koz_kirilimi") is Array else []
+	for x: Variant in kir:
+		if x is Dictionary:
+			var kr := Tema.yatay(6)
+			kr.add_child(Tema.etiket(str((x as Dictionary).get("ad", "")), 16, Tema.SOLUK, "govde", true))
+			var pu := int((x as Dictionary).get("puan", 0))
+			kr.add_child(Tema.etiket("%+d" % pu, 16, Tema.fark_rengi(pu), "kalin"))
+			v.add_child(kr)
+	v.add_child(Tema.etiket("Harcanmayan koz bir işe yaramaz." if not kir.is_empty() else "Cephenin durduğu yer, itibarınız ve dost devletler bu keseyi doldurdu. Harcanmayan koz bir işe yaramaz.", 16, Tema.SOLUK, "italik", true))
 	if str(_m.get("devrilme", "")) != "" and not _m.get("devrilme") is bool:
-		v.add_child(Tema.etiket("Masa devrilirse: " + str(_m["devrilme"]), 16, Tema.KIRMIZI_ACIK, "govde", true))
+		v.add_child(Tema.etiket(str(_m["devrilme"]), 16, Tema.KIRMIZI_ACIK, "govde", true))
 	v.add_child(Tema.esnek())
 	_not = Tema.etiket("", 17, Tema.KIRMIZI_ACIK, "italik", true)
 	v.add_child(_not)
@@ -295,7 +325,11 @@ func _sag_kur() -> Control:
 		h.add_child(Tema.etiket(Tema.devlet_adi(str(kod)), 15, Tema.SOLUK))
 		g.add_child(h)
 	v.add_child(g)
-	v.add_child(Tema.etiket("Kırmızı çerçeveli iller bu imzayla el değiştirir. Bir maddenin üstüne gelin, yeri parlasın.", 15, Tema.SOLUK, "italik", true))
+	v.add_child(Tema.etiket("Bir maddenin üstüne gelin, yeri haritada parlasın.", 15, Tema.SOLUK, "italik", true))
+	v.add_child(Tema.ayrac())
+	v.add_child(Tema.etiket("BU HALİYLE İMZALARSANIZ", 14, Tema.SOLUK, "kalin"))
+	_bedel = Tema.zengin("", 17, Tema.ACIK)
+	v.add_child(Tema.kaydirma(_bedel))
 	return v
 
 
@@ -364,10 +398,46 @@ func _maddeleri_ciz() -> void:
 					yeni[str((e as Dictionary).get("id", ""))] = str((e as Dictionary).get("v", ""))
 		_maddeler.add_child(_madde(no, m, d))
 	_onizleme.yeni = yeni
+	_bedel_yaz(yeni)
 	_ozet.text = "%d madde: %d kabul, %d yumuşak, %d ret." % [no, no - ret - yum, yum, ret]
 	_imza.disabled = not bool(_m.get("imzalanir", true))
 	_imza.tooltip_text = "Karşı taraf bu haliyle imzalamıyor." if _imza.disabled else "İmzadan sonra dönüş yoktur."
 	_kaydirma.set_deferred("scroll_vertical", kay)
+
+
+## İmzanın sayılarla özeti: giden iller ve kaynaklardaki değişim.
+func _bedel_yaz(yeni: Dictionary) -> void:
+	var t := {}
+	for v: Variant in _m.get("maddeler", []):
+		var d := _durum(v)
+		for e: Variant in _etkiler(str((v as Dictionary).get("id", "")), "ret_etki" if d == "ret" else ("yumusak_etki" if d == "yumusak" else "etki")):
+			var s: Dictionary = e
+			var tur := str(s.get("t", ""))
+			if tur in ["kaynak", "iliski"] and s.has("d"):
+				var k := tur + "." + str(s.get("id", ""))
+				t[k] = float(t.get(k, 0.0)) + float(s["d"])
+	var adlar: Dictionary = _onizleme.get_meta("adlar", {})
+	var alan := {}
+	for pid: String in yeni:
+		if str(yeni[pid]) != str(_onizleme.sahip.get(pid, "OS")):
+			var kod := str(yeni[pid])
+			if not alan.has(kod):
+				alan[kod] = []
+			(alan[kod] as Array).append(str(adlar.get(pid, pid)).get_slice(" (", 0))
+	var sat := PackedStringArray()
+	for kod: String in alan:
+		sat.append("[color=#%s]■[/color] %s: [b]%s[/b]" % [Tema.devlet_rengi(kod).to_html(false), "Bizde kalan" if kod == "OS" else Tema.devlet_adi(kod), ", ".join(PackedStringArray(alan[kod] as Array))])
+	var say := PackedStringArray()
+	for k: String in t:
+		var id2 := k.get_slice(".", 1)
+		var gizli: bool = k.begins_with("kaynak.") and not KAYNAK_AD.has(id2)
+		if absf(float(t[k])) < 0.5 or gizli:
+			continue
+		var ad := str(KAYNAK_AD[id2]) if k.begins_with("kaynak.") else Tema.devlet_adi(id2) + " ile ilişki"
+		say.append("%s [color=#%s][b]%+d[/b][/color]" % [ad, Tema.fark_rengi(float(t[k]), id2 == "borc").to_html(false), int(t[k])])
+	if not say.is_empty():
+		sat.append(" · ".join(say))
+	_bedel.text = "\n".join(sat) if not sat.is_empty() else "Hiçbir il el değiştirmez."
 
 
 func _madde(no: int, m: Dictionary, d: String) -> Control:
@@ -402,7 +472,7 @@ func _madde(no: int, m: Dictionary, d: String) -> Control:
 	h.mouse_filter = Control.MOUSE_FILTER_PASS
 	var mid := str(m.get("id", ""))
 	h.add_child(_karar_dugmesi("Kabul", mid, "kabul", d in ["kabul", "bekliyor"], 0, d))
-	if m.get("bedel_yumusat") != null and (str(m.get("yumusak_ad", "")) != "" or float(m.get("bedel_yumusat", 0)) > 0):
+	if m.get("bedel_yumusat") != null and float(m.get("bedel_yumusat", 0)) >= 0 and (str(m.get("yumusak_ad", "")) != "" or float(m.get("bedel_yumusat", 0)) > 0):
 		var y := _karar_dugmesi("Yumuşat", mid, "yumusat", d == "yumusak", int(m.get("bedel_yumusat", 0)), d)
 		y.tooltip_text = "Yerine: %s" % str(m.get("yumusak_ad", "daha hafif bir metin"))
 		h.add_child(y)
@@ -435,7 +505,11 @@ func _karar(mid: String, karar: String) -> void:
 		Tema.titre(_koz_sayi)
 		Ses.cal(self, "ret")
 		return
-	_not.text = ""
+	var acik := _kalan()
+	_not.text = "" if acik >= 0 else "%d koz eksik. Bir maddeden vazgeçin; bu haliyle imzalamazlar." % -acik
+	_koz_sayi.add_theme_color_override("font_color", Tema.PIRINC_ACIK if acik >= 0 else Tema.KIRMIZI_ACIK)
+	if acik < 0:
+		Tema.titre(_not)
 	Ses.cal(self, "kalem")
 	Tema.say(_koz_sayi, eski, _kalan())
 	Tema.cubuk_ayarla(_koz_cubuk, _kalan())
@@ -451,13 +525,13 @@ func _imzala() -> void:
 	var ad := str(_m.get("ad", "Barış"))
 	var r: Variant = oyun.baris.imzala()
 	var s: Dictionary = r if r is Dictionary else {}
-	if str(s.get("hata", "")) != "" and s.get("hata") != null:
+	if s.has("ok") and not bool(s["ok"]):
 		_bitti = false
 		_imza.disabled = false
-		_not.text = str(s["hata"])
+		_not.text = str(s.get("neden", "İmza atılamadı."))
 		return
 	Ses.cal(self, "muhur")
-	var mh := Tema.muhur("آ", 190)
+	var mh := Tema.muhur("OS", 190)
 	add_child(mh)
 	mh.position = _imza.global_position - global_position + Vector2(10, -150)
 	Tema.muhur_bas(mh)
@@ -497,10 +571,9 @@ func _sonuc(bas: String, s: Dictionary) -> void:
 	if metin != "":
 		v.add_child(Tema.zengin(metin, 20))
 	var dok := Tema.dikey(4)
-	for m: Variant in _m.get("maddeler", []):
+	var liste: Array = s.get("maddeler") if s.get("maddeler") is Array else _m.get("maddeler", [])
+	for m: Variant in liste:
 		var d := _durum(m)
-		if bas == "Masa devrildi":
-			continue
 		var ad := str((m as Dictionary).get("ad", ""))
 		if d == "yumusak" and str((m as Dictionary).get("yumusak_ad", "")) != "":
 			ad = str((m as Dictionary)["yumusak_ad"])

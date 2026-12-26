@@ -24,6 +24,7 @@ var harita: Control
 var masa: Control
 var ekran: Control            ## açık ekran (evrak, harp, …); yoksa null
 var ekran_adi := ""
+var _ust: Control             ## evrağın üstüne açılan defter/payitaht
 var menu: Control
 var durdu := false
 var elle := false             ## testler: zaman kendiliğinden akmasın
@@ -32,7 +33,6 @@ var _mesgul := false
 var _perde: ColorRect
 var _katman: Control
 var _sozluk: Control
-var _son_ay := 0
 
 
 func _ready() -> void:
@@ -61,6 +61,9 @@ func _yeni_oyun_nesnesi() -> RefCounted:
 	var o: RefCounted = s.new()
 	if not bool(o.call("yukle")):
 		push_error("Oyun verisi yüklenemedi")
+	o.call("yeni", 1)   # menünün arkasında 1873 haritası dursun
+	if o.has_signal("haber_geldi"):
+		o.connect("haber_geldi", _haber_geldi)
 	return o
 
 
@@ -145,6 +148,8 @@ func kaydet() -> void:
 func _basla() -> void:
 	if harita != null and harita.has_method("kur"):
 		harita.call("kur", oyun)
+	if harita != null and harita.has_method("bosluklar"):
+		harita.call("bosluklar", 0.0, 80.0, 0.0, 0.0)
 	masa = Masa.new()
 	add_child(masa)
 	move_child(masa, _katman.get_index())
@@ -155,8 +160,6 @@ func _basla() -> void:
 	masa.connect("menu_istendi", func() -> void: menu_ac(true))
 	masa.connect("durdur_istendi", durdur)
 	durdu = false
-	_son_ay = _simdi()
-	_haber_im = 0
 	basladi = true
 	_harita_yenile()
 
@@ -172,57 +175,32 @@ func _process(_dt: float) -> void:
 		adim()
 
 
-## Bir sonraki durağa kadar yürür; takvim ay ay akar, sonra durağın ekranı açılır.
+## Bir ay yürür ya da bir durak açar. Ay geçişi ekranda AY_SURE kadar sürer.
 func adim() -> void:
 	if _mesgul or not basladi or ekran != null:
 		return
 	_mesgul = true
-	var durak := str(oyun.call("ilerle"))
-	await _takvim()
-	if not basladi:
+	var durak := str(oyun.call("adim"))
+	if durak == "":
+		masa.call("yenile", true)
+		if _simdi() % 6 == 0:
+			_harita_yenile()
+		if not elle:
+			await get_tree().create_timer(AY_SURE / maxf(Menu.hiz, 0.25)).timeout
 		_mesgul = false
 		return
-	_harita_yenile()
-	masa.call("yenile", true)
 	_mesgul = false
-	await _durak_ac(durak)
+	masa.call("yenile", true)
+	_harita_yenile()
+	_durak_ac(durak)
 
 
-func _takvim() -> void:
-	var hedef := _simdi()
-	var fark := hedef - _son_ay
-	if fark > 0 and not elle:
-		masa.call("il_kapat")
-		var sure := minf(AY_SURE, 5.0 / float(fark)) / maxf(Menu.hiz, 0.25)
-		while _son_ay < hedef and basladi:
-			_son_ay += 1
-			masa.call("tarih_yaz", int(_son_ay / 12.0), _son_ay % 12 + 1)
-			_haberleri_dok(_son_ay)
-			await get_tree().create_timer(sure).timeout
-			while basladi and (durdu or menu != null):
-				await get_tree().process_frame
-	_son_ay = hedef
-	_haberleri_dok(hedef)
-
-
-var _haber_im := 0
-
-## Çekirdeğin haber listesi (varsa) köşeye düşer: [{y, m, t|baslik|metin}].
-func _haberleri_dok(ay: int) -> void:
-	var v: Variant = oyun.get("haberler")
-	if not v is Array or masa == null:
+func _haber_geldi(h: Dictionary) -> void:
+	if masa == null or not basladi:
 		return
-	var l: Array = v
-	if _haber_im > l.size():
-		_haber_im = 0
-	while _haber_im < l.size():
-		var h: Dictionary = l[_haber_im]
-		if int(h.get("y", 0)) * 12 + int(h.get("m", 1)) - 1 > ay:
-			return
-		_haber_im += 1
-		var b := str(h.get("baslik", h.get("ad", "")))
-		var t := str(h.get("metin", h.get("t", "")))
-		masa.call("haber", ("[b]%s.[/b] %s" % [b.trim_suffix("."), t]) if b != "" else t)
+	var b := str(h.get("baslik", ""))
+	var t := str(h.get("metin", ""))
+	masa.call("haber", ("[b]%s.[/b] %s" % [b.trim_suffix("."), t]) if b != "" else t)
 
 
 func durdur() -> void:
@@ -235,26 +213,16 @@ func _durak_ac(durak: String) -> void:
 	match durak:
 		"olay":
 			var akis: RefCounted = oyun.get("akis")
-			var id := ""
-			for a: Variant in akis.call("acik_olaylar"):
-				var e: Dictionary = a if a is Dictionary else Evrak.olay_bul(oyun, str(a))
-				if e.is_empty():
-					continue
-				if id == "":
-					id = str(e["id"])
-				if str(e.get("tur", "")) in ["zorunlu", "tepki"]:
-					id = str(e["id"])
-					break
-			if id != "":
-				evrak_ac(id, false)
+			var acik: Array = akis.call("acik_olaylar")
+			if not acik.is_empty():
+				var bekler := int(akis.call("kalan_ay", str(acik[0]))) >= 0   # yalnız evrak var: en yenisi, ertelenebilir
+				evrak_ac(str(acik[acik.size() - 1] if bekler else acik[0]), bekler)
 		"harp", "masa", "gazete", "son":
 			if durak == "son":
 				DirAccess.remove_absolute(ProjectSettings.globalize_path(KAYIT))
 			elif durak == "gazete":
 				kaydet()
 			ekran_ac(durak)
-		_:
-			await get_tree().process_frame
 
 
 # ---------------------------------------------------------------- ekranlar
@@ -272,7 +240,11 @@ func evrak_ac(id: String, ertelenebilir := false) -> void:
 
 
 func ekran_ac(ad: String) -> void:
-	if ekran != null or not basladi:
+	if not basladi or _ust != null:
+		return
+	if ekran != null:
+		if ekran_adi in ["evrak", "harp", "masa"] and ad in ["defter", "payitaht"]:
+			_ust_ac(ad)
 		return
 	var s: GDScript = load(EKRAN_YOL[ad]) if ResourceLoader.exists(EKRAN_YOL[ad]) else null
 	if s == null or not s.can_instantiate():
@@ -280,6 +252,23 @@ func ekran_ac(ad: String) -> void:
 		_durak_atla(ad)
 		return
 	_ekran_koy(s.new(), ad)
+
+
+## Karar verirken defterine ya da kabineye bakmak: evrak yerinde bekler.
+func _ust_ac(ad: String) -> void:
+	var s: GDScript = load(EKRAN_YOL[ad])
+	if s == null or not s.can_instantiate():
+		return
+	_ust = s.new()
+	ekran.visible = false
+	_katman.add_child(_ust)
+	_ust.connect("kapandi", func() -> void:
+		if _ust != null:
+			_ust.queue_free()
+		_ust = null
+		if ekran != null:
+			ekran.visible = true)
+	_ust.call("kur", oyun, harita)
 
 
 ## Ekranı olmayan durak oyunu kilitlemesin.
@@ -301,12 +290,17 @@ func _ekran_koy(e: Control, ad: String) -> void:
 	masa.call("sadelestir", true)
 	if ad != "evrak":
 		_perde.create_tween().tween_property(_perde, "modulate:a", 1.0, 0.25)
+	if ad == "evrak" and harita != null and harita.has_method("bosluklar"):
+		harita.call("bosluklar", 0.0, 80.0, clampf(size.x * 0.45, 600.0, 760.0) + 30.0, 0.0)
 	_katman.add_child(e)
 	e.connect("kapandi", _ekran_kapandi)
 	e.call("kur", oyun, harita)
 
 
 func _ekran_kaldir() -> void:
+	if _ust != null:
+		_ust.queue_free()
+		_ust = null
 	if ekran != null:
 		ekran.queue_free()
 		ekran = null
@@ -326,6 +320,8 @@ func _ekran_kapandi() -> void:
 		masa.call("yenile", true)
 	_harita_yenile()
 	if harita != null and ad in ["evrak", "harp", "masa"]:
+		if harita.has_method("bosluklar"):
+			harita.call("bosluklar", 0.0, 80.0, 0.0, 0.0)
 		for f: String in ["genel", "sigdir", "tumu", "fit"]:
 			if harita.has_method(f):
 				harita.call(f)

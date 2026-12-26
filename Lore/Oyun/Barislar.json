@@ -1,0 +1,1607 @@
+{
+ "ayastefanos": {
+  "ad": "Ayastefanos ön barışı",
+  "karsi": "RU",
+  "harp": "rus93",
+  "kosul": null,
+  "taban": 18,
+  "giris": "General İgnatiyev haritayı masaya yaydı. Kalemi hattın bugün durduğu yere koydu, oradan güneye doğru çekti; her durakta size bakıyor. Saffet Paşa mürekkebin kurumasını beklemeden Londra'ya bir telgraf yazmak istiyor.",
+  "devril_metni": "Rus kolları yeniden yürür; sonra aynı şartlar, en ağır hâliyle önünüze gelir.",
+  "koz_ek": [
+   {
+    "ad": "Plevne dayandı",
+    "kosul": "plevne = tuttu",
+    "puan": 12
+   },
+   {
+    "ad": "Osman Paşa ordusunu çıkardı",
+    "kosul": "plevne = huruc",
+    "puan": 6
+   },
+   {
+    "ad": "Hat Balkan geçitlerinde",
+    "kosul": "hat_93 = balkan",
+    "puan": 12
+   },
+   {
+    "ad": "Hat Edirne'de",
+    "kosul": "hat_93 = edirne",
+    "puan": 5
+   },
+   {
+    "ad": "Kars'ta bizim bayrak",
+    "kosul": "tutan.kars = OS",
+    "puan": 8
+   },
+   {
+    "ad": "İngiliz filosu Marmara'da",
+    "kosul": "iliski.IN >= 15",
+    "puan": 5
+   },
+   {
+    "ad": "Meclis imzayı istiyor",
+    "kosul": "mesrutiyet = acik",
+    "puan": 3
+   }
+  ],
+  "maddeler": [
+   {
+    "id": "bagimsizlik",
+    "ad": "Üç prensliğin istiklali",
+    "metin": "Romanya, Sırbistan ve Karadağ bağımsız olur, son ikisi büyür. Vergi ve hutbe bağı kesilir.",
+    "israr": 42,
+    "yumusat": null,
+    "iller": [
+     "romanya",
+     "sirbistan",
+     "karadag"
+    ],
+    "kosul": null,
+    "etki": "il romanya RO; il sirbistan SR; iliski RO +6; iliski SR +5; itibar -4",
+    "yumusak_ad": "",
+    "yumusak_etki": "",
+    "ret_etki": "il romanya ~RO; il sirbistan ~SR; itibar +6; mesruiyet +5; iliski RU -8; iliski SR -6",
+    "iz_kabul": "üç prensliğin istiklalini tanıdınız.",
+    "iz_yumusak": "üç prensliğin istiklalini tanıdınız.",
+    "iz_ret": "üç prensliğin istiklalini tanımadınız; fiilen koptular."
+   },
+   {
+    "id": "buyuk_bulgaristan",
+    "ad": "Ege'ye inen Bulgaristan",
+    "metin": "Tuna'dan Ege'ye, Karadeniz'den Ohri'ye tek prenslik. İki yıl elli bin Rus askeri kalır.",
+    "israr": 34,
+    "yumusat": 17,
+    "iller": [
+     "tuna",
+     "dogu_rumeli",
+     "manastir",
+     "uskup",
+     "serez"
+    ],
+    "kosul": null,
+    "etki": "il tuna ~BU; il dogu_rumeli ~BU; il manastir ~BU; il uskup ~BU; il serez ~BU; guven bulgar +6; mesruiyet -6",
+    "yumusak_ad": "Yalnız Balkan'ın iki yanı; Makedonya kongreye kalsın",
+    "yumusak_etki": "il tuna ~BU; il dogu_rumeli ~BU; guven bulgar +4; mesruiyet -3",
+    "ret_etki": "il tuna ~BU; guven bulgar -4; iliski RU -8; itibar +6",
+    "iz_kabul": "Ege'ye inen Bulgaristan'ı kabul ettiniz.",
+    "iz_yumusak": "Makedonya'yı Ayastefanos haritasının dışında bıraktırdınız.",
+    "iz_ret": "Bulgaristan'ı Balkan dağlarında durdurdunuz."
+   },
+   {
+    "id": "elviye",
+    "ad": "Kars, Ardahan, Batum",
+    "metin": "Tazminatın büyük kısmı yerine üç sancak. Erzurum'un doğu kapısı Rusya'da kalır.",
+    "israr": 32,
+    "yumusat": 17,
+    "iller": [
+     "kars",
+     "batum"
+    ],
+    "kosul": null,
+    "etki": "il kars RU; il batum RU; olgu elviye = rus; dogu_ikmal -4",
+    "yumusak_ad": "Batum gitsin, Kars kalsın",
+    "yumusak_etki": "il kars OS; il batum RU; olgu elviye = bolunmus",
+    "ret_etki": "il kars OS; il batum OS; olgu elviye = osmanli; iliski RU -8",
+    "iz_kabul": "Kars'ı, Ardahan'ı ve Batum'u masada bıraktınız.",
+    "iz_yumusak": "Batum'u verip Kars'ı masada geri aldınız.",
+    "iz_ret": "Kars'ı ve Batum'u masada geri aldınız."
+   },
+   {
+    "id": "bayezid",
+    "ad": "Bayezid ve Eleşkirt ovası",
+    "metin": "İran kervanının geçtiği ova da haritada kuzeye kaymış. Trabzon–Tebriz yolu Rus karakolundan geçecek.",
+    "israr": 10,
+    "yumusat": 5,
+    "iller": [
+     "erzurum"
+    ],
+    "kosul": null,
+    "etki": "dogu_ikmal -6; asayis erzurum -6; hazine -2",
+    "yumusak_ad": "Ova bizde, kervandan Rusya resim almasın",
+    "yumusak_etki": "dogu_ikmal -2; asayis erzurum -2",
+    "ret_etki": "dogu_ikmal +3; asayis erzurum +4; iliski RU -3",
+    "iz_kabul": "Eleşkirt ovasını Rusya'ya bıraktınız.",
+    "iz_yumusak": "kervan yolunu açık tutturdunuz.",
+    "iz_ret": "Bayezid'i masada geri aldınız."
+   },
+   {
+    "id": "dobruca",
+    "ad": "Dobruca Romanya'ya",
+    "metin": "Rusya Besarabya'yı geri alıyor, bedelini bizden ödüyor: Dobruca ve Tuna'nın ağzı Romanya'nın olacak.",
+    "israr": 22,
+    "yumusat": 10,
+    "iller": [
+     "dobruca"
+    ],
+    "kosul": "sahip.dobruca = OS",
+    "etki": "il dobruca RO; iliski RO +5",
+    "yumusak_ad": "Köstence serbest liman kalsın",
+    "yumusak_etki": "il dobruca RO; iliski RO +3; hazine +3; guven turk +2",
+    "ret_etki": "il dobruca OS; iliski RO -8; iliski RU -5",
+    "iz_kabul": "Dobruca'yı Romanya'ya bıraktınız.",
+    "iz_yumusak": "Dobruca'yı verirken Köstence limanını açık tutturdunuz.",
+    "iz_ret": "Dobruca'yı masada geri aldınız."
+   },
+   {
+    "id": "tazminat",
+    "ad": "Harp tazminatı",
+    "metin": "Yıllara bölünmüş nakit tazminat. İlk taksidi gümrük gelirinden kesilecek; alacaklılar kapıda bekliyor.",
+    "israr": 26,
+    "yumusat": 12,
+    "iller": [],
+    "kosul": null,
+    "etki": "borc +16; hazine -5",
+    "yumusak_ad": "Taksit uzasın, gümrüğe el konmasın",
+    "yumusak_etki": "borc +9",
+    "ret_etki": "borc +2; iliski RU -9",
+    "iz_kabul": "Rusya'ya tazminat senedini imzaladınız.",
+    "iz_yumusak": "tazminatı uzun takside bağlattınız.",
+    "iz_ret": "tazminat senedini geri çevirdiniz."
+   },
+   {
+    "id": "onalti",
+    "ad": "16. madde: Ermeni vilayetleri",
+    "metin": "Rus askeri, Ermenilerin oturduğu vilayetlerde ıslahat görülmeden çekilmeyecek. Patrik Nerses'in arzusu masada bu cümleye dönüştü.",
+    "israr": 20,
+    "yumusat": 8,
+    "iller": [
+     "erzurum"
+    ],
+    "kosul": null,
+    "etki": "guven ermeni +7; iliski RU +5; asayis erzurum -6; mesruiyet -3",
+    "yumusak_ad": "Islahat sözü kalsın, tahliye ona bağlanmasın",
+    "yumusak_etki": "guven ermeni +4; itibar +2",
+    "ret_etki": "guven ermeni -9; iliski RU -5; mesruiyet +2",
+    "iz_kabul": "doğu ıslahatını Rus askerinin çekilmesine bağladınız.",
+    "iz_yumusak": "ıslahat sözünü verip tahliyeyi ondan ayırdınız.",
+    "iz_ret": "16. maddeyi masadan sildirdiniz."
+   },
+   {
+    "id": "tahliye",
+    "ad": "Tahliye takvimi",
+    "metin": "Rus ordusu Edirne'de altı ay daha kalacak; ekmeğini ve odununu vilayet verecek.",
+    "israr": 14,
+    "yumusat": 6,
+    "iller": [
+     "edirne",
+     "dogu_rumeli"
+    ],
+    "kosul": "hat_93 != balkan",
+    "etki": "asayis edirne -10; hazine -4; mesruiyet -4",
+    "yumusak_ad": "Üç ay ve parasıyla",
+    "yumusak_etki": "asayis edirne -4; hazine -1",
+    "ret_etki": "asayis edirne +4; mesruiyet +4; iliski RU -4",
+    "iz_kabul": "Rus ordusunun Edirne'de kışlamasına razı oldunuz.",
+    "iz_yumusak": "tahliyeyi üç aya indirdiniz.",
+    "iz_ret": "Edirne'nin hemen boşaltılmasını yazdırdınız."
+   }
+  ],
+  "imza_etki": "mesruiyet -4; iliski RU +5",
+  "devril_etki": "hazine -8; borc +5; mesruiyet +3; iliski RU -10; iliski IN +6"
+ },
+ "berlin": {
+  "ad": "Berlin Antlaşması",
+  "karsi": "RU",
+  "harp": null,
+  "kosul": null,
+  "taban": 24,
+  "giris": "Radziwill Sarayı'nda yeşil örtülü masa. Bismarck Osmanlı murahhaslarına en kısa sözü veriyor: kongre sizin için değil, Avrupa'nın barışı için toplandı. Salisbury dosyayı yalnız bir kere açacak; o an sizde ne varsa o konuşulacak.",
+  "devril_metni": "Kongre siz olmadan da biter: altı devlet maddeleri kendi aralarında imzalar.",
+  "koz_ek": [
+   {
+    "ad": "Kıbrıs'ı İngiltere'ye bıraktınız",
+    "kosul": "kibris = kira",
+    "puan": 18
+   },
+   {
+    "ad": "İngiliz teklifini geri çevirdiniz",
+    "kosul": "kibris = reddedildi",
+    "puan": -6
+   },
+   {
+    "ad": "Plevne'nin adı",
+    "kosul": "plevne = tuttu | plevne = huruc",
+    "puan": 7
+   },
+   {
+    "ad": "Hat geçitlerde durdu",
+    "kosul": "hat_93 = balkan",
+    "puan": 8
+   },
+   {
+    "ad": "Çarşıda Rus askeri var",
+    "kosul": "hat_93 = ayastefanos",
+    "puan": -4
+   },
+   {
+    "ad": "Viyana'yla ayrı söz",
+    "kosul": "iliski.AV >= 20",
+    "puan": 5
+   },
+   {
+    "ad": "Meclisli bir devletsiniz",
+    "kosul": "mesrutiyet = acik",
+    "puan": 4
+   }
+  ],
+  "maddeler": [
+   {
+    "id": "bulgar_boluk",
+    "ad": "İkiye bölünen Bulgaristan",
+    "metin": "Balkan'ın kuzeyinde vergi veren bir prenslik, güneyinde Hristiyan valili Doğu Rumeli. Geçitlerde Osmanlı garnizonu olmayacak.",
+    "israr": 32,
+    "yumusat": 14,
+    "iller": [
+     "tuna",
+     "dogu_rumeli"
+    ],
+    "kosul": null,
+    "etki": "il tuna ~BU; il dogu_rumeli ~OS; guven bulgar +3; rumeli_ikmal -4",
+    "yumusak_ad": "Geçitlerde Osmanlı garnizonu kalsın",
+    "yumusak_etki": "il tuna ~BU; il dogu_rumeli ~OS; rumeli_ikmal +2; itibar +3",
+    "ret_etki": "il tuna ~BU; il dogu_rumeli OS; rumeli_ikmal +5; itibar +6; guven bulgar -6; iliski RU -8",
+    "iz_kabul": "Balkan geçitlerini garnizonsuz bıraktınız.",
+    "iz_yumusak": "Balkan geçitlerine garnizon hakkını yazdırdınız.",
+    "iz_ret": "Doğu Rumeli'yi sıradan bir vilayet olarak geri aldınız."
+   },
+   {
+    "id": "makedonya_sartli",
+    "ad": "Makedonya ıslahat şartıyla",
+    "metin": "Manastır, Üsküp ve Serez geri verilir; karşılığında 23. madde: her vilayete, çoğunluğu yerliden komisyonla nizamname.",
+    "israr": 14,
+    "yumusat": 7,
+    "iller": [
+     "manastir",
+     "uskup",
+     "serez"
+    ],
+    "kosul": "kibris != reddedildi",
+    "etki": "il manastir ~OS; il uskup ~OS; il serez ~OS; guven bulgar +4; iliski RU +3",
+    "yumusak_ad": "Nizamnameyi Babıâli yazsın",
+    "yumusak_etki": "il manastir ~OS; il uskup ~OS; il serez ~OS; itibar +2",
+    "ret_etki": "il manastir OS; il uskup OS; il serez OS; asayis manastir +4; guven bulgar -6; iliski RU -4",
+    "iz_kabul": "Makedonya'yı ıslahat şartıyla geri aldınız.",
+    "iz_yumusak": "Makedonya'nın nizamnamesini kendiniz yazmayı kabul ettirdiniz.",
+    "iz_ret": "Makedonya'yı şartsız geri aldınız."
+   },
+   {
+    "id": "makedonya_gecici",
+    "ad": "Makedonya geçici idarede",
+    "metin": "İngiliz murahhası susuyor. Manastır, Üsküp ve Serez'in Bulgar memurlarında geçici olarak kalması teklif edildi.",
+    "israr": 28,
+    "yumusat": 14,
+    "iller": [
+     "manastir",
+     "uskup",
+     "serez"
+    ],
+    "kosul": "kibris = reddedildi",
+    "etki": "guven bulgar +5; mesruiyet -6",
+    "yumusak_ad": "Manastır ile Üsküp dönsün, Serez beklesin",
+    "yumusak_etki": "il manastir ~OS; il uskup ~OS; mesruiyet -2",
+    "ret_etki": "il manastir OS; il uskup OS; il serez OS; itibar +5; iliski RU -8",
+    "iz_kabul": "Makedonya'yı geçici Bulgar idaresinde bıraktınız.",
+    "iz_yumusak": "Manastır'ı ve Üsküp'ü masada geri aldınız.",
+    "iz_ret": "Makedonya'yı yalnız başınıza geri aldınız."
+   },
+   {
+    "id": "elviye_berlin",
+    "ad": "Kars, Ardahan, Batum Rusya'da kalsın",
+    "metin": "Rusya Batum'u serbest liman yapmayı vaat ediyor; vaadin süresi yazılmamış.",
+    "israr": 32,
+    "yumusat": 16,
+    "iller": [
+     "kars",
+     "batum"
+    ],
+    "kosul": "elviye = rus",
+    "etki": "iliski RU +3; dogu_ikmal -2",
+    "yumusak_ad": "Kars dönsün, Batum gitsin",
+    "yumusak_etki": "il kars OS; olgu elviye = bolunmus; dogu_ikmal +3",
+    "ret_etki": "il kars OS; il batum OS; olgu elviye = osmanli; dogu_ikmal +5; iliski RU -12",
+    "iz_kabul": "Kars'ı, Ardahan'ı ve Batum'u Berlin'de bıraktınız.",
+    "iz_yumusak": "Kars'ı Berlin masasında geri aldınız.",
+    "iz_ret": "Kars'ı ve Batum'u Berlin masasında geri aldınız."
+   },
+   {
+    "id": "elviye_tekrar",
+    "ad": "Rusya doğuyu yeniden açıyor",
+    "metin": "Gorçakof ön barışta bizde kalan sancağı bir daha istiyor; karşılığında tazminattan düşecek.",
+    "israr": 16,
+    "yumusat": 8,
+    "iller": [
+     "kars",
+     "batum"
+    ],
+    "kosul": "elviye != rus",
+    "etki": "il kars RU; il batum RU; olgu elviye = rus; borc -8",
+    "yumusak_ad": "Batum gitsin, tazminat hafiflesin",
+    "yumusak_etki": "il kars OS; il batum RU; olgu elviye = bolunmus; borc -4",
+    "ret_etki": "iliski RU -5; itibar +4",
+    "iz_kabul": "Kars'ı tazminata saydırdınız.",
+    "iz_yumusak": "Batum'u tazminata saydırıp Kars'ı tuttunuz.",
+    "iz_ret": "doğu sınırını Berlin'de bir daha açtırmadınız."
+   },
+   {
+    "id": "bosna",
+    "ad": "Bosna-Hersek'te Avusturya idaresi",
+    "metin": "Andrassy asayiş için girecek; ne kadar kalacağını söylemiyor. Bu maddeyi masada kimse geri istemeyecek.",
+    "israr": 44,
+    "yumusat": 16,
+    "iller": [
+     "bosna"
+    ],
+    "kosul": null,
+    "etki": "il bosna ~AV; iliski AV +8; guven turk -3",
+    "yumusak_ad": "Padişahın bayrağı ve süre kaydı",
+    "yumusak_etki": "il bosna ~AV; iliski AV +2; itibar +4",
+    "ret_etki": "il bosna ~AV; iliski AV -14; mesruiyet +6; itibar +3",
+    "iz_kabul": "Bosna'yı Avusturya idaresine bıraktınız.",
+    "iz_yumusak": "Bosna'da hükümranlık kaydını yazdırdınız.",
+    "iz_ret": "Bosna'ya kâğıt vermediniz; Avusturya yine girdi."
+   },
+   {
+    "id": "nis",
+    "ad": "Niş ve Pirot Sırbistan'a",
+    "metin": "Sırp askeri Niş kalesinde. Şehrin Müslüman mahalleleri boşalıyor, tapuları heybelerde.",
+    "israr": 20,
+    "yumusat": 8,
+    "iller": [
+     "nis"
+    ],
+    "kosul": null,
+    "etki": "il nis SR; iliski SR +5; guven turk -4",
+    "yumusak_ad": "Müslümanların tapusu korunsun",
+    "yumusak_etki": "il nis SR; iliski SR +2; guven turk +3; hazine +2",
+    "ret_etki": "il nis OS; iliski SR -10; iliski RU -3",
+    "iz_kabul": "Niş'i Sırbistan'a bıraktınız.",
+    "iz_yumusak": "Niş'i verirken tapuları korudunuz.",
+    "iz_ret": "Niş'i Berlin'de geri aldınız."
+   },
+   {
+    "id": "tazminat_senedi",
+    "ad": "Tazminat senedi",
+    "metin": "Rus tazminatı Avrupalı alacaklıların önünde mi, arkasında mı ödenecek? Rusya önünde istiyor.",
+    "israr": 14,
+    "yumusat": 6,
+    "iller": [],
+    "kosul": null,
+    "etki": "borc +5; iliski FR -4; iliski IN -3",
+    "yumusak_ad": "Eski borçtan sonra ödensin",
+    "yumusak_etki": "borc -3; iliski FR +3",
+    "ret_etki": "borc -9; iliski RU -6; iliski FR +4",
+    "iz_kabul": "Rus tazminatını öteki borçların önüne koydunuz.",
+    "iz_yumusak": "Rus tazminatını eski borcun arkasına aldırdınız.",
+    "iz_ret": "tazminatın çoğunu Berlin'de sildirdiniz."
+   },
+   {
+    "id": "altmisbir",
+    "ad": "61. madde: devletler gözetsin",
+    "metin": "Ermenilerin oturduğu vilayetlerde ıslahat yapılacak, alınan tedbirler devletlere bildirilecek. Nerses'in gönderdiği heyet kapıda.",
+    "israr": 20,
+    "yumusat": 8,
+    "iller": [],
+    "kosul": null,
+    "etki": "guven ermeni +5; iliski IN +4; itibar -2",
+    "yumusak_ad": "Takvimi Babıâli bildirsin",
+    "yumusak_etki": "guven ermeni +4; itibar +2",
+    "ret_etki": "guven ermeni -10; iliski IN -9; iliski RU -3; mesruiyet +2",
+    "iz_kabul": "doğu ıslahatının gözetimini devletlere verdiniz.",
+    "iz_yumusak": "doğu ıslahatının takvimini kendiniz bildirdiniz.",
+    "iz_ret": "61. maddeyi masada geri çevirdiniz."
+   }
+  ],
+  "imza_etki": "olgu berlin = denge; itibar +3; eger (tutan.manastir = BU | tutan.uskup = BU): olgu berlin = agir; eger (tutan.manastir != BU & tutan.uskup != BU & elviye != rus): olgu berlin = hafif",
+  "devril_etki": "olgu berlin = agir; itibar -10; mesruiyet +4; iliski AL -10; iliski AV -8; borc +6"
+ },
+ "yunan97": {
+  "ad": "İstanbul Barışı, 1897",
+  "karsi": "YU",
+  "harp": "yunan97",
+  "kosul": null,
+  "taban": 18,
+  "giris": "Karşınızda Yunan murahhası oturuyor, ama konuşan altı sefir. Tevfik Paşa kulağınıza eğildi: kaybeden Yunanistan, masayı kuran Avrupa. Kazandığınız ovayı size saydırmamak için haritayı ters çevirmişler.",
+  "devril_metni": "Altı sefir ortak nota verir; Çar telgraf çeker; Teselya kâğıtsız boşaltılır.",
+  "koz_ek": [
+   {
+    "ad": "Dömeke'nin hızı",
+    "kosul": "skor.yunan97 >= 25",
+    "puan": 8
+   },
+   {
+    "ad": "Donanma Haliç'ten çıkmış",
+    "kosul": "donanma_hal != halic",
+    "puan": 5
+   },
+   {
+    "ad": "Doğudaki kan masada",
+    "kosul": "dogu_1895 = katliam",
+    "puan": -8
+   },
+   {
+    "ad": "Doğuda kan dökülmedi",
+    "kosul": "dogu_1895 = onlendi",
+    "puan": 5
+   }
+  ],
+  "maddeler": [
+   {
+    "id": "teselya",
+    "ad": "Teselya boşaltılsın",
+    "metin": "Devletler harpten önce 'kazanan toprak almayacak' demişti. Yenişehir ovasındaki asker altı hafta içinde dönecek.",
+    "israr": 44,
+    "yumusat": 20,
+    "iller": [
+     "teselya"
+    ],
+    "kosul": "tutan.teselya = OS",
+    "etki": "il teselya YU; mesruiyet -4; iliski FR +3",
+    "yumusak_ad": "Tazminat ödenene kadar ovada kalalım",
+    "yumusak_etki": "il teselya YU; hazine +8; iliski YU -5",
+    "ret_etki": "il teselya OS; olgu harp_1897 = kazanc; mesruiyet +8; iliski RU -12; iliski IN -8; iliski FR -6; iliski YU -15",
+    "iz_kabul": "kazandığınız Teselya'yı masada geri verdiniz.",
+    "iz_yumusak": "Teselya'yı tazminat rehni olarak tuttunuz.",
+    "iz_ret": "Teselya'yı masada bırakmadınız."
+   },
+   {
+    "id": "girit",
+    "ad": "Girit'e özerklik",
+    "metin": "Asker adadan çekilecek; valiyi devletler seçecek, bayrak bir kulede kalacak.",
+    "israr": 34,
+    "yumusat": 17,
+    "iller": [
+     "girit"
+    ],
+    "kosul": "girit = osmanli",
+    "etki": "olgu girit = ozerk; asayis girit -4; guven rum +3; mesruiyet -4",
+    "yumusak_ad": "Valiyi padişah tayin etsin, kalede asker kalsın",
+    "yumusak_etki": "olgu girit = ozerk; asayis girit +3; itibar +4",
+    "ret_etki": "olgu girit = osmanli; olgu harp_1897 = kazanc; iliski IN -9; iliski FR -7; iliski YU -8; asayis girit -8",
+    "iz_kabul": "Girit'in özerkliğini kazandığınız harbin masasında verdiniz.",
+    "iz_yumusak": "Girit'te vali tayin hakkını masada korudunuz.",
+    "iz_ret": "Girit'in özerkliğini masada geri çevirdiniz."
+   },
+   {
+    "id": "tazminat97",
+    "ad": "Tazminatın üst sınırı",
+    "metin": "Hazine harp masrafının tamamını istiyor; sefirler Yunan kasasının taşıyacağı rakamı biçtiler.",
+    "israr": 18,
+    "yumusat": 8,
+    "iller": [],
+    "kosul": "skor.yunan97 >= 0",
+    "etki": "hazine +7; iliski YU -2",
+    "yumusak_ad": "Yunan gümrüğünden teminat",
+    "yumusak_etki": "hazine +11; iliski YU -5",
+    "ret_etki": "hazine +17; iliski YU -10; iliski FR -5",
+    "iz_kabul": "sefirlerin biçtiği tazminata razı oldunuz.",
+    "iz_yumusak": "tazminatı Yunan gümrüğüne bağladınız.",
+    "iz_ret": "harp masrafının tamamını aldınız."
+   },
+   {
+    "id": "sinir97",
+    "ad": "Sınır eski çizgisinde",
+    "metin": "Milona'nın tepeleri yine karşı tarafta kalacak; çeteler harpten önce o tepelerden indi.",
+    "israr": 12,
+    "yumusat": 5,
+    "iller": [],
+    "kosul": "skor.yunan97 >= 0",
+    "etki": "iliski YU +3",
+    "yumusak_ad": "Birkaç tepe bizde",
+    "yumusak_etki": "rumeli_ikmal +2; asayis selanik +3",
+    "ret_etki": "rumeli_ikmal +5; asayis selanik +5; iliski YU -6",
+    "iz_kabul": "Milona tepelerini eski çizgide bıraktınız.",
+    "iz_yumusak": "sınırda birkaç tepe aldınız.",
+    "iz_ret": "Milona geçidini masada aldınız."
+   },
+   {
+    "id": "imtiyaz97",
+    "ad": "Yunan tebaasının imtiyazı",
+    "metin": "İzmir'deki Yunan tüccarı konsolos mahkemesini geri istiyor. Harp bu imtiyazı düşürmüştü.",
+    "israr": 14,
+    "yumusat": 6,
+    "iller": [],
+    "kosul": null,
+    "etki": "iliski YU +6; guven rum +3; sanayi -1",
+    "yumusak_ad": "Yalnız ticaret davalarında",
+    "yumusak_etki": "iliski YU +3; hazine +2",
+    "ret_etki": "hazine +3; mesruiyet +4; iliski YU -6; guven rum -4",
+    "iz_kabul": "Yunan tebaasının imtiyazlarını geri verdiniz.",
+    "iz_yumusak": "imtiyazı ticaret davalarıyla sınırladınız.",
+    "iz_ret": "Yunan imtiyazlarını harple birlikte bitirdiniz."
+   },
+   {
+    "id": "duyun97",
+    "ad": "Tazminat Düyun'un kasasına",
+    "metin": "Alacaklılar tazminatın yarısını eski faize saymak istiyor.",
+    "israr": 12,
+    "yumusat": 5,
+    "iller": [],
+    "kosul": "borc_idare = duyun | borc_idare = sert",
+    "etki": "borc -6; hazine -4",
+    "yumusak_ad": "Üçte biri",
+    "yumusak_etki": "borc -3",
+    "ret_etki": "hazine +4; iliski FR -5; iliski IN -3",
+    "iz_kabul": "Yunan tazminatının yarısını Düyun'a bıraktınız.",
+    "iz_yumusak": "tazminatın üçte birini Düyun'a verdiniz.",
+    "iz_ret": "tazminatı Düyun'a kaptırmadınız."
+   },
+   {
+    "id": "serfice97",
+    "ad": "Yunan Serfiçe yolunu istiyor",
+    "metin": "Hat geriledi. Atina, harbi başlatan çetelerin indiği dağları sınır saydırmak istiyor.",
+    "israr": 24,
+    "yumusat": 11,
+    "iller": [
+     "selanik",
+     "kesriye"
+    ],
+    "kosul": "skor.yunan97 < 0",
+    "etki": "rumeli_ikmal -6; asayis selanik -8; itibar -8",
+    "yumusak_ad": "Dağ ortak karakol bölgesi olsun",
+    "yumusak_etki": "asayis selanik -3; itibar -3",
+    "ret_etki": "itibar +4; iliski YU -5",
+    "iz_kabul": "Serfiçe dağlarını Yunan'a bıraktınız.",
+    "iz_yumusak": "Serfiçe dağlarını iki tarafa kapattınız.",
+    "iz_ret": "Serfiçe yolunu masada korudunuz."
+   }
+  ],
+  "imza_etki": "iliski YU +4; eger (harp_1897 != kazanc & skor.yunan97 >= 0): olgu harp_1897 = bos_zafer; eger (harp_1897 != kazanc & skor.yunan97 < 0): olgu harp_1897 = yenilgi",
+  "devril_etki": "iliski RU -14; iliski IN -8; iliski FR -5; mesruiyet +4; hazine -6"
+ },
+ "usi": {
+  "ad": "Uşi Barışı",
+  "karsi": "IT",
+  "harp": "trablus",
+  "kosul": null,
+  "taban": 20,
+  "giris": "Lozan'ın göl kıyısında bir otel odası. İtalyan murahhasları Balkan telgraflarını sizden önce okuyor: acele eden siz olacaksınız. Trablus'ta ise gemi topunun menzilinden içeri giremediler.",
+  "devril_metni": "İtalyan filosu Ege'yi kapatır; Rumeli'ye asker denizden geçmez.",
+  "koz_ek": [
+   {
+    "ad": "Çöl hâlâ direniyor",
+    "kosul": "hat.trablus >= 2",
+    "puan": 10
+   },
+   {
+    "ad": "Arap aşiretleri yanınızda",
+    "kosul": "guven.arap >= 55",
+    "puan": 5
+   },
+   {
+    "ad": "Balkanlar tutuşmuş",
+    "kosul": "harp.balkan = suruyor",
+    "puan": -10
+   }
+  ],
+  "maddeler": [
+   {
+    "id": "trablus_devri",
+    "ad": "Trablusgarp ve Bingazi İtalya'ya",
+    "metin": "Roma ilhakı çoktan ilan etti. Padişahtan yalnız, halkı kendi hâline bıraktığını söyleyen bir ferman istiyor.",
+    "israr": 38,
+    "yumusat": 18,
+    "iller": [
+     "trablusgarp"
+    ],
+    "kosul": null,
+    "etki": "olgu trablus = italya; il trablusgarp IT; guven arap -9; mesruiyet -6",
+    "yumusak_ad": "Özerklik fermanı ve halife naibi",
+    "yumusak_etki": "olgu trablus = direnis; il trablusgarp ~IT; guven arap +4",
+    "ret_etki": "olgu trablus = direnis; il trablusgarp ~IT; guven arap +10; mesruiyet +7; iliski IT -14; eger (skor.trablus >= 25): olgu trablus = osmanli; il trablusgarp OS",
+    "iz_kabul": "Trablusgarp'ı İtalya'ya bıraktınız.",
+    "iz_yumusak": "Trablus'a özerklik fermanı ve halife naibi bıraktınız.",
+    "iz_ret": "Trablusgarp'ın devrini masada reddettiniz."
+   },
+   {
+    "id": "on_iki_ada",
+    "ad": "On İki Ada rehin",
+    "metin": "Adalar, Osmanlı askeri çölden çekilene kadar İtalyan elinde kalacak. Çekilişi kimin ölçeceği yazılı değil.",
+    "israr": 20,
+    "yumusat": 9,
+    "iller": [
+     "oniki_ada"
+    ],
+    "kosul": "tutan.oniki_ada = IT",
+    "etki": "il oniki_ada ~IT; guven rum -2",
+    "yumusak_ad": "Tahliye tarihe bağlansın, kefil Almanya",
+    "yumusak_etki": "il oniki_ada OS; iliski AL +4; hazine -4; guven arap -3",
+    "ret_etki": "il oniki_ada OS; iliski IT -8",
+    "iz_kabul": "On İki Ada'yı rehin bıraktınız.",
+    "iz_yumusak": "On İki Ada'nın tahliyesini tarihe bağladınız.",
+    "iz_ret": "On İki Ada'yı masada geri aldınız."
+   },
+   {
+    "id": "duyun_payi",
+    "ad": "Trablus'un borç payı",
+    "metin": "İtalya vilayeti alıyor, vilayetin borcunu İstanbul'a bırakıyor.",
+    "israr": 14,
+    "yumusat": 6,
+    "iller": [],
+    "kosul": null,
+    "etki": "borc +3; iliski IT +3",
+    "yumusak_ad": "Yıllık taksit ödesin",
+    "yumusak_etki": "borc -4",
+    "ret_etki": "borc -4; hazine +7; iliski IT -4",
+    "iz_kabul": "Trablus'un borcunu üstünüzde bıraktınız.",
+    "iz_yumusak": "Trablus'un borç payını takside bağlattınız.",
+    "iz_ret": "borç payını peşin aldınız."
+   },
+   {
+    "id": "subaylar",
+    "ad": "Subaylar çölden çekilsin",
+    "metin": "Derne ve Aziziye'deki subaylar bir ay içinde dönecek; dönmeyen eşkıya sayılacak.",
+    "israr": 14,
+    "yumusat": 6,
+    "iller": [],
+    "kosul": null,
+    "etki": "kisi enver tutum -8; guven arap -6; ordu o9 guc -6; iliski IT +4",
+    "yumusak_ad": "Kalan, mesleğinden ayrılmış sayılsın",
+    "yumusak_etki": "guven arap +4; ordu o9 moral +4",
+    "ret_etki": "guven arap +7; kisi enver tutum +6; iliski IT -7",
+    "iz_kabul": "çöldeki subaylarınızı geri çağırdınız.",
+    "iz_yumusak": "çölde kalan subayı kâğıtta istifa etmiş saydınız.",
+    "iz_ret": "subaylarınızı çölden çektirmediniz."
+   },
+   {
+    "id": "idrisi",
+    "ad": "İdrisî'ye af",
+    "metin": "İtalya'dan top alan Asir şeyhi affedilsin, toprağında kalsın.",
+    "israr": 8,
+    "yumusat": 4,
+    "iller": [],
+    "kosul": null,
+    "etki": "iliski IT +3; asayis yemen -4; mesruiyet -2",
+    "yumusak_ad": "Af var, toplar geri",
+    "yumusak_etki": "asayis yemen +1",
+    "ret_etki": "asayis yemen +3; iliski IT -4",
+    "iz_kabul": "İdrisî'yi affettiniz.",
+    "iz_yumusak": "İdrisî'yi toplarını alarak affettiniz.",
+    "iz_ret": "İdrisî'ye af vermediniz."
+   },
+   {
+    "id": "imtiyaz_it",
+    "ad": "Kapitülasyon vaadi sözde kalsın",
+    "metin": "İtalya kapitülasyonların kaldırılmasına destek vermeye hazır; ama bunu mektupla söylüyor, maddeye yazmıyor.",
+    "israr": 12,
+    "yumusat": 5,
+    "iller": [],
+    "kosul": null,
+    "etki": "iliski IT +3",
+    "yumusak_ad": "Gümrük zammına oy versin",
+    "yumusak_etki": "hazine +3; iliski IT +1",
+    "ret_etki": "sanayi +3; itibar +5; iliski FR -3",
+    "iz_kabul": "İtalya'nın kapitülasyon vaadini mektupta bıraktınız.",
+    "iz_yumusak": "İtalya'nın gümrük zammı oyunu aldınız.",
+    "iz_ret": "İtalya'ya kapitülasyondan vazgeçtiğini yazdırdınız."
+   },
+   {
+    "id": "donen_italyan",
+    "ad": "Kovulan İtalyanlar dönsün",
+    "metin": "Harpte sınır dışı edilen İtalyan işçi ve esnaf mallarına kavuşacak, boykot kalkacak.",
+    "israr": 8,
+    "yumusat": null,
+    "iller": [],
+    "kosul": null,
+    "etki": "hazine +3; iliski IT +5; guven turk -1",
+    "yumusak_ad": "",
+    "yumusak_etki": "",
+    "ret_etki": "mesruiyet +3; iliski IT -6; sanayi -1",
+    "iz_kabul": "kovulan İtalyanları geri aldınız.",
+    "iz_yumusak": "kovulan İtalyanları geri aldınız.",
+    "iz_ret": "boykotu barıştan sonra da sürdürdünüz."
+   }
+  ],
+  "imza_etki": "iliski IT +6; rumeli_ikmal +4",
+  "devril_etki": "rumeli_ikmal -10; iliski IT -10; guven arap +6; mesruiyet +3"
+ },
+ "londra": {
+  "ad": "Londra Barışı",
+  "karsi": "BU",
+  "harp": "balkan",
+  "kosul": null,
+  "taban": 16,
+  "giris": "St. James Sarayı'nda dört Balkan murahhası yan yana oturuyor, birbirlerine bakmıyorlar. Grey haritaya cetvel koydu. Harpten önce 'sınırlar değişmeyecek' diyen devletler bugün o cümleyi hatırlamıyor.",
+  "devril_metni": "Mütareke biter; Çatalca'da toplar yeniden konuşur ya da devletler çizgiyi kendileri çeker.",
+  "koz_ek": [
+   {
+    "ad": "Kazanılmış harp",
+    "kosul": "balkan_sonuc = zafer",
+    "puan": 18
+   },
+   {
+    "ad": "Hat tutuldu",
+    "kosul": "balkan_sonuc = beraberlik",
+    "puan": 9
+   },
+   {
+    "ad": "Müttefikler paylaşımda kavgalı",
+    "kosul": "balkan_ittifak = catlak",
+    "puan": 6
+   },
+   {
+    "ad": "Muhacir şehre doldu",
+    "kosul": "muhacir = basibos",
+    "puan": -3
+   }
+  ],
+  "maddeler": [
+   {
+    "id": "edirne_istenir",
+    "ad": "Edirne Bulgaristan'a",
+    "metin": "Bayrak kalede, ama Sofya harbin bedelini orada istiyor. Selimiye'nin gölgesinde Bulgar vilayeti çizilmiş.",
+    "israr": 32,
+    "yumusat": 16,
+    "iller": [
+     "edirne"
+    ],
+    "kosul": "tutan.edirne = OS",
+    "etki": "il edirne BU; mesruiyet -12; iliski BU +6; iliski IN +5",
+    "yumusak_ad": "Meriç'in sağ kıyısı gitsin, şehir kalsın",
+    "yumusak_etki": "il edirne OS; il gumulcine BU; iliski BU +2",
+    "ret_etki": "il edirne OS; iliski BU -8; iliski IN -4",
+    "iz_kabul": "dayanan Edirne'yi masada verdiniz.",
+    "iz_yumusak": "Meriç'i sınır yapıp Edirne'yi tuttunuz.",
+    "iz_ret": "Edirne'yi masada vermediniz."
+   },
+   {
+    "id": "edirne_kayip",
+    "ad": "Edirne Bulgaristan'da kalsın",
+    "metin": "Kale düştü. Sınır Midye'den Enez'e bir cetvel çizgisi; İstanbul'a bir günlük yol.",
+    "israr": 44,
+    "yumusat": 18,
+    "iller": [
+     "edirne",
+     "tekfurdagi"
+    ],
+    "kosul": "tutan.edirne != OS",
+    "etki": "il edirne BU; il tekfurdagi OS; mesruiyet -10; iliski IN +4",
+    "yumusak_ad": "Camiler, vakıflar ve göç hakkı yazılsın",
+    "yumusak_etki": "il edirne BU; il tekfurdagi OS; guven turk +4; mesruiyet -5",
+    "ret_etki": "il edirne OS; il tekfurdagi OS; mesruiyet +10; iliski BU -14; iliski RU -5",
+    "iz_kabul": "Edirne'yi Londra'da bıraktınız.",
+    "iz_yumusak": "Edirne'yi verirken vakıfları korudunuz.",
+    "iz_ret": "Edirne'yi Londra'da geri aldınız."
+   },
+   {
+    "id": "makedonya_payi",
+    "ad": "Makedonya paylaşılır",
+    "metin": "Üsküp ve Manastır Sırp'ın, Selanik Yunan'ın, Serez Bulgar'ın. Askerin bugün durduğu yer sınır sayılacak.",
+    "israr": 38,
+    "yumusat": 16,
+    "iller": [
+     "selanik",
+     "serez",
+     "uskup",
+     "manastir",
+     "kosova",
+     "kesriye"
+    ],
+    "kosul": "tutan.selanik != OS | tutan.uskup != OS | tutan.manastir != OS",
+    "etki": "guven turk -5; rumeli_ikmal -4",
+    "yumusak_ad": "Kalan Müslümanın malı ve reyi",
+    "yumusak_etki": "guven turk +4; hazine +4",
+    "ret_etki": "il selanik OS; il serez OS; mesruiyet +8; iliski YU -14; iliski BU -6; iliski SR -4",
+    "iz_kabul": "Makedonya'yı askerin durduğu yerde bıraktınız.",
+    "iz_yumusak": "Makedonya'da kalanların malını korudunuz.",
+    "iz_ret": "Selanik'i ve Serez'i masada geri aldınız.",
+    "fiili": [
+     "selanik",
+     "serez",
+     "uskup",
+     "manastir",
+     "kosova",
+     "kesriye"
+    ]
+   },
+   {
+    "id": "adalar",
+    "ad": "Ege adaları",
+    "metin": "Averof'un aldığı adalar geri verilmeyecek; Boğaz'ın ağzındaki İmroz ile Bozcaada da listede.",
+    "israr": 24,
+    "yumusat": 11,
+    "iller": [
+     "ege_adalari"
+    ],
+    "kosul": "tutan.ege_adalari != OS",
+    "etki": "il ege_adalari YU; asayis aydin -6; iliski YU +4",
+    "yumusak_ad": "Kararı devletler versin",
+    "yumusak_etki": "il ege_adalari ~YU; iliski IN +3; iliski YU -2",
+    "ret_etki": "il ege_adalari OS; iliski YU -14; donanma -3",
+    "iz_kabul": "Ege adalarını Yunanistan'a bıraktınız.",
+    "iz_yumusak": "adaları devletlerin hakemliğine bıraktınız.",
+    "iz_ret": "Ege adalarını masada geri aldınız."
+   },
+   {
+    "id": "girit_son",
+    "ad": "Girit'ten vazgeçin",
+    "metin": "Adada zaten yirmi yıldır bizim memurumuz yok; istenen, son bayrağın da indirilmesi.",
+    "israr": 14,
+    "yumusat": null,
+    "iller": [
+     "girit"
+    ],
+    "kosul": "girit != yunan",
+    "etki": "il girit YU; olgu girit = yunan; iliski YU +5; guven turk -3",
+    "yumusak_ad": "",
+    "yumusak_etki": "",
+    "ret_etki": "iliski YU -8; mesruiyet +3; itibar +1",
+    "iz_kabul": "Girit'ten resmen vazgeçtiniz.",
+    "iz_yumusak": "Girit'ten resmen vazgeçtiniz.",
+    "iz_ret": "Girit'in ilhakını tanımadınız."
+   },
+   {
+    "id": "arnavutluk_statu",
+    "ad": "Arnavutluk'u devletler çizsin",
+    "metin": "Viyana ile Roma bir prens arıyor. İşkodra'yı ve Yanya'yı kimin alacağı da o odada konuşulacak.",
+    "israr": 20,
+    "yumusat": 9,
+    "iller": [
+     "iskodra",
+     "yanya",
+     "ergiri"
+    ],
+    "kosul": "arnavutluk != kayip",
+    "etki": "olgu arnavutluk = kayip; il iskodra AB; il ergiri AB; guven arnavut -4; iliski AV +4",
+    "yumusak_ad": "Padişaha bağlı prenslik",
+    "yumusak_etki": "olgu arnavutluk = ozerk; il iskodra ~AB; guven arnavut +8; iliski AV +5",
+    "ret_etki": "olgu arnavutluk = ozerk; il iskodra OS; il ergiri OS; guven arnavut +4; iliski AV -9; iliski IT -6",
+    "iz_kabul": "Arnavutluk'u devletlerin eline bıraktınız.",
+    "iz_yumusak": "Arnavutluk'u padişaha bağlı prenslik yaptırdınız.",
+    "iz_ret": "Arnavutluk'u masada bırakmadınız.",
+    "fiili": [
+     "yanya"
+    ]
+   },
+   {
+    "id": "borc_payi",
+    "ad": "Rumeli'nin borcu İstanbul'da",
+    "metin": "Toprağı alan dört devlet, toprağın borcundan söz etmiyor.",
+    "israr": 12,
+    "yumusat": 5,
+    "iller": [],
+    "kosul": null,
+    "etki": "borc +4",
+    "yumusak_ad": "Yarısı onlara",
+    "yumusak_etki": "borc -5",
+    "ret_etki": "borc -11; iliski FR -2; iliski SR -3; iliski BU -3",
+    "iz_kabul": "Rumeli'nin borcunu üstünüzde bıraktınız.",
+    "iz_yumusak": "Rumeli borcunun yarısını devrettiniz.",
+    "iz_ret": "Rumeli'nin borcunu toprağı alana yüklediniz."
+   },
+   {
+    "id": "gumruk4",
+    "ad": "Gümrük zammı konuşulmasın",
+    "metin": "Yüzde dört gümrük zammı ve yabancı postalar 'ayrı bir konferansın işi' sayıldı.",
+    "israr": 12,
+    "yumusat": 5,
+    "iller": [],
+    "kosul": null,
+    "etki": "iliski IN +3; iliski FR +3",
+    "yumusak_ad": "Zam beş yıl için",
+    "yumusak_etki": "hazine +4",
+    "ret_etki": "hazine +7; sanayi +4; iliski IN -4; iliski FR -4",
+    "iz_kabul": "gümrük zammını masadan kaldırttınız.",
+    "iz_yumusak": "beş yıllık gümrük zammı aldınız.",
+    "iz_ret": "gümrük zammını Londra'da yazdırdınız."
+   }
+  ],
+  "imza_etki": "iliski IN +3; mesruiyet -2; eger (balkan_sonuc = bozgun & tutan.edirne = OS): olgu balkan_sonuc = edirne",
+  "devril_etki": "iliski IN -10; iliski FR -7; iliski RU -5; hazine -9; mesruiyet +5; ordu o2 ikmal -8"
+ },
+ "bukres": {
+  "ad": "İstanbul Barışı, 1913",
+  "karsi": "BU",
+  "harp": null,
+  "kosul": null,
+  "taban": 26,
+  "giris": "Bükreş'te Bulgaristan'ı komşuları paylaştı; İstanbul'da General Savof karşınıza yalnız oturdu. İki karış toprağı değil, bir sonraki harpte kimin yanında duracağınızı sormaya gelmiş.",
+  "devril_metni": "Meriç boyunda silahlar indirilmez; Londra eski çizgiyi hatırlatan bir nota gönderir.",
+  "koz_ek": [
+   {
+    "ad": "Ordu Edirne'de",
+    "kosul": "tutan.edirne = OS",
+    "puan": 12
+   },
+   {
+    "ad": "Sağlam çıkan Rumeli ordusu",
+    "kosul": "rumeli_ordusu = saglam",
+    "puan": 8
+   },
+   {
+    "ad": "Sofya dört yandan sıkışmış",
+    "kosul": "iliski.BU >= 5",
+    "puan": 5
+   },
+   {
+    "ad": "Kasada harp parası yok",
+    "kosul": "hazine < 15",
+    "puan": -6
+   }
+  ],
+  "maddeler": [
+   {
+    "id": "edirne_cizgi",
+    "ad": "Londra çizgisine dönülsün",
+    "metin": "Grey'in notası masada: Midye–Enez'i geçen asker geri çekilsin. Sofya bunu yalnız âdet yerini bulsun diye okuyor.",
+    "israr": 24,
+    "yumusat": 9,
+    "iller": [
+     "edirne"
+    ],
+    "kosul": "tutan.edirne = OS",
+    "etki": "il edirne BU; iliski IN +10; iliski BU +8; mesruiyet -14; kisi enver tutum -12",
+    "yumusak_ad": "Kale kalsın, tabyalara tavan",
+    "yumusak_etki": "il edirne OS; iliski IN +3; itibar +2",
+    "ret_etki": "il edirne OS; mesruiyet +7; iliski IN -5; iliski FR -3",
+    "iz_kabul": "Edirne'yi bir daha boşalttınız.",
+    "iz_yumusak": "Edirne'yi tabyalarını sınırlayarak tuttunuz.",
+    "iz_ret": "Edirne'yi ikinci kez masada tuttunuz."
+   },
+   {
+    "id": "bati_trakya",
+    "ad": "Gümülcine ve Dedeağaç",
+    "metin": "Halkın çoğu Müslüman, dağda Süleyman Askerî'nin kurduğu bir hükûmet var. Bulgaristan'ın ise denize tek kapısı burası.",
+    "israr": 26,
+    "yumusat": 11,
+    "iller": [
+     "gumulcine"
+    ],
+    "kosul": null,
+    "etki": "il gumulcine BU; iliski BU +10; guven turk -5",
+    "yumusak_ad": "Müftüyü cemaat seçsin, mektep ve vakıf korunsun",
+    "yumusak_etki": "il gumulcine BU; iliski BU +7; guven turk +4",
+    "ret_etki": "il gumulcine OS; iliski BU -15; iliski RU -4; kisi suleyman_askeri tutum +10",
+    "iz_kabul": "Batı Trakya'yı Bulgaristan'a bıraktınız.",
+    "iz_yumusak": "Batı Trakya'da müftülük ve vakıf hakkını yazdırdınız.",
+    "iz_ret": "Batı Trakya'yı bırakmadınız."
+   },
+   {
+    "id": "dedeagac_hatti",
+    "ad": "Dedeağaç treni",
+    "metin": "Edirne'den denize inen demiryolu Bulgar toprağından geçiyor. Harpte kesilecek ilk şey odur.",
+    "israr": 12,
+    "yumusat": 5,
+    "iller": [],
+    "kosul": null,
+    "etki": "rumeli_ikmal -4; iliski BU +2",
+    "yumusak_ad": "Askerî nakle on yıl izin",
+    "yumusak_etki": "rumeli_ikmal +2; iliski BU -1",
+    "ret_etki": "rumeli_ikmal +6; iliski BU -5",
+    "iz_kabul": "Dedeağaç hattını Bulgar elinde bıraktınız.",
+    "iz_yumusak": "Dedeağaç hattından asker geçirme hakkı aldınız.",
+    "iz_ret": "hattın Edirne kolunu sınırın içine aldırdınız."
+   },
+   {
+    "id": "esirler",
+    "ad": "Esirlerin ekmeği",
+    "metin": "Sofya elindeki Osmanlı esirlerinin bir yıllık masrafını istiyor.",
+    "israr": 10,
+    "yumusat": 4,
+    "iller": [],
+    "kosul": null,
+    "etki": "hazine -6; ordu o2 guc +5",
+    "yumusak_ad": "Masraf karşılıklı silinsin",
+    "yumusak_etki": "ordu o2 guc +5",
+    "ret_etki": "ordu o2 guc +3; iliski BU -4; hazine +2",
+    "iz_kabul": "esirlerinizin masrafını ödediniz.",
+    "iz_yumusak": "esir masrafını karşılıklı sildiniz.",
+    "iz_ret": "esir faturasını geri çevirdiniz."
+   },
+   {
+    "id": "goc_mubadele",
+    "ad": "Göçenler dönmesin",
+    "metin": "Sınırın iki yanında on beş kilometrelik şeritte köyler boş. Sofya herkesin bulunduğu yerde kalmasını teklif ediyor.",
+    "israr": 14,
+    "yumusat": 6,
+    "iller": [],
+    "kosul": null,
+    "etki": "guven bulgar -5; guven turk -3; asayis edirne +4",
+    "yumusak_ad": "Karma komisyon malları saysın",
+    "yumusak_etki": "guven turk +3; guven bulgar +1; hazine -3",
+    "ret_etki": "guven bulgar +6; guven turk +3; asayis edirne -3",
+    "iz_kabul": "göçenlerin dönmemesini kabul ettiniz.",
+    "iz_yumusak": "boş köylerin malını karma komisyona saydırdınız.",
+    "iz_ret": "göçenlere dönüş hakkını yazdırdınız."
+   },
+   {
+    "id": "sofya_sozu",
+    "ad": "Gizli dostluk sözü",
+    "metin": "Savof imzadan sonra odada kaldı: Yunan'a ve Sırp'a karşı bir sonraki hesapta birlikte olalım.",
+    "israr": 10,
+    "yumusat": 5,
+    "iller": [],
+    "kosul": null,
+    "etki": "iliski BU +14; iliski YU -9; iliski SR -6; iliski RU -4",
+    "yumusak_ad": "Yalnız saldırmazlık",
+    "yumusak_etki": "iliski BU +7",
+    "ret_etki": "iliski YU +4; iliski RU +4; iliski BU -5",
+    "iz_kabul": "Sofya'ya gizli dostluk sözü verdiniz.",
+    "iz_yumusak": "Sofya'yla saldırmazlıkta kaldınız.",
+    "iz_ret": "Sofya'nın gizli teklifini geri çevirdiniz."
+   }
+  ],
+  "imza_etki": "itibar +3; iliski BU +4",
+  "devril_etki": "iliski BU -10; hazine -7; asayis edirne -6; ordu o2 ikmal -6"
+ },
+ "hesap_maglup": {
+  "ad": "Mağlubun masası",
+  "karsi": "IN",
+  "harp": "buyuk",
+  "kosul": null,
+  "taban": 14,
+  "giris": "Agamemnon zırhlısının kaptan köşkü. Amiral Calthorpe yirmi beş maddeyi sırayla okuyor; her maddenin sonunda kalemi size uzatıyor. Rauf Bey, söz verilen ile yazılanın aynı olmadığını fısıldıyor.",
+  "devril_metni": "Filo Boğaz'dan yine geçer; liman ve demiryolu imzasız işgal edilir.",
+  "koz_ek": [
+   {
+    "ad": "Çanakkale geçilmedi",
+    "kosul": "bogaz = gecilmedi",
+    "puan": 11
+   },
+   {
+    "ad": "Doğuda ordu ayakta",
+    "kosul": "tutan.erzurum = OS & ordu.o3.guc >= 35",
+    "puan": 7
+   },
+   {
+    "ad": "Sarıkamış yolu açılmıştı",
+    "kosul": "sarikamis = zafer",
+    "puan": 5
+   },
+   {
+    "ad": "Saldırıya uğradınız",
+    "kosul": "harbe_giris = saldiri",
+    "puan": 7
+   },
+   {
+    "ad": "Karadeniz baskını",
+    "kosul": "harbe_giris = baskin",
+    "puan": -6
+   },
+   {
+    "ad": "1915'in dosyası",
+    "kosul": "tehcir = genel",
+    "puan": -15
+   },
+   {
+    "ad": "Failler yargılandı",
+    "kosul": "tehcir = durduruldu",
+    "puan": 9
+   },
+   {
+    "ad": "Şerif'le anlaşma",
+    "kosul": "hicaz = anlasma",
+    "puan": 6
+   },
+   {
+    "ad": "Kudüs'te bayrak",
+    "kosul": "tutan.kudus = OS",
+    "puan": 7
+   }
+  ],
+  "maddeler": [
+   {
+    "id": "bogaz_tabya",
+    "ad": "Boğaz açılır, tabyalar teslim",
+    "metin": "Mayın tarlalarının haritası verilecek; Çanakkale'nin tabyalarında müttefik askeri duracak.",
+    "israr": 36,
+    "yumusat": 16,
+    "iller": [],
+    "kosul": null,
+    "etki": "olgu bogaz = acik; donanma -20; asayis istanbul -10; mesruiyet -5",
+    "yumusak_ad": "Geçiş serbest, tabyada Osmanlı askeri",
+    "yumusak_etki": "olgu bogaz = acik; donanma -6; itibar +2",
+    "ret_etki": "itibar +8; mesruiyet +7; iliski IN -10",
+    "iz_kabul": "Çanakkale tabyalarını teslim ettiniz.",
+    "iz_yumusak": "Boğaz'ı açıp tabyaları elinizde tuttunuz.",
+    "iz_ret": "Boğaz'ı mütarekede vermediniz."
+   },
+   {
+    "id": "yedinci",
+    "ad": "7. madde: stratejik noktalar",
+    "metin": "Müttefikler, emniyetlerini tehlikede görürlerse herhangi bir stratejik noktayı işgal edebilecek. Hangi nokta olduğu yazılı değil.",
+    "israr": 34,
+    "yumusat": 15,
+    "iller": [],
+    "kosul": null,
+    "etki": "asayis istanbul -8; asayis aydin -10; asayis adana -10; mesruiyet -7",
+    "yumusak_ad": "Yerler adıyla yazılsın",
+    "yumusak_etki": "asayis adana -5; mesruiyet -2",
+    "ret_etki": "mesruiyet +8; itibar +5; iliski IN -7",
+    "iz_kabul": "7. maddeyi yer adı yazmadan imzaladınız.",
+    "iz_yumusak": "7. maddeye yer adlarını yazdırdınız.",
+    "iz_ret": "7. maddeyi sildirdiniz."
+   },
+   {
+    "id": "terhis",
+    "ad": "Ordu terhis, silah depoya",
+    "metin": "Hudut ve asayiş için kalacak kuvvetin sayısını müttefikler söyleyecek. Toplar kamasız teslim edilecek.",
+    "israr": 28,
+    "yumusat": 12,
+    "iller": [],
+    "kosul": null,
+    "etki": "ordu -18; ordu o3 guc -18; ordu o3 moral -8",
+    "yumusak_ad": "Elli bin nefer ve jandarma",
+    "yumusak_etki": "ordu -8; ordu o3 guc -7",
+    "ret_etki": "ordu +2; ordu o3 moral +6; iliski IN -8; hazine -5",
+    "iz_kabul": "orduyu terhis edip silahı depoya koydunuz.",
+    "iz_yumusak": "elli bin neferi silah altında tuttunuz.",
+    "iz_ret": "terhisi reddedip orduyu ayakta tuttunuz."
+   },
+   {
+    "id": "arap_vilayet",
+    "ad": "Arap vilayetleri",
+    "metin": "Suriye'de, Irak'ta, Hicaz'da kalan garnizonlar en yakın müttefik kumandanına teslim olacak.",
+    "israr": 42,
+    "yumusat": 18,
+    "iller": [
+     "suriye",
+     "beyrut",
+     "halep",
+     "kudus",
+     "bagdat",
+     "basra",
+     "hicaz"
+    ],
+    "kosul": null,
+    "etki": "guven arap -4; ordu o4 guc -20; itibar -4",
+    "yumusak_ad": "Halkın reyi sorulsun, garnizon silahıyla dönsün",
+    "yumusak_etki": "guven arap +6; olgu arap_siyaseti = ozerk; ordu o4 guc -5",
+    "ret_etki": "olgu arap_siyaseti = ozerk; guven arap +8; iliski IN -9; iliski FR -9",
+    "iz_kabul": "Arap vilayetlerini garnizonlarıyla bıraktınız.",
+    "iz_yumusak": "Arap vilayetlerinin reyini sorduttunuz.",
+    "iz_ret": "elinizdeki Arap vilayetlerini bırakmadınız.",
+    "fiili": [
+     "suriye",
+     "beyrut",
+     "halep",
+     "kudus",
+     "bagdat",
+     "basra",
+     "hicaz"
+    ]
+   },
+   {
+    "id": "musul",
+    "ad": "Musul boşaltılsın",
+    "metin": "Mütareke günü şehir bizdeydi. General Marshall 7. maddeyi okuyup on beş gün süre verdi.",
+    "israr": 22,
+    "yumusat": 10,
+    "iller": [
+     "musul"
+    ],
+    "kosul": "tutan.musul = OS",
+    "etki": "il musul ~IN; guven kurt -4; mesruiyet -4",
+    "yumusak_ad": "Şehir bizde, petrolde ortaklık",
+    "yumusak_etki": "il musul OS; hazine +6; iliski IN +3",
+    "ret_etki": "il musul OS; iliski IN -9; guven kurt +5",
+    "iz_kabul": "Musul'u mütarekeden sonra boşalttınız.",
+    "iz_yumusak": "Musul'u petrol ortaklığıyla tuttunuz.",
+    "iz_ret": "Musul'u boşaltmadınız."
+   },
+   {
+    "id": "yirmidort",
+    "ad": "24. madde: altı vilayet",
+    "metin": "Karışıklık çıkarsa altı vilayetin herhangi bir yeri işgal edilebilecek. İngilizce metinde 'Ermeni vilayetleri' yazıyor.",
+    "israr": 24,
+    "yumusat": 10,
+    "iller": [
+     "erzurum",
+     "van",
+     "bitlis"
+    ],
+    "kosul": "tehcir != yok | dogu_1895 = katliam",
+    "etki": "asayis erzurum -8; asayis van -8; guven ermeni +5; mesruiyet -4",
+    "yumusak_ad": "Dönene evi, karma jandarma",
+    "yumusak_etki": "guven ermeni +9; olgu dogu_siyaseti = jandarma; asayis erzurum +3; hazine -4",
+    "ret_etki": "guven ermeni -8; itibar -5; mesruiyet +4",
+    "iz_kabul": "24. maddeyi olduğu gibi imzaladınız.",
+    "iz_yumusak": "sürgünden dönenlere evini ve karma jandarmayı yazdırdınız.",
+    "iz_ret": "24. maddeyi geri çevirdiniz."
+   },
+   {
+    "id": "suclular",
+    "ad": "Harp suçluları",
+    "metin": "Sürgün ve kıyımın sorumluları müttefik mahkemesine gönderilsin. Liste Londra'da yapılıyor.",
+    "israr": 16,
+    "yumusat": 6,
+    "iller": [],
+    "kosul": "tehcir != yok",
+    "etki": "itibar +5; mesruiyet -7; guven ermeni +4",
+    "yumusak_ad": "Kendi divan-ı harbimizde, açık celsede",
+    "yumusak_etki": "itibar +7; guven ermeni +7; mesruiyet -2",
+    "ret_etki": "itibar -12; guven ermeni -10; iliski IN -5",
+    "iz_kabul": "1915'in sanıklarını yabancı mahkemeye bıraktınız.",
+    "iz_yumusak": "1915'in sanıklarını kendi mahkemenizde yargılamayı yazdırdınız.",
+    "iz_ret": "1915'in hesabını masada sordurmadınız."
+   },
+   {
+    "id": "mali_denetim",
+    "ad": "Maliyeye müttefik komisyonu",
+    "metin": "Harp borcu eski borca eklenecek; bütçe komisyondan geçmeden harcanmayacak.",
+    "israr": 20,
+    "yumusat": 9,
+    "iller": [],
+    "kosul": null,
+    "etki": "borc +14; olgu borc_idare = sert; mesruiyet -4",
+    "yumusak_ad": "Harp borcu ayrı deftere",
+    "yumusak_etki": "borc +7",
+    "ret_etki": "borc -2; hazine -4; iliski FR -9",
+    "iz_kabul": "maliyeyi müttefik komisyonuna bıraktınız.",
+    "iz_yumusak": "harp borcunu ayrı deftere yazdırdınız.",
+    "iz_ret": "mali denetimi geri çevirdiniz."
+   }
+  ],
+  "imza_etki": "hazine -3; eger (mutareke = yok): olgu mutareke = mondros",
+  "devril_etki": "olgu bogaz = acik; asayis istanbul -16; asayis aydin -8; ordu -6; mesruiyet +5; iliski IN -10"
+ },
+ "hesap_galip": {
+  "ad": "Galibin masası",
+  "karsi": "IN",
+  "harp": "itilaf",
+  "kosul": null,
+  "taban": 24,
+  "giris": "Paris'te Saat Salonu. Bu kez galiplerin sırasında oturuyorsunuz; ama maddeler yine başkasının kaleminden çıkmış. Her madde müttefiklerin bir itirazı: kabul ederseniz isteğinizden vazgeçersiniz, geri çevirirseniz istediğiniz olur.",
+  "devril_metni": "Büyükler kararı sizsiz yazar; galip sıfatı kalır, kazanç kalmaz.",
+  "koz_ek": [
+   {
+    "ad": "Saldırıya uğrayıp kazandınız",
+    "kosul": "harbe_giris = saldiri",
+    "puan": 5
+   },
+   {
+    "ad": "Boğaz müttefike açıktı",
+    "kosul": "bogaz = acik",
+    "puan": 10
+   },
+   {
+    "ad": "Boğaz geçilmedi",
+    "kosul": "bogaz = gecilmedi",
+    "puan": 4
+   },
+   {
+    "ad": "1915'te kimse sürülmedi",
+    "kosul": "tehcir = yok | tehcir = durduruldu",
+    "puan": 8
+   },
+   {
+    "ad": "1915'in dosyası",
+    "kosul": "tehcir = genel",
+    "puan": -15
+   },
+   {
+    "ad": "Rusya masada yok",
+    "kosul": "rus_1917 = brest | rus_1917 = ayri",
+    "puan": 6
+   }
+  ],
+  "maddeler": [
+   {
+    "id": "g_trakya",
+    "ad": "Batı Trakya Bulgaristan'da kalsın",
+    "metin": "Müttefikler Sofya'yı büsbütün küstürmek istemiyor: Dedeağaç Bulgar limanı kalsın diyorlar.",
+    "israr": 18,
+    "yumusat": 8,
+    "iller": [
+     "gumulcine",
+     "edirne"
+    ],
+    "kosul": "tutan.edirne = OS",
+    "etki": "iliski BU +6; iliski FR +3",
+    "yumusak_ad": "Halkoyu yapılsın",
+    "yumusak_etki": "il gumulcine ~OS; guven turk +4; iliski BU -3",
+    "ret_etki": "il gumulcine OS; guven turk +7; iliski BU -12; rumeli_ikmal +5",
+    "iz_kabul": "Batı Trakya'dan galipken vazgeçtiniz.",
+    "iz_yumusak": "Batı Trakya'ya halkoyu aldınız.",
+    "iz_ret": "Batı Trakya'yı galip olarak geri aldınız."
+   },
+   {
+    "id": "g_adalar",
+    "ad": "Adalar Yunanistan'da kalsın",
+    "metin": "Venizelos haritasını senden önce dağıtmış. Lloyd George adaları Atina'nın sayıyor.",
+    "israr": 24,
+    "yumusat": 11,
+    "iller": [
+     "ege_adalari"
+    ],
+    "kosul": "sahip.ege_adalari != OS",
+    "etki": "iliski YU +8; iliski IN +4",
+    "yumusak_ad": "Boğaz'ın önündeki üç ada bize",
+    "yumusak_etki": "il ege_adalari ~OS; iliski YU -6; itibar +3",
+    "ret_etki": "il ege_adalari OS; iliski YU -16; iliski IN -5",
+    "iz_kabul": "Ege adalarını galipken bıraktınız.",
+    "iz_yumusak": "Boğaz'ın önündeki adaları geri aldınız.",
+    "iz_ret": "Ege adalarını galip olarak geri aldınız."
+   },
+   {
+    "id": "g_kapitulasyon",
+    "ad": "Kapitülasyonlar 'geçici olarak' sürsün",
+    "metin": "Müttefik tüccarı konsolos mahkemesinden vazgeçmiyor; hukukçular bunun yalnız bir alışkanlık olduğunu söylüyor.",
+    "israr": 26,
+    "yumusat": 12,
+    "iller": [],
+    "kosul": null,
+    "etki": "iliski FR +6; iliski IN +5; mesruiyet -7",
+    "yumusak_ad": "Beş yıl daha, yalnız mahkemede",
+    "yumusak_etki": "hazine +5; sanayi +4",
+    "ret_etki": "hazine +9; sanayi +7; itibar +5; iliski FR -5; iliski IN -4",
+    "iz_kabul": "kapitülasyonları galipken geri kabul ettiniz.",
+    "iz_yumusak": "kapitülasyonlara beş yıllık son koydurdunuz.",
+    "iz_ret": "kapitülasyonları galip masasında kaldırttınız."
+   },
+   {
+    "id": "g_kibris",
+    "ad": "Kıbrıs İngiltere'de kalsın",
+    "metin": "1878'in kirası kırk yıldır ödenmiş sayılıyor. Londra adayı müttefike geri vermeyi 'erken' buluyor.",
+    "israr": 30,
+    "yumusat": 13,
+    "iller": [
+     "kibris"
+    ],
+    "kosul": "kibris = kira",
+    "etki": "iliski IN +8; mesruiyet -4",
+    "yumusak_ad": "Kira süreye bağlansın",
+    "yumusak_etki": "hazine +6; itibar +4; iliski IN -2",
+    "ret_etki": "il kibris OS; olgu kibris = osmanli; iliski IN -14; mesruiyet +7",
+    "iz_kabul": "Kıbrıs'ı müttefikinize bıraktınız.",
+    "iz_yumusak": "Kıbrıs'ın kirasına bitiş tarihi koydurdunuz.",
+    "iz_ret": "Kıbrıs'ı geri aldınız."
+   },
+   {
+    "id": "g_misir",
+    "ad": "Mısır himaye altında kalsın",
+    "metin": "Kahire'den gelen heyet koridorda bekletiliyor. İngiliz murahhası onlarla görüşmenizi istemiyor.",
+    "israr": 34,
+    "yumusat": 14,
+    "iller": [
+     "misir"
+    ],
+    "kosul": "misir = ingiliz",
+    "etki": "iliski IN +8; guven arap -6",
+    "yumusak_ad": "Hutbede halife, idarede Mısırlı",
+    "yumusak_etki": "guven arap +6; itibar +4; olgu misir = ortak",
+    "ret_etki": "olgu misir = hidiv; guven arap +12; iliski IN -18; itibar +6",
+    "iz_kabul": "Mısır'daki himayeyi tanıdınız.",
+    "iz_yumusak": "Mısır'da ortak idare yazdırdınız.",
+    "iz_ret": "Mısır himayesini tanımadınız."
+   },
+   {
+    "id": "g_arap",
+    "ad": "Şerif'e verilen sözler",
+    "metin": "Londra harpte Mekke'ye mektuplar yazmış, Paris'le ayrı bir harita çizmişti. İkisi de sizin vilayetleriniz üstüne.",
+    "israr": 24,
+    "yumusat": 10,
+    "iller": [
+     "suriye",
+     "bagdat",
+     "hicaz"
+    ],
+    "kosul": "tutan.suriye = OS",
+    "etki": "il suriye ~FR; il bagdat ~IN; guven arap -8; mesruiyet -8",
+    "yumusak_ad": "Vilayetlere geniş idare, kefil biziz",
+    "yumusak_etki": "olgu arap_siyaseti = ozerk; guven arap +10",
+    "ret_etki": "itibar +4; mesruiyet +6; iliski FR -10; iliski IN -8",
+    "iz_kabul": "Arap vilayetlerinde müttefik haritasını kabul ettiniz.",
+    "iz_yumusak": "Arap vilayetlerine kendi elinizle özerklik verdiniz.",
+    "iz_ret": "gizli haritayı masada yırttırdınız."
+   },
+   {
+    "id": "g_rus",
+    "ad": "Rus gemilerine serbest geçiş",
+    "metin": "Eski söz hâlâ dosyada: harpten sonra Boğazlar Petersburg'un. Moskova değişti, dosya kapanmadı.",
+    "israr": 20,
+    "yumusat": 9,
+    "iller": [
+     "istanbul"
+    ],
+    "kosul": "rus_1917 = yok | bogaz = acik",
+    "etki": "olgu bogaz = acik; iliski RU +8; mesruiyet -6; asayis istanbul -4",
+    "yumusak_ad": "Ticaret gemisi serbest, harp gemisi izinle",
+    "yumusak_etki": "iliski RU +2; hazine +5; itibar +3",
+    "ret_etki": "olgu bogaz = kapali; mesruiyet +6; iliski RU -9",
+    "iz_kabul": "Boğazlar'ı Rus gemisine açtınız.",
+    "iz_yumusak": "Boğaz'da harp gemisini izne bağladınız.",
+    "iz_ret": "Boğazlar'ı kimseye bırakmadınız."
+   },
+   {
+    "id": "g_borc",
+    "ad": "Eski borç eski faizle",
+    "metin": "Müttefik hazineleri harp avanslarını da listeye eklemiş.",
+    "israr": 22,
+    "yumusat": 10,
+    "iller": [],
+    "kosul": null,
+    "etki": "borc +5; iliski FR +6",
+    "yumusak_ad": "Harp avansları silinsin",
+    "yumusak_etki": "borc -8",
+    "ret_etki": "borc -20; iliski FR -9; iliski IN -5; hazine +4",
+    "iz_kabul": "eski borcu eski faiziyle kabul ettiniz.",
+    "iz_yumusak": "harp avanslarını sildirdiniz.",
+    "iz_ret": "borcun büyük kısmını galip olarak sildirdiniz."
+   }
+  ],
+  "imza_etki": "itibar +8; mesruiyet +5; eger (mutareke = yok): olgu mutareke = galip",
+  "devril_etki": "iliski IN -11; iliski FR -11; itibar -5; eger (mutareke = yok): olgu mutareke = galip"
+ },
+ "hesap_tarafsiz": {
+  "ad": "Tarafsızın masası",
+  "karsi": "RU",
+  "harp": "tarafsiz",
+  "kosul": null,
+  "taban": 22,
+  "giris": "Yenen sizi dost, yenilen sizi düşman saymıyor; bu yüzden iki taraf da maddeleri size yazmış. Boğaz'ı kapalı tutup kapınıza kadar gelen harbi göğüslediniz. Şimdi bunun neye yaradığını masada göreceksiniz.",
+  "devril_metni": "Harp zararınız kendi defterinizde kalır; Boğaz rejimini devletler sizsiz yazar.",
+  "koz_ek": [
+   {
+    "ad": "Saldırıya uğrayan tarafsınız",
+    "kosul": "harbe_giris = saldiri",
+    "puan": 9
+   },
+   {
+    "ad": "Boğaz geçilmedi",
+    "kosul": "bogaz = gecilmedi",
+    "puan": 9
+   },
+   {
+    "ad": "Kimseye borçlanmadınız",
+    "kosul": "borc < 50",
+    "puan": 5
+   },
+   {
+    "ad": "Doğu sürgünsüz",
+    "kosul": "tehcir = yok | tehcir = durduruldu",
+    "puan": 7
+   },
+   {
+    "ad": "Çarlık yıkıldı",
+    "kosul": "rus_1917 != yok",
+    "puan": 7
+   }
+  ],
+  "maddeler": [
+   {
+    "id": "t_bogaz",
+    "ad": "Boğazlar komisyona",
+    "metin": "Geçiş parasını ve mayını milletlerarası komisyon idare etsin; bayrak yalnız binanın üstünde dursun.",
+    "israr": 28,
+    "yumusat": 12,
+    "iller": [
+     "istanbul"
+    ],
+    "kosul": null,
+    "etki": "olgu bogaz = acik; mesruiyet -7; hazine -3; iliski IN +6; iliski FR +4",
+    "yumusak_ad": "Başkanı biz olalım",
+    "yumusak_etki": "olgu bogaz = acik; hazine +4; itibar +4",
+    "ret_etki": "olgu bogaz = kapali; itibar +7; mesruiyet +5; iliski IN -9; iliski RU -5",
+    "iz_kabul": "Boğazlar'ı komisyona bıraktınız.",
+    "iz_yumusak": "Boğazlar komisyonunun başkanlığını aldınız.",
+    "iz_ret": "Boğazlar'ı kendi elinizde tuttunuz."
+   },
+   {
+    "id": "t_dogu",
+    "ad": "Doğuda işgal sürsün",
+    "metin": "Rus askeri 'düzen kurulana kadar' tuttuğu yerde kalacak. Kimin düzeni olduğu yazılmamış.",
+    "israr": 26,
+    "yumusat": 11,
+    "iller": [
+     "erzurum",
+     "van",
+     "trabzon",
+     "bitlis"
+    ],
+    "kosul": "tutan.erzurum = RU | tutan.van = RU | tutan.trabzon = RU",
+    "etki": "asayis erzurum -10; mesruiyet -8; dogu_ikmal -5",
+    "yumusak_ad": "Şehirler dönsün, geçitler beklesin",
+    "yumusak_etki": "il erzurum OS; il trabzon OS; dogu_ikmal +2",
+    "ret_etki": "il erzurum OS; il van OS; il trabzon OS; il bitlis OS; iliski RU -10; mesruiyet +7",
+    "iz_kabul": "doğudaki işgali tanıdınız.",
+    "iz_yumusak": "Erzurum'u ve Trabzon'u geri aldınız.",
+    "iz_ret": "doğuyu bütünüyle boşalttırdınız."
+   },
+   {
+    "id": "t_elviye",
+    "ad": "1878'in sancakları konuşulmasın",
+    "metin": "Kars ve Batum'da Rus memur kalmadı; ama Petersburg'un mührü hâlâ geçerli sayılıyor.",
+    "israr": 22,
+    "yumusat": 10,
+    "iller": [
+     "kars",
+     "batum"
+    ],
+    "kosul": "elviye = rus",
+    "etki": "iliski RU +4",
+    "yumusak_ad": "Halkoyu",
+    "yumusak_etki": "il kars ~OS; olgu elviye = bolunmus; iliski RU -3",
+    "ret_etki": "il kars OS; il batum OS; olgu elviye = osmanli; iliski RU -13; mesruiyet +7",
+    "iz_kabul": "1878'in sancaklarını sormadınız.",
+    "iz_yumusak": "Kars'a halkoyu aldınız.",
+    "iz_ret": "Kars'ı ve Batum'u kırk yıl sonra geri aldınız."
+   },
+   {
+    "id": "t_kapitulasyon",
+    "ad": "Kapitülasyonlar sürsün",
+    "metin": "Tarafsız kalmanın mükâfatı istenince hukuk müşavirleri 1535 tarihli bir kâğıt açtı.",
+    "israr": 20,
+    "yumusat": 9,
+    "iller": [],
+    "kosul": null,
+    "etki": "iliski FR +5; iliski IN +4; mesruiyet -5",
+    "yumusak_ad": "Gümrük bizim, mahkeme karma",
+    "yumusak_etki": "hazine +6; sanayi +3",
+    "ret_etki": "hazine +9; sanayi +7; itibar +5; iliski FR -5; iliski IN -4",
+    "iz_kabul": "kapitülasyonların sürmesine razı oldunuz.",
+    "iz_yumusak": "gümrüğü geri alıp mahkemeyi karma yaptınız.",
+    "iz_ret": "kapitülasyonları tarafsız olarak kaldırttınız."
+   },
+   {
+    "id": "t_zarar",
+    "ad": "Harp zararını kimse ödemesin",
+    "metin": "Yanan limanın, batan vapurun faturası var; imzalayacak adres yok.",
+    "israr": 16,
+    "yumusat": 7,
+    "iller": [],
+    "kosul": null,
+    "etki": "hazine -4",
+    "yumusak_ad": "Alacağın borçtan düşülsün",
+    "yumusak_etki": "borc -8",
+    "ret_etki": "hazine +11; iliski RU -6",
+    "iz_kabul": "harp zararınızı üstlendiniz.",
+    "iz_yumusak": "harp zararını borcunuza saydırdınız.",
+    "iz_ret": "harp zararınızı ödettiniz."
+   },
+   {
+    "id": "t_filo",
+    "ad": "Filoya tavan",
+    "metin": "Karadeniz'de kaç zırhlınız olacağını komşularınız söyleyecek.",
+    "israr": 12,
+    "yumusat": 5,
+    "iller": [],
+    "kosul": null,
+    "etki": "donanma -8; iliski RU +5; iliski YU +4",
+    "yumusak_ad": "Tavan herkese eşit",
+    "yumusak_etki": "donanma -2; itibar +3",
+    "ret_etki": "donanma +4; iliski YU -6; iliski RU -5",
+    "iz_kabul": "filonuza tavan koydurdunuz.",
+    "iz_yumusak": "filo tavanını komşularınıza da yazdırdınız.",
+    "iz_ret": "filonuza karıştırmadınız."
+   },
+   {
+    "id": "t_islahat",
+    "ad": "Doğuya yabancı müfettiş",
+    "metin": "1914'te yolda kalan müfettişler bu kez kalabalık bir heyetle gelmek istiyor.",
+    "israr": 16,
+    "yumusat": 6,
+    "iller": [],
+    "kosul": null,
+    "etki": "guven ermeni +6; itibar -2; asayis van -2",
+    "yumusak_ad": "Müfettiş bizden, rapor açık",
+    "yumusak_etki": "guven ermeni +7; olgu dogu_siyaseti = islahat; itibar +4",
+    "ret_etki": "guven ermeni -7; iliski RU -3; mesruiyet +2",
+    "iz_kabul": "doğuya yabancı müfettiş kabul ettiniz.",
+    "iz_yumusak": "doğu ıslahatının raporunu herkese açtınız.",
+    "iz_ret": "yabancı müfettişi geri çevirdiniz."
+   }
+  ],
+  "imza_etki": "itibar +4; mesruiyet +3; eger (mutareke = yok): olgu mutareke = onurlu",
+  "devril_etki": "hazine -6; itibar -6; iliski IN -7; iliski FR -7; eger (mutareke = yok): olgu mutareke = onurlu"
+ }
+}

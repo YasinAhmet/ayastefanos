@@ -80,8 +80,8 @@ Turgut Paşa sınırı geçmek için izin istiyor. Viyana, Katoliklerin hamisi s
    ◦ iz: Padişahı Rumeli'ye götürüp Arnavutlara yüz yüze söz verdiniz.
 ? Tarihte: İsyancılar ağustosta boyun eğdi, ama Avlonya komitesi dağılmadı ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 746|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 746]]).
 
-### 1911-08 · Roma'dan üçüncü rapor
-`id: trablus_uyari` · `tur: evrak` · `yer: trablusgarp` · `iplik: tabur` · `bitis: 1911-09` · `ihmal: 3`
+### 1911-07 · Roma'dan üçüncü rapor
+`id: trablus_uyari` · `tur: evrak` · `yer: trablusgarp` · `iplik: tabur` · `bitis: 1911-08` · `ihmal: 3`
 Roma sefareti ile ataşemiliter ayrı zarflarda aynı şeyi yazıyor: Filo Taranto'da toplanıyor, askere sıcak iklim elbisesi dağıtılıyor. Trablus'ta Banco di Roma zeytinlik üstüne zeytinlik satın almakta. Vali ise fosfat için Amerikan sermayesi çağırdı; Roma buna gücendi.
 
 Depoda yirmi bin mavzer, iki milyon mermi var. *Derne* vapuru Sirkeci'de boş bekliyor.
@@ -91,7 +91,7 @@ Depoda yirmi bin mavzer, iki milyon mermi var. *Derne* vapuru Sirkeci'de boş be
 💬 mahmud_sevket: "Vapuru yollarım. Yalnız Edirne'nin mermisinden eksilttiğimi zapta geçirin."
 💬 [eğer: koltuk = ahrar] kamil: "Londra'ya sordum. İtalya'yı durdurmazlar; ama hazırlıklı bir Trablus'u da kınamazlar."
 > Kaynak: [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 45|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 45]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 47|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 47]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 744|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 744]]
-1. ***Derne*'yi şimdi gönderin; tüfekler eski milise dağıtılsın.**
+1. **Derne vapurunu şimdi gönderin; tüfekler eski milise dağıtılsın.**
    `hazine -5; ordu o9 guc +10; ordu o9 ikmal +12; guven arap +4; iliski IT -8`
    → Vapur gece boşaltıldı. 1908'den sonra dağıtılan Kuloğlu milisi defterleriyle geri geldi; her tüfek bir kabile mührüne yazıldı.
    ◦ iz: *Derne* vapurunu vaktinde gönderip Trablus'un milisini silahlandırdınız.

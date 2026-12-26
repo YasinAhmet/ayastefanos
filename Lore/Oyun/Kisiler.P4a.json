@@ -1,0 +1,5 @@
+{
+ "mabeyinci": {"ad": "Mabeyinci", "unvan": "Yıldız Mabeyni", "tutum": 60, "durum": "gorevde", "savunur": "Sarayın sözü ve padişahın yakın çevresi", "metin": "Sarayın kapısını tutan kâtip; bir kişiden çok bir makamın sesi.", "donem": [1876, 1909]},
+ "serasker": {"ad": "Serasker", "unvan": "Seraskerlik makamı", "tutum": 55, "durum": "gorevde", "savunur": "Kışlada disiplin, isyana kuvvet", "metin": "Saray devrinin harbiye makamı.", "donem": [1873, 1909]},
+ "babikyan": {"ad": "Agop Babikyan", "unvan": "Tekfurdağı (Edirne) mebusu", "tutum": 50, "durum": "gorevde", "savunur": "Adana'nın hesabının Meclis'te sorulması", "metin": "Adana'yı tahkik eden heyetin üyesi; raporunda 21.001 ölü yazar.", "donem": [1908, 1909]}
+}

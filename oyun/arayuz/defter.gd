@@ -6,23 +6,23 @@ const Tema := preload("res://oyun/arayuz/tema.gd")
 
 signal kapandi
 
+const OTEKILER := "Ötekiler"
 const AYLAR: Array[String] = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 const IPLIK_AD := {
 	"dogu": "Doğu vilayetleri", "subay": "Subaylar", "yildiz": "Yıldız", "ray": "Raylar", "misir": "Mısır",
 	"kasa": "Kasa ve borç", "borc": "Kasa ve borç", "girit": "Girit ve Yunan", "rumeli": "Rumeli", "makedonya": "Makedonya",
 	"meclis": "Meclis", "mesrutiyet": "Meclis", "arap": "Arap vilayetleri", "hicaz": "Hicaz", "harp": "Harp",
-	"donanma": "Donanma", "muhacir": "Muhacirler", "ekmek": "Ekmek", "basin": "Basın", "taht": "Taht", "balkan": "Balkanlar",
-	"trablus": "Trablus", "cemiyet": "Cemiyet", "ermeni": "Doğu vilayetleri", "ittifak": "İttifaklar", "anadolu": "Anadolu",
+	"donanma": "Donanma", "deniz": "Donanma", "averof_deniz": "Donanma", "saf": "Hangi safta", "ittifaklar": "Hangi safta", "tabur": "Taburlar", "isgal": "İşgal", "kisla": "Kışla", "kisla_meclis": "Kışla ve meclis", "baris": "Barış", "sulh": "Barış", "soz": "Verilen söz", "verilen_soz": "Verilen söz", "para": "Kasa ve borç", "rejim": "Rejim", "hesap": "Hesap", "toplum": "Toplum", "devlet": "Devlet", "muhacir": "Muhacirler", "ekmek": "Ekmek", "basin": "Basın", "taht": "Taht", "balkan": "Balkanlar",
+	"trablus": "Trablus", "cemiyet": "Cemiyet", "ermeni": "Doğu vilayetleri", "ittifak": "Hangi safta", "anadolu": "Anadolu",
 	"payitaht": "Payitaht", "saray": "Saray", "arnavut": "Arnavutluk", "bogaz": "Boğazlar", "kibris": "Kıbrıs", "ordu": "Ordu",
 }
-const ALAN_AD := {"guven": "güveni", "asayis": "asayişi"}
 
 var oyun: Object
 var _kararlar: Array = []
 var _bag: Dictionary = {}
 var _secili := -1
 var _iplik := ""
-var _yalniz_bagli := false
+var _kucukler: Dictionary = {}
 var _iplik_kap: HFlowContainer
 var _liste: VBoxContainer
 var _sag: VBoxContainer
@@ -32,70 +32,45 @@ var _yol: Array[int] = []
 
 # ------------------------------------------------------------------ statik: karar listesi ve graf
 
-## Çekirdeğin hafızasını tek biçime indirir: [{olay, secenek:int, iz, y, m, baslik, iplik, yer, etki:Array, k_yollar:{yol:true}}]
+## Çekirdeğin hafızası (durum.d.kayit), arayüzün okuyacağı biçimde ve yalnız iz bırakanlar:
+## [{no, olay, secenek, iz, y, m, baslik, iplik, ad, sonuc, tarihte, etki:Array, degisim:Array, yollar:{}, dunya:bool}]
 static func kararlar(o: Object) -> Array:
 	var cikti: Array = []
-	if o == null:
+	var du: Object = (o.get("durum") as Object) if o != null else null
+	if du == null:
 		return cikti
-	var ham: Array = _ham_kararlar(o)
 	var dizin: Dictionary = olay_dizini(o)
-	for h: Variant in ham:
-		if not (h is Dictionary):
-			continue
-		var d: Dictionary = h
-		var oid: String = str(d.get("olay", d.get("id", "")))
-		var si: int = -1
-		var sv: Variant = d.get("secenek", d.get("i", -1))
-		if sv is int or sv is float:
-			si = int(sv)
-		var ol: Dictionary = dizin.get(oid, {})
-		var sec: Dictionary = {}
-		var secler: Array = _dizi(ol.get("secenek"))
-		if si >= 0 and si < secler.size() and secler[si] is Dictionary:
-			sec = secler[si]
+	for h: Variant in _dizi(_sozluk(du.get("d")).get("kayit")):
+		var d: Dictionary = _sozluk(h)
 		var iz: String = str(d.get("iz", ""))
 		if iz == "":
-			iz = str(sec.get("iz", ""))
-		if iz == "":
 			continue
+		var oid: String = str(d.get("olay", ""))
+		var si: int = int(d.get("secenek", -1))
+		var ol: Dictionary = dizin.get(oid, {})
+		var secler: Array = _dizi(ol.get("secenek"))
+		var sec: Dictionary = _sozluk(secler[si]) if si >= 0 and si < secler.size() else {}
 		var yollar: Dictionary = {}
 		_kosul_yollari(ol.get("kosul"), yollar)
 		_kosul_yollari(sec.get("k"), yollar)
 		for b: Variant in _dizi(ol.get("metin")):
-			if b is Dictionary:
-				_kosul_yollari((b as Dictionary).get("k"), yollar)
-		cikti.append({"olay": oid, "secenek": si, "iz": iz, "y": int(d.get("y", 0)), "m": int(d.get("m", 0)),
-			"baslik": str(ol.get("baslik", "")), "iplik": str(ol.get("iplik", "")) if ol.get("iplik") != null else "",
-			"yer": ol.get("yer"), "etki": _dizi(sec.get("etki")), "ad": str(sec.get("ad", "")),
-			"sonuc": str(sec.get("sonuc", "")) if sec.get("sonuc") != null else "",
-			"tarihi": bool(sec.get("tarihi", false)), "alternatif": bool(ol.get("alternatif", false)),
-			"tarihte": str(ol.get("tarihte", "")) if ol.get("tarihte") != null else "", "yollar": yollar})
+			_kosul_yollari(_sozluk(b).get("k"), yollar)
+		var bas: String = str(d.get("baslik", ""))
+		cikti.append({"no": int(d.get("no", cikti.size())), "olay": oid, "secenek": si, "iz": iz,
+			"y": int(d.get("y", 0)), "m": int(d.get("m", 0)), "baslik": bas if bas != "" else _s(ol.get("baslik")),
+			"iplik": _s(ol.get("iplik")) if not ol.is_empty() else "dunya", "degisim": _dizi(d.get("degisim")),
+			"ad": _s(sec.get("ad")), "sonuc": _s(sec.get("sonuc")), "tarihi": bool(d.get("tarihi", false)),
+			"tarihte": _s(ol.get("tarihte")), "yollar": yollar, "dunya": si < 0})
 	return cikti
 
 
-static func _ham_kararlar(o: Object) -> Array:
-	var du: Object = o.get("durum") as Object
-	var ak: Object = o.get("akis") as Object
-	for kay: Object in [du, ak]:
-		if kay == null:
-			continue
-		for ad: String in ["kararlar", "gunluk", "gecmis", "izler"]:
-			var v: Variant = kay.get(ad)
-			if v is Array and not (v as Array).is_empty():
-				return v
-		var s: Variant = kay.get("s")
-		if s is Dictionary:
-			for ad: String in ["kararlar", "gunluk", "gecmis", "izler"]:
-				var v2: Variant = (s as Dictionary).get(ad)
-				if v2 is Array and not (v2 as Array).is_empty():
-					return v2
-	return []
+static func _s(v: Variant) -> String:
+	return "" if v == null else str(v)
 
 
 static func olay_dizini(o: Object) -> Dictionary:
 	var c: Dictionary = {}
-	var v: Dictionary = _sozluk(o.get("veri"))
-	for e: Variant in _dizi(v.get("olaylar")):
+	for e: Variant in _dizi(_sozluk(o.get("veri")).get("olaylar")):
 		if e is Dictionary:
 			c[str((e as Dictionary).get("id", ""))] = e
 	return c
@@ -110,165 +85,119 @@ static func _sozluk(v: Variant) -> Dictionary:
 
 
 static func _kosul_yollari(k: Variant, c: Dictionary) -> void:
-	if not (k is Dictionary):
-		return
-	var d: Dictionary = k
+	var d: Dictionary = _sozluk(k)
 	match str(d.get("op", "")):
 		"cmp":
 			c[str(d.get("sol", ""))] = true
-		"not":
-			_kosul_yollari(d.get("a"), c)
-		"and", "or":
-			for a: Variant in _dizi(d.get("a")):
-				_kosul_yollari(a, c)
+		"not", "and", "or":
+			var a: Variant = d.get("a")
+			for x: Variant in (a if a is Array else [a]):
+				_kosul_yollari(x, c)
 
 
-## Etkinin yazdığı yollar. Birikerek değişen sayılar (hazine, ilişki, güven) nedensel bağ sayılmaz; gürültü olur.
-static func _yazdiklari(etki: Array, c: Dictionary) -> void:
-	for e: Variant in etki:
-		if not (e is Dictionary):
-			continue
-		var d: Dictionary = e
-		var id: String = str(d.get("id", ""))
-		match str(d.get("t", "")):
-			"olgu":
-				c[id] = true
-			"il":
-				c["tutan." + id] = true
-				c["sahip." + id] = true
-			"kisi":
-				if str(d.get("alan", "")) == "durum":
-					c["kisi." + id] = true
-			"harp":
-				c["harp." + id] = true
-			"koltuk":
-				c["koltuk"] = true
-			"sira":
-				c["sira:" + id] = true
-			"eger":
-				_yazdiklari(_dizi(d.get("etki")), c)
-
-
-## {once: {i: [{i, yol}]}, sonra: {i: [{i, yol}]}}: hangi karar hangisini doğurdu.
-static func graf(liste: Array) -> Dictionary:
+## {once: {i: [{i, yol}]}, sonra: {i: [{i, yol}]}}: hangi karar hangisini doğurdu (çekirdeğin `cunku` bağları).
+static func graf(o: Object, liste: Array) -> Dictionary:
 	var once: Dictionary = {}
 	var sonra: Dictionary = {}
-	var son_yazan: Dictionary = {}
+	var yer: Dictionary = {}
 	for i: int in liste.size():
 		once[i] = []
 		sonra[i] = []
+		yer[int(liste[i]["no"])] = i
+	var du: Object = (o.get("durum") as Object) if o != null else null
+	if du == null or not du.has_method("onculer"):
+		return {"once": once, "sonra": sonra}
 	for i: int in liste.size():
-		var k: Dictionary = liste[i]
-		var gorulen: Dictionary = {}
-		var okunan: Array = (k["yollar"] as Dictionary).keys()
-		okunan.push_front("sira:" + str(k["olay"]))
-		okunan.append("sec." + str(k["olay"]))
-		for y: Variant in okunan:
-			var yol: String = str(y)
-			if not son_yazan.has(yol):
+		for k: Variant in _dizi(du.call("onculer", int(liste[i]["no"]))):
+			var j: int = int(yer.get(int(_sozluk(k).get("no", -1)), -1))
+			if j < 0 or j == i:
 				continue
-			var j: int = son_yazan[yol]
-			if j == i or gorulen.has(j):
-				continue
-			gorulen[j] = true
+			var yol: String = _ortak_yol(liste[j], liste[i])
 			(once[i] as Array).append({"i": j, "yol": yol})
 			(sonra[j] as Array).append({"i": i, "yol": yol})
-		var yazilan: Dictionary = {}
-		_yazdiklari(k["etki"], yazilan)
-		yazilan["sec." + str(k["olay"])] = true
-		for y2: Variant in yazilan.keys():
-			son_yazan[str(y2)] = i
+	# Önce oyuncunun kararları, sonra dünya ve cephe kayıtları.
+	for harita_: Dictionary in [once, sonra]:
+		for i: int in harita_:
+			(harita_[i] as Array).sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+				var da: bool = bool(liste[a["i"]]["dunya"])
+				var db: bool = bool(liste[b["i"]]["dunya"])
+				return int(a["i"]) < int(b["i"]) if da == db else db)
 	return {"once": once, "sonra": sonra}
+
+
+## İki kararı bağlayan halka: birincinin değiştirdiği, ikincinin okuduğu yol ("" = doğrudan tepki).
+static func _ortak_yol(a: Dictionary, b: Dictionary) -> String:
+	for x: Variant in (a["degisim"] as Array):
+		var y: String = str(_sozluk(x).get("yol", ""))
+		if (b["yollar"] as Dictionary).has(y):
+			return y
+	return ""
 
 
 static func iplik_adi(id: String) -> String:
 	if id == "":
 		return "Öteki işler"
-	return str(IPLIK_AD.get(id, id.replace("_", " ").capitalize()))
+	if id == "dunya":
+		return "Dünya ve cephe"
+	return str(IPLIK_AD.get(id.replace("-", "_").replace(" ", "_"), id.replace("-", "_").replace("_", " ").capitalize()))
 
 
 static func tarih(y: int, m: int) -> String:
 	return ("%s %d" % [AYLAR[clampi(m, 0, 12)], y]).strip_edges()
 
 
-static func il_adi(o: Object, id: String) -> String:
-	for p: Variant in _dizi(_sozluk(o.get("veri")).get("iller")):
-		if p is Dictionary and str((p as Dictionary).get("id", "")) == id:
-			return str((p as Dictionary).get("ad", id))
-	return id.replace("_", " ").capitalize()
-
-
-static func kisi_adi(o: Object, id: String) -> String:
-	var k: Dictionary = _sozluk(_sozluk(_sozluk(o.get("veri")).get("kisiler")).get(id))
-	return str(k.get("ad", id.replace("_", " ").capitalize()))
-
-
-static func _olgu_sozu(o: Object, id: String, deg: String) -> String:
-	var f: Dictionary = _sozluk(_sozluk(_sozluk(o.get("veri")).get("olgular")).get(id))
-	if f.is_empty():
-		return ""
-	return "%s: %s" % [str(f.get("ad", id)), str(_sozluk(f.get("degerler")).get(deg, deg))]
-
-
-## Bir kararın etkilerini insan diliyle anlatır: [{t: metin, iyi: -1|0|1}]
-static func degisim_sozu(o: Object, etki: Array) -> Array:
+## Bir kaydın gerçekten değiştirdiklerini insan diliyle anlatır: [{t, iyi: -1|0|1}]; önemliler önce.
+static func degisim_sozu(o: Object, degisim: Array) -> Array:
 	var c: Array = []
-	for e: Variant in etki:
-		if not (e is Dictionary):
-			continue
-		var d: Dictionary = e
-		var id: String = str(d.get("id", ""))
-		var fark: float = float(d.get("d", 0)) if (d.get("d") is int or d.get("d") is float) else 0.0
-		var yon: String = "arttı" if fark > 0 else "azaldı"
-		match str(d.get("t", "")):
-			"olgu":
-				var s: String = _olgu_sozu(o, id, str(d.get("v", "")))
-				if s != "":
-					c.append({"t": s, "iyi": 0})
-			"il":
-				var dev: String = Tema.devlet_adi(str(d.get("v", "")))
-				c.append({"t": "%s: %s%s" % [il_adi(o, id), dev, " işgalinde" if bool(d.get("isgal", false)) else " idaresinde"], "iyi": 1 if str(d.get("v", "")) == "OS" else -1})
+	var du: Object = o.get("durum") as Object
+	var iller: Dictionary = {}
+	for x: Variant in degisim:
+		var d: Dictionary = _sozluk(x)
+		var yol: String = str(d.get("yol", ""))
+		var p: PackedStringArray = yol.split(".")
+		var ad: String = str(du.call("yol_adi", yol))
+		var yeni_v: Variant = d.get("yeni")
+		var sayi: bool = (yeni_v is int or yeni_v is float) and (d.get("eski") is int or d.get("eski") is float or d.get("eski") == null)
+		var fark: float = float(yeni_v) - float(d.get("eski") if d.get("eski") != null else 0) if sayi else 0.0
+		match p[0]:
+			"tutan", "sahip":
+				if not iller.has(p[1]):
+					iller[p[1]] = true
+					c.append({"t": "%s: %s" % [ad, str(du.call("deger_adi", yol, yeni_v))], "iyi": 1 if str(yeni_v) == "OS" else -1, "o": 0})
+			"olu":
+				c.append({"t": "%s: yaklaşık %d bin" % [ad, roundi(fark)] if fark >= 1.0 else ad, "iyi": -1, "o": 0})
+			"goc":
+				c.append({"t": "%s: yaklaşık %d bin" % [ad, roundi(fark)] if fark >= 1.0 else ad, "iyi": 0, "o": 1})
+			"iliski", "guven", "asayis", "ordu", "baski":
+				if sayi and absf(fark) >= 6.0:
+					c.append({"t": ad + (" ▲" if fark > 0 else " ▼"), "iyi": 1 if fark > 0 else -1, "o": 3})
+				elif not sayi and p.size() > 2 and p[2] == "kumandan":
+					c.append({"t": "%s: %s" % [ad, str(du.call("deger_adi", yol, yeni_v))], "iyi": 0, "o": 1})
 			"kisi":
-				if str(d.get("alan", "")) == "durum":
-					var so: Dictionary = {"gorevde": "göreve geldi", "bosta": "görevden alındı", "surgun": "sürgüne gitti", "oldu": "öldü"}
-					c.append({"t": "%s %s" % [kisi_adi(o, id), str(so.get(str(d.get("v", "")), str(d.get("v", ""))))], "iyi": 0})
-				elif absf(fark) >= 8:
-					c.append({"t": "%s %s" % [kisi_adi(o, id), "size yaklaştı" if fark > 0 else "sizden uzaklaştı"], "iyi": 1 if fark > 0 else -1})
-			"kaynak":
-				var ad: String = id
-				for r: Variant in _dizi(_sozluk(o.get("veri")).get("kaynaklar")):
-					if r is Dictionary and str((r as Dictionary).get("id", "")) == id:
-						ad = str((r as Dictionary).get("ad", id))
-				if absf(fark) >= 8:
-					c.append({"t": "%s %s" % [ad, yon], "iyi": 1 if (fark > 0) != (id in ["borc", "subay"]) else -1})
-			"iliski":
-				if absf(fark) >= 8:
-					c.append({"t": "%s ile ara %s" % [Tema.devlet_adi(id), "düzeldi" if fark > 0 else "bozuldu"], "iyi": 1 if fark > 0 else -1})
-			"nufus":
-				if str(d.get("tur", "")) == "olum":
-					c.append({"t": "Ölenler oldu", "iyi": -1})
+				if p.size() > 2:
+					if absf(fark) >= 6.0:
+						c.append({"t": ad.trim_suffix(": tutum") + (" size yaklaştı" if fark > 0 else " uzaklaştı"), "iyi": 1 if fark > 0 else -1, "o": 2})
 				else:
-					c.append({"t": "İnsanlar yer değiştirdi", "iyi": 0})
-			"harp":
-				c.append({"t": "Harp başladı" if str(d.get("v", "")) == "basla" else "Harp durdu", "iyi": 0})
+					c.append({"t": "%s: %s" % [ad, str(du.call("deger_adi", yol, yeni_v))], "iyi": 0, "o": 1})
+			"hat", "skor", "sec", "nufus":
+				pass
+			_:
+				if sayi:
+					if absf(fark) >= 4.0:
+						var ters: bool = yol in ["borc", "subay"]
+						c.append({"t": ad + (" ▲" if fark > 0 else " ▼"), "iyi": 1 if (fark > 0) != ters else -1, "o": 2})
+				else:
+					c.append({"t": "%s: %s" % [ad, str(du.call("deger_adi", yol, yeni_v))], "iyi": 0, "o": 0})
+	c.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["o"]) < int(b["o"]))
 	return c
 
 
 static func bag_sozu(o: Object, yol: String) -> String:
-	if yol.begins_with("sira:"):
+	if yol == "":
 		return "doğrudan karşılığı"
 	if yol.begins_with("sec."):
 		return "aynı masa"
-	var p: PackedStringArray = yol.split(".")
-	if p.size() >= 2:
-		match p[0]:
-			"tutan", "sahip": return il_adi(o, p[1])
-			"kisi": return kisi_adi(o, p[1])
-			"harp": return "Harp"
-	if yol == "koltuk":
-		return "Masadaki el"
-	var f: Dictionary = _sozluk(_sozluk(_sozluk(o.get("veri")).get("olgular")).get(yol))
-	return str(f.get("ad", yol.replace("_", " ")))
+	return str((o.get("durum") as Object).call("yol_adi", yol))
 
 
 # ------------------------------------------------------------------ ekran
@@ -286,7 +215,7 @@ func kur(o: Object, _harita: Control = null) -> void:
 		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed:
 			_kapat())
 	_kararlar = kararlar(o)
-	_bag = graf(_kararlar)
+	_bag = graf(o, _kararlar)
 
 	var kenar := MarginContainer.new()
 	kenar.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -342,6 +271,8 @@ func _en_bagli() -> int:
 	var en := -1
 	var puan := -1.0
 	for i: int in _kararlar.size():
+		if bool(_kararlar[i]["dunya"]):
+			continue
 		var p: float = 2.0 * ((_bag["sonra"] as Dictionary)[i] as Array).size() + ((_bag["once"] as Dictionary)[i] as Array).size() + i * 0.01
 		if p >= puan:
 			puan = p
@@ -357,6 +288,16 @@ func _iplikleri_ciz() -> void:
 		say[ad] = int(say.get(ad, 0)) + 1
 	var adlar: Array = say.keys()
 	adlar.sort_custom(func(a: Variant, b: Variant) -> bool: return int(say[a]) > int(say[b]))
+	# En kalabalık sekiz iplik; gerisi tek düğmede toplanır.
+	_kucukler.clear()
+	if adlar.size() > 9:
+		var kalan := 0
+		for a0: Variant in adlar.slice(8):
+			_kucukler[str(a0)] = true
+			kalan += int(say[a0])
+		adlar = adlar.slice(0, 8)
+		adlar.append(OTEKILER)
+		say[OTEKILER] = kalan
 	adlar.push_front("")
 	for a: Variant in adlar:
 		var ad2: String = str(a)
@@ -376,7 +317,10 @@ func _listeyi_ciz() -> void:
 	var yil := -1
 	for i: int in _kararlar.size():
 		var k: Dictionary = _kararlar[i]
-		if _iplik != "" and iplik_adi(str(k["iplik"])) != _iplik:
+		var ia: String = iplik_adi(str(k["iplik"]))
+		if _iplik == OTEKILER and not _kucukler.has(ia):
+			continue
+		if _iplik != "" and _iplik != OTEKILER and ia != _iplik:
 			continue
 		if int(k["y"]) != yil:
 			yil = int(k["y"])
@@ -384,6 +328,8 @@ func _listeyi_ciz() -> void:
 		var dogurdu: int = ((_bag["sonra"] as Dictionary)[i] as Array).size()
 		var b: Button = Tema.dugme(str(k["iz"]) + ("   ▸ %d" % dogurdu if dogurdu > 0 else ""), "secenek", 16)
 		b.set_meta("i", i)
+		if bool(k["dunya"]):
+			b.add_theme_color_override("font_color", Tema.MUREKKEP_SOLUK)
 		if dogurdu > 0:
 			b.tooltip_text = "%d kararı daha etkiledi" % dogurdu
 		b.pressed.connect(_sec.bind(i))
@@ -438,7 +384,7 @@ func _doldur() -> void:
 	var akis_kap := HFlowContainer.new()
 	akis_kap.add_theme_constant_override("h_separation", 8)
 	akis_kap.add_theme_constant_override("v_separation", 6)
-	for s: Dictionary in degisim_sozu(oyun, k["etki"]):
+	for s: Dictionary in degisim_sozu(oyun, k["degisim"]).slice(0, 10):
 		akis_kap.add_child(_pul(str(s["t"]), int(s["iyi"])))
 	if akis_kap.get_child_count() > 0:
 		v.add_child(akis_kap)
@@ -472,7 +418,7 @@ func _zincir_bolumu(baslik_: String, baglar: Array, bos: String) -> void:
 	if baglar.is_empty():
 		_sag.add_child(Tema.etiket(bos, 16, Tema.MUREKKEP_SOLUK, "italik", true))
 		return
-	for b: Dictionary in baglar:
+	for b: Dictionary in baglar.slice(0, 14):
 		var j: int = int(b["i"])
 		var k: Dictionary = _kararlar[j]
 		var satir: HBoxContainer = Tema.yatay(10)

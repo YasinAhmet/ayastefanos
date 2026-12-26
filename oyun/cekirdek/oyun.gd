@@ -78,11 +78,14 @@ func yeni(tohum: int, baslangic_yili: int = 1873) -> void:
 	son_gazete = {}
 	son = {}
 	durum.yeni(tohum)
-	durum.d.merge({"masa": "", "masa_no": -1, "gazete_bekler": false, "harp_bekler": false, "harp_imza": -1, "harp_sonraki": 0.0, "son_iste": false,
+	durum.d.merge({"masa": "", "masa_no": -1, "gazete_bekler": false, "harp_t": -1, "son_iste": false,
 		"yil_basi": durum.d.kaynak.duplicate(), "sonuc": {}, "gazete": {}}, true)
 	akis.yeni()
 	for m: RefCounted in [harp, baris, sonlar]:
-		if m != null and m.has_method("yeni"): m.call("yeni")
+		if m == null: continue
+		if m.has_method("yeni"): m.call("yeni")
+		elif m.has_method("kayit_ac"): m.call("kayit_ac", {})
+		elif m.has_method("yukle"): m.call("yukle", {})
 	dunya.yeni(rng)
 	if baslangic_yili > 1873: _tarihi_oyna((baslangic_yili - 1873) * 12)
 	degisti.emit()
@@ -113,6 +116,8 @@ func kaydet(yol: String) -> void:
 	if f == null:
 		push_error("Kayıt yazılamadı: " + yol)
 		return
+	if harp != null and harp.has_method("kayit"): durum.d.harp_ic = harp.call("kayit")
+	if baris != null and baris.has_method("kaydet"): durum.d.baris_ic = baris.call("kaydet")
 	durum.d["rng"] = [rng.seed, rng.state]
 	f.store_var(durum.d)
 
@@ -130,8 +135,8 @@ func ac(yol: String) -> bool:
 	acik_masa = str(v.get("masa", ""))
 	son_gazete = v.get("gazete", {})
 	son = v.get("sonuc", {})
-	for m: RefCounted in [harp, baris, sonlar]:
-		if m != null and m.has_method("acildi"): m.call("acildi")
+	if harp != null and harp.has_method("kayit_ac"): harp.call("kayit_ac", v.get("harp_ic", {}))
+	if baris != null and baris.has_method("yukle"): baris.call("yukle", v.get("baris_ic", {}))
 	degisti.emit()
 	return true
 
@@ -160,23 +165,18 @@ func _adim_at() -> String:
 		masa_kapat()
 	if d.son_iste: return _bitir()
 	if not d.acik.is_empty(): return "olay"
-	if d.harp_bekler:
-		if _harp_suren() and _harp_imza() == int(d.harp_imza): return "harp"
-		d.harp_bekler = false
 	if akis.siradaki_ac() != "":
 		olay_geldi.emit(d.acik[-1])
 		return "olay"
 	if d.yeni_evrak:
 		d.yeni_evrak = false
 		if not d.evrak.is_empty(): return "olay"
-	if _harp_suren():
-		if float(d.harp_sonraki) < float(d.t): d.harp_sonraki = float(d.t)
-		if float(d.harp_sonraki) < float(d.t) + 1.0:
-			d.harp_sonraki = float(d.harp_sonraki) + _harp_adimi()
-			d.harp_bekler = true
-			d.harp_imza = _harp_imza()
-			harp_turu.emit(str(harp.call("suren")[0]))
-			return "harp"
+	var hazir: Array = harp.call("hazir") if harp != null else []
+	if not hazir.is_empty():
+		if d.harp_t != d.t:
+			d.harp_t = d.t
+			harp_turu.emit(str(hazir[0]))
+		return "harp"
 	if d.gazete_bekler:
 		d.gazete_bekler = false
 		gazete.emit(int(son_gazete.get("y", 0)))
@@ -189,27 +189,6 @@ func _adim_at() -> String:
 	return ""
 
 
-func _harp_suren() -> bool:
-	return harp != null and not (harp.call("suren") as Array).is_empty()
-
-
-func _harp_adimi() -> float:
-	var en_az: float = 99.0
-	for id: String in harp.call("suren"):
-		var h: Variant = veri.get("harpler", {}).get(id, {})
-		en_az = minf(en_az, float(h.get("ay", 1)) if h is Dictionary else 1.0)
-	return clampf(en_az, 0.25, 12.0)
-
-
-## Süren harplerin tur sayısı: harp.tur() çağrıldığında değişir, durak böyle kapanır.
-func _harp_imza() -> int:
-	var n: int = 0
-	for id: String in harp.call("suren"):
-		var b: Dictionary = harp.call("bilgi", id)
-		n += 1000 + int(b.get("tur", 0))
-	return n
-
-
 # ---------------------------------------------------------------- masa, son, haber
 ## Barış masasını açar (etki `baris` ve harp modülü çağırır). Masa zaten açıksa yenisi kapanışından sonra açılır.
 func masa_ac(id: String, neden_no: int = -1) -> void:
@@ -220,6 +199,8 @@ func masa_ac(id: String, neden_no: int = -1) -> void:
 	if baris == null or not (veri.get("barislar", {}) as Dictionary).has(id):
 		push_warning("Masa yok: " + id)
 		return
+	# Harbin sonu ve bir olay aynı masayı ayrı ayrı açabilir; imzalanmış barış yeniden kurulmaz.
+	if durum.d.masa == id or (baris.has_method("sonuc") and str(baris.call("sonuc", id)) != ""): return
 	durum.d.masa = id
 	durum.d.masa_no = neden_no
 	acik_masa = id
@@ -232,16 +213,41 @@ func masa_ac(id: String, neden_no: int = -1) -> void:
 
 func _masa_kapandi() -> bool:
 	if baris == null: return true
+	if baris.has_method("acik"): return str(baris.call("acik")) != str(durum.d.masa)
 	return bool((baris.call("masa", durum.d.masa) as Dictionary).get("kapandi", false))
 
 
 func masa_kapat() -> void:
+	_tahliye(str(durum.d.masa))
 	durum.d.masa = ""
 	acik_masa = ""
 	var s: Array = durum.d.get("masa_sira", [])
 	if not s.is_empty():
 		var g: Array = s.pop_front()
 		masa_ac(g[0], g[1])
+
+
+## Barış imzalanınca maddelerde adı geçmeyen işgal toprakları sahibine döner (Büyük Harp hesabı hariç: orada işgal sürer).
+func _tahliye(masa_id: String) -> void:
+	var b: Variant = veri.get("barislar", {}).get(masa_id, {})
+	if not (b is Dictionary): return
+	var h: String = str(b.get("harp", ""))
+	if h in ["", "buyuk", "itilaf", "tarafsiz"] or durum.deger("harp." + h) == "suruyor": return
+	var etki: Array = []
+	for il: String in durum.d.tutan:
+		var sahip: String = durum.d.sahip.get(il, "OS")
+		if durum.d.tutan[il] == sahip or not durum.d.iz.has("tutan." + il): continue
+		if durum.d.kayit[durum.d.iz["tutan." + il][-1][0]].olay == h: etki.append({"t": "il", "id": il, "v": sahip, "isgal": true})
+	if not etki.is_empty():
+		durum.uygula(etki, {"olay": "masa:" + masa_id, "secenek": -1, "iz": "%s imzalandı, işgal edilen yerler boşaltıldı." % str(b.get("ad", masa_id)), "baslik": str(b.get("ad", masa_id))})
+
+
+## Nesneler birbirini tutar; oyun bırakılırken çağrılırsa bellek boşalır.
+func kapat() -> void:
+	for m: Variant in [harp, baris, sonlar, durum, akis, dunya]:
+		if m == null: continue
+		for ad: String in ["oyun", "_oyun", "durum"]:
+			if ad in m: m.set(ad, null)
 
 
 func son_iste(_neden_no: int = -1) -> void:
@@ -289,7 +295,7 @@ func _gazete_bas(y: int) -> void:
 	for i: int in range(durum.d.kayit.size() - 1, -1, -1):
 		var k: Dictionary = durum.d.kayit[i]
 		if k.y < y: break
-		if k.iz != "" and k.secenek >= 0: kararlar.push_front({"no": k.no, "iz": k.iz, "baslik": k.baslik, "m": k.m, "olay": k.olay})
+		if k.iz != "" and k.secenek >= 0 and akis.olay.has(k.olay): kararlar.push_front({"no": k.no, "iz": k.iz, "baslik": k.baslik, "m": k.m, "olay": k.olay})
 	var haberler: Array = (durum.d.haber as Array).filter(func(h: Dictionary) -> bool: return h.y == y)
 	son_gazete = {"y": y, "ad": ad, "koltuk": durum.d.koltuk, "mansetler": mansetler, "kararlar": kararlar, "haberler": haberler,
 		"kaynak_once": durum.d.yil_basi, "kaynak_sonra": durum.d.kaynak.duplicate()}

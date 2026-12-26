@@ -4,6 +4,7 @@ extends SceneTree
 const Oyun := preload("res://oyun/cekirdek/oyun.gd")
 var hata: int = 0
 var sayi: int = 0
+var acilan: Array[Oyun] = []
 
 
 func esit(ad: String, a: Variant, b: Variant) -> void:
@@ -31,12 +32,14 @@ func _initialize() -> void:
 	_kosul_ve_iz()
 	_akis()
 	_ornek()
+	for o: Oyun in acilan: o.kapat()
 	print("birim: %d denetim, %d hata" % [sayi, hata])
 	quit(1 if hata > 0 else 0)
 
 
 func _kur(olaylar: Array) -> Oyun:
 	var o: Oyun = Oyun.new()
+	acilan.append(o)
 	o.yukle("res://oyun/veri/ornek.json")
 	o.veri.olaylar = olaylar
 	o.veri.dunya = {"olaylar": [], "yillik": []}
@@ -145,9 +148,14 @@ func _kayit_dongusu(o: Oyun) -> bool:
 ## Eldeki en gerçek veriyle, rastgele seçimlerle baştan sona birkaç oyun: takılmamalı.
 func _ornek() -> void:
 	var o: Oyun = Oyun.new()
+	acilan.append(o)
 	var bas_t: int = Time.get_ticks_msec()
-	o.yukle()
+	var arg: PackedStringArray = OS.get_cmdline_user_args()
+	if arg.size() > 0: o.yukle(arg[0])
+	else: o.yukle()
 	var yukleme: int = Time.get_ticks_msec() - bas_t
+	o.yeni(9, 1908)
+	esit("gec baslangic", o.son.is_empty() == false or o.durum.yil() == 1908, true)
 	for tohum: int in 5:
 		bas_t = Time.get_ticks_msec()
 		o.yeni(tohum)
@@ -171,5 +179,29 @@ func _ornek() -> void:
 			elif x == "masa":
 				o.baris.call("masa", o.acik_masa)
 				o.baris.call("imzala")
+			if n % 60 == 0: esit("kayit/ac oyun ortasında", _kayit_dongusu(o), true)
 		esit("oyun biter %d" % tohum, bitti, true)
+		_defter_denetle(o)
 		print("  tohum %d: %s, %d-%d, %d kayıt, %d ms (yükleme %d ms) son: %s" % [tohum, duraklar, o.durum.yil(), o.durum.ay(), o.durum.d.kayit.size(), Time.get_ticks_msec() - bas_t, yukleme, o.son.get("ad", "")])
+
+
+## Hafıza değişmezleri: her sebep kendinden önceki bir kayıttır; her yolun son izi bugünkü değeri verir.
+func _defter_denetle(o: Oyun) -> void:
+	var d: Dictionary = o.durum.d
+	var bozuk: int = 0
+	for k: Dictionary in d.kayit:
+		if d.kayit[k.no] != k: bozuk += 1
+		for c: int in k.cunku:
+			if c >= k.no: bozuk += 1
+	esit("sebep sonuçtan önce", bozuk, 0)
+	var sapan: Array = []
+	for yol: String in d.iz:
+		if yol.get_slice(".", 0) in ["ordu", "hat", "skor", "harp", "sira", "baski"]: continue
+		if str(o.durum.deger(yol)) != str(d.iz[yol][-1][2]): sapan.append([yol, o.durum.deger(yol), d.iz[yol].slice(-3)])
+	esit("son iz = bugünkü değer", sapan, [])
+	if OS.get_cmdline_user_args().has("--zincir"):
+		var en: Array = []
+		for k: Dictionary in d.kayit:
+			var z: Array = o.durum.zincir(k.no)
+			if z.size() > en.size(): en = z
+		for k: Dictionary in en: print("      %d %s" % [k.y, k.iz])

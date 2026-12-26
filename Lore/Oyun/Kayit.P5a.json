@@ -1,0 +1,273 @@
+{
+ "kapitulasyon": {
+  "ad": "Kapitülasyonlar",
+  "baslangic": "suruyor",
+  "degerler": {
+   "suruyor": "Yürürlükte",
+   "tek_tarafli": "Tek taraflı kaldırıldı",
+   "imzali": "Üç devletin imzasıyla kaldırılıyor"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "trabzon_imtiyazi": {
+  "ad": "Trabzon limanı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "İmtiyaz verilmedi",
+   "rus": "İmtiyazı Ruslarda"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "harp_surasi": {
+  "ad": "Harp Şurası",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Kurulmadı",
+   "var": "Toplanıyor",
+   "lagv": "Lağvedildi"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "ordu_raporu": {
+  "ad": "Ordu raporları",
+  "baslangic": "suslu",
+  "degerler": {
+   "suslu": "\"Kusur görülmemiştir\"",
+   "dogru": "Gerçek rakamlar yazılıyor"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "mekke_hatti": {
+  "ad": "Mekke hattı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Gündemde değil",
+   "zor": "Zorla uzatılıyor",
+   "pay": "Şerif'e gelir payı önerildi",
+   "durdu": "Medine'de durdu"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "paris_kredisi": {
+  "ad": "1914 borcu",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Alınmadı",
+   "tam": "Paris'ten, limanlar karşılığı",
+   "yarim": "Paris'ten yarısı",
+   "berlin": "Berlin'den"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "mufettis_gozu": {
+  "ad": "Doğudaki müfettişler",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Yerinde kimse yok",
+   "yerinde": "Hoff Van'da",
+   "arazi": "Erzurum'da yalnız arazi davaları"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "ege_rumlari": {
+  "ad": "Ege Rumları",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Yerlerinde",
+   "mubadele": "Mübadele görüşülüyor",
+   "dondu": "Evlerine döndü",
+   "kovuldu": "Zorla kaçırıldı"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "rahmi_yetkisi": {
+  "ad": "İzmir valisinin yetkisi",
+  "baslangic": "dar",
+  "degerler": {
+   "dar": "Olağan",
+   "genis": "Merkeze karşı korunuyor"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "arap_subaylari": {
+  "ad": "El-Ahd subayları",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Bilinmiyor",
+   "dagitildi": "Uzak kıtalara dağıtıldı",
+   "kazanildi": "Yazılı sözle kazanıldı",
+   "mahkum": "Mahkemeye verildi"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "sultan_osman": {
+  "ad": "Sultan Osman zırhlısı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Teslim edilmedi",
+   "tezgahta": "İngiliz tezgâhında",
+   "bizde": "İstanbul'da",
+   "satildi": "Satıldı",
+   "kirada": "İngiltere'ye kiralandı"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "karadeniz_ustun": {
+  "ad": "Karadeniz",
+  "baslangic": "rus",
+  "degerler": {
+   "rus": "Rus filosu üstün",
+   "bizde": "Zırhlımız dolaşıyor"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "paris_kapisi": {
+  "ad": "Paris'in kapısı",
+  "baslangic": "calinmadi",
+  "degerler": {
+   "calinmadi": "İttifak sorulmadı",
+   "kapali": "Müttefiklere havale edildi",
+   "acik": "Görüşmeye açık"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "gizli_imza": {
+  "ad": "Ağustos kâğıdı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "İmza yok",
+   "sakli": "Kabineden saklandı",
+   "serhli": "Şerhle imzalandı",
+   "sizdi": "Londra'ya sızdırıldı"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "gemi_ofkesi": {
+  "ad": "El konan gemiler",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Mesele yok",
+   "yuksek": "Halk öfkeli",
+   "alacak": "Senede bağlandı",
+   "murettebat": "Mürettebat döndü"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "goeben": {
+  "ad": "Yavuz ve Midilli",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Gelmedi",
+   "alman_kumanda": "Bayrak bizim, kumanda Alman",
+   "osmanli": "Osmanlı mürettebatında",
+   "silahsiz": "Silahsız",
+   "kovuldu": "Boğaz'dan çıkarıldı",
+   "bagli": "Kömürsüz, demirde"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "itilaf_teminati": {
+  "ad": "İtilaf'ın toprak teminatı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Verilmedi",
+   "askida": "Pazarlıkta",
+   "imzali": "Üç imzalı kâğıt elde",
+   "berline": "Berlin'e gösterildi"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "dogu_hazirlik": {
+  "ad": "Erzurum'un kışı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Bahara bırakıldı",
+   "kaput": "Kaput ve çarık",
+   "kale": "Kale ve yol",
+   "hastane": "Hastane ve etüv"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "seferberlik": {
+  "ad": "Seferberlik",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "İlan edilmedi",
+   "genel": "Genel",
+   "dogu": "Önce doğu",
+   "kademeli": "Kademeli"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ },
+ "bekleyis": {
+  "ad": "Harpsiz ordu",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Yok",
+   "hudut": "Hudutta",
+   "terhis": "Yarısı tarlada",
+   "blok": "Tarafsızlar bloku"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P5"
+  ]
+ }
+}

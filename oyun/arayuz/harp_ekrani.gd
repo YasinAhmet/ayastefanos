@@ -6,6 +6,7 @@ extends Control
 signal kapandi
 
 const Tema := preload("res://oyun/arayuz/tema.gd")
+const Ses := preload("res://oyun/arayuz/ses.gd")
 const AYAR := "user://ipucu.cfg"
 const DURUSLAR := [
 	["tut", "Hattı tut", "Mevzide kal. Kayıp azdır; düşman yıpranır, ama hat kendiliğinden ilerlemez."],
@@ -32,11 +33,13 @@ var _not: Label
 var _muhurle: Button
 var _hat: HatCizimi
 var _mesgul := false
+var _huner: Dictionary = {}   # kişi -> {t, s, i}: taarruz, savunma, ikmal hüneri
 
 
 # ------------------------------------------------------------------ küçük çizim ve sürükleme sınıfları
 class HatCizimi extends Control:
 	## Cephe durakları: solda payitaht tarafı, sağda düşman tarafı.
+	const ARAZI := {"siper": "siper hattı", "kale": "kale", "ova": "açık ova", "dag": "dağ geçidi", "nehir": "nehir hattı", "col": "çöl", "sehir": "şehir", "kiyi": "kıyı"}
 	var c: Dictionary = {}
 	var konum := 0.0
 	var kucuk := false
@@ -46,7 +49,7 @@ class HatCizimi extends Control:
 		c = cephe
 		kucuk = mini
 		konum = hedef(cephe)
-		custom_minimum_size = Vector2(0, 16 if mini else 176)
+		custom_minimum_size = Vector2(0, 16 if mini else 162)
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		mouse_filter = Control.MOUSE_FILTER_IGNORE if mini else Control.MOUSE_FILTER_PASS
 
@@ -70,7 +73,7 @@ class HatCizimi extends Control:
 		for i in d.size():
 			if absf(_x(i, d.size()) - at.x) < 45.0 and d[i] is Dictionary:
 				var s: Dictionary = d[i]
-				return "%s\n%s\nArazi: %s" % [s.get("ad", ""), "Bizim elimizde" if s.get("bizde", false) else "Düşman elinde", str(s.get("arazi", "—"))]
+				return "%s\n%s\nArazi: %s" % [s.get("ad", ""), "Bizim elimizde" if s.get("bizde", false) else "Düşman elinde", str(ARAZI.get(str(s.get("arazi", "")), str(s.get("arazi", "—"))))]
 		return ""
 
 	func _x(i: float, n: int) -> float:
@@ -110,7 +113,7 @@ class HatCizimi extends Control:
 			if kucuk:
 				draw_circle(p, 4.0, Tema.PIRINC_ACIK if bizde else dus)
 				continue
-			var kale: bool = s.get("kale") is Dictionary and not (s.get("kale") as Dictionary).is_empty()
+			var kale: bool = str(s.get("arazi", "")) == "kale" or (s.get("kale") is Dictionary and not (s.get("kale") as Dictionary).is_empty())
 			var rr := 15.0 if kale else 11.0
 			draw_circle(p, rr + 3.0, Tema.ZEMIN)
 			if kale:
@@ -133,12 +136,18 @@ class HatCizimi extends Control:
 		if kucuk:
 			draw_line(Vector2(fx, 0), Vector2(fx, size.y), Tema.KIRMIZI_ACIK, 3.0)
 			return
+		# harbin başladığı yer
+		if c.has("baslangic"):
+			var bx := _x(clampf(float(c["baslangic"]) + 0.5, -0.45, n - 0.55), n)
+			draw_dashed_line(Vector2(bx, y - 40), Vector2(bx, y + 18), Color(Tema.ACIK, 0.45), 2.0, 5.0)
+			if absf(bx - fx) > 70.0:
+				draw_string(yazi, Vector2(bx - 70, y - 46), "harbin başı", HORIZONTAL_ALIGNMENT_CENTER, 140, 14, Color(Tema.ACIK, 0.6))
 		# cephe bayrağı
 		var dal := sin(_z * 2.4) * 3.0
 		draw_line(Vector2(fx, y + 16), Vector2(fx, y - 68), Tema.PIRINC_ACIK, 3.0)
 		draw_colored_polygon(PackedVector2Array([Vector2(fx, y - 68), Vector2(fx + 40, y - 60 + dal), Vector2(fx, y - 44)]), Tema.KIRMIZI)
 		draw_string(yazi, Vector2(24, 18), "◂ PAYİTAHT", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Tema.SOLUK)
-		draw_string(yazi, Vector2(son - 220, 18), Tema.devlet_adi(kod).to_upper() + " ▸", HORIZONTAL_ALIGNMENT_RIGHT, 220, 14, dus.lightened(0.15))
+		draw_string(yazi, Vector2(son - 220, 18), Tema.devlet_adi(kod).replace("i", "İ").replace("ı", "I").to_upper() + " ▸", HORIZONTAL_ALIGNMENT_RIGHT, 220, 14, dus.lightened(0.15))
 
 
 class OrduKarti extends PanelContainer:
@@ -153,6 +162,21 @@ class OrduKarti extends PanelContainer:
 		p.add_child(Tema.etiket("⚑ " + ad, 18, Tema.PIRINC_ACIK, "kalin"))
 		set_drag_preview(p)
 		return {"ordu": id}
+
+	## Kartın üstüne bırakılan ordu, kartın durduğu cepheye gider.
+	func _alici() -> Birakma:
+		var n: Node = get_parent()
+		while n != null and not n is Birakma:
+			n = n.get_parent()
+		return n as Birakma
+
+	func _can_drop_data(_at: Vector2, v: Variant) -> bool:
+		return v is Dictionary and (v as Dictionary).has("ordu") and _alici() != null
+
+	func _drop_data(_at: Vector2, v: Variant) -> void:
+		var a := _alici()
+		if a != null:
+			a.ordu_geldi.emit(str((v as Dictionary)["ordu"]), a.cephe)
 
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseButton and not (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
@@ -212,6 +236,10 @@ func kur(p_oyun: Object, p_harita: Control = null) -> void:
 		_kapat.call_deferred()
 		return
 	harp_id = str(suren[0])
+	if oyun.harp.has_method("hazir"):   # sırası gelen harp önce
+		var hz: Array = oyun.harp.hazir()
+		if not hz.is_empty():
+			harp_id = str(hz[0])
 	_tazele()
 	Tema.belir(self, 0.3)
 	if not _ipucu_goruldu("harp"):
@@ -272,7 +300,7 @@ func _ust_ciz() -> void:
 				_tazele())
 			_ust.add_child(b)
 	_ust.add_child(Tema.esnek())
-	_ust.add_child(_ust_sayi("Tur", "%d / %d" % [int(_bilgi.get("tur", 0)) + 1, int(_bilgi.get("azami_tur", 0))], Tema.ACIK, "Harp en geç bu turda masaya gelir."))
+	_ust.add_child(_ust_sayi("Tur", "%d / %d" % [maxi(1, int(_bilgi.get("tur", 1))), int(_bilgi.get("azami_tur", 0))], Tema.ACIK, "Harp en geç bu turda masaya gelir."))
 	var skor := int(_bilgi.get("skor", 0))
 	_ust.add_child(_ust_sayi("Harbin gidişi", "%+d" % skor, Tema.fark_rengi(skor), "Barış masasındaki kozunuz buradan gelir: cephe hattı ve kayıplar."))
 	_ust.add_child(_ust_sayi("Bizim kayıp", binlik(_bilgi.get("kayip_biz", 0)), Tema.KIRMIZI_ACIK, "Şehit, yaralı, esir ve hastalıktan ölenler."))
@@ -332,6 +360,18 @@ func _sol_ciz() -> void:
 		kol.add_child(alt)
 		k.add_child(kol)
 		_sol.add_child(k)
+	var hz: Array = _bilgi.get("hazirlik", []) if _bilgi.get("hazirlik") is Array else []
+	if not hz.is_empty():
+		var hp := Tema.panel("ince", 12)
+		var hv := Tema.dikey(3)
+		hv.add_child(Tema.etiket("BU HARBE BÖYLE GİRDİK", 14, Tema.SOLUK, "kalin"))
+		for n: Variant in hz:
+			var nd: Dictionary = n if n is Dictionary else {"iz": str((n as Array)[-1]) if n is Array and not (n as Array).is_empty() else str(n)}
+			var sebep := str(nd.get("metin", nd.get("iz", nd.get("ad", ""))))
+			if sebep != "":
+				hv.add_child(Tema.etiket("◂ " + sebep, 16, Tema.PIRINC_ACIK, "govde", true))
+		hp.add_child(hv)
+		_sol.add_child(hp)
 
 
 func _durus_ad(d: String) -> String:
@@ -399,6 +439,10 @@ func _orta_ciz() -> void:
 		var b := Tema.dugme(("● " if kod == durus else "") + str(x[1]), "muhur" if kod == durus else "pirinc", 19)
 		b.custom_minimum_size = Vector2(170, 46)
 		b.tooltip_text = str(x[2])
+		if not bitti and oyun.harp.has_method("tahmin"):
+			var on_t: Variant = oyun.harp.call("tahmin", secili, kod)
+			if on_t is Dictionary:
+				b.tooltip_text += "\n\nTahmin: %s\nKayıp: biz %s, onlar %s" % [str((on_t as Dictionary).get("metin", "")), binlik((on_t as Dictionary).get("kayip_biz", 0)), binlik((on_t as Dictionary).get("kayip_dusman", 0))]
 		b.disabled = bitti
 		b.pressed.connect(func() -> void:
 			oyun.harp.emir(secili, kod)
@@ -426,7 +470,7 @@ func _orta_ciz() -> void:
 	bk.cephe = secili
 	bk.add_theme_stylebox_override("panel", Tema.panel_stili("ince", 12))
 	bk.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bk.size_flags_stretch_ratio = 2.3
+	bk.size_flags_stretch_ratio = 2.75
 	bk.ordu_geldi.connect(_kaydir)
 	bk.tiklandi.connect(_cephe_tik)
 	var bv := Tema.dikey(8)
@@ -474,7 +518,7 @@ func _ordu_karti(o: Dictionary) -> Control:
 	k.ad = str(o.get("ad", id))
 	var on: bool = id == secili_ordu
 	k.add_theme_stylebox_override("panel", Tema.duz(Tema.CEVIZ_ACIK, Tema.KIRMIZI_ACIK if on else Tema.PIRINC_KOYU, 3, 8, 2))
-	k.custom_minimum_size = Vector2(292, 100)
+	k.custom_minimum_size = Vector2(252, 100)
 	k.mouse_default_cursor_shape = Control.CURSOR_DRAG
 	k.tooltip_text = "Sürükleyip bir cepheye bırakın; ya da tıklayın, sonra cepheye tıklayın."
 	k.tiklandi.connect(_ordu_tik)
@@ -485,9 +529,9 @@ func _ordu_karti(o: Dictionary) -> Control:
 	var pb := Button.new()
 	pb.flat = true
 	pb.custom_minimum_size = Vector2(66, 84)
-	pb.tooltip_text = "Kumandan: %s\nDeğiştirmek için tıklayın." % str(ki.get("ad", kk if kk != "" else "yok"))
+	pb.tooltip_text = "Kumandan: %s\nDeğiştirmek için tıklayın." % str(ki.get("ad", o.get("kumandan_ad", "yok")))
 	pb.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var por := Tema.portre(_gorsel(ki), str(ki.get("ad", "?")), Vector2(66, 84))
+	var por := Tema.portre(_gorsel(ki), str(ki.get("ad", o.get("kumandan_ad", "") if str(o.get("kumandan_ad", "")) != "" else "?")), Vector2(66, 84))
 	por.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pb.add_child(por)
 	pb.pressed.connect(_kumandan_sec.bind(id, k.ad, kk))
@@ -500,6 +544,8 @@ func _ordu_karti(o: Dictionary) -> Control:
 	kl.clip_text = true
 	kl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	v.add_child(kl)
+	if ki.is_empty() and str(o.get("kumandan_ad", "")) != "":
+		kl.text = str(o["kumandan_ad"])
 	v.add_child(_olcu("Güç", float(o.get("guc", 0)), float(o.get("ust", 100)), Tema.PIRINC))
 	v.add_child(_olcu("Moral", float(o.get("moral", 0)), 100.0, Tema.YESIL_ACIK))
 	v.add_child(_olcu("İkmal", float(o.get("ikmal", 0)), 100.0, Tema.MAVI_ACIK))
@@ -666,7 +712,10 @@ func _kumandan_sec(ordu: String, ordu_ad: String, simdiki: String) -> void:
 			l.clip_text = true
 			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			yz.add_child(l)
-		yz.add_child(Tema.etiket("Tutumu: %d%s" % [int(oyun.durum.deger("kisi.%s.tutum" % kid)), "  · şimdiki kumandan" if kid == simdiki else ""], 14, Tema.MUREKKEP_SOLUK))
+		var hu: Dictionary = _huner.get(kid, {})
+		if hu.has("t"):
+			yz.add_child(Tema.etiket("taarruz %+d · savunma %+d · ikmal %+d" % [int(hu.get("t", 0)), int(hu.get("s", 0)), int(hu.get("i", 0))], 15, Tema.KIRMIZI, "kalin"))
+		else: yz.add_child(Tema.etiket("Tutumu: %d%s" % [int(oyun.durum.deger("kisi.%s.tutum" % kid)), "  · şimdiki kumandan" if kid == simdiki else ""], 14, Tema.MUREKKEP_SOLUK))
 		h.add_child(yz)
 		b.add_child(h)
 		b.disabled = kid == simdiki
@@ -680,6 +729,7 @@ func _kumandan_sec(ordu: String, ordu_ad: String, simdiki: String) -> void:
 	v.add_child(kay)
 	if adaylar.is_empty():
 		v.add_child(Tema.etiket("Boşta kumandan yok.", 18, Tema.MUREKKEP_SOLUK))
+	kay.visible = not adaylar.is_empty()
 	var kap := Tema.dugme("Vazgeç", "kagit")
 	kap.pressed.connect(_pencere_kapat.bind(v))
 	v.add_child(kap)
@@ -692,6 +742,8 @@ func _adaylar(simdiki: String) -> Array:
 			if r is Array:
 				var l: Array = []
 				for x: Variant in r:
+					if x is Dictionary:
+						_huner[str((x as Dictionary).get("id", ""))] = x
 					l.append(str((x as Dictionary).get("id", "")) if x is Dictionary else str(x))
 				return l
 	var out: Array = []
@@ -753,7 +805,7 @@ func _harekat_ac(id: String) -> void:
 			if gs != "":
 				ic.add_child(Tema.zengin("[b]%s:[/b] [i]%s[/i]" % [str(_kisi(str((g as Dictionary).get("kisi", ""))).get("ad", (g as Dictionary).get("kisi", ""))), gs], 17, Tema.MUREKKEP_SOLUK))
 	var kay := Tema.kaydirma(ic)
-	kay.custom_minimum_size.y = 300
+	kay.custom_minimum_size.y = 300 if ic.get_child_count() > 0 else 0
 	v.add_child(kay)
 	for s: Variant in oyun.akis.secenekler(id):
 		var se: Dictionary = s if s is Dictionary else {}
@@ -795,6 +847,7 @@ func _tur_oyna() -> void:
 		return
 	_mesgul = true
 	_muhurle.disabled = true
+	Ses.cal(self, "top")
 	var once := {}
 	for c: Variant in _cepheler():
 		once[str(c)] = HatCizimi.hedef(_cephe(str(c)))

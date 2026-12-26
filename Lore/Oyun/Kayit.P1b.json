@@ -1,0 +1,141 @@
+{
+ "plevne_emri": {
+  "ad": "Plevne'ye giden son emir",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "kal": "Yerinde kal denildi",
+   "serbest": "Çıkış yetkisi verildi",
+   "yol": "Yol ambarla tutuldu"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P1"
+  ],
+  "tarihi": "kal"
+ },
+ "sipka_kisi": {
+  "ad": "Şıpka'nın kışı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "hazir": "Kış hattı kuruldu"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P1"
+  ],
+  "tarihi": "yok"
+ },
+ "erzurum_kafilesi": {
+  "ad": "Erzurum kafilesi",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "yolda": "Kadın ve çocuklar yolda öldü",
+   "sehirde": "Şehirde kalındı, ekmek bölüşüldü",
+   "ateskes": "Hastalar için ateşkes yapıldı"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P1",
+   "P6"
+  ],
+  "tarihi": "yolda"
+ },
+ "ermeni_askeri": {
+  "ad": "Ermenilerin asker verme kararı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "soz": "Övüldü, silah verilmedi",
+   "tabur": "Karma tabur kuruldu",
+   "bedel": "Asker yerine para alındı"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P1",
+   "P2",
+   "P4"
+  ],
+  "tarihi": "soz"
+ },
+ "ciragan": {
+  "ad": "Çırağan baskınının ardından",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "kapali": "Murad kapatıldı, konaklar dinleniyor",
+   "mahkeme": "Açık mahkeme kuruldu",
+   "topkapi": "Murad Topkapı'da ailesiyle"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P3"
+  ],
+  "tarihi": "kapali"
+ },
+ "magosa": {
+  "ad": "Magosa istasyonu",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "istasyon": "İngilizlere süreli kiralandı"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P1",
+   "P2",
+   "P5"
+  ],
+  "tarihi": "yok"
+ },
+ "bosna_kaydi": {
+  "ad": "Bosna'nın hukuku",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "sureli": "Süreli idare yazıldı",
+   "bayrak": "Osmanlı bayrağı ve memuru kaldı"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P1",
+   "P4"
+  ],
+  "tarihi": "yok"
+ },
+ "prizren": {
+  "ad": "Prizren birliği",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "goz_yumuldu": "Göz yumuldu",
+   "silahli": "Devletten silah ve maaş aldı"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P4"
+  ],
+  "tarihi": "goz_yumuldu"
+ },
+ "ilk_emir": {
+  "ad": "Harpten sonraki ilk emir",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "yildiz": "Karar Yıldız'da",
+   "kabine": "Hesap soran kabine",
+   "ordu": "Önce ordu ve mektep",
+   "para": "Önce kaime"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P3"
+  ],
+  "tarihi": "yildiz"
+ }
+}
