@@ -456,7 +456,7 @@ func _cephe_turu(hid: String, W: Dictionary, cid: String, f: Dictionary, H: Dict
 		bas = (bas - 100.0) * (1.0 if B >= 3.0 * D else 0.6)
 		var dv: Dictionary = L[int(H["hat"])]
 		for a: Dictionary in o: a["moral"] = clampf(float(a["moral"]) + 6, 5, 100)
-		olay.append("%s hattına girildi." % dv["ad"])
+		olay.append("%s hattına girildi." % str(dv["ad"]).trim_suffix(" hattı"))
 		_isgal(f, dv, true, hid)
 		for k: Dictionary in (H["kusatma"] as Array).duplicate():
 			if int(k["durak"]) <= int(H["hat"]):
@@ -496,14 +496,14 @@ func _rapor_metni(f: Dictionary, H: Dictionary, adim: int, d: float, durus: Stri
 	if H["cokus"]: s = "Hat tutmadı. Kıtalar dağınık halde geri akıyor; %s için yol açık." % dus
 	elif adim <= -2: s = "%s iki günde aşılmaz denen mevzileri aştı. Ordu ancak %s önünde durabildi." % [dus, yer]
 	elif adim < 0: s = "%s bastırdı, hat bozuldu. Yeni hat %s." % [dus, yer]
-	elif adim >= 2: s = "Düşman çözüldü; süvari önde, ordu %s hattına vardı." % yer
-	elif adim > 0: s = "Taarruz tuttu. Bayrak %s hattında." % yer
+	elif adim >= 2: s = "Düşman çözüldü; süvari önde, ordu %s hattına vardı." % yer.trim_suffix(" hattı")
+	elif adim > 0: s = "Taarruz tuttu. Bayrak %s hattında." % yer.trim_suffix(" hattı")
 	elif durus == "taarruz" and d < 0: s = "%s yönündeki taarruz tel örgü ve ateş altında kaldı; kıtalar çıktıkları sipere döndü." % on
 	elif durus == "taarruz": s = "Taarruz yer kazandı ama hattı yarmadı. %s hâlâ karşımızda." % on
 	elif durus == "oyala": s = "Artçılar çarpışa çarpışa çekiliyor, asıl kuvvet yıpranmadan duruyor."
 	elif niyet == "T" and d >= 0: s = "%s üst üste yüklendi, %s dayandı." % [dus, yer]
 	elif niyet == "T": s = "%s mevzileri dövülüyor. Hat duruyor ama siperler seyreliyor." % yer
-	else: s = "Cephe sessiz. %s hattında devriye ateşi ve kazma sesi var." % yer
+	else: s = "Cephe sessiz. %s hattında devriye ateşi ve kazma sesi var." % yer.trim_suffix(" hattı")
 	if kis and has > 0.8: s += " Kar düştü; donan nefer, vurulandan az değil." if has > kb * 0.5 else " Kış bastırdı, kaput yetişmiyor."
 	elif has > kb and has > 0.5: s += " Hastalık ve açlık kurşundan çok can alıyor."
 	return s
@@ -819,7 +819,7 @@ func tahmin(id: String, durus: String) -> Dictionary:
 		s = ("%s %s düşer." if i > 0 else "%s son hat %s yarılır.") % [_sure(n * float(W["ay"])), L[i]["ad"]]
 	elif d >= 12 and durus == "taarruz" and i < L.size() - 1:
 		yon = "ileri"
-		s = "%s %s hattına girilir." % [_sure(maxi(1, ceili((ust - b) / d)) * float(W["ay"])), L[i + 1]["ad"]]
+		s = "%s %s hattına girilir." % [_sure(maxi(1, ceili((ust - b) / d)) * float(W["ay"])), str(L[i + 1]["ad"]).trim_suffix(" hattı")]
 	elif durus == "taarruz" and d < 0: s = "Taarruz hattı oynatmaz, kan döker."
 	else: s = "%s bu dönem tutar." % L[i]["ad"]
 	return {"yon": yon, "metin": s, "d": roundi(d), "kayip_biz": roundi(float(kk[0]) * BIN / 100.0) * 100, "kayip_dusman": roundi(float(kk[1]) * BIN / 100.0) * 100}
