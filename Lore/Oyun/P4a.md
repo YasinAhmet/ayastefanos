@@ -9,6 +9,8 @@ Dağa çıkan yok. Otuz yıldır açık duran bir kürsü varken kimse dağı d�
 [eğer: makedonya = ates] Avluda bir yüzbaşı, geçen ay köprüde ölen erlerinin adını okuyor. Kimse sözünü kesmiyor.
 [eğer: midhat = itibarli] Kürsünün arkasında Midhat Paşa'nın kalın çerçeveli resmi asılı. Subaylardan biri geçerken şapkasını çıkardı.
 [eğer: harp_1897 = kazanc] Yüzbaşıların yarısı 1897'de Teselya'da teğmendi. "Kazandığımız yeri masada bırakmadınız, Makedonya'yı da bırakmayın" diyorlar.
+[eğer: hat_93 = balkan] Listenin altına bir cümle eklemişler: "93'te geçidi tutan ordu, Makedonya'yı bir yatta kaybetmez."
+[eğer: hat_93 = ayastefanos | hat_93 = edirne] Listeyi getiren yüzbaşının babası 93'te Tuna'dan yaya dönmüş. "İkinci defa yürümeyiz," diyor.
 💬 [eğer: kisi.talat != surgun] talat: "Kabineyi bize verin, subaylar akşam trenine biner. Cemiyet'in emrinde olan zabit kimsenin kapısında beklemez."
 💬 [eğer: kisi.kamil != surgun] kamil: "Kılıçla gelen hükûmet kılıçla gider. Beni getirin, Londra kapıyı açar; subayı da kışlasına ben sokarım."
 💬 mabeyinci: "Saraya sadık bir isim bulunur efendimiz. Mebusun yarısı nişan bekliyor."
@@ -33,6 +35,8 @@ Kolağası Niyazi Resne'de kasayı açtı, silahları dağıttı, iki yüz adaml
 Şimdi defteri açıp okumak size düşüyor. İlk sayfada Harbiye'nin birincileri var. Üçüncü sayfada Manastır kurmayının yarısı.
 [eğer: istihbarat = jurnal] Deftere jurnalciler de kendi düşmanlarını eklemiş. Hangi ismin gerçek olduğunu yazan memur bile bilmiyor.
 [eğer: mektepler = korku] Yıllarca gözetim altında tuttuğunuz mekteplerin yoklama defteri de zarfın içinde; iki defterdeki isimler birbirini tutuyor.
+[eğer: hat_93 = balkan] Üçüncü sayfadaki birkaç ismin yanında babasının künyesi de var: 93'te geçitte kalanlar.
+[eğer: hat_93 = ayastefanos] Aranan evlerin çoğundan aynı harita çıkmış: 1877'nin hududu, kırmızı kalemle.
 💬 serasker: "Bunlar mektebin en iyileri. Hepsini alırsanız Rumeli'de bölük kumandanı kalmaz, taburu çavuş yürütür."
 💬 mabeyinci: "Affederseniz Eylül'de ikinci Niyazi çıkar. Fizan'ın havası fikri kurutur."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 93|Bardakçı, *Enver*, p. 93]] · [[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 19|Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 19]] · İhtilalin bastırılması kurgudur.
@@ -80,6 +84,8 @@ Anadolu'dan yola çıkardığınız redifler Selanik iskelesinde karşılanıyor
 [eğer: makedonya = ates] Telgrafı çeken memurlar altı yıldır köy yangını yazıyordu. Bu ay ilk defa sevinç yazdılar.
 [eğer: makedonya = sakin | makedonya = islahat] Rumeli bu yaz sakindi, köyler yanmıyordu. Subayları kaldıran köylerin hali olmadı; Reval'de iki hükümdarın yatta ne konuştuğu oldu.
 [eğer: harp_1897 = yenilgi] Beyannamenin altında 1897'yi anan bir satır var: "Teselya'da ölenlerin hesabı da sorulacaktır."
+[eğer: hat_93 = balkan] Telgrafların birinde tehdit yok, sitem var: "Geçitleri tutan padişahın Meclis'ten çekinmesine şaşıyoruz."
+[eğer: hat_93 = ayastefanos & mesrutiyet = tatil] Resne'den gelen telgraf 1878'i hatırlatıyor: Meclis'in kapandığı kış Rus Yeşilköy'deydi. İkisini aynı satıra yazmışlar.
 💬 said_pasa: "Bu gece ilan ederseniz gazeteler sabah 'padişahımız verdi' yazar. Yarın gece aynı cümle yazılmaz."
 💬 serasker: "Redifler yolda. Ama maaşları yolda değil efendimiz; iki ayda bir ödüyoruz, onu da eksik."
 💬 mabeyinci: "Bu telgraflarda 'yahut' diye başlayan cümleler var. Veliahdın adı geçiyor."

@@ -260,9 +260,11 @@ func _hazirlik(id: String, W: Dictionary) -> Dictionary:
 		if ro in ["tam", "saglam"]:
 			ned.append(["rumeli_ordusu", "120 tabur terhis edilmedi, silah altında."])
 			_ekle(ek, "o2", [8, 4, 0]); _ekle(ek, "o5", [8, 4, 0]); g += 2; m += 3; ik += 3
-			for c: String in ["trakya", "makedonya"]: dus[c] = 0.86   # 120 tabur yerindeyken hasım yığınağını ihtiyatla yapar
+			for c: String in ["trakya", "makedonya"]: dus[c] = 0.80   # 120 tabur yerindeyken hasım yığınağını ihtiyatla yapar
 		if _olgu("balkan_ittifak") == "catlak":
 			ned.append(["balkan_ittifak", "Balkan ittifakı çatlak: devletlerden biri dışarıda."]); dus["makedonya"] = 0.55; dus["trakya"] = float(dus.get("trakya", 1.0)) * 0.88
+		if _olgu("ordu_reformu") == "tam":
+			for c: String in ["trakya", "makedonya"]: dus[c] = float(dus.get(c, 1.0)) * 0.92
 		if _olgu("arnavutluk") in ["sadik", "ozerk"]: _ekle(ek, "o7", [4, 5, 3])
 	if id in ["buyuk", "itilaf", "tarafsiz"]:
 		var bs: String = _olgu("balkan_sonuc")

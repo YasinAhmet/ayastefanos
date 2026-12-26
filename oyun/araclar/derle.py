@@ -1138,6 +1138,10 @@ HARFLE = re.compile(r"Patrik|Ormanyan|piskopos|Sultan(?!ı)|Hanım|Rahibe|Şeyh|
 ZABIT = re.compile(r"kumandan|Miralay|Kaymakam|Binbaşı|Kolağası|Yüzbaşı|zabit|Ferik|Müşir|Serasker|müdafii|Bahriye|Harbiye", re.I)
 
 
+def tr_kucuk(w):
+    return w.replace("I", "ı").replace("İ", "i").lower()
+
+
 def portre_sec(kid, x):
     """Kişinin portresi: gravür varsa o; yoksa unvanına göre siluet; din adamı, kadın ve aşiret reisi için baş harf (null)."""
     if os.path.exists(os.path.join(PORTRE, kid + ".png")):
@@ -1646,6 +1650,11 @@ def yaz(yol, temel, T, olaylar, kopuk):
     v["dunya"] = temizle(T["Dunya"]) or {"olaylar": [], "yillik": []}
     v["olaylar"] = cikan
     v["sonlar"] = temizle(T["Sonlar"]) or temel.get("sonlar", {})
+    # cümle ortasında da büyük yazılacak ilk kelimeler ("Çünkü 1877'de Plevne'yi…"): metinlerde hiç küçük geçmeyenler
+    govde = " ".join(m["t"] for e in cikan for m in e["metin"] + e["gorus"]) + " " + " ".join(s["sonuc"] for e in cikan for s in e["secenek"])
+    kucukler = set(re.findall(r"(?<![\w’'])[a-zçğıöşüâîû]+", govde))
+    ilk = {re.match(r"[\"“'‘]*([\w-]+)", s["iz"])[1] for e in cikan for s in e["secenek"] if s.get("iz") and re.match(r"[\"“'‘]*([\w-]+)", s["iz"])}
+    v["ozel"] = sorted(w for w in ilk if tr_kucuk(w) not in kucukler)
     v["gazete"] = temizle(T["Gazete"]) or {"adlar": [], "mansetler": []}
     v = bozuk_at(v)
     v["sozluk"] = dict(temel.get("sozluk", {}))

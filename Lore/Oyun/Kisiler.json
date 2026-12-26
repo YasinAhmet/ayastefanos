@@ -243,7 +243,7 @@
   "metin": "Maaş ayı gelince nazırın kapısında o bekler. Kısa vadeli akçe verir, faizini peşin keser. Hazinenin hangi gelirinin kime rehinli olduğunu nazırdan iyi bilir.",
   "donem": [
    1873,
-   1908
+   1914
   ]
  },
  "ignatiyev": {
@@ -669,7 +669,7 @@
   "tutum": 60,
   "durum": "bosta",
   "savunur": "Listedeki subayların bir gecede toplanmasını ister.",
-  "metin": "Selanik'te Cemiyet'in izini süren saray adamıdır; Enver'in kayınbiraderidir. Haziran 1908'de vurulur, yaralı kurtulur. Raporu İstanbul'a sizi de korkutacak kadar kalın gelir.",
+  "metin": "Selanik'te Cemiyet'in izini süren saray adamıdır; Enver'in eniştesidir. Haziran 1908'de vurulur, yaralı kurtulur. Raporu İstanbul'a sizi de korkutacak kadar kalın gelir.",
   "donem": [
    1905,
    1909
@@ -877,7 +877,7 @@
   "tutum": 55,
   "durum": "bosta",
   "savunur": "Bütçeyi denk, memleketi harp dışında tutmak ister.",
-  "metin": "Selaniklidir; Cemiyet'in para bilen adamıdır. 1 Ağustos 1914'te Alman ittifakının metnini okur ve taslak sanır. Gemiler Karadeniz'e çıkınca istifa eder, 1917'de Maliye'ye döner.",
+  "metin": "Selaniklidir; Cemiyet'in para bilen adamıdır. Ağustos 1914'te Alman ittifakının metnini okur ve taslak sanır. Gemiler Karadeniz'e çıkınca istifa eder, 1917'de Maliye'ye döner.",
   "donem": [
    1908,
    1919
@@ -994,7 +994,7 @@
   "tutum": 55,
   "durum": "bosta",
   "savunur": "Karanlıkta yürümeden önce bir gün talim ve keşif ister.",
-  "metin": "Gazi Ahmed Muhtar'ın oğludur. 31 Mart'ta askerin hedefindedir. 1912'de babasının kabinesinde Bahriye Nazırı'dır; harp çıkınca Trakya'da kolordu kumanda eder.",
+  "metin": "Gazi Ahmed Muhtar'ın oğludur. 31 Mart'ta askerin hedefindedir. 1910'da, sonra 1912'de babasının kabinesinde Bahriye Nazırı'dır; harp çıkınca Trakya'da kolordu kumanda eder.",
   "donem": [
    1897,
    1919
@@ -1553,7 +1553,7 @@
   "tutum": 50,
   "durum": "bosta",
   "savunur": "Bakü'ye kimseden izin beklemeden girmek ister.",
-  "metin": "Enver'in küçük kardeşidir; Trablusgarp'ta Sünusilerle çarpışır. 1918'de Kafkas İslam Ordusu'nu kurar, 15 Eylül'de Bakü'ye girer. Almanlar bu yürüyüşü istemez.",
+  "metin": "Enver'in küçük kardeşidir; Trablusgarp'ta Sünusilerin yanında çarpışır. 1918'de Kafkas İslam Ordusu'nu kurar, 15 Eylül'de Bakü'ye girer. Almanlar bu yürüyüşü istemez.",
   "donem": [
    1911,
    1919
@@ -1568,7 +1568,7 @@
   "savunur": "Dönenlere evlerinin kapısını, yetimlere adlarını geri ister.",
   "metin": "1918 sonunda elinde bir liste vardır: köy, nüfus, kalan. Yetimhanelerdeki çocukların kimin olduğu her gün yeniden sorulur.",
   "donem": [
-   1916,
+   1908,
    1919
   ]
  },
@@ -1644,7 +1644,7 @@
   "tutum": 55,
   "durum": "gorevde",
   "savunur": "Kömür, kazan ve bir zırhlı daha ister.",
-  "metin": "Koltuk 1908'den sonra kabineden kabineye geçer. Donanma programlarını ve bağış kampanyalarını o savunur.",
+  "metin": "Koltuk kabineden kabineye geçer, defter aynı kalır: kömür, paslı kazan, ödenmemiş tayfa maaşı. Donanma programını Maliye'ye karşı o savunur.",
   "donem": [
    1873,
    1919
@@ -1774,7 +1774,7 @@
   "tutum": 50,
   "durum": "bosta",
   "savunur": "Trablus'a giden altının hesabını ister.",
-  "metin": "Ekim 1911 – Şubat 1912 arasında Said Paşa'nın kabinesindedir. Yerini Cavid Bey'e bırakır.",
+  "metin": "Mayıs 1911'de Cavid Bey'in yerine Maliye'ye gelir, Said Paşa'nın kabinesinde Şubat 1912'ye kadar kalır. Yerini yine Cavid Bey'e bırakır.",
   "donem": [
    1908,
    1912
@@ -2089,6 +2089,19 @@
   "metin": "Padişahın kapısında bekler; kimin içeri gireceğini, hangi telgrafın önce okunacağını o ayarlar. Adını kimse sormaz, selamını herkes bekler.",
   "donem": [
    1873,
+   1919
+  ]
+ },
+ "harbiye_nazir": {
+  "ad": "Harbiye Nazırı",
+  "unvan": "Harbiye Nazırı",
+  "gorsel": null,
+  "tutum": 50,
+  "durum": "gorevde",
+  "savunur": "Terhisin sayısını ve silahın listesini kendi elinde tutmak ister.",
+  "metin": "Mütarekeden sonra koltuk birkaç ayda bir el değiştirir. Nazır depoların anahtarını İtilaf zabitleriyle paylaşır, terhis emrini o imzalar.",
+  "donem": [
+   1918,
    1919
   ]
  },
@@ -2563,9 +2576,18 @@
   },
   {
    "gorev": "harbiye",
-   "kisi": "riza_pasa",
+   "kisi": "serasker",
    "y1": 1877,
    "m1": 8,
+   "y2": 1890,
+   "m2": 12,
+   "kosul": null
+  },
+  {
+   "gorev": "harbiye",
+   "kisi": "riza_pasa",
+   "y1": 1891,
+   "m1": 1,
    "y2": 1908,
    "m2": 7,
    "kosul": null
@@ -2593,15 +2615,6 @@
    "kisi": "ali_riza_pasa",
    "y1": 1909,
    "m1": 2,
-   "y2": 1909,
-   "m2": 2,
-   "kosul": null
-  },
-  {
-   "gorev": "harbiye",
-   "kisi": "nazim_pasa",
-   "y1": 1909,
-   "m1": 3,
    "y2": 1909,
    "m2": 3,
    "kosul": null
@@ -2701,6 +2714,15 @@
    "kisi": "ahmed_izzet",
    "y1": 1918,
    "m1": 10,
+   "y2": 1918,
+   "m2": 10,
+   "kosul": null
+  },
+  {
+   "gorev": "harbiye",
+   "kisi": "harbiye_nazir",
+   "y1": 1918,
+   "m1": 11,
    "y2": 1919,
    "m2": 12,
    "kosul": null
@@ -2719,6 +2741,15 @@
    "kisi": "ziya_pasa",
    "y1": 1908,
    "m1": 8,
+   "y2": 1909,
+   "m2": 1,
+   "kosul": null
+  },
+  {
+   "gorev": "maliye",
+   "kisi": "rifat_bey",
+   "y1": 1909,
+   "m1": 2,
    "y2": 1909,
    "m2": 3,
    "kosul": null
@@ -2747,23 +2778,14 @@
    "y1": 1909,
    "m1": 7,
    "y2": 1911,
-   "m2": 1,
-   "kosul": null
-  },
-  {
-   "gorev": "maliye",
-   "kisi": "maliye_nazir",
-   "y1": 1911,
-   "m1": 2,
-   "y2": 1911,
-   "m2": 9,
+   "m2": 4,
    "kosul": null
   },
   {
    "gorev": "maliye",
    "kisi": "nail_bey",
    "y1": 1911,
-   "m1": 10,
+   "m1": 5,
    "y2": 1912,
    "m2": 1,
    "kosul": null
@@ -2869,7 +2891,7 @@
   },
   {
    "gorev": "bahriye",
-   "kisi": "hobart",
+   "kisi": "bahriye_nazir",
    "y1": 1873,
    "m1": 1,
    "y2": 1879,
@@ -2917,6 +2939,15 @@
    "kisi": "bahriye_nazir",
    "y1": 1910,
    "m1": 7,
+   "y2": 1910,
+   "m2": 10,
+   "kosul": null
+  },
+  {
+   "gorev": "bahriye",
+   "kisi": "mahmud_muhtar",
+   "y1": 1910,
+   "m1": 11,
    "y2": 1911,
    "m2": 9,
    "kosul": null
@@ -3004,9 +3035,18 @@
   },
   {
    "gorev": "bahriye",
-   "kisi": "bahriye_nazir",
+   "kisi": "ali_riza_pasa",
    "y1": 1918,
    "m1": 11,
+   "y2": 1919,
+   "m2": 2,
+   "kosul": null
+  },
+  {
+   "gorev": "bahriye",
+   "kisi": "bahriye_nazir",
+   "y1": 1919,
+   "m1": 3,
    "y2": 1919,
    "m2": 12,
    "kosul": null
@@ -3112,7 +3152,7 @@
   },
   {
    "gorev": "dahiliye",
-   "kisi": "ibrahim_hakki",
+   "kisi": "halil_mentese",
    "y1": 1911,
    "m1": 2,
    "y2": 1911,

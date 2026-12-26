@@ -75,6 +75,7 @@ Masada iki harita var: birinde ok işaretleri Sofya'ya bakıyor, ötekinde siper
 [eğer: sec.iki_plan = 2] Trakya'nın ambarları boş; 1910'un parası dağ topu olup Üsküp'e gitti.
 [eğer: ordu.o2.guc < 30] Kadrolar yerinde, sıralar seyrek. Bölük yoklaması kırk isimden sonra bitiyor.
 [eğer: hazine < 15] Kasada harbin ilk haftasının ekmek parası yok. Levazım, un tüccarına makbuz veriyor; tüccar makbuzu değil anahtarlarını saklıyor.
+[eğer: hat_93 = balkan] Kırkkilise'deki karargâhın duvarında 93'ün geçit krokileri asılı. O gün de sayıca azdık.
 💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Hazır ordu bekletilmez. Kırkkilise'den çıkalım, ilk hafta bizim olsun."
 💬 hochwachter: "Seferberlik bitene kadar yer verin. Bulgar hızlı gelecek ve çabuk yorulacak."
 💬 [eğer: (rumeli_ikmal < 45) & kisi.mahmud_sevket != oldu] mahmud_sevket: "Ordu var, yol yok. Üç günden fazla ilerlerse ekmeği yetişmez."
@@ -109,6 +110,8 @@ Karadağ, Sırbistan, Bulgaristan, Yunanistan. Dört harp ilanı, on gün. Şark
 [eğer: harp_1897 = kazanc | harp_1897 = bos_zafer] Yaşlı çavuşlar Dömeke'yi anlatıyor: o harpte karşımızda tek devlet vardı.
 [eğer: ordu.o2.guc < 20] Şark Ordusu'nun mevcut cetveli tek sayfaya sığdı.
 [eğer: hazine < 15] Kasada harbin ilk haftasının ekmek parası yok. Levazım, un tüccarına makbuz veriyor; tüccar makbuzu değil anahtarlarını saklıyor.
+[eğer: hat_93 = ayastefanos] Çorlu köylüleri sabahtan arabalarını yüklüyor. Kimse emir vermedi; 93'te emir beklemişlerdi.
+[eğer: hat_93 = balkan & dogu_rumeli = bulgar] 93'te tuttuğunuz geçitler bugün Bulgar ordusunun gerisinde. Övündüğünüz siperler karşı tarafta kaldı.
 💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Bekleyen ordu bozulur. Hududa yürüyelim, Sofya'da görüşürüz."
 💬 hochwachter: "Derhal taarruz yapılabilecek en büyük hatadır. Çorlu'ya, gerekirse Çatalca'ya çekilip toplanın."
 💬 [eğer: (harp.trablus = suruyor) & kisi.mahmud_sevket != oldu] mahmud_sevket: "En iyi kurmaylarımız çölde. Haritayı okuyacak adam arıyorum."
@@ -695,6 +698,8 @@ Londra'da biri cetvelle bir çizgi çekti: Midye'den Enez'e. Edirne çizginin ö
 [eğer: koltuk = ahrar | koltuk = saray] İmza sizden istenecek, suç da. Kulüpler şimdiden sizin adınızı ezberletiyor.
 Adaların ne olacağına altı elçi karar verecek.
 Kâğıdın altında üç satırlık yer bırakmışlar. Şart yazmak için değil, mühür için.
+[eğer: hat_93 = balkan] 1878'de geçitleri tutmuş bir devletin murahhasısınız. Bunu masada yalnız siz hatırlıyorsunuz.
+[eğer: hat_93 = ayastefanos] 1878'de düşman Yeşilköy'e gelmiş, Edirne yine de geri verilmişti. Bu defa çizgiyi mürekkeple çektiler.
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "İmzalayalım. Ordunun nefes alması bir vilayetten kıymetli artık."
 💬 fethi: "Bu bozgunun bir muhasebesi olmazsa Cemiyet de kalmaz, ordu da."
 💬 cavid: "Madem veriyoruz, yanına bir fatura koyalım: gümrük, postaneler, kapitülasyonlar."

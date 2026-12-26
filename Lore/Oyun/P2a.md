@@ -386,7 +386,7 @@ Harp borcu büyüttü. Yine de istenen teminat, korktuğunuzdan küçük.
 ### 1881-12 · Boş kasa, dolu masa
 `id: muharrem_dar` · `tur: zorunlu` · `cipa: C1` · `yer: istanbul` · `iplik: kasa` · `yuva: muharrem`
 `kosul: hazine <= 8 | (hazine <= 25 & (borc >= 80 | berlin = agir))`
-Memur maaşı beş aydır verilmiyor. Harbiye Nezareti'nin önünde zabitler battaniye satıyor. Alacaklı murahhasları bunu otelden Babıâli'ye gelirken gördü ve ilk tekliflerini geri çekti.
+Memur maaşı beş aydır verilmiyor. Seraskerlik kapısının önünde zabitler battaniye satıyor. Alacaklı murahhasları bunu otelden Babıâli'ye gelirken gördü ve ilk tekliflerini geri çekti.
 [eğer: berlin = agir] Barışın yükü omzunuzda. Rusya da sırada bekliyor, onun tazminatı bu masada adsız oturuyor.
 
 Borç inecek, altı gelir yedi kişilik bir kurula geçecek. Kitaplar imzanın ayında ayrılır, kasanın halinde ayrılmaz.
@@ -1026,6 +1026,8 @@ Bayram tebriki yarım kaldı. Filibe'de vali devrilmiş, Prens Aleksandr birliğ
 [eğer: ordu.o2.yer != misir] Edirne'de tayın üçte bire inmiş. Zabitler alacak senetlerini yarı fiyatına kırdırıyor.
 
 Kasada bir harbin ilk haftasına yetecek para da yok. Hak ise kâğıtta, taze duruyor.
+[eğer: hat_93 = ayastefanos] 93'te eriyen alayların yeri yedi yıldır doldurulmadı. Serasker eksikleri saymaktan vazgeçmiş, dolu olanları sayıyor.
+[eğer: hat_93 = balkan] Avrupa hâlâ 93'te geçitleri tutan orduyu hesaba katıyor. O ordunun adı duruyor, maaşı durmuyor; bunu kimse düzeltmesin.
 💬 kamil: "Yürüyemediğimizi yalnız biz biliyoruz, Efendimiz. Onlara hakkımızı satalım, zaafımızı değil."
 💬 said_pasa: "Protesto edelim. Hakkından vazgeçmeyen devlet, geri dönecek yeri olan devlettir."
 💬 galata_bankeri: "Prensin Viyana'da kredisi var. Peşin isterseniz peşin verir."
@@ -1052,6 +1054,9 @@ Berlin Antlaşması size Balkan geçitlerinde asker hakkı veriyor. Rus subaylar
 [eğer: ordu_reformu = tam] Goltz'un deposu Edirne'de. Taburlar yirmi dört saatte tam teçhizatla trene biner; bunu iki güz önce denediler.
 [eğer: bulgar_1876 = kiyim] Avrupa gazeteleri daha asker kımıldamadan 1876'nın resimlerini yeniden bastı.
 [eğer: mesrutiyet = acik | mesrutiyet = kisitli] Meclis kapısında Filibeli muhacirler bekliyor. İçeride bir mebus antlaşmanın maddesini ezbere okudu.
+[eğer: hat_93 = ayastefanos] Yedi yıl önce Rus ordusu aynı demiryolunun ucuna, Yeşilköy'e kadar gelmişti. Odadaki paşaların yarısı o günden beri 'yürüyelim' demiyor, 'yürüsek' diyor.
+[eğer: hat_93 = edirne] 93'te Rus'u durduran siperler Edirne'nin önünde duruyor. Filibe o gün de çizginin öte yanında kalmıştı.
+[eğer: hat_93 = balkan] 93'te Rus bu geçitleri aşamadı. Sofya'daki prens bunu bildiği için haberi telgrafla değil, özürle yolladı.
 💬 osman_pasa: "Yirmi dört saat içinde yürürsek muharebe olmaz. Bir hafta beklersek harp olur."
 💬 yusuf_riza: "Petersburg da istemiyor bu birliği. Bırakın, prensi Çar cezalandırsın."
 💬 said_pasa: "Bu işi köylü yaptı diyen de var, prens yaptırdı diyen de. Kim yaptıysa, bizim ne yapacağımıza bakıyor."

@@ -35,6 +35,7 @@ func _cek(ad: String, sn := 1.0) -> void:
 	if not _ister(ad):
 		return
 	cekilen[ad] = true
+	RenderingServer.render_loop_enabled = true
 	await _bekle(sn)
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(out.path_join(ad + ".png"))
@@ -73,7 +74,8 @@ func _canli(yil: int) -> void:
 	ana.set("elle", false)
 	(load("res://oyun/arayuz/menu.gd") as GDScript).set("hiz", 12.0)
 	Engine.time_scale = 10.0
-	Engine.max_fps = 30
+	Engine.max_fps = 60
+	RenderingServer.render_loop_enabled = false   # kimsenin bakmadığı kareler çizilmesin; _cek açar
 	ana.call("yeni", yil, 11)
 	var oyun: RefCounted = ana.get("oyun")
 	var durum: RefCounted = oyun.get("durum")
@@ -83,6 +85,7 @@ func _canli(yil: int) -> void:
 	var sinir: int = int(OS.get_environment("CANLI_SN")) if OS.has_environment("CANLI_SN") else 140
 	var bas := Time.get_ticks_msec()
 	var i := 0
+	var kayitli := false
 	while Time.get_ticks_msec() - bas < sinir * 1000:
 		i += 1
 		await _bekle(0.5)
@@ -120,10 +123,18 @@ func _canli(yil: int) -> void:
 			print("canlı: SONA vardı; menü açıldı: ", ana.get("menu") != null)
 			break
 		say[ad] = int(say.get(ad, 0)) + 1
+		if int(say[ad]) == 30 and not kayitli:   # kaydet, menüye dön, kaldığı yerden devam et
+			kayitli = true
+			var once: int = ((durum.get("d") as Dictionary)["kayit"] as Array).size()
+			ana.call("kaydet")
+			ana.call("devam")
+			print("canlı: kaydet/devam ", once, " → ", ((durum.get("d") as Dictionary)["kayit"] as Array).size())
 		var iz := "%s/%s %s %d" % [durum.call("deger", "yil"), durum.call("deger", "ay"), ad, ks]
 		ayni = ayni + 1 if iz == son else 0
 		if ayni == 40:
 			print("canlı: TAKILDI ", iz)
+			RenderingServer.render_loop_enabled = true
+			await _bekle(3.0)
 			var g := root.get_texture().get_image()
 			g.save_png(out.path_join("takildi_%d.png" % yil))
 			break

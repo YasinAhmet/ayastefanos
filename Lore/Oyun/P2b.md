@@ -98,7 +98,7 @@ Berlin, Viyana ve Roma tasdik istiyor. Fransız sefiri Montebello "yaparsanız b
    ◦ iz: Tahliye sözüne Fransa'yı kefil ettiniz.
 ? Tarihte: Mukavele tasdik edilmedi; Wolff temmuzda İstanbul'dan ayrıldı, İngiliz askeri kaldı ([[Osmanlı Arap Coğrafyası ve Avrupa Emperyalizmi (Ali Akyıldız)#p. 450|Akyıldız, *Osmanlı Arap Coğrafyası ve Avrupa Emperyalizmi*, p. 450]]).
 
-### 1887-10 · Cenevre'den gelen harfler
+### 1888-03 · Cenevre'den gelen harfler
 `id: hincak` · `tur: zorunlu` · `yer: van` · `iplik: dogu`
 Cenevre'de altı yedi Ermeni talebe bir gazete ve bir komite kurdu; adı Hınçak, çan demek. Van'da Portakalyan'ın eski talebeleri iki yıldır başka bir teşkilat yürütüyor: Armenakan. Programlarında Bulgar misali var. Önce silah, sonra Avrupa.
 
@@ -474,7 +474,7 @@ Vali "ortalık yatıştı" diyor. Dükkânların yarısı kapalı. Gençlerden b
 Hınçak, Kumkapı kilisesinden Yıldız'a yürüyüş çağrısı yaptı. Bildiri dün gece kapılara atıldı. Bu sabah aynı mesele Meclis'te: Erzurum mebusu kürsüye bir dosya koydu, içinde aşiret vergisi makbuzları var.
 
 Komite telaşlı. Köylünün derdi kürsüde konuşulursa yürüyecek kalabalık azalır. Sizin mabeyn de telaşlı; makbuzlarda iki paşanın adı geçiyor.
-[eğer: sec.hincak = 4] Dosyayı hazırlayan, 1887'de Van'a yolladığınız üç mebus.
+[eğer: sec.hincak = 4] Dosyayı hazırlayan, 1888'de Van'a yolladığınız üç mebus.
 💬 patrik_asikyan: "Kürsü açık kaldıkça kilisemi komiteye kaptırmam. Kapanırsa söz veremem."
 💬 yusuf_riza: "Bir mebus bugün paşayı sorarsa yarın padişahı sorar."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 194|Gürün, *The Armenian File*, p. 194]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 695|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 695]]
@@ -598,7 +598,7 @@ Neredeyse bedava. Ama bir reisin omzuna konan apolet bir daha sökülmez; eski d
 [eğer: elviye = osmanli] Kars sizde kaldı, hudut geniş. Zeki Paşa'nın acelesini İstanbul'da herkes anlamıyor.
 [eğer: sec.musa_bey = 2] Mutki beyleri ilk toplantıya gelmedi: "Musa'yı mahkûm eden devletin sancağını taşımayız."
 [eğer: sec.musa_bey = 3] Listenin başında Musa Bey'in adı var; rütbesi hazır.
-[eğer: mesrutiyet = acik | mesrutiyet = kisitli] Meclis'te bir mebus sordu: "Bu alaylar kanuna mı bağlı, reise mi?" Harbiye Nazırı cevabı yazılı vereceğini söyledi.
+[eğer: mesrutiyet = acik | mesrutiyet = kisitli] Meclis'te bir mebus sordu: "Bu alaylar kanuna mı bağlı, reise mi?" Serasker cevabı yazılı vereceğini söyledi.
 💬 zeki_pasa: "Bu süvari zaten orada. Bizim olmazsa Rus'un olur."
 💬 goltz: "Disiplini olmayan süvari hududu bozar. İlk harpte ganimete gider, ikinci gün evine döner."
 💬 maliye_nazir: "Jandarma maaş ister, hâkim maaş ister. Aşiret yalnız nişan istiyor."

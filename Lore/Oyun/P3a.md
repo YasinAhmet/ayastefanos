@@ -94,7 +94,7 @@ Valilerin elinde mühürlü bir talimat, kışlada dolaşmaya hazır taburlar va
 💬 riza_pasa: "Alayları kışlaya çekerseniz sınırda boşluk kalır. Şehri kurtarırken Van'ı düşünün."
 💬 tevfik_pasa: "Konsoloslar zaten yazıyor. Bizim masamızda yazarlarsa hiç olmazsa ne yazdıklarını görürüz."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 211|Gürün, *The Armenian File*, p. 211]] · *şehirler, tarihler, Trabzon'da vurulan paşalar* · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 697|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 697]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 58|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 58]]
-1. **Vali, kumandan ve metropolit aynı deftere imza atsın; ölen olursa üçü sorumlu.**
+1. **Vali, kumandan ve Ermeni murahhasası aynı deftere imza atsın; ölen olursa üçü sorumlu.**
    `olgu dogu_1895 = onlendi; nufus ermeni -1% @dogu olum; hazine -8; guven ermeni +10; guven kurt -8; iliski IN +10; kisi sakir_pasa tutum +8`
    → Kurşun atılan yerler oluyor, yanan dükkânlar oluyor. Defterlerde yine de ölü adları var ve her adın yanında üç imza duruyor. Çuhacı üçüncü gün anahtarını geri alıyor.
    ◦ iz: Doğuda valileri ölenlerden sorumlu tuttunuz.
@@ -156,7 +156,7 @@ Altı devletin Halep konsolosları aracılık teklif etti. Şartları kısa: sil
    `kisi izmirliyan tutum +10; guven ermeni +8; hazine -4; asayis halep +5; iliski RU -4; mesruiyet +4; ordu o5 moral -5`
    → İzmirliyan'ın gönderdiği iki rahip kızakla kasabaya giriyor. Subaylar on gün sonra çıkıyor. Kışla kasabanın dışına, su başına yeniden yapılacak. Kuşatmadaki taburlar kar altında on gün daha bekledi; donan ayaklar pazarlığın hesabına yazılmıyor.
    ◦ iz: Zeytun'u konsolossuz, Patrikhane eliyle yatıştırdınız.
-? Tarihte: Anlaşma altı devletin aracılığıyla yapıldı; ölümlerin çoğu salgındandı ([[The Armenian File (Kâmuran Gürün)#p. 217|Gürün, *The Armenian File*, p. 217]]).
+? Tarihte: Anlaşma altı devletin aracılığıyla yapıldı; ölü sayısı çelişir: Gürün ölümleri salgına bağlar, aktardığı Lepsius 6.000 Ermeni'nin öldürüldüğünü yazar ([[The Armenian File (Kâmuran Gürün)#p. 217|Gürün, *The Armenian File*, p. 217]]).
 
 ### 1896-03 · Bir rahibenin defteri
 `id: yetim_defteri` · `tur: tepki` · `yer: mamuretulaziz` · `iplik: dogu`

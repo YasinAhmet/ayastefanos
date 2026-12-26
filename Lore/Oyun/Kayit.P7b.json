@@ -1,0 +1,291 @@
+{
+ "rampa_isi": {
+  "ad": "Rumeli istasyonları",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Rampasız",
+   "rampa": "Rampalar döküldü",
+   "depo": "Silah depoları dağıtıldı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "arnavut_harfi": {
+  "ad": "Arnavut mektepleri",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "İzin yok",
+   "serbest": "Kendi harfleriyle açık",
+   "mufettis": "Müfettiş gözünde"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "sofya_kapisi": {
+  "ad": "Sofya'yla gizli hat",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Murahhas gitmedi",
+   "acik": "Murahhas konuşuyor",
+   "kagit": "Mektep ve kilise kâğıdı verildi",
+   "sizdi": "Belgrad duydu"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "rodos_tabya": {
+  "ad": "Rodos'un savunması",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Tabyasız",
+   "tabya": "Toplar yerinde",
+   "milis": "Adalılar silahlı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "derne_yolu": {
+  "ad": "Çöl yolu",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Kapalı",
+   "para": "Altın kervanı işliyor",
+   "hekim": "Hastane kervanı gitti"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "toros_vardiya": {
+  "ad": "Toros tünelleri",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Gündüz işi",
+   "gece": "Üç vardiya, ücretli amele",
+   "asker": "Amele taburu kazıyor"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "kaput_sayimi": {
+  "ad": "Erzurum ambarı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Sayılmadı",
+   "sayildi": "Kapı açılıp sayıldı",
+   "dikim": "Yerinde kaput dikiliyor"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "ada_pazari": {
+  "ad": "Adalar pazarlığı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Konuşulmadı",
+   "kira": "Muhtariyet ve bayrak formülü",
+   "takas": "Ahali takası formülü"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "sam_kursusu": {
+  "ad": "Şam'ın dili",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Söz verilmedi",
+   "arapca": "Mahkemede ve mektepte Arapça",
+   "heyet": "Şam'da dinleme heyeti"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "serif_hesabi": {
+  "ad": "Mekke'yle hesap",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Açılmadı",
+   "altin": "Aylık altın",
+   "tren": "Zırhlı tren ve muhafız"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "bogaz_mayin": {
+  "ad": "Boğaz'ın mayınları",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Eski hatlar",
+   "gizli": "Gizli hat döküldü",
+   "ilan": "Hat ilan edildi, kılavuz var"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "zohrab_sozu": {
+  "ad": "Zohrab'la yemek",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Yenmedi",
+   "soz": "Söz verildi",
+   "uyari": "Kapalı kapıda uyarıldı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "bit_ocagi": {
+  "ad": "Bit ocakları",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Kurulmadı",
+   "ocak": "Fırın ve hamam hattı",
+   "karantina": "Yollar kapandı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "engelleyen_vali": {
+  "ad": "Emri durduran vali",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Kimse",
+   "yerinde": "Yerinde tutuldu",
+   "azil": "Alındı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "kafile_ekmegi": {
+  "ad": "Kafilelerin yolu",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Tedbir yok",
+   "muhafiz": "Erzak ve seçme muhafız",
+   "menzil": "Menzil ambarı açıldı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "beyrut_vapuru": {
+  "ad": "Beyrut'un buğdayı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Gitmedi",
+   "vapur": "Tarafsız bayrakla vapur",
+   "tren": "Askerin vagonundan"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "asker_ailesi": {
+  "ad": "Asker ailesi",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Beş kuruş",
+   "zam": "Maaş fiyata bağlandı",
+   "un": "Para yerine un"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "mk_isi": {
+  "ad": "Mustafa Kemal'in yeri",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Belirsiz",
+   "serbest": "Kendi raporuyla kumanda",
+   "bagli": "Alman karargâhına bağlı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "vurguncu": {
+  "ad": "Harp zenginleri",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Dokunulmadı",
+   "ip": "Biri asıldı",
+   "nazir": "Biri iaşenin başında",
+   "defter": "Kazanç vergisi"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "yetim_evi": {
+  "ad": "Yetimhaneler",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Kapı kapı",
+   "karma": "İsimleriyle, bir arada",
+   "sanat": "Sanat ocağı"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "bern_bankeri": {
+  "ad": "Bern'deki kulak",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Kimse",
+   "dinliyor": "Yalnız dinliyor",
+   "mektup": "Mektup taşıyor"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ },
+ "baku_petrolu": {
+  "ad": "Bakü petrolü",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Konuşulmadı",
+   "ortak": "Berlin'le paylaşıldı",
+   "bizim": "Yalnız biz",
+   "dur": "Ordu durduruldu"
+  },
+  "koyan": "P7",
+  "okuyan": [
+   "P7"
+  ]
+ }
+}
