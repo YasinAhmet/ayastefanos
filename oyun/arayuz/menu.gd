@@ -21,6 +21,7 @@ const YILLAR := [
 	[1914, "Büyük Harp", "Rumeli gitti. Avrupa saf tutuyor; tarafsız kalmanın da bir bedeli var."]]
 
 static var hiz := 1.0
+static var zorluk := "rahat"    ## "rahat" · "olagan" · "cetin"
 static var tempo := "ozlu"      ## "ozlu": yalnız ağır kararlar masaya gelir · "tam": her evrak
 static var kaynakca := true
 
@@ -40,6 +41,7 @@ static func ayar_oku() -> void:
 	if c.load(AYAR_YOL) == OK:
 		hiz = float(c.get_value("oyun", "hiz", 1.0))
 		tempo = str(c.get_value("oyun", "tempo", "ozlu"))
+		zorluk = str(c.get_value("oyun", "zorluk", "rahat"))
 		Ses.acik = bool(c.get_value("oyun", "ses", true))
 		Evrak.yazi_ek = int(c.get_value("oyun", "yazi", 0))
 
@@ -48,6 +50,7 @@ static func ayar_yaz() -> void:
 	var c := ConfigFile.new()
 	c.set_value("oyun", "hiz", hiz)
 	c.set_value("oyun", "tempo", tempo)
+	c.set_value("oyun", "zorluk", zorluk)
 	c.set_value("oyun", "ses", Ses.acik)
 	c.set_value("oyun", "yazi", Evrak.yazi_ek)
 	c.save(AYAR_YOL)
@@ -181,6 +184,23 @@ func _yeni() -> void:
 		t.add_theme_stylebox_override("hover_pressed", bs)
 		satir.add_child(t)
 	_kutu.add_child(satir)
+	var satir2 := Tema.yatay(10)
+	satir2.alignment = BoxContainer.ALIGNMENT_CENTER
+	var g3 := ButtonGroup.new()
+	for q: Array in [["rahat", "Rahat"], ["olagan", "Olağan"], ["cetin", "Çetin"]]:
+		var z := Tema.dugme(str(q[1]), "pirinc", 17)
+		z.toggle_mode = true
+		z.button_group = g3
+		z.button_pressed = str(q[0]) == zorluk
+		z.custom_minimum_size = Vector2(173, 42)
+		var bz := Tema.duz(Tema.KIRMIZI, Tema.PIRINC_ACIK, 3, 8)
+		z.add_theme_stylebox_override("pressed", bz)
+		z.add_theme_stylebox_override("hover_pressed", bz)
+		z.pressed.connect(func() -> void:
+			zorluk = str(q[0])
+			ayar_yaz())
+		satir2.add_child(z)
+	_kutu.add_child(satir2)
 	var not_ := _ortala(Tema.etiket(_tempo_notu(), 17, Tema.SOLUK, "italik", true))
 	_kutu.add_child(not_)
 	g2.pressed.connect(func(b: BaseButton) -> void:

@@ -352,7 +352,7 @@ func _etki(e: Dictionary, no: int) -> void:
 	match str(e.get("t", "")):
 		"kaynak":
 			if e.has("v"): _yaz(no, id, int(_sayi(e.v)))
-			else: _kaynak(no, id, _sayi(e.get("d", 0)))
+			else: _kaynak(no, id, _kolayca(id, _sayi(e.get("d", 0))) if no >= 0 and no < d.kayit.size() and int(d.kayit[no].get("secenek", -1)) >= 0 else _sayi(e.get("d", 0)))
 		"olgu": _yaz(no, id, str(e.get("v", "")))
 		"iliski": _artir(no, "iliski." + id, _sayi(e.get("d", 0)), -100, 100)
 		"guven": _artir(no, "guven." + id, _sayi(e.get("d", 0)), 0, 100)
@@ -393,6 +393,15 @@ func _etki(e: Dictionary, no: int) -> void:
 				d.kayit[no].cunku.erase(no)
 				_uygula(_liste(e.get("etki", [])), no)
 			elif e.has("degilse"): _uygula(_liste(e.degilse), no)
+
+
+## Kolaylık ayarı (d.zorluk): "rahat" kazancı büyütür, kaybı küçültür; "cetin" tersini yapar. Borç ve subay hoşnutsuzluğunda artış kayıptır.
+const KOLAYLIK: Dictionary = {"rahat": [1.12, 0.82], "olagan": [1.0, 1.0], "cetin": [0.85, 1.2]}
+func _kolayca(id: String, fark: float) -> float:
+	var c: Array = KOLAYLIK.get(str(d.get("zorluk", "olagan")), KOLAYLIK["olagan"])
+	var iyi: bool = (fark < 0.0) if id in ["borc", "subay"] else (fark > 0.0)
+	var x: float = fark * float(c[0] if iyi else c[1])
+	return roundf(x) if absf(roundf(x)) >= 1.0 or fark == 0.0 else signf(fark)
 
 
 func _kaynak(no: int, id: String, fark: float) -> void:

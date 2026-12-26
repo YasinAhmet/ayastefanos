@@ -126,6 +126,7 @@ func yeni(yil := 1873, tohum := -1) -> void:
 	menu_kapat()
 	_bosalt()
 	oyun.call("yeni", tohum if tohum >= 0 else int(Time.get_unix_time_from_system()) % 1000000, yil)
+	((oyun.get("durum") as RefCounted).get("d") as Dictionary)["zorluk"] = Menu.zorluk
 	_basla()
 
 

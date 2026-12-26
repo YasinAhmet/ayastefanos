@@ -269,6 +269,7 @@ func _koz_hesapla(id: String) -> Dictionary:
 	var harp_id: String = _yazi_ya(b.get("harp"))
 	var k: Array = []
 	_ekle(k, "Masanın kendisi", int(b.get("taban", 20)))
+	_ekle(k, "Kolaylık ayarı", int({"rahat": 14, "cetin": -5}.get(str(_oyun.durum.d.get("zorluk", "olagan")), 0)))
 	if harp_id != "":
 		var skor: int = _skor(harp_id)
 		_ekle(k, "Harbin gidişi", clampi(roundi(skor * 0.28), -14, 26))

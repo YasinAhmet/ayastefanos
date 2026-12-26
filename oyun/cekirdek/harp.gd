@@ -373,7 +373,7 @@ func _hesap(f: Dictionary, H: Dictionary, t: int, o: Array, durus: String, r := 
 	var B := 0.0
 	for a: Dictionary in o:
 		B += float(a["guc"]) * _m(a["moral"]) * _m(a["ikmal"]) * (1.0 + float(a["ozellik"][0 if durus == "taarruz" else 1]) / 100.0)
-	B *= float(DUR[durus]) * (1.0 - 0.05 * il)
+	B *= float(DUR[durus]) * (1.0 - 0.05 * il) * float({"rahat": 1.18, "cetin": 0.92}.get(str(oyun.durum.d.get("zorluk", "olagan")), 1.0))
 	var arz: String = L[h]["arazi"]
 	var kisk: float = 1.0 - float(KIS[arz]) if kis else 1.0
 	if niyet == "T":
