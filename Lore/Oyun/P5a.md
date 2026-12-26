@@ -6,6 +6,7 @@
 Harp bitti, ordu bitmedi. Rumeli'nde yüz bin asker kışlada maaş bekliyor; Vardar boyunda çadırların altına şimdiden tahta döşendi. Harbiye'nin defterinde her taburun günlük ekmeği yazılı, Maliye'ninkinde karşılığı yok.
 Sofya ve Atina kaybettiklerini konuşuyor, ikisi de rövanş için borç arıyor. Masanıza üç hesap geldi: orduyu hudutta tutmanın, yarısını eve yollamanın ve Bulgar'la bir mukavele yapmanın hesabı.
 [eğer: balkan_sonuc = zafer] Selanik rıhtımında zafer takı hâlâ duruyor. Boyacısı parasını alamadığı için sökmüyor.
+[eğer: muhacir = iskan] Kaybetmediğimiz ovadan bu kış muhacir kafilesi gelmiyor. 1878'in iskân köyleri orduya arpa satıyor.
 💬 [eğer: koltuk = cemiyet] cavid: "Zaferin maaşı barışta ödenir. Bu kolorduları bahara kadar beslersem mektebe, yola, memura tek kuruş kalmaz."
 💬 ahmed_izzet: "Terhis kâğıdını imzaladığınız gün Atina ataşesi bunu telgrafla bildirir. Sonra o neferi bulmak altı ay sürer."
 💬 [eğer: koltuk = cemiyet] talat: "Bulgar'la oturalım, itirazım yok. Yalnız hudut köylerinin defteri Dahiliye'de kalsın."
@@ -31,7 +32,7 @@ Boş toprak Konya'da var, ama oraya yol, tohum ve öküz lazım. Hazır ev Ege'd
 [eğer: muhacir = iskan] 1878'den kalma iskân defterleri Dahiliye'nin rafında duruyor. O köylerin çoğu bugün vergi veriyor.
 💬 [eğer: koltuk = cemiyet] talat: "Ayvalık'tan aşağısı Atina'ya bakıyor. Kıyıya bizim insanımızı oturtursak hem dam bulunur hem hudut."
 💬 [eğer: koltuk = cemiyet] cavid: "İzmir'in üzümünü toplayan elleri korkutursanız aşarı kimden alacağım?"
-💬 ahmed_izzet: "Trakya'ya yerleştirin. Edirne'nin önünde boş köy, düşmana bırakılmış mevzi demektir."
+💬 [eğer: tutan.edirne = OS] ahmed_izzet: "Trakya'ya yerleştirin. Edirne'nin önünde boş köy, düşmana bırakılmış mevzi demektir."
 > Kaynak: [[Talât Paşa'nın Evrak-ı Metrukesi (Murat Bardakçı)#p. 24|Bardakçı, *Talât Paşa'nın Evrak-ı Metrukesi*, p. 24]] · [[Talât Paşa'nın Evrak-ı Metrukesi (Murat Bardakçı)#p. 26|Bardakçı, *Talât Paşa'nın Evrak-ı Metrukesi*, p. 26]]
 1. **Ege kıyısına, yer bulunan her köye.** (tarihî)
    `olgu muhacir = basibos; guven rum -10; asayis aydin -8; iliski YU -8`
@@ -41,7 +42,7 @@ Boş toprak Konya'da var, ama oraya yol, tohum ve öküz lazım. Hazır ev Ege'd
    `olgu muhacir = iskan; asayis konya +6; guven turk +4; hazine -12`
    → Eskişehir–Konya hattında istasyon başına bir köy çizildi. İlk kış çadırda geçti, baharda tohum yetişti. Kerestenin faturası Maliye'yi haftalarca uğraştırdı.
    ◦ iz: Muhacirler için demiryolu boyunda planlı köyler kurdunuz.
-3. **Trakya hududuna yerleştirin.**
+3. **Trakya hududuna yerleştirin.** [koşul: tutan.edirne = OS]
    `olgu muhacir = sinir; asayis edirne +5; iliski BU -8; ordu o1 moral +3; hazine -6`
    → Meriç'in bu yakasına kerpiç duvarlar çekildi. Aileler top menzilinde ekin ekiyor. Erkekler tüfeklerini teslim etmedi, kimse de istemedi.
    ◦ iz: Muhacirleri Trakya hududuna yerleştirdiniz.
@@ -49,16 +50,17 @@ Boş toprak Konya'da var, ama oraya yol, tohum ve öküz lazım. Hazır ev Ege'd
 
 ### 1913-11 · Birinci Kolordu'nun yeni kumandanı
 `id: liman_heyeti` · `tur: zorunlu` · `yer: istanbul` · `iplik: saf`
-Berlin'den gelen sözleşme beş yıllık. General Liman von Sanders yalnız öğüt vermeyecek: İstanbul'daki Birinci Kolordu onun emrine girecek, bütün askerî mektepler ona bağlanacak, terfi imtihanlarını o yapacak, Harp Şurası'nda oturacak. Mahmud Şevket Paşa ölmeden önce "danışmanla olmuyor" demişti.
+Berlin'den gelen sözleşme beş yıllık. General Liman von Sanders yalnız öğüt vermeyecek: İstanbul'daki Birinci Kolordu onun emrine girecek, bütün askerî mektepler ona bağlanacak, terfi imtihanlarını o yapacak, Harp Şurası'nda oturacak.
 İşin aslı şu: Boğaz'ın iki yakasındaki asker ilk kez bir yabancının emriyle yürüyecek. Petersburg bunu gazeteden öğrenirse gürültü çıkacak.
 [eğer: ordu_reformu = kagitta] Goltz'un otuz yıl önce yazdığı raporlar aynı binada, bağları çözülmemiş duruyor. Heyet onları istedi; bir gün arandı.
 [eğer: balkan_sonuc = zafer] Kazanmış bir ordunun kumandanı değiştiriliyor; kışlada bunu soranlar var.
+[eğer: babiali = basildi] Mahmud Şevket Paşa ölmeden önce "danışmanla olmuyor" demişti.
 💬 ahmed_izzet: "Alman'ın usulünü alalım. Kolorduyu verirsek yarın 'bizim emrimizle ateş ettiniz' derler, cevabımız olmaz."
 💬 [eğer: koltuk = cemiyet] said_halim: "Rus sefiri iki gündür randevu istiyor. Haberi benden duymak ister."
 💬 [eğer: koltuk = cemiyet] enver: "Ordu çürük çıktı. Çürüğü kesecek adam bizden olursa hatır gönül başlar."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 66|Akşin, *Kısa Türkiye Tarihi*, loc. 66]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 84|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 84]]
 1. **Tam sözleşmeyi imzalayın.** (tarihî)
-   `eger (ordu_reformu != tam): olgu ordu_reformu = mektep; ordu o1 guc +6; kisi liman = gorevde; iliski AL +12; iliski RU -15; hazine -5; sira denge_notasi +1ay`
+   `eger (ordu_reformu != tam): {olgu ordu_reformu = mektep}; ordu o1 guc +6; kisi liman = gorevde; iliski AL +12; iliski RU -15; hazine -5; sira denge_notasi +1ay`
    → Heyet Sirkeci'ye indi. General ilk hafta kışla mutfaklarını gezdi ve beğenmedi. Rus sefiri notasını aynı gün getirdi.
    ◦ iz: Birinci Kolordu'yu Liman von Sanders'in kumandasına verdiniz.
 2. **Yalnız mektepler ve talimgâhlar onun olsun.**
@@ -219,7 +221,7 @@ Bedevi yolları kesti, Cidde'de erzak azaldı. Şerif'in oğlu Abdullah İstanbu
 `id: arap_subayi` · `tur: zorunlu` · `yer: suriye` · `iplik: arap`
 Bingazi'de İtalyan'a karşı dövüşen Binbaşı Aziz Ali tutuklandı. İddia: yirmi bin lira. Sokakta konuşulan sebep başka: Arap subayların gizli cemiyeti el-Ahd'ı o kurmuş.
 Geçen yıl Araplara Arapça mektep, yerinde askerlik ve üç nazır sözü verilmişti. Sözün çoğu kâğıtta. Şimdi Kahire ve Londra gazeteleri davayı yazıyor, ordudaki Arap subaylar ise susuyor. Suskunlukları konuşmalarından daha çok rapor ediliyor.
-[eğer: arnavutluk = kayip | arnavutluk = isyan] Arnavut'a da kanun göndermiştik, kanunu taburlar götürmüştü. Şimdi oraya pasaportla gidiliyor.
+[eğer: arnavutluk = kayip] Arnavut'a da kanun göndermiştik, kanunu taburlar götürmüştü. Şimdi oraya pasaportla gidiliyor.
 [eğer: trablus = direnis] Aziz Ali'nin bıraktığı çöl hattı hâlâ dövüşüyor.
 💬 [eğer: koltuk = cemiyet] enver: "Paranın hesabı sorulmuştur. Bingazi'de olmak kimseye kasadan yemek hakkı vermez."
 💬 [eğer: koltuk = cemiyet] said_halim: "Dava Aziz Ali'nin değil artık. Arap vilayetleri geçen yılki sözün senedini yokluyor."
@@ -275,7 +277,7 @@ Bir haber dağ yollarında değişe değişe yayıldı: müfettiş geliyor, sila
 💬 hasan_izzet: "Bu atlılar yarın hudutta lazım olur. Asarsanız Rus tarafına geçerler; şımartırsanız köyden vergi toplarlar."
 > Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 262|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 262]] · [[The Armenian File (Kâmuran Gürün)#p. 256|Gürün, *The Armenian File*, p. 256]]
 1. **Alayları nizamiye zabitine bağlayın, silah depoya.** (tarihî)
-   `eger (islahat_1914 = red): olgu dogu_siyaseti = hamidiye; eger (islahat_1914 != red): olgu dogu_siyaseti = islahat; guven kurt -8; guven ermeni +5; ordu o3 ikmal -3`
+   `eger (islahat_1914 = red): {olgu dogu_siyaseti = hamidiye}; eger (islahat_1914 != red): {olgu dogu_siyaseti = islahat}; guven kurt -8; guven ermeni +5; ordu o3 ikmal -3`
    → Depolara teslim edilen tüfeklerin çoğu eski model çıktı. Yenileri ahırda saklanıyor. Alaylar artık bir yüzbaşının yoklamasına çıkıyor, seyrek de olsa.
    ◦ iz: Aşiret alaylarını nizamiye subaylarına bağladınız.
 2. **Af ve maaş; atlılar hudutta dursun.**
@@ -319,6 +321,7 @@ Dahiliye sefaret baştercümanlarını alıp köyleri birlikte gezmeyi öneriyor
 [eğer: tutan.ege_adalari = OS] Kaçacak yakın ada yok, çünkü adalar bizde. Kafileler Pire'ye kadar gidiyor ve Venizelos'un eli bu yüzden zayıf.
 [eğer: sec.muhacir_kisi = 1] Çetelerin çoğu geçen sonbahar bu köylere yolladığımız muhacirler. Onlara "ev bulunuz" demiştik.
 [eğer: sec.muhacir_kisi = 2] Muhacirlerin çoğu Konya hattında tarlasında. Buradaki çeteler az, örgütlü ve kimden emir aldıkları belli.
+[eğer: sec.muhacir_kisi = 3] Muhacirleri Trakya hududuna yerleştirmiştiniz. Buradaki çeteler dışarıdan geldi; sandıkları Bandırma treninden indi.
 💬 rahmi: "Bana yetki verin, bir ayda çeteleri toplarım. Yetki vermeyecekseniz İzmir'e vali değil seyirci yollayın."
 💬 [eğer: koltuk = cemiyet] talat: "Baştercümanlar gelsin, görsün. Karşılığında Atina mübadeleyi konuşsun: gidenin yerine gelen otursun."
 💬 cavid: "Üzüm eylülde toplanır. Eylülde kim toplayacak, onu söyleyin."
@@ -342,7 +345,7 @@ Dahiliye sefaret baştercümanlarını alıp köyleri birlikte gezmeyi öneriyor
 `kosul: donanma_hal != halic | hazine >= 25`
 Çocukların kumbarasından, memurun maaşından, kadınların bileziğinden toplanan parayla alınan Sultan Osman, İngiliz tezgâhında neredeyse hazır. On dört topundan ikisi yetişmedi. Rauf Bey yazıyor: "İngilizler her gün yeni bir bahane buluyor." Öteki zırhlı Reşadiye'ye altı ay var.
 Eksik topla çıkarsak yolda Yunan'a rastlayabiliriz. Beklersek Avrupa'da ne olacağını bekleyerek öğreniriz.
-[eğer: sec.ege_kiyisi = 3] Kıyıyı boşaltmamızdan sonra Atina önleme harbini açıkça konuşuyor. Bu gemi onların takviminde bir tarih.
+[eğer: ege_rumlari = kovuldu] Kıyıyı boşaltmamızdan sonra Atina önleme harbini açıkça konuşuyor. Bu gemi onların takviminde bir tarih.
 [eğer: tutan.ege_adalari != OS] Adaları geri isteyecek tek cümle bu geminin bacasından çıkar; Bahriye'de herkes böyle düşünüyor.
 💬 [eğer: koltuk = cemiyet] cemal: "İki topu Haliç'te takarız. Bana gemiyi verin, gerisi ustabaşının işi."
 💬 limpus: "Yolda bir Yunan denizaltısı yeter. Tecrübeleri bitirmeden çıkmayın. Tezgâh da siparişinden memnun, acelesi yok."
@@ -428,13 +431,13 @@ Vali iki şey istiyor: muhacirlere yer ve o memurun geri çağrılması. Birini 
 [eğer: koltuk != cemiyet] Paris sefirimiz donanma manevrası vesilesiyle Hariciye'den yarım saat kopardı.
 Masaya koyacağı söz hazır: "Adalar için bir çare bulun, bizi ittifakınıza alın, Rusya'dan koruyun; Doğu'da kuvvetli bir müttefikiniz olsun." Söylenmezse kimse bizi suçlayamaz. Söylenir de reddedilirse Berlin bunu bir haftada duyar.
 [eğer: rumeli_ordusu = saglam | balkan_sonuc = zafer] Fransız erkânıharbi görüşmeye bir binbaşı gönderdi; Rumeli kolordularının mevcudunu soruyor. Bunu ilk kez soruyorlar.
-[eğer: sec.paris_borcu = 3] Parayı Berlin'den aldığımızı hatırlatmak için sefirimizi kırk dakika bekleme odasında oturttular.
+[eğer: paris_kredisi = berlin] Parayı Berlin'den aldığımızı hatırlatmak için sefirimizi kırk dakika bekleme odasında oturttular.
 💬 [eğer: koltuk = cemiyet] said_halim: "Adaları sorun, ittifakı sezdirin. Reddedilmiş teklif, dosyada kalan bir yaradır."
 💬 cavid: "Bana borç verenler belki imza da verir. Sormadan bilemeyiz."
 💬 [eğer: koltuk = cemiyet] enver: "Paris size Petersburg'un iznini soracak. Berlin kimseye sormuyor."
 > Kaynak: [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 135|Cemal Paşa, *Hatıralar*, p. 135]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 136|Cemal Paşa, *Hatıralar*, p. 136]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 137|Cemal Paşa, *Hatıralar*, p. 137]]
-1. **Açıkça ittifak isteyin; Adalar'a hâkimiyetimizde özerklik önerin.** (tarihî) [koşul: sec.paris_borcu != 3]
-   `iliski FR +6; kisi cemal tutum -4; eger (balkan_sonuc = zafer & iliski.FR >= 15): olgu paris_kapisi = acik; eger (rumeli_ordusu = saglam & iliski.FR >= 15): olgu paris_kapisi = acik; eger (balkan_sonuc != zafer & rumeli_ordusu != saglam): olgu paris_kapisi = kapali`
+1. **Açıkça ittifak isteyin; Adalar'a hâkimiyetimizde özerklik önerin.** (tarihî) [koşul: paris_kredisi != berlin]
+   `iliski FR +6; kisi cemal tutum -4; iliski AL -4; olgu paris_kapisi = kapali; eger ((balkan_sonuc = zafer | rumeli_ordusu = saglam) & iliski.FR >= 15): {olgu paris_kapisi = acik}`
    → Cevap nazikti: "Müttefiklerimize sormadan tek başımıza teşebbüste bulunamayız." Dağılmış ordulu devlete burada biter söz. Ordusu ayakta olana ise aynı cevap yazılı verilir ve altına "görüşmeye açığız" eklenir.
    ◦ iz: Temmuz'da Paris'ten açıkça ittifak istediniz.
 2. **Adalar'dan vazgeçin, karşılığında imza isteyin.**
@@ -442,7 +445,7 @@ Masaya koyacağı söz hazır: "Adalar için bir çare bulun, bizi ittifakınız
    → Paris bunu ciddiye aldı: bir müsvedde yazıldı, Petersburg'a soruldu. Haber sızınca Çeşme'de dükkânlar kapandı; karşı kıyının ışıkları artık resmen yabancı.
    ◦ iz: Fransız imzası umuduyla Ege adalarından vazgeçtiniz.
 3. **Yalnız manevrayı seyredin.**
-   `kisi cemal tutum +4; iliski AL +4; olgu paris_kapisi = calinmadi`
+   `kisi cemal tutum +4; iliski AL +4; iliski FR -5; kisi cavid tutum -4; olgu paris_kapisi = calinmadi`
    → Toulon'da hava güzeldi, zırhlılar düzgün sıra tuttu. Hariciye'deki randevu "başka sefere" kaldı. Üç hafta sonra başka sefer kalmadı.
    ◦ iz: Harpten önce Paris'e ittifakı hiç sormadınız.
 ? Tarihte: Cemal teklifi yaptı ve müttefiklere danışmadan karar verilemeyeceği cevabını aldı. [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 137|Cemal Paşa, *Hatıralar*, p. 137]]
@@ -451,10 +454,12 @@ Masaya koyacağı söz hazır: "Adalar için bir çare bulun, bizi ittifakınız
 `id: ates_guclu` · `tur: zorunlu` · `yer: ankara` · `iplik: ekmek` · `cipa: C9` · `yuva: avrupa_ates` · `alternatif`
 `kosul: balkan_sonuc = zafer | rumeli_ordusu = saglam`
 Avrupa beş haftada tutuştu: Saraybosna, sonra Viyana, sonra herkes. Bu sabah Alman sefiri geldi, öğleden sonra İngiliz. İkisi de aynı soruyu sordu: ordunuz ne yapacak? İki yıl önce kimse sormazdı.
-Rumeli kolorduları dağılmadı, dağıtılacak terhisli yok. Yine de seferberlik yirmiyle kırk beş yaş arasını üç günde, yanında üç günlük yiyecekle şubeye çağırmak demek. Ekin ayakta.
+Rumeli kolorduları 1912'de dağılmadı ve iki sefir de bunun üstüne hesap yapıyor. Yine de seferberlik yirmiyle kırk beş yaş arasını üç günde, yanında üç günlük yiyecekle şubeye çağırmak demek. Ekin ayakta.
 [eğer: muhacir = iskan] Demiryolu boyundaki muhacir köylerinin ekini erken yetişti, ambarları istasyonun yanında. Bu yılın unu oradan başlayacak.
 [eğer: muhacir = basibos] Geçen kış dağıttığımız muhacirler ne ekti ne biçti. Şubelerin önünde ilk sırada onlar var: orada çorba veriliyor.
 [eğer: rumeli_ordusu = terhis] Geçen yıl eve yolladıklarımızı aynı muhtarlara aynı kâğıtla geri çağırıyoruz.
+[eğer: ordu.o1.guc < 20] Birinci Ordu'nun üç alayından ikisi yalnız mühür ve sancaktan ibaret. Kâğıt, olmayan bir orduyu harp mevcuduna çıkarmayı emrediyor.
+[eğer: ordu_raporu = dogru] Çorlu'dan beri tümenler mevcudunu süslemeden yazıyor. Cetvelde çarık sütunu ilk defa boş bırakılmamış: "yok" yazılmış.
 💬 liman: "Toplanma düzgün gider. Bir ordu, davetiyesine gelenle değil, gelenin çarığıyla sayılır."
 💬 [eğer: koltuk = cemiyet] enver: "Kademeli harp olmaz. Herkes gelsin, sonra kime ihtiyaç var bakarız."
 💬 [eğer: koltuk != cemiyet] ahmed_izzet: "Hepsini birden çağırırsak şubede bir milyon aç adam olur. Doğuyu önce doldurun, orası uzak."
@@ -485,9 +490,10 @@ Seferberlik iradesi hazır: yirmiyle kırk beş yaş arası üç günde, yanınd
 [eğer: muhacir = iskan] Demiryolu boyundaki muhacir köylerinin ekini erken yetişti, ambarları istasyonun yanında. Bu yılın unu oradan başlayacak.
 [eğer: muhacir = basibos] Geçen kış dağıttığımız muhacirler ne ekti ne biçti. Şubelerin önünde ilk sırada onlar var: orada çorba veriliyor.
 [eğer: rumeli_ordusu = terhis] Geçen yıl eve yolladıklarımızı aynı muhtarlara aynı kâğıtla geri çağırıyoruz.
+[eğer: ordu.o1.guc < 20] Birinci Ordu'nun üç alayından ikisi yalnız mühür ve sancaktan ibaret. Kâğıt, olmayan bir orduyu harp mevcuduna çıkarmayı emrediyor.
+[eğer: ordu_raporu = dogru] Çorlu'dan beri tümenler mevcudunu süslemeden yazıyor. Cetvelde çarık sütunu ilk defa boş bırakılmamış: "yok" yazılmış.
 💬 liman: "Toplanma düzgün gider. Bir ordu, davetiyesine gelenle değil, gelenin çarığıyla sayılır."
-💬 [eğer: koltuk = cemiyet] enver: "Kademeli harp olmaz. Herkes gelsin, sonra kime ihtiyaç var bakarız."
-💬 [eğer: koltuk != cemiyet] ahmed_izzet: "Hepsini birden çağırırsak şubede bir milyon aç adam olur. Doğuyu önce doldurun, orası uzak."
+💬 ahmed_izzet: "Hepsini birden çağırırsak şubede bir milyon aç adam olur. Doğuyu önce doldurun, orası uzak."
 > Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 142|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 142]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 143|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 143]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 101|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 101]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 44|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 44]]
 1. **Genel seferberlik, Boğazlar kapalı.**
    `ordu o1 guc +10; ordu o2 guc +10; ordu o3 guc +10; ordu o4 guc +10; ordu o1 moral +4; asayis ankara -5; asayis sivas -5; hazine -12; olgu seferberlik = genel`
@@ -510,9 +516,10 @@ Emir yirmiyle kırk beş yaş arasını üç günde, yanında üç günlük yiye
 [eğer: muhacir = iskan] Demiryolu boyundaki muhacir köylerinin ekini erken yetişti, ambarları istasyonun yanında. Bu yılın unu oradan başlayacak.
 [eğer: muhacir = basibos] Geçen kış dağıttığımız muhacirler ne ekti ne biçti. Şubelerin önünde ilk sırada onlar var: orada çorba veriliyor.
 [eğer: rumeli_ordusu = terhis] Geçen yıl eve yolladıklarımızı aynı muhtarlara aynı kâğıtla geri çağırıyoruz.
+[eğer: ordu.o1.guc < 20] Birinci Ordu'nun üç alayından ikisi yalnız mühür ve sancaktan ibaret. Kâğıt, olmayan bir orduyu harp mevcuduna çıkarmayı emrediyor.
+[eğer: ordu_raporu = dogru] Çorlu'dan beri tümenler mevcudunu süslemeden yazıyor. Cetvelde çarık sütunu ilk defa boş bırakılmamış: "yok" yazılmış.
 💬 liman: "Toplanma düzgün gider. Bir ordu, davetiyesine gelenle değil, gelenin çarığıyla sayılır."
-💬 [eğer: koltuk = cemiyet] enver: "Kademeli harp olmaz. Herkes gelsin, sonra kime ihtiyaç var bakarız."
-💬 [eğer: koltuk != cemiyet] ahmed_izzet: "Hepsini birden çağırırsak şubede bir milyon aç adam olur. Doğuyu önce doldurun, orası uzak."
+💬 ahmed_izzet: "Hepsini birden çağırırsak şubede bir milyon aç adam olur. Doğuyu önce doldurun, orası uzak."
 > Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 142|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 142]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 143|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 143]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 101|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 101]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 44|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 44]]
 1. **Genel seferberlik, Boğazlar kapalı.**
    `ordu o1 guc +10; ordu o2 guc +10; ordu o3 guc +10; ordu o4 guc +10; ordu o1 moral +4; asayis ankara -5; asayis sivas -5; hazine -12; olgu seferberlik = genel; kisi enver tutum +8; mesruiyet -3`
@@ -534,6 +541,8 @@ Ekin ayakta. Davulcu köye girdiğinde orak elden bırakılacak. Bazı mülkiyel
 [eğer: muhacir = iskan] Demiryolu boyundaki muhacir köylerinin ekini erken yetişti, ambarları istasyonun yanında. Bu yılın unu oradan başlayacak.
 [eğer: muhacir = basibos] Geçen kış dağıttığımız muhacirler ne ekti ne biçti. Şubelerin önünde ilk sırada onlar var: orada çorba veriliyor.
 [eğer: rumeli_ordusu = terhis] Geçen yıl eve yolladıklarımızı aynı muhtarlara aynı kâğıtla geri çağırıyoruz.
+[eğer: ordu.o1.guc < 20] Birinci Ordu'nun üç alayından ikisi yalnız mühür ve sancaktan ibaret. Kâğıt, olmayan bir orduyu harp mevcuduna çıkarmayı emrediyor.
+[eğer: ordu_raporu = dogru] Çorlu'dan beri tümenler mevcudunu süslemeden yazıyor. Cetvelde çarık sütunu ilk defa boş bırakılmamış: "yok" yazılmış.
 💬 liman: "Toplanma düzgün gider. Bir ordu, davetiyesine gelenle değil, gelenin çarığıyla sayılır."
 💬 [eğer: koltuk = cemiyet] enver: "Kademeli harp olmaz. Herkes gelsin, sonra kime ihtiyaç var bakarız."
 💬 [eğer: koltuk != cemiyet] ahmed_izzet: "Hepsini birden çağırırsak şubede bir milyon aç adam olur. Doğuyu önce doldurun, orası uzak."
@@ -560,6 +569,8 @@ Almanya aynı gün Rusya'ya harp ilan etti. Metin bir ihtimalden söz ediyor, o 
 [eğer: paris_kapisi = calinmadi] Paris'e hiç sormamıştık. Enver bunu size iki kere hatırlattı: "Denemediniz bile."
 [eğer: paris_kapisi = kapali] Temmuzda Paris'in kapısını çalmıştık, "müttefiklere soralım" demişlerdi. Berlin kimseye sormadan geldi.
 [eğer: paris_kapisi = acik] Paris'in müsveddesi hâlâ çekmecede. Petersburg'dan cevap gelmedi.
+[eğer: balkan_sonuc = zafer | rumeli_ordusu = saglam] Metnin Almancasında "Osmanlı ordusunun yardımı" sözü iki yerde geçiyor. Balkan'dan sağlam çıkmasaydık bu gece yalıya sefir değil, kâtibi gelirdi.
+[eğer: paris_kredisi = tam] Kasadaki son para Paris'in. Cavid bunu masada hatırlatmadı, yalnız kapağı kapalı çantasını dizine çekti.
 💬 enver: "Yalnız kalırsak kim kazanırsa kazansın bizi paylaşır. Bu gece bir tarafımız olsun."
 💬 cavid: "Alman emellerine alet oluruz. İngiltere'ye karşı da bu kâğıtta tek satır yok; çıplak kalırız."
 💬 said_halim: "Bulgar kıpırdamadan bir adım atmam. İmza ederim, fakat adımı ayrıca yazarım."
@@ -666,7 +677,7 @@ Alman kruvazörleri Goeben ve Breslau, peşlerinde İngiliz filosuyla Çanakkale
    → Gemilere Yavuz ve Midilli adı kondu, Alman tayfaya fes dağıtıldı. Bayrak bizim. Souchon emirlerini hâlâ Berlin'den alıyor.
    ◦ iz: Goeben'i satın almış göründünüz ve donanmayı Souchon'a verdiniz.
 2. **Satın alın, mürettebatı bir ayda değiştirin.** [koşul: sec.makbuzlar = 3 | donanma_hal = kucuk | donanma_hal = dretnot]
-   `eger (donanma_hal = halic): olgu donanma_hal = kucuk; eger (donanma_hal = acikta): olgu donanma_hal = kucuk; iliski AL +4; iliski RU -6; iliski IN +2; kisi enver tutum -8; kisi rauf = gorevde; kisi rauf tutum +8; olgu goeben = osmanli`
+   `eger (donanma_hal = halic): {olgu donanma_hal = kucuk}; eger (donanma_hal = acikta): {olgu donanma_hal = kucuk}; iliski AL +4; iliski RU -6; iliski IN +2; kisi enver tutum -8; kisi rauf = gorevde; kisi rauf tutum +8; olgu goeben = osmanli`
    → Rauf Bey makine dairesine kendi adamlarını indirdi. Gemi yarım süratle yürüyor, üçüncü kazan tütüyor. Ama kaptan köşkünde verilen emir Türkçe.
    ◦ iz: Goeben'i satın alıp mürettebatını Osmanlılarla değiştirdiniz.
 3. **Silahları sökülsün, Haliç'te beklesinler.**
@@ -686,16 +697,20 @@ Notada kapitülasyon kelimesi yok. İttifak kelimesi de yok; bizi yanlarında is
 [eğer: misir = ingiliz] Mısır için de 1882'de "muvakkat" denmişti. O muvakkat otuz iki yaşında.
 [eğer: gizli_imza = sizdi] Alman teklifini sızdırmanız işe yaramış: notanın teminat maddesi, sefirlerin alışık olduğundan bir satır uzun.
 [eğer: gemi_ofkesi = alacak] Sefir Mallet söze borcuyla başladı. El konan geminin senedi masada, alacaklı sandalyesinde siz oturuyorsunuz.
+[eğer: gizli_imza = yok] Berlin'in metnini imzalamadınız. Bu notaya bakarken cebinizde saklayacak bir kâğıt yok; sefirler bunu yüzünüzden okuyor.
+[eğer: gizli_imza = sakli] Alman imzası üç kişinin sırrı. Dördüncü kişi, sefirlere teminat metnini okuyan Cavid; ona henüz kimse söylemedi.
+[eğer: paris_kredisi = tam] Fransız sefiri nisandaki dokuz yüz milyonu andı. Suriye limanlarının anahtarı zaten onun şirketlerinde.
+[eğer: trabzon_imtiyazi = rus] Rus sefiri teminatın Trabzon satırında durdu: "Orada iskelemiz var, elbette koruruz."
 💬 cavid: "Elime bir silah verin, bir yazılı söz verin; kabineyi onunla tutayım. Sefirlere de bunu söyledim."
 💬 [eğer: koltuk = cemiyet] said_halim: "1856'da da teminat vermişlerdi. Yirmi yıl sonra Rus Yeşilköy'deydi, teminat ise arşivde."
 💬 ahmed_izzet: "Kâğıt zayıftır, ama bir milyon asker toplanana kadar kâğıdın da faydası olur."
 > Kaynak: [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 268|Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 268]] · [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 269|Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 269]] · [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 270|Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 270]] · [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 273|Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 273]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 158|Cemal Paşa, *Hatıralar*, p. 158]] · [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 150|Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 150]]
 1. **Uzatın: önce kapitülasyonlar.** (tarihî)
-   `iliski IN +2; iliski AL +2; kisi cavid tutum +4; ordu o1 ikmal +2; olgu itilaf_teminati = askida`
+   `iliski IN -4; iliski FR -3; iliski AL +2; kisi cavid tutum +4; ordu o1 ikmal +4; olgu itilaf_teminati = askida`
    → Sefirler "mümkün olan şekilde" dediler ve telgraf başına gittiler. Cavid her sabah yeni bir müsvedde yazıyor. Vakit geçiyor; bunun işinize geldiğini siz de biliyorsunuz.
    ◦ iz: İtilaf'ın toprak teminatını pazarlıkla uzattınız.
 2. **Kâğıdı alın: Alman mürettebat evine.** [koşul: sec.goeben != 1 | kisi.enver.tutum < 45]
-   `iliski IN +15; iliski FR +12; iliski RU +8; iliski AL -18; kisi enver tutum -15; kisi souchon = surgun; eger (goeben = alman_kumanda): olgu goeben = osmanli; olgu itilaf_teminati = imzali`
+   `iliski IN +15; iliski FR +12; iliski RU +8; iliski AL -18; kisi enver tutum -15; kisi souchon = surgun; eger (goeben = alman_kumanda): {olgu goeben = osmanli}; olgu itilaf_teminati = imzali`
    → Üç imzalı kâğıt Hazine-i Evrak'a kondu, bir sureti Cavid'in kasasında. Alman denizciler Sirkeci'den marş söyleyerek ayrıldı.
    ◦ iz: Üç devletin yazılı toprak teminatını alıp Alman denizcileri yolladınız.
 3. **Kâğıdı Berlin'e gösterin, altın isteyin.**
@@ -703,7 +718,7 @@ Notada kapitülasyon kelimesi yok. İttifak kelimesi de yok; bizi yanlarında is
    → Wangenheim notayı okudu ve rakamı kendisi söyledi. Mallet de okunduğunu iki günde öğrendi; o günden beri notlarını size değil Londra'ya yazıyor.
    ◦ iz: İtilaf'ın notasını Berlin'e gösterip altın istediniz.
 4. **Tarafsızlık yetmez deyin: sizinle harbe girelim.** [koşul: paris_kapisi != calinmadi]
-   `iliski RU -4; iliski FR +6; eger (rumeli_ordusu = saglam & iliski.FR >= 15): olgu paris_kapisi = acik; eger (rumeli_ordusu != saglam): olgu paris_kapisi = kapali; olgu itilaf_teminati = askida; kisi enver tutum -6`
+   `iliski RU -4; iliski FR +6; eger (rumeli_ordusu = saglam & iliski.FR >= 15): {olgu paris_kapisi = acik}; eger (rumeli_ordusu != saglam): {olgu paris_kapisi = kapali}; olgu itilaf_teminati = askida; kisi enver tutum -6`
    → Üç sefir birbirine baktı. Tarafsızlığınızı tercih ettiklerini söylediler. Fransız kalırken fısıldadı: "Dağılmamış bir ordunuz varsa bana mevcudunu yazın."
    ◦ iz: İtilaf sefirlerine birlikte harbe girmeyi teklif ettiniz.
 ? Tarihte: Teminat görüşmeleri kapitülasyonlara takıldı ve ekime kadar sonuçsuz sürdü. [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 269|Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 269]] [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 273|Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 273]]
@@ -714,6 +729,7 @@ Avrupa birbiriyle boğuşuyor ve hiçbiri buraya gemi yollayamaz. İrade hazır:
 En çok bağıran sefir müttefik adayımız Wangenheim oldu; "bizi arkamızdan vurdunuz" dedi. İtilaf sefirleri protesto yazısı bırakıp yazlıklarına döndü.
 [eğer: tutun = reji | tutun = reji_sinirli] Reji kolcularının vurduğu köylülerin davaları bu yüzden hiç görülememişti. Dosyaları hâlâ Adliye'nin bodrumunda.
 [eğer: borc_idare = duyun | borc_idare = sert] Düyun-u Umumiye'nin binası iradede geçmiyor. Memurları yine de perdeleri çekti.
+[eğer: borc >= 70] Cavid ikinci bir kâğıt getirdi: iptalden sonra kimden, hangi faizle borç isteyebileceğimizin listesi. Üç satır, üçünün de yanında soru işareti var.
 💬 cavid: "Wangenheim'la iki saat dövüştüm. Zamanını tayin etmek bizim hakkımızdır dedim, şapkasını almayı unuttu."
 💬 galata_bankeri: "Bayram güzel, paşam. Fakat harpten sonra bu imzayı atan devlet kimden borç isteyecek?"
 💬 said_halim: "İmzasız kaldırılan şey, harpten sonra imzasız geri gelir."
@@ -746,11 +762,11 @@ Kale bakımsız. Ambar defterinde kaput var, ambarda yok. Kızılkilise yaylası
 💬 [eğer: koltuk = cemiyet] cemal: "Erzurum düşerse bir vilayet gider. Boğaz düşerse biz gideriz."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 154|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 154]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 64|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 64]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 22|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 22]] · [[Bir Yedek Subayın Anıları (Faik Tonguç)#p. 32|Tonguç, *Bir Yedek Subayın Anıları*, p. 32]] · [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 107|Hafız Hakkı Paşa, *Sarıkamış Günlüğü*, p. 107]]
 1. **Kaput, çarık, çadır; ambarlar hemen dağıtılsın.**
-   `ordu o3 ikmal +12; ordu o3 moral +8; dogu_ikmal +8; eger (demiryolu = anadolu): dogu_ikmal +6; hazine -10; olgu dogu_hazirlik = kaput`
+   `ordu o3 ikmal +12; ordu o3 moral +8; dogu_ikmal +8; eger (demiryolu = anadolu): {dogu_ikmal +6}; hazine -10; olgu dogu_hazirlik = kaput`
    → Bursa'da dokunan kaputlar kasımdan önce yola çıktı. Bir alay kumandanı ambarın kilidini baltayla kırdırıp zabıt tuttu; cezası affedildi.
    ◦ iz: Eldeki parayı Üçüncü Ordu'nun kaputuna ve çarığına verdiniz.
 2. **Kale ve Erzincan–Erzurum yolu.**
-   `dogu_ikmal +12; cephe kafkas +8; ordu o3 ikmal +4; eger (demiryolu = anadolu): ordu o3 ikmal +6; hazine -10; asayis erzurum +3; olgu dogu_hazirlik = kale`
+   `dogu_ikmal +12; cephe kafkas +8; ordu o3 ikmal +4; eger (demiryolu = anadolu): {ordu o3 ikmal +6}; hazine -10; asayis erzurum +3; olgu dogu_hazirlik = kale`
    → Amele taburları yolu ekim sonuna yetiştirdi. Yolun taşını kıranlar arasında Ermeni ve Rum köylüler vardı, yevmiyeleri kasıma kadar ödendi.
    ◦ iz: Eldeki parayı Erzurum kalesine ve yoluna verdiniz.
 3. **Bit ve su: hastane, etüv, sıcak yemek.**
@@ -765,20 +781,25 @@ Kale bakımsız. Ambar defterinde kaput var, ambarda yok. Kızılkilise yaylası
 
 ### 1914-10 · Tarabya'da öğle yemeği
 `id: harp_kapida` · `tur: zorunlu` · `yer: istanbul` · `iplik: saf` · `cipa: C10`
-11 Ekim. Wangenheim'ın Tarabya'daki sofrasında para meselesi çözüldü: altın sandıkları yolda. Sefir kahvesini bitirirken "artık başka bir engel icat etmeyiniz" dedi.
-Marne'da Alman durdu, Galiçya'da Avusturya çekiliyor. Masanızda dört yol var. Souchon Karadeniz'e çıkmak için emir bekliyor. Halil Bey Berlin'e gidip altı ay istemeye hazır. Rifat Paşa Bordeaux'dan "tarafsız kalın" diye tel çekiyor. Dördüncü yol Londra'dan geçiyor.
+[eğer: goeben != kovuldu & goeben != silahsiz] 11 Ekim. Wangenheim'ın Tarabya'daki sofrasında para meselesi çözüldü: altın sandıkları yolda. Sefir kahvesini bitirirken "artık başka bir engel icat etmeyiniz" dedi.
+[eğer: goeben = kovuldu | goeben = silahsiz] 11 Ekim. Goeben'den beri Tarabya'dan davetiye gelmiyordu. Bugün geldi. Wangenheim gemileri hiç anmadı, altın sandıklarının Edirne'de beklediğini söyledi ve kahveyi kendi koydu.
+Marne'da Alman durdu, Galiçya'da Avusturya çekiliyor. Masanızda birden çok yol var. Halil Bey Berlin'e gidip altı ay istemeye hazır. Rifat Paşa Bordeaux'dan "tarafsız kalın" diye tel çekiyor. Bir başka yol Londra'dan geçiyor.
 [eğer: paris_kredisi = yarim] Paris'ten yarım aldığınız borç geçen hafta bitti. Kasa, altın sandıklarını bekliyor.
 [eğer: gizli_imza = serhli] Bulgaristan yürümedi. Ağustosta imzaya koyduğunuz şerh hâlâ geçerli; Cavid suretini cebinde taşıyor.
 [eğer: itilaf_teminati = berline] Berlin geçen sefer onların notasıyla pazarlık ettiğinizi unutmadı.
 [eğer: rumeli_ordusu = saglam] İki sefaret de Rumeli kolordularının sayısını ezbere biliyor. Fiyatınız bu yüzden yüksek.
 [eğer: rumeli_ordusu = dagildi | rumeli_ordusu = terhis] Londra dağılmış bir orduyu müttefik istemiyor. Mallet bunu daha kibar söyledi.
+[eğer: goeben = alman_kumanda] Souchon Karadeniz'e çıkmak için emir bekliyor. Bacaları üç gündür sönmedi.
+[eğer: goeben = osmanli] Yavuz'da emir Rauf Bey'in. Souchon'un zarfını o açar, o da açmıyor.
+[eğer: hazine < 10] Kasada memurun yarım maaşı var. Altın lafı geçince odadaki kâtip bile başını kaldırıyor.
+[eğer: seferberlik = dogu] Yazın önce doğuyu doldurmuştunuz. Boğaz'daki bataryaların yarısı hâlâ yedek mürettebat bekliyor.
 💬 [eğer: koltuk = cemiyet] enver: "Galiplerle aynı masaya oturacaksak harp bitmeden oturalım. Bittikten sonra sandalye vermezler."
 💬 [eğer: koltuk != cemiyet] ahmed_izzet: "Seferberlik kâğıtta bitti. Erzurum'da daha yarısı yolda. Bana altı ay lazım, bu altı ayı kimin verdiği mühim değil."
 💬 cavid: "Yenerlerse esirleri, yenilirlerse kurbanları oluruz. Bu harpte bizim kazandığımız bir satır göremiyorum."
 💬 tosef: "Biz de girmiyoruz, ekselans. Sofya, kimin yorulacağını görmek istiyor."
 > Kaynak: [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 164|Cemal Paşa, *Hatıralar*, p. 164]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 165|Cemal Paşa, *Hatıralar*, p. 165]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 166|Cemal Paşa, *Hatıralar*, p. 166]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 167|Cemal Paşa, *Hatıralar*, p. 167]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 104|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 104]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 105|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 105]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 770|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 770]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 100|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 100]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 101|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 101]]
 1. **Souchon Karadeniz'e çıksın.** (tarihî) [koşul: goeben = alman_kumanda & (koltuk = cemiyet | iliski.AL >= 10)]
-   `olgu ittifak = alman; iliski AL +8; hazine +15; borc +12; kisi enver tutum +8; eger (seferberlik = kademeli): ordu o3 ikmal -4`
+   `olgu ittifak = alman; iliski AL +8; hazine +15; borc +12; kisi enver tutum +8; eger (seferberlik = kademeli): {ordu o3 ikmal -4}`
    → Altın Sirkeci'de sayıldı. Souchon'a giden emir iki satır; hangi limanın bombalanacağı yazmıyor, "münasip bir an" yazıyor. An onun seçimine kaldı.
    ◦ iz: Souchon'un donanmayla Karadeniz'e çıkmasına izin verdiniz.
 2. **Berlin'e heyet yollayın: altı ay daha.** [koşul: ittifak = alman]
@@ -786,11 +807,11 @@ Marne'da Alman durdu, Galiçya'da Avusturya çekiliyor. Masanızda dört yol var
    → Halil Bey ile Hafız Hakkı trene bindi. Berlin onları nazikçe karşıladı ve üç gün bekletti. Erzurum'a her bekleyiş günü altı araba erzak vardı.
    ◦ iz: Berlin'den altı ay istemek için heyet yolladınız.
 3. **Silahlı tarafsızlık: Alman heyeti ve mürettebat evine.**
-   `olgu ittifak = tarafsiz; iliski AL -18; iliski IN +10; iliski RU +6; kisi enver tutum -20; kisi liman = bosta; hazine -8; eger (itilaf_teminati = imzali): hazine +4`
+   `olgu ittifak = tarafsiz; iliski AL -18; iliski IN +10; iliski RU +6; kisi enver tutum -20; kisi liman = bosta; hazine -8; eger (itilaf_teminati = imzali): {hazine +4}`
    → Altın sandıkları Edirne'den geri çevrildi. Maaşlar yarım ödendi. Liman von Sanders vedaya gelmedi, yalnız teftiş defterini yolladı: son sayfası boştu.
    ◦ iz: Silahlı tarafsızlığı seçip Alman heyetini evine yolladınız.
 4. **İtilaf'a imza verin.** [koşul: (balkan_sonuc = zafer | rumeli_ordusu = saglam | sec.cavid_teminat = 2 | sec.cemal_pariste = 2) & iliski.IN >= 15 & (gemi_ofkesi != yuksek | iliski.IN >= 25)]
-   `olgu ittifak = itilaf; iliski IN +12; iliski FR +10; iliski AL -30; iliski RU +4; kisi enver = bosta; kisi enver tutum -25; kisi souchon = surgun; eger (gizli_imza = sakli): itibar -8; eger (gizli_imza = serhli): itibar -4`
+   `olgu ittifak = itilaf; iliski IN +12; iliski FR +10; iliski AL -30; iliski RU +4; kisi enver = bosta; kisi enver tutum -25; kisi souchon = surgun; eger (gizli_imza = sakli): {itibar -8}; eger (gizli_imza = serhli): {itibar -4}`
    → İmza Londra'da atıldı. Rus sefiri tebrike geldi, gözünü pencereden, Boğaz'dan ayırmadı. Kışlalarda o gece ışıklar geç söndü.
    ◦ iz: İtilaf devletleriyle ittifak imzaladınız.
 ? Tarihte: Para gelince donanmaya çıkış izni verildi; altın 21 Ekim'de İstanbul'a ulaştı. [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 165|Cemal Paşa, *Hatıralar*, p. 165]] [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 770|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 770]]
@@ -801,6 +822,8 @@ Marne'da Alman durdu, Galiçya'da Avusturya çekiliyor. Masanızda dört yol var
 Bayram arifesi. Donanma Odesa'yı ve Sivastopol'u bombalamış. Kumandanlar kapalı zarfları Boğaz dışında açmış, içinden bu çıkmış. Nazırların bir kısmı haberi ajanstan aldı.
 Rus sefiri pasaportunu istedi. Fransız sefiri hâlâ salonda ve tek şart söylüyor: Alman heyetleri gitsin, konuşalım. Sadrazamlıktan bayram muayedesine kimsenin gelmeyeceği bildirildi.
 [eğer: hat_93 = ayastefanos] Rusların 1878'de diktiği abide Yeşilköy'de duruyor. Bu akşam gençler dinamit soruyormuş.
+[eğer: balkan_sonuc = zafer | rumeli_ordusu = saglam] Baskını önlemedi, ama Rumeli'de dağılmamış kolordularınız var. 1912'de kaybetmiş bir devlet bu gece yalnız Yavuz'un namlusunu sayardı; siz tümen sayıyorsunuz.
+[eğer: koltuk = saray] Mabeyin'in telefonu gece boyunca çaldı. 1877'nin harp iradesini imzalayan kalem hâlâ aynı hokkanın yanında.
 [eğer: gizli_imza = serhli] Cavid, şerhli kâğıdı masaya koydu: "Bulgaristan yürüdü mü? Yürümedi. Öyleyse bu, bizim harbimiz değildir."
 [eğer: gizli_imza = sakli] Dört nazır, bir ittifak imzalandığını bu gece öğrendi. İstifalarını aynı kâğıda yazdılar.
 💬 cavid: "Souchon'u bu akşam azledin, bu akşam bildirin. Yarın sabah aynı cümle özür olur."
@@ -828,6 +851,7 @@ Rus sefiri pasaportunu istedi. Fransız sefiri hâlâ salonda ve tek şart söyl
 Boğaz'ın Karadeniz ağzında iki tabyamız var. Toplar eski, ama menzil kısa. Ağustosta gemileri "satın aldık" demiştik. Bu gece satın aldığımız şeyin kumandasını istemek zorundayız.
 [eğer: sec.harp_kapida = 2] Halil Bey hâlâ Berlin'de, altı ay istiyor. Souchon altı saat sonra harbi başlatmış olacak.
 [eğer: hat_93 = ayastefanos] Yeşilköy'deki Rus abidesi yerinde. 1878'i hatırlayan ihtiyarlar bu gece uyumuyor.
+[eğer: sec.harp_kapida = 3] Alman mürettebat iki haftadır "vagon bekliyor". Vagon istasyonda hazır, bekleyen yok.
 💬 [eğer: koltuk = cemiyet] enver: "Bırakın çıksın. Hiçbirimiz emir vermemiş oluruz; tarih de imzasız kâğıdı kabul eder."
 💬 ahmed_izzet: "Tabya kumandanı ateş etmeyi biliyor. Bizden yalnız kelimeyi bekliyor."
 💬 cavid: "Derince'deki kömür bizim ambarımızda. Topsuz da durdurulur bir gemi."
@@ -853,6 +877,9 @@ Bir milyon adam silah altında ve harp yok. Neferin günlük ekmeği yine de var
 [eğer: goeben = osmanli] Yavuz Boğaz'da demirli. Kaptan köşkünde Rauf Bey var ve kapalı zarf almıyor.
 [eğer: goeben = kovuldu] Goeben'i yirmi dört saatte çıkarmıştınız. Bu gece Karadeniz'in sakinliği biraz da o gecenin işi.
 [eğer: hat_93 = ayastefanos] Yeşilköy'deki Rus abidesi yerinde. Gelip geçen bakıyor, taş atan olmadı.
+[eğer: goeben = silahsiz] Goeben'in kamaları Tophane'de sandıkta. Haliç'te çocuklar güverteye top kaçırıyor.
+[eğer: karadeniz_ustun = bizde] Ağustosta Trabzon'a kadar giden Sultan Osman'ı Sivastopol unutmadı; Rus filosu limanından uzaklaşmıyor.
+[eğer: kapitulasyon = tek_tarafli] Sefirler bu bayram gümrükte ilk defa sıra beklemiş. İkisi bunu şaka diye anlattı, biri anlatmadı.
 💬 ahmed_izzet: "Harbe girmemek bir hareket değildir, efendim, her gün yeniden verilen bir emirdir. Yarın da vermeniz gerekecek."
 💬 cavid: "Bu orduyu harpsiz beslemek harbin yarı fiyatına geliyor. Yarı fiyatı da bizde yok."
 💬 tosef: "Üç küçük devlet birbirine dayanırsa büyükler üçümüzü birden kovalamaz. Belki."
@@ -866,6 +893,6 @@ Bir milyon adam silah altında ve harp yok. Neferin günlük ekmeği yine de var
    → Kasım ekimi yetişti. Tüfeklere numara vurulup şubelere teslim edildi. Enver'in taraftarları her dönen neferi bir yenilgi gibi sayıyor.
    ◦ iz: Askerin yarısını ekim için tarlasına döndürdünüz.
 3. **Sofya, Bükreş ve Atina'ya tarafsızlar bloku teklif edin.**
-   `iliski BU +8; iliski RO +10; iliski YU +4; itibar +6; olgu bekleyis = blok`
+   `iliski BU +8; iliski RO +10; iliski YU +4; itibar +6; iliski AL -6; iliski IN -4; ordu o1 guc -3; hazine -5; olgu bekleyis = blok`
    → Üç başkentten üç farklı "prensipte" geldi. Bükreş toplantı yeri olarak kendini önerdi. İki taraf da aynı gün sefirlerini daha yüksek fiyatla yolladı.
    ◦ iz: Balkan devletlerine tarafsızlar bloku teklif ettiniz.
