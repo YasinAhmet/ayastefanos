@@ -211,7 +211,8 @@ static func tirnak(t: String) -> String:
 			ac = not ac
 		elif c == "'":
 			var once := t[i - 1] if i > 0 else " "
-			out += "‘" if once in [" ", "\n", "“", "(", "]"] else "’"
+			var acilis: bool = once in [" ", "\n", "“", "("] or (once == "]" and t.substr(t.rfind("[", i), 2) != "[/")
+			out += "‘" if acilis else "’"
 		else:
 			out += c
 	return out

@@ -206,19 +206,19 @@ Erkân-ı Harbiye reisi haritayı katladı: ordu harbe girecek durumda değil. G
 💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Bugün harp derseniz size rica ederim: önce ayakkabı deyin."
 > Kaynak: [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 41|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 41]] · [[The Armenian File (Kâmuran Gürün)#p. 235|Gürün, *The Armenian File*, p. 235]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 742|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 742]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 737|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 737]]
 1. **Boykotu sürdürün, tazminat pazarlığına oturun.** (tarihî)
-   `il bosna AV; il tuna BU; iliski AV -12; guven turk +5; sanayi +3; sira bosna_bedeli +3ay; eger (dogu_rumeli = bulgar | dogu_rumeli = pazarlik): il dogu_rumeli BU; eger (girit = ozerk): olgu girit = yunan`
+   `il bosna AV; il tuna BU; iliski AV -12; guven turk +5; sanayi +3; sira bosna_bedeli +3ay; eger (dogu_rumeli = bulgar | dogu_rumeli = pazarlik): il dogu_rumeli BU; eger (girit = ozerk): olgu girit = yunan; il girit ~YU`
    → Liman loncaları sözlerinde durdu; Trieste'den gelen gemi dolu geldi, dolu döndü. Viyana üçüncü haftada para lafı etti.
    ◦ iz: Bosna'nın ilhakına boykot ve pazarlıkla karşılık verdiniz.
 2. **Londra'ya ittifak önerin, konferans isteyin.**
-   `il bosna AV; il tuna BU; iliski IN +6; iliski AV -4; kisi kamil tutum +10; mesruiyet -6; sira bosna_bedeli +3ay; eger (dogu_rumeli = bulgar | dogu_rumeli = pazarlik): il dogu_rumeli BU; eger (girit = ozerk): olgu girit = yunan`
+   `il bosna AV; il tuna BU; iliski IN +6; iliski AV -4; kisi kamil tutum +10; mesruiyet -6; sira bosna_bedeli +3ay; eger (dogu_rumeli = bulgar | dogu_rumeli = pazarlik): il dogu_rumeli BU; eger (girit = ozerk): olgu girit = yunan; il girit ~YU`
    → Grey nazikti: dostluğu takdir ediyor, ittifak akdetmiyor. Konferansın gündemini konuşmak için bir konferans öneriyor.
    ◦ iz: Bosna krizinde kurtuluşu Londra'da aradınız.
 3. **Taburları Doğu Rumeli geçitlerine çıkarın.** [koşul: dogu_rumeli = osmanli & ordu.o2.guc >= 45]
-   `il bosna AV; il tuna BU; iliski BU -20; iliski RU -8; ordu o2 moral +6; ordu o2 ikmal -8; mesruiyet +6; eger (girit = ozerk): olgu girit = yunan`
+   `il bosna AV; il tuna BU; iliski BU -20; iliski RU -8; ordu o2 moral +6; ordu o2 ikmal -8; mesruiyet +6; eger (girit = ozerk): olgu girit = yunan; il girit ~YU`
    → Altı tabur kar düşmeden geçitlere yerleşti. Bulgar süvarisi karşı tepede ateş yaktı ve bekledi. Bosna gitti; Filibe yolu bizde kaldı.
    ◦ iz: Sofya istiklal ilan edince taburları Doğu Rumeli geçitlerine çıkardınız.
 4. **İlhakı tanıyın; Avrupa da Makedonya'dan müfettişlerini çeksin.** [koşul: makedonya = mufettis | makedonya = ates]
-   `il bosna AV; il tuna BU; olgu makedonya = islahat; iliski AV +8; guven turk -8; mesruiyet -10; eger (dogu_rumeli = bulgar | dogu_rumeli = pazarlik): il dogu_rumeli BU; eger (girit = ozerk): olgu girit = yunan`
+   `il bosna AV; il tuna BU; olgu makedonya = islahat; iliski AV +8; guven turk -8; mesruiyet -10; eger (dogu_rumeli = bulgar | dogu_rumeli = pazarlik): il dogu_rumeli BU; eger (girit = ozerk): olgu girit = yunan; il girit ~YU`
    → Yabancı jandarma subayları Selanik'ten ayrıldı, bando çaldı. Aynı akşam Beyazıt'ta "Bosna'yı satanlar" diye bağırıldı.
    ◦ iz: Bosna'nın ilhakını tanıyıp Makedonya'yı yabancı müfettişten kurtardınız.
 ? Tarihte: Osmanlı harbe girmedi; boykot ve pazarlıkla 26 Şubat 1909'da Avusturya'dan tazminat aldı ([[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 41|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 41]]).

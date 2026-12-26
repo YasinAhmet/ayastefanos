@@ -211,7 +211,7 @@ Liman'a soruldu: imkânsız değil, çok zor. Yiyeceği sordu. Hepsinin düşün
 
 ### 1915-01 · Dağdan inen kol
 `id: kis_zafer` · `tur: zorunlu` · `yer: kars` · `iplik: dogu` · `yuva: kafkas_kisi` · `alternatif`
-`kosul: ittifak = alman & harbe_giris != yok & sec.sarikamis_karar != 3 & sec.allahuekber_1914 != 3 & ordu.o3.ikmal >= 70 & ordu.o3.guc >= 55 & (dogu_hazirlik = kaput | demiryolu = anadolu | tutan.kars = OS)`
+`kosul: ittifak = alman & harbe_giris != yok & sec.sarikamis_karar != 3 & sec.allahuekber_1914 != 3 & ordu.o3.ikmal >= 58 & ordu.o3.guc >= 50 & (dogu_hazirlik = kaput | demiryolu = anadolu | tutan.kars = OS)`
 Kol dağdan indi. Sarıkamış istasyonunda Rus ambarı, iki lokomotif, bir sandık çay ele geçti. Raporun ikinci sayfasında ise mevcut var: her üç kişiden biri yolda kalmış.
 Sağ kalanlar kaputu olanlardır. Bir tabur kumandanı şunu yazıyor: kar bizi de onları da saydı, bizi giydirilmiş buldu.
 [eğer: tutan.kars = OS] Kars'tan çıkan fırınlar kolun arkasından yürüdü; asker iki gece sıcak ekmek yedi.
@@ -234,7 +234,7 @@ Sağ kalanlar kaputu olanlardır. Bir tabur kumandanı şunu yazıyor: kar bizi 
 
 ### 1915-01 · Birkaç geçit
 `id: kis_sinirli` · `tur: zorunlu` · `yer: erzurum` · `iplik: dogu` · `yuva: kafkas_kisi` · `alternatif`
-`kosul: ittifak = alman & harbe_giris != yok & sec.allahuekber_1914 != 3 & (sec.sarikamis_karar = 2 | sec.allahuekber_1914 = 2 | (sec.sarikamis_karar != 3 & ordu.o3.ikmal >= 55))`
+`kosul: ittifak = alman & harbe_giris != yok & sec.allahuekber_1914 != 3 & (sec.sarikamis_karar = 2 | sec.allahuekber_1914 = 2 | (sec.sarikamis_karar != 3 & ordu.o3.ikmal >= 48))`
 Oltu bizde, iki geçit bizde. Sarıkamış yolu karda kapandı ve ordu kapanan yola girmedi. Donanların sayısı binlerle yazılıyor; ordunun kendisi yerinde.
 [eğer: sec.sarikamis_karar = 2] Emrinizin altına çektiğiniz çizgi haritada duruyor. Bir alay onu geçmiş, geri çağrılmış, yarısı dönmüş.
 [eğer: sec.sarikamis_karar != 2] Kaput yettiği yere kadar yürüdüler. Sonra kumandanlar durdu, emri sonradan istedi.

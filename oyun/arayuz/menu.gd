@@ -221,7 +221,7 @@ func _ayarlar() -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if tam else DisplayServer.WINDOW_MODE_FULLSCREEN)
 		_ayarlar())
 	_kutu.add_child(Tema.ayrac())
-	_kutu.add_child(Tema.etiket("1–4 seçenek  ·  boşluk devam, durdur, sayfa çevir  ·  T tarihte ne oldu\nD defter  ·  P payitaht  ·  Esc menü", 17, Tema.SOLUK, "italik", true))
+	_kutu.add_child(_ortala(Tema.etiket("1–4 seçenek  ·  boşluk devam, durdur, sayfa çevir  ·  T tarihte ne oldu\nD defter  ·  P payitaht  ·  Esc menü", 17, Tema.SOLUK, "italik", true)))
 	_dugme("Geri", _ana)
 
 

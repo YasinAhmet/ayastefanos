@@ -551,6 +551,16 @@
    "kayma": 1
   },
   {
+   "id": "d_bukres_paylasim",
+   "y": 1913,
+   "m": 8,
+   "ad": "Bükreş'te paylaşım",
+   "metin": "Müttefikler ganimeti bölüşemedi, birbirine girdi. Bükreş'te Makedonya'nın yarısı Atina'ya, yarısı Belgrad'a yazıldı; Sofya'nın payı küçüldü.",
+   "kosul": "balkan_sonuc != zafer & balkan_sonuc != beraberlik & balkan_sonuc != yok",
+   "etki": "eger (tutan.serez = BU): {il serez YU}; iliski BU +4",
+   "kayma": 0
+  },
+  {
    "id": "d_zabern",
    "y": 1913,
    "m": 12,

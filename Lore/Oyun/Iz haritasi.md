@@ -5,7 +5,7 @@ tags: [game-design]
 
 Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. Her satır dünyanın hatırladığı bir şeydir: kim kurar, nerelerde okunur, sonda neye dokunur.
 
-741 olay · 2001 seçenek · 120 olgu
+756 olay · 2001 seçenek · 121 olgu
 
 ## Kars'ın karşı sırtı · `kars_tabya`
 
@@ -61,7 +61,7 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - **Meclis çalışıyor** ← İlk mebuslar (1877): *Meclis'ten bir harp ve erzak encümeni kurun* · İlk mebuslar (1877): *Nutku okuyun; bütçeyi ve valileri tartışsınlar* (tarihî) · Astarcılar kethüdasının sorusu (1878): *Barış encümeni kurun; imzaya mebus da girsin* · Mebuslar hesap soruyor (1880): *Bütün bütçeyi mebuslara açın* · … (+32)
 - **Meclis var ama yetkisi dar** ← İlk mebuslar (1877): *Kısa tutun: harp ve hariciye kabinede kalsın* · Astarcılar kethüdasının sorusu (1878): *Tatil etmeyin; oturumlar kapalı olsun* · Harpten sonraki kış (1878): *Hayreddin'e hesap soran bir kabine verin* · Boş sıralar (1880): *Meclisi yalnız bütçe için toplayın* · … (+24)
 - **Meclis tatil edildi** ← Astarcılar kethüdasının sorusu (1878): *Meclis'i tatil edin* (tarihî) · Boş sıralar (1880): *Kanun-ı Esasi salnamede dursun, Meclis toplanmasın* (tarihî) · Mebuslar hesap soruyor (1880): *Meclisi kapatın* · Meydanda bir tabur (1909): *Balkona çıkın, Meclis'i tatil edin* · … (+8)
-- Okuyan 67 olay: Kanun ne içindir (1877) → Son kâğıt (1877) → Doksan üç: ordu yerinde (1877) → Doksan üç: kabul edilmiş kâğıt (1877) → Doksan üç (1877) → Kâğıt, bilezik, Mısır taburu (1877) → Astarcılar kethüdasının sorusu (1878) → Ali Suavi (1878) → Boş iskemle (1878) → Harpten sonraki kış (1878) → Mebuslar hesap soruyor (1880) → Yıldız'ın gözü (1880) → Taif'ten istida (1881) → Yıldız'da bir çadır (1881) → …
+- Okuyan 66 olay: Son kâğıt (1877) → Doksan üç: ordu yerinde (1877) → Doksan üç: kabul edilmiş kâğıt (1877) → Doksan üç (1877) → Kâğıt, bilezik, Mısır taburu (1877) → Astarcılar kethüdasının sorusu (1878) → Ali Suavi (1878) → Boş iskemle (1878) → Harpten sonraki kış (1878) → Mebuslar hesap soruyor (1880) → Yıldız'ın gözü (1880) → Taif'ten istida (1881) → Yıldız'da bir çadır (1881) → Mebuslar kefil (1881) → …
 - Sonda: Açık kürsü, Kazanan Meclis, Kışla Barışı, Meclisli Hanedan, Meclisli hanedan, Seçimli meşrutiyet, Tek fırkanın devleti, Vilayetler Birliği, Yarım kapı, Örtülü sıralar
 
 ## Midhat Paşa'nın kaderi · `midhat`
@@ -193,7 +193,7 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 
 ## Doğu vilayetleri · `dogu_siyaseti`
 
-- **Islahat sözü rafta** ← Doğuya giden üç heyet (1879): *Heyetler rapor yazsın, jandarma sonraya kalsın* (tarihî) · Bedava süvari (1891): *Hiçbirini kurmayın, iki vilayeti Dördüncü Ordu'ya verin* · Yürümeyen tabur (1906): *Aşiret alaylarını dağıtın* · Heyetin atları (1910): *Heyeti geri çağırın*
+- **Islahat sözü rafta** ← Doğuya giden üç heyet (1879): *Heyetler rapor yazsın, jandarma sonraya kalsın* (tarihî) · Bedava süvari (1891): *Hiçbirini kurmayın, iki vilayeti Doğu ordusuna verin* · Yürümeyen tabur (1906): *Aşiret alaylarını dağıtın* · Heyetin atları (1910): *Heyeti geri çağırın*
 - **Karma jandarma** ← Doğuya giden üç heyet (1879): *Van ve Diyarbekir'de karma jandarma çekirdeği kurun* · Altı imza (1880): *Baker Paşa'nın teftişine göre jandarmayı gerçekten kurun* · Doğuyu kim tutacak? (1891): *Karma jandarma kurun, maaşı bankadan bağlayın* · Çekirdek mi, alay mı? (1891): *Karma jandarmayı büyütün* · … (+11)
 - **Islahat uygulandı** ← Altı imza (1880): *Midhat Paşa'yı doğu vilayetlerine umumi vali yapın* · Cenevre'den gelen harfler (1888): *Toprak ve himaye vergisi davalarını nizamiye hâkimine verin* · Kumkapı'da kürsü (1890): *Doğu encümenini kurdurun, dosyayı ona verin* · Doğuyu kim tutacak? (1891): *Çekmecedeki ıslahatı kendiniz ilan edin* · … (+8)
 - **Aşiret alayları** ← Bedava süvari (1891): *Alay kurun, ama yalnız hudutta dursun; köy basana ceza verin* · Bedava süvari (1891): *Alayları kurun* (tarihî) · Doğuyu kim tutacak? (1891): *Hamidiye alaylarını kurun* (tarihî) · Çekirdek mi, alay mı? (1891): *Çekirdeği dağıtın, alayları kurun* · … (+2)
@@ -218,7 +218,7 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - **Dar ve denetimli istihbarat** ← Yıldız'ın gözü (1880): *Zaptiyeyi kanuna bağlayın; imzasız jurnal yırtılsın* · Sirkeci'ye inen Avrupa (1888): *Talebeye pasaport kolaylığı verin, kitaba dokunmayın* · Mektepte silah var mı? (1890): *Arama yok. Önce ihbar edeni sorguya alın* · Takvim-i Vekayi'nin yanlışı (1890): *Matbuat nizamı yapın: cezayı hâkim versin, ön sansür kalksın* · … (+3)
 - **Jurnal ağı** ← Yıldız'ın gözü (1880): *Her jurnal okunsun, asılsızı da cezasız kalsın* (tarihî) · Londra'da bir broşür (1881): *Nüshaları toplatın, postaları gözetleyin* · Takvim-i Vekayi'nin yanlışı (1890): *Gazeteyi kapatın, birkaç kalemi Yemen'e yollayın* (tarihî) · Takvim-i Vekayi'nin yanlışı (1890): *Kapatmayın, satın alın: her gazeteye ödenek* · … (+11)
 - **Hafiye ağı yok** ← Şeyhülislam'la üç dakika (1905): *Selamlığı kaldırın, Yıldız'ın kapılarını kapatın*
-- Okuyan 41 olay: Taif'ten istida (1881) → Yıldız'da bir çadır (1881) → Altı zırhlı ve bir konferans (1882) → İzmir'de bekleyen vapurlar (1882) → İskenderiye'nin topları (1882) → Prusyalı miralay (1883) → Çatalca'da toz (1883) → Taif'ten bir telgraf (1884) → Geçitteki karakol (1885) → Büyük Bulgaristan'ın bayramı (1885) → Bayram sabahı Filibe (1885) → Geçit çamuru (1885) → Kahire'de iki komiser (1886) → Amiralin cenazesi (1886) → …
+- Okuyan 42 olay: Taif'ten istida (1881) → Yıldız'da bir çadır (1881) → Altı zırhlı ve bir konferans (1882) → İzmir'de bekleyen vapurlar (1882) → İskenderiye'nin topları (1882) → Prusyalı miralay (1883) → Çatalca'da toz (1883) → Taif'ten bir telgraf (1884) → Geçitteki karakol (1885) → Büyük Bulgaristan'ın bayramı (1885) → Bayram sabahı Filibe (1885) → Geçit çamuru (1885) → Kahire'de iki komiser (1886) → Amiralin cenazesi (1886) → …
 - Sonda: Jurnal sandıkları
 
 ## Borç idaresi · `borc_idare`
@@ -344,9 +344,7 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - **Kendi cemaatinde** ← Kapıda bekleyen çocuklar (1896): *Kendi cemaatlerine para verin, işlerine karışmayın*
 - **Devlet yetimhanesinde** ← Kapıda bekleyen çocuklar (1896): *Devlet yetimhanesi açın, her dinden çocuk alın*
 - **Misyonerlerde** ← Kapıda bekleyen çocuklar (1896): *Misyonerlere bırakın*
-- **İsimleriyle, bir arada** ← Numaralı çocuklar (1917): *Her çocuk kendi adıyla, kendi diniyle, aynı sofrada*
-- **Sanat ocağı** ← Numaralı çocuklar (1917): *Sanat ocağı kurun; asker elbisesi diksinler*
-- Okuyan 6 olay: Kendi kesenizden (1901) → Adana (1909) → Araksi'nin ikinci defteri (1916) → Göl çok sakin (1917) → Halide Hanım'ın mektubu (1918) → Aynı kapıda iki anahtar (1919)
+- Okuyan 4 olay: Kendi kesenizden (1901) → Adana (1909) → Araksi'nin ikinci defteri (1916) → Aynı kapıda iki anahtar (1919)
 
 ## 1897 Yunan harbi · `harp_1897`
 
@@ -360,7 +358,7 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - **Sarayla temas kurdu** ← Mizancı Murad'ın bavulu (1897): *Affedin; karşılığında ondan bir ıslahat layihası isteyip gazetede yayımlatın* · Padişahın eniştesi kaçtı (1899): *Seniha Sultan'ın mektubunu yollayın: dönsün, adem-i merkeziyet layihasını size yazsın* · Yeğenin sandığı (1899): *Seniha Sultan'ın mektubuna bir satır ekleyin; layihasını size yazsın* · Kırk yedi delege, iki parti (1902): *Sabahaddin'e elçi yollayın: vilayet meclisleri karşılığı dönüş* · … (+7)
 - **Orduda örgütlü** ← Mizancı Murad'ın bavulu (1897): *Kapıyı kapatın* · Maskeli üç kişi (1906): *Dedikodudur, geçin* (tarihî) · Maskeli üç kişi (1906): *Nazım Bey'e hafiye ağı kurdurun* · Taşnak'la Türk aynı kürsüde (1907): *Paris'e "Selanik sizi satıyor" diye yazdırın* · … (+2)
 - **Dağıtıldı** ← Maskeli üç kişi (1906): *Listedekileri uzak garnizonlara dağıtın*
-- Okuyan 9 olay: Selanik postanesinde bir memur (1906) → Selanik'te bir arka oda (1906) → Selanik'e tayin (1907) → Başkâtip Talat Bey (1907) → Taşnak'la Türk aynı kürsüde (1907) → Bir kolağası Selanik'e tayin oldu (1907) → Reval'de iki yat (1908) → Liste elinizde (1908) → Cuma selamlığı (1908)
+- Okuyan 10 olay: Selanik postanesinde bir memur (1906) → Selanik'te bir arka oda (1906) → Selanik'e tayin (1907) → Başkâtip Talat Bey (1907) → Taşnak'la Türk aynı kürsüde (1907) → Bir kolağası Selanik'e tayin oldu (1907) → Reval'de iki yat (1908) → Meclis'in kapısındaki subaylar (1908) → Liste elinizde (1908) → Cuma selamlığı (1908)
 
 ## Sünusi'ye giden elçi · `sunusi_elcisi`
 
@@ -435,9 +433,9 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 
 - **Bastırıldı** ← Liste elinizde (1908): *Elebaşlarını sürün, gençleri Erzincan'a ve Yemen'e dağıtın* · Liste elinizde (1908): *Tutuklayın, Fizan'a sürün*
 - **Meclis içi iktidar değişimi** ← Meclis'in kapısındaki subaylar (1908): *Kabineyi Cemiyet'e verin* · Meclis'in kapısındaki subaylar (1908): *Kâmil Paşa'yı getirin, vilayetlere yetki sözü verin* · Meclis'in kapısındaki subaylar (1908): *Sarayın adayını güven oyuna çıkarın*
-- **Baskıyla ilan edildi** ← Altmış yedi telgraf (1908): *Redifleri Manastır'ın üstüne yürütün* · Altmış yedi telgraf (1908): *Önce 3. Ordu'nun birikmiş maaşını ve dağdakilerin affını irade edin, sonra ilan edin* · Altmış yedi telgraf (1908): *İlan edin* (tarihî) · Cuma selamlığı (1908): *Şemsi Paşa'yı Manastır'a gönderin*
+- **Baskıyla ilan edildi** ← Altmış yedi telgraf (1908): *Redifleri Manastır'ın üstüne yürütün* · Altmış yedi telgraf (1908): *Önce Rumeli ordusunun birikmiş maaşını ve dağdakilerin affını irade edin, sonra ilan edin* · Altmış yedi telgraf (1908): *İlan edin* (tarihî) · Cuma selamlığı (1908): *Şemsi Paşa'yı Manastır'a gönderin*
 - **Padişah önden ilan etti** ← Cuma selamlığı (1908): *Selamlıkta Kanun-ı Esasi'yi ilan edin* · Cuma selamlığı (1908): *Yarım ilan: seçim olsun, nazırları siz seçin* · Liste elinizde (1908): *Listeyi yakın, Meclis'i kendiniz açın*
-- Okuyan 18 olay: Yüz bin kişi iş bıraktı (1908) → Sadaret kimin? (1908) → Aynı hafta üç kayıp (1908) → Üç vilayete tek vali (1908) → Liman durdu (1908) → Avcı taburları (1909) → Kazanın başında (1909) → Fetva (1909) → Kosova'da silah toplamak (1910) → Dört dilde paydos (1910) → Yirmi dört saat (1911) → Meclissiz payitaht (1911) → Yıldız'a gelen mektup (1912) → Yıldız'ın kapısı (1913) → …
+- Okuyan 19 olay: Yüz bin kişi iş bıraktı (1908) → Mebuslar yerlerini buldu (1908) → Sadaret kimin? (1908) → Aynı hafta üç kayıp (1908) → Üç vilayete tek vali (1908) → Liman durdu (1908) → Avcı taburları (1909) → Kazanın başında (1909) → Fetva (1909) → Kosova'da silah toplamak (1910) → Dört dilde paydos (1910) → Yirmi dört saat (1911) → Meclissiz payitaht (1911) → Yıldız'a gelen mektup (1912) → …
 - Sonda: 1908'in susanları, Padişahın ilanı, Resne dağları
 
 ## Rumeli istasyonları · `rampa_isi`
@@ -541,7 +539,7 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - **Rumeli kaybedildi** ← Midye–Enez (1913): *Bozgunun divan-ı harbini kurun* · Midye–Enez (1913): *İmzalayın* (tarihî) · Midye–Enez (1913): *İmzalayın; ama iktisadî istiklal şartlarını masaya koyun* · Midye–Enez (1913): *İmzayı sürüncemede bırakın, orduyu Çatalca'da toplayın*
 - **Edirne geri alındı** ← Müttefikler birbirine girince (1913): *Avans istemeyin; halktan ve ambardan toplayıp yürüyün* · Müttefikler birbirine girince (1913): *Bulgar'a el uzatın: Edirne'yi versin, arkasını biz tutalım* · Müttefikler birbirine girince (1913): *Reji'nin süresini uzatıp avansı alın, Edirne'ye yürüyün* (tarihî)
 - **Kazanıldı** ← Kazanılmış bir harbin masası (1913): *Tazminat ve sınır düzeltmesi* · Kazanılmış bir harbin masası (1913): *Toprak istemeyin: gümrük, postane, müfettişler gitsin* · Kazanılmış bir harbin masası (1913): *Yenilenlerden birine elinizi uzatın: savunma antlaşması*
-- Okuyan 55 olay: Çatalca yolu (1912) → Selanik'te olağan bir pazar (1913) → Divanyolu'nda bir otomobil (1913) → Paris'te üç yüz kişi (1913) → Yenilenlerin kavgası (1913) → Müttefikler birbirine girince (1913) → Anahtarı geri isteyenler (1913) → Meriç'in öte yakası (1913) → İstanbul'da barış (1913) → Kazanan ordunun faturası (1913) → Birinci Kolordu'nun yeni kumandanı (1913) → Sakız'ın ışıkları (1913) → Otuz üç yaşında (1914) → Quai d'Orsay'de bir oda (1914) → …
+- Okuyan 56 olay: Çatalca yolu (1912) → Selanik'te olağan bir pazar (1913) → Cami avlusunda mektep (1913) → Divanyolu'nda bir otomobil (1913) → Paris'te üç yüz kişi (1913) → Yenilenlerin kavgası (1913) → Müttefikler birbirine girince (1913) → Anahtarı geri isteyenler (1913) → Meriç'in öte yakası (1913) → İstanbul'da barış (1913) → Kazanan ordunun faturası (1913) → Birinci Kolordu'nun yeni kumandanı (1913) → Sakız'ın ışıkları (1913) → Otuz üç yaşında (1914) → …
 - Sonda: 1912'nin telgrafı, Edirne'ye dönüş, Rumeli Duruyor, Rumeli'nin anahtarları, Selanik'ten Gelen Murahhas
 
 ## Babıâli Baskını · `babiali`
@@ -587,7 +585,7 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - **Almanya'yla** ← Boğaz'da namlu (1914): *Bırakın gitsinler* · Tarabya'da öğle yemeği (1914): *Souchon Karadeniz'e çıksın* (tarihî) · Wangenheim'ın çantası (1914): *Gizli bir savunma ittifakı yapın* · Yalıda gece yarısı (1914): *İmzalayın, kabineden gizleyin* (tarihî) · … (+3)
 - **İtilaf'la** ← Tarabya'da öğle yemeği (1914): *İtilaf'a imza verin*
 - **Silahlı tarafsızlık** ← Boğaz'da namlu (1914): *Tabyalar ateşe hazır; çıkan batar* · Kapalı zarflar (1914): *Souchon'u azledin, iki heyeti trene bindirin* · Tarabya'da öğle yemeği (1914): *Silahlı tarafsızlık: Alman heyeti ve mürettebat evine* · Berlin'in sabrı (1915): *Metni yırtın* · … (+4)
-- Okuyan 119 olay: Dağın içinde gece (1913) → İki zırhlı, iki fes (1914) → Bir oğlumuz dünyaya geldi (1914) → Tarabya'da öğle yemeği (1914) → Kapalı zarflar (1914) → Karadeniz'de yalnız fırtına (1914) → Basra'nın anahtarı (1914) → Londra'dan gelen metin (1914) → Kısmen çıplak bir ordu (1914) → Cihad-ı Ekber (1914) → Öteki fetva (1914) → Harita üstünde bir gece (1914) → Bir otelde üç gün (1914) → Kâtibin iki defteri (1914) → …
+- Okuyan 127 olay: Dağın içinde gece (1913) → İki zırhlı, iki fes (1914) → Bir oğlumuz dünyaya geldi (1914) → Tarabya'da öğle yemeği (1914) → Kapalı zarflar (1914) → Karadeniz'de yalnız fırtına (1914) → Basra'nın anahtarı (1914) → Londra'dan gelen metin (1914) → Kısmen çıplak bir ordu (1914) → Cihad-ı Ekber (1914) → Öteki fetva (1914) → Harita üstünde bir gece (1914) → Bir otelde üç gün (1914) → Kâtibin iki defteri (1914) → …
 - Sonda: Fırtınanın Kıyısı, Çanakkale'nin suyu
 
 ## Harbe giriş · `harbe_giris`
@@ -595,7 +593,7 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - **Karadeniz baskınıyla** ← Boğaz'da namlu (1914): *Bırakın gitsinler* · Kapalı zarflar (1914): *Oldubittiyi kabul edin* (tarihî) · Kapalı zarflar (1914): *Soruşturma ve tazminat teklif edin, ordu yerinde dursun*
 - **Hazırlık bitince** ← Londra'dan gelen metin (1914): *İmzalayın, Avusturya'ya harp ilan edin* · Berlin'in sabrı (1915): *Bugün, hazır orduyla girin* · Trakya sözü (1915): *Harp ilan edin*
 - **Saldırıya uğrayarak** ← Altmış saat (1915): *Ateş açın* · Edirne'ye yürüyen (1915): *Edirne'yi savunun* · Edirne'ye yürüyen (1915): *Çatalca'ya çekilin, Selanik'ten taarruz bekleyin* · Berlin'in son senedi (1916): *Alman heyetine kumanda, bize top ve altın* · … (+8)
-- Okuyan 62 olay: Basra'nın anahtarı (1914) → Kısmen çıplak bir ordu (1914) → Cihad-ı Ekber (1914) → Harita üstünde bir gece (1914) → Dağdan inen kol (1915) → Birkaç geçit (1915) → Ayakta duran ordu (1915) → Karın altından gelen rapor (1915) → Hasankale'nin yedi yüz yatağı (1915) → Kahire garnizonu (1915) → Hıdiv'in mektubu (1915) → Çölün öbür kıyısı (1915) → Tüfeği alınan nefer (1915) → İstanbul'un tapusu (1915) → …
+- Okuyan 64 olay: Basra'nın anahtarı (1914) → Kısmen çıplak bir ordu (1914) → Cihad-ı Ekber (1914) → Harita üstünde bir gece (1914) → Terhis soran mektup (1915) → İki sefaretin balosu (1915) → Dağdan inen kol (1915) → Birkaç geçit (1915) → Ayakta duran ordu (1915) → Karın altından gelen rapor (1915) → Hasankale'nin yedi yüz yatağı (1915) → Kahire garnizonu (1915) → Hıdiv'in mektubu (1915) → Çölün öbür kıyısı (1915) → …
 - Sonda: Karadeniz'deki ilk top, Saldıranın telgrafı
 
 ## Boğazlar · `bogaz`
@@ -846,6 +844,12 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - **Mektup taşıyor** ← Bern'de kulağı delik biri (1917): *Londra'ya bir cümle taşısın*
 - **Kimse** ← Göl çok sakin (1917): *Zarfı Berlin'e verin*
 - Okuyan 5 olay: Göl çok sakin (1917) → Yalnız sulhe dair görüşmek isteyen İngiliz (1918) → Londra'nın zarfı (1918) → Agamemnon'un salonu (1918) → Kuyu ağzında üç bayrak (1918)
+
+## Yetimhaneler · `yetim_adi`
+
+- **İsimleriyle, bir arada** ← Numaralı çocuklar (1917): *Her çocuk kendi adıyla, kendi diniyle, aynı sofrada*
+- **Sanat ocağı** ← Numaralı çocuklar (1917): *Sanat ocağı kurun; asker elbisesi diksinler*
+- Okuyan 3 olay: Göl çok sakin (1917) → Halide Hanım'ın mektubu (1918) → Aynı kapıda iki anahtar (1919)
 
 ## Mütareke · `mutareke`
 

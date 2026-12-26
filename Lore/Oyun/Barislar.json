@@ -473,7 +473,7 @@
      "girit"
     ],
     "kosul": "girit = osmanli",
-    "etki": "olgu girit = ozerk; asayis girit -4; guven rum +3; mesruiyet -4",
+    "etki": "olgu girit = ozerk; asayis girit -4; guven rum +3; mesruiyet -4; il girit ~YU",
     "yumusak_ad": "Valiyi padişah tayin etsin, kalede asker kalsın",
     "yumusak_etki": "olgu girit = ozerk; asayis girit +3; itibar +4",
     "ret_etki": "olgu girit = osmanli; olgu harp_1897 = kazanc; iliski IN -9; iliski FR -7; iliski YU -8; asayis girit -8",
@@ -905,8 +905,8 @@
     "iz_ret": "gümrük zammını Londra'da yazdırdınız."
    }
   ],
-  "imza_etki": "iliski IN +3; mesruiyet -2; eger (balkan_sonuc = bozgun & tutan.edirne = OS): olgu balkan_sonuc = edirne",
-  "devril_etki": "iliski IN -10; iliski FR -7; iliski RU -5; hazine -9; mesruiyet +5; ordu o2 ikmal -8"
+  "imza_etki": "eger (arnavutluk = kayip & tutan.iskodra = OS): {il iskodra AB}; eger (arnavutluk = kayip & tutan.ergiri = OS): {il ergiri AB}; eger (girit = yunan & tutan.girit = OS): {il girit YU}; eger (balkan_sonuc = bozgun & tutan.yanya = OS): {il yanya YU}; eger (balkan_sonuc = bozgun & tutan.kesriye = OS): {il kesriye YU}; eger (balkan_sonuc = bozgun & tutan.ege_adalari = OS & donanma < 65): {il ege_adalari YU}; iliski IN +3; mesruiyet -2; eger (balkan_sonuc = bozgun & tutan.edirne = OS): olgu balkan_sonuc = edirne",
+  "devril_etki": "eger (arnavutluk = kayip & tutan.iskodra = OS): {il iskodra AB}; eger (arnavutluk = kayip & tutan.ergiri = OS): {il ergiri AB}; eger (girit = yunan & tutan.girit = OS): {il girit YU}; eger (balkan_sonuc = bozgun & tutan.yanya = OS): {il yanya YU}; eger (balkan_sonuc = bozgun & tutan.kesriye = OS): {il kesriye YU}; eger (balkan_sonuc = bozgun & tutan.ege_adalari = OS & donanma < 65): {il ege_adalari YU}; iliski IN -10; iliski FR -7; iliski RU -5; hazine -9; mesruiyet +5; ordu o2 ikmal -8"
  },
  "bukres": {
   "ad": "İstanbul Barışı, 1913",

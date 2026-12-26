@@ -98,7 +98,7 @@ func _dizgi() -> void:
 	var a: VBoxContainer = _sutun(s, "Memleketten", 1.25)
 	for x: Variant in mansetler.slice(1, 4):
 		_kisa(a, Defter.temiz(str(Defter._sozluk(x).get("t", ""))), "", 20)
-	for x2: Variant in haberler.slice(0 if not mansetler.is_empty() else 1, 5 - mini(mansetler.size(), 3)):
+	for x2: Variant in haberler.slice(0 if not mansetler.is_empty() else 1, (4 if ana.length() > 48 else 5) - mini(mansetler.size(), 3)):
 		var hb: Array = _haber(x2)
 		_kisa(a, hb[0], hb[1], 19)
 	if a.get_child_count() <= 1:
