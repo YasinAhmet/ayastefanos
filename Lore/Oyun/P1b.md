@@ -238,11 +238,11 @@ Galata bütün hafta altın topladı. Maliye üç yol yazmış, yanlarına bedel
 `id: tuna_gecisi` · `tur: harekat` · `yer: tuna` · `iplik: rumeli` · `cephe: tuna`
 `kosul: hat.tuna >= 5`
 Ruslar iki gün Niğbolu'yu dövdü, gece sessizce Ziştovi'nin karşısına indi. 26 Haziran'da ilk kayıklar suya girdi. O kıyıyı yedi ihtiyat taburu gözlüyordu.
-[eğer: sec.hobart_meselesi = 2] Rusçuk'ta Hobart'ın sığ gambotları istim üstünde. Üç yıl önce Tuna filosuna para vermeseydiniz bugün orada olmazlardı.
-[eğer: kumanda_93 = yildiz] Osman Paşa'nın yürüyüş izni isteyen telgrafı Yıldız'da iki gündür sırada bekliyor.
 [eğer: tuna_teli = yok] Karakollardan hiçbirinde telgraf yoktu. Haberi Şumnu'ya at götürdü; at yorulunca haber de yoruldu.
 [eğer: tuna_teli = asker] Çektirdiğiniz tel haberi on dakikada Şumnu'ya verdi. Sonra üç yerden kesildi; askerin tarlasını çiğnediği köylü, direkleri Rus'a kendi göstermiş.
 [eğer: tuna_teli = koy] Barışta çektirdiğiniz tel haberi on dakikada Şumnu'ya verdi. Son cümleyi maaşlı köy bekçisi yazdı: "Kayıkları sayıyorum, otuz bir."
+[eğer: sec.hobart_meselesi = 2] Rusçuk'ta Hobart'ın sığ gambotları istim üstünde. Üç yıl önce Tuna filosuna para vermeseydiniz bugün orada olmazlardı.
+[eğer: kumanda_93 = yildiz] Osman Paşa'nın yürüyüş izni isteyen telgrafı Yıldız'da iki gündür sırada bekliyor.
 💬 abdulkerim_nadir: "Aldatmaca bu. Asıl geçiş Silistre'den olacak; kalelerden adam çekmem."
 💬 osman_pasa: "Vidin'de kırk taburla oturuyorum. İzin verin, köprü bitmeden orada olayım."
 > Kaynak: [[Mahşerin İki Gemisi - Part I (Video transcript)#loc. 18|Video transcript, *Mahşerin İki Gemisi - Part I*, loc. 18]] video dökümü: aldatma bombardımanı, yedi tabur, telgrafsız karakollar · [[Plevne'de Bir Avustralyalı (Charles S. Ryan)#p. 94|Charles S. Ryan, *Plevne'de Bir Avustralyalı*, p. 94]] Ryan: erken yürüyüşe izin verilse Niğbolu kurtulabilirdi · [[Hobart Paşa'nın Anıları (Augustus C. Hobart-Hampden)#p. 168|Augustus C. Hobart-Hampden, *Hobart Paşa'nın Anıları*, p. 168]] zırhlıları nehre sokma fikrinin reddi
@@ -1018,24 +1018,29 @@ Tunuslu Hayreddin Paşa kapıda bekliyor. Elinde dört yılın hesabını tutan 
 [eğer: midhat = surgun] Midhat Paşa Londra'dan yazıyor. Mektupta sitem yok, bu sizi daha çok rahatsız ediyor.
 [eğer: mesrutiyet = tatil] Meclis salonunun anahtarı Hazine-i Hassa'da, bir çivide asılı.
 [eğer: kibris = osmanli] Kıbrıs'ın vergisi bu yıl da hazineye girdi. Yanına Magosa istasyonunun kirası eklenmiş.
+[eğer: sipka_kisi = hazir] Şıpka'nın kış ambarından artan çizme ve battaniye geri geldi. Deftere "kullanılmış" yazılmış; yanına nöbetçilerin sayısı, hepsi sağ.
 💬 hayreddin: "Bana hesap sorabilen bir kabine verin. Benden de hesap sorsun."
 💬 [eğer: plevne != yok] osman_pasa: "Kışı ordu gördü. Dersini mektep yazsın, yoksa bir daha görürüz."
 💬 [eğer: sec.harp_akcesi = 1] galata_bankeri: "Çarşıda dolaşan kâğıdı yakın. Külünü görmeden size kimse altın getirmez."
 > Kaynak: [[Sultanın Paşaları (Olivier Bouquet)#p. 94|Olivier Bouquet, *Sultanın Paşaları*, p. 94]] 210.000 km² ve 5,5 milyon uyruk; Hayreddin'in Kasım 1878'de sadareti · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 645|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 645]] harbin bilançosu · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 29|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 29]] Midhat'ın affı ve Suriye valiliği · [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 395|Zafer Toprak, *Türkiye'de Milli İktisat*, p. 395]] kaimenin toplanıp yakılması · [[Enver (Murat Bardakçı)#p. 69|Murat Bardakçı, *Enver*, p. 69]] Osman Paşa'nın mabeyn müşirliği. Danışman sözleri tasarımdır.
 1. **Hayreddin'i sadrazam yapın, ama karar Yıldız'da toplansın.** (tarihî)
    `kisi hayreddin = gorevde; mesruiyet +4; olgu ilk_emir = yildiz; subay +3; itibar -4; kisi hayreddin tutum -8; eger (midhat = surgun): {kisi midhat = gorevde; kisi midhat tutum +8}; guven arap +3`
+   `eger (sipka_kisi = hazir): {rumeli_ikmal +4; ordu o5 moral +4}`
    → Paşa mührü aldı, odasına geçti. Yarım saat sonra ilk tezkere Yıldız'dan geldi, cevabı da içindeydi.
    ◦ iz: Harpten sonra kararı Yıldız'da topladınız.
 2. **Hayreddin'e hesap soran bir kabine verin.**
    `kisi hayreddin = gorevde; kisi hayreddin tutum +20; itibar +10; borc -5; mesruiyet -5; olgu ilk_emir = kabine; eger (mesrutiyet = tatil): olgu mesrutiyet = kisitli`
+   `eger (sipka_kisi = hazir): {rumeli_ikmal +4; ordu o5 moral +4}`
    → İlk kabine toplantısında Yıldız'ın mutfak masrafı okundu. Hayreddin Paşa kalemi kahve satırında durdurdu; ertesi ay rakam yarıya indi.
    ◦ iz: Harpten sonra sadrazama size de hesap soran bir kabine verdiniz.
 3. **Önce ordu: Osman Paşa serasker olsun, kalan para mektebe ve talime.** [koşul: plevne != yok]
    `kisi osman_pasa = gorevde; kisi osman_pasa tutum +12; subay -8; ordu +10; hazine -8; borc +5; olgu ilk_emir = ordu`
+   `eger (sipka_kisi = hazir): {rumeli_ikmal +4; ordu o5 moral +4}`
    → Paşa Seraskerlikte önce kürek siparişi verdi. Harbiye'de Plevne tabyasının modeli kuruldu.
    ◦ iz: Harpten sonra ilk parayı orduya ve mektebe verdiniz.
 4. **Önce para: kaimeyi toplayın, meydanda yakın.** [koşul: borc >= 20 & sec.harp_akcesi = 1]
    `borc -10; itibar +5; mesruiyet -4; ordu -4; asayis istanbul +5; kisi galata_bankeri tutum +10; olgu ilk_emir = para`
+   `eger (sipka_kisi = hazir): {rumeli_ikmal +4; ordu o5 moral +4}`
    → Beyazıt'ta demir kafeste kâğıt yakıldı. Halk alkışladı, birkaç kişi cebindekine baktı.
    ◦ iz: Harp kaimesini toplayıp Beyazıt'ta yaktırdınız.
 ? Tarihte: Hayreddin Paşa Kasım 1878'de sadrazam oldu; karar Yıldız'da toplandı ([[Sultanın Paşaları (Olivier Bouquet)#p. 94|Olivier Bouquet, *Sultanın Paşaları*, p. 94]]).

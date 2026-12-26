@@ -211,7 +211,7 @@ Liman'a soruldu: imkânsız değil, çok zor. Yiyeceği sordu. Hepsinin düşün
 
 ### 1915-01 · Dağdan inen kol
 `id: kis_zafer` · `tur: zorunlu` · `yer: kars` · `iplik: dogu` · `yuva: kafkas_kisi` · `alternatif`
-`kosul: ittifak = alman & harbe_giris != yok & sec.sarikamis_karar != 3 & ordu.o3.ikmal >= 70 & ordu.o3.guc >= 55 & (dogu_hazirlik = kaput | demiryolu = anadolu | tutan.kars = OS)`
+`kosul: ittifak = alman & harbe_giris != yok & sec.sarikamis_karar != 3 & sec.allahuekber_1914 != 3 & ordu.o3.ikmal >= 70 & ordu.o3.guc >= 55 & (dogu_hazirlik = kaput | demiryolu = anadolu | tutan.kars = OS)`
 Kol dağdan indi. Sarıkamış istasyonunda Rus ambarı, iki lokomotif, bir sandık çay ele geçti. Raporun ikinci sayfasında ise mevcut var: her üç kişiden biri yolda kalmış.
 Sağ kalanlar kaputu olanlardır. Bir tabur kumandanı şunu yazıyor: kar bizi de onları da saydı, bizi giydirilmiş buldu.
 [eğer: tutan.kars = OS] Kars'tan çıkan fırınlar kolun arkasından yürüdü; asker iki gece sıcak ekmek yedi.
@@ -234,7 +234,7 @@ Sağ kalanlar kaputu olanlardır. Bir tabur kumandanı şunu yazıyor: kar bizi 
 
 ### 1915-01 · Birkaç geçit
 `id: kis_sinirli` · `tur: zorunlu` · `yer: erzurum` · `iplik: dogu` · `yuva: kafkas_kisi` · `alternatif`
-`kosul: ittifak = alman & harbe_giris != yok & (sec.sarikamis_karar = 2 | (sec.sarikamis_karar != 3 & ordu.o3.ikmal >= 55))`
+`kosul: ittifak = alman & harbe_giris != yok & sec.allahuekber_1914 != 3 & (sec.sarikamis_karar = 2 | sec.allahuekber_1914 = 2 | (sec.sarikamis_karar != 3 & ordu.o3.ikmal >= 55))`
 Oltu bizde, iki geçit bizde. Sarıkamış yolu karda kapandı ve ordu kapanan yola girmedi. Donanların sayısı binlerle yazılıyor; ordunun kendisi yerinde.
 [eğer: sec.sarikamis_karar = 2] Emrinizin altına çektiğiniz çizgi haritada duruyor. Bir alay onu geçmiş, geri çağrılmış, yarısı dönmüş.
 [eğer: sec.sarikamis_karar != 2] Kaput yettiği yere kadar yürüdüler. Sonra kumandanlar durdu, emri sonradan istedi.
@@ -257,7 +257,7 @@ Meclis'te hiç kimse yenildik demiyor. Kazandık diyen de az.
 
 ### 1915-01 · Ayakta duran ordu
 `id: kis_beklendi` · `tur: zorunlu` · `yer: erzurum` · `iplik: dogu` · `yuva: kafkas_kisi` · `alternatif`
-`kosul: ittifak = alman & harbe_giris != yok & sec.sarikamis_karar = 3`
+`kosul: ittifak = alman & harbe_giris != yok & (sec.sarikamis_karar = 3 | sec.allahuekber_1914 = 3)`
 Erzurum'dan gelen tel can sıkacak kadar sakin: siper kazıldı, soba kuruldu, iki nöbetçi dondu, adları şunlar. Rus karşıda duruyor. Biz yürümeyince o da Galiçya'ya yollayacağı tümenleri yollamadı.
 Berlin buna kızgın. Harbiye'deki gençler kahvede "korkaklar kışlası" diye bir türkü çıkardı.
 [eğer: sec.hasan_izzet >= 2] Hasan İzzet Paşa telin altına bir satır eklemiş: ordunuzu size geri veriyorum.
@@ -538,7 +538,7 @@ Atina üç tümen vermeyi teklif etmiş, Petersburg istememiş. İstanbul'a Yuna
 
 ### 1915-03 · On sekiz Mart
 `id: onsekiz_mart` · `tur: zorunlu` · `yer: hudavendigar` · `iplik: saf` · `yuva: bogaz_1915` · `cipa: C10`
-`kosul: ittifak = alman & harbe_giris != yok & (dogu_hazirlik = yok | sultan_osman = satildi | sultan_osman = bizde | rumeli_ordusu = saglam | sec.birinci_kanal = 3 | hat.canakkale >= 3 | bogaz_mayin = gizli | ordu.o1.guc >= 45)`
+`kosul: ittifak = alman & harbe_giris != yok & (sec.birinci_kanal = 3 | hat.canakkale >= 5 | bogaz_mayin = gizli | ordu.o1.guc >= 48)`
 Öğleden sonra üç büyük gemi battı. Filo dönüp açığa çekildi; adalardan dürbünle bakanlar güvertelerde koşuşma gördü. Tabyalarda cephane sayılıyor. Mayın hattını kıyıya koşut, geceleyin döken küçük geminin adını artık herkes biliyor.
 İstanbul'da sarayın sandıkları hâlâ Haydarpaşa'da duruyor. Anadolu'ya gitmek için yüklenmişlerdi.
 [eğer: dogu_hazirlik = yok] Tek kalem parayı yazın bu tabyalara vermiştiniz. Mecidiye'deki yeni toplar o paradır.
@@ -549,6 +549,7 @@ Atina üç tümen vermeyi teklif etmiş, Petersburg istememiş. İstanbul'a Yuna
 [eğer: goeben = osmanli] Yavuz bütün gün Marmara ağzında, Türkçe verilen bir emirle bekledi. Filo geçseydi ilk onu bulacaktı.
 [eğer: bogaz_mayin = gizli] Batan gemiler, haritalarında olmayan bir hatta çarptı. Onu geceleyin döktürüp kimseye söylememiştiniz; İngiliz amirali hâlâ torpil sanıyor.
 [eğer: bogaz_mayin = ilan] Dökülen hattı dünyaya siz ilan etmiştiniz. Filo oradan kaçtı, kaçtığı koyda Nusret'in geceleyin döktüğü ikinci hat bekliyordu.
+[eğer: sec.gir_karanlik_liman = 1] Kış ortasında Boğaz'ı bir gece kör bırakıp onarttığınız hat bugün eksiksizdi. O gece dönmeyen iki tayfanın adı tabyanın duvarında.
 💬 [eğer: kisi.enver != surgun] enver: "Dünyanın en büyük donanmasını durdurduk. Bir daha gelemezler."
 💬 [eğer: kisi.liman != surgun] liman: "Denizden geçemeyen karadan gelir. Bana bir ordu ve bir ay lazım."
 💬 cavid: "Bugün elimiz güçlü. Yarın yine cephane isteyeceğiz ve o cephane Sırbistan'dan geçmiyor."
@@ -556,16 +557,19 @@ Atina üç tümen vermeyi teklif etmiş, Petersburg istememiş. İstanbul'a Yuna
 1. **Beşinci Ordu'yu kurun, Liman'a verin.** (tarihî)
    `olgu bogaz = gecilmedi; kisi liman = gorevde; kisi liman tutum +10; ordu o5 kumandan = liman; ordu o5 guc +15; ordu o1 guc -10; iliski AL +5; mesruiyet +6`
    `eger (bogaz_mayin = gizli): {ordu o5 moral +8; cephe canakkale +8}; eger (bogaz_mayin = ilan): {itibar +5; cephe canakkale +4}`
+   `eger (sec.gir_karanlik_liman = 1): {cephe canakkale +4; ordu o5 moral +2}`
    → Liman o akşam yola çıktı, Gelibolu'da boş bir konsolosluğa yerleşti. İlk emri yol yapılması.
    ◦ iz: 18 Mart'tan sonra Boğaz'ın kara savunmasını Liman'a verdiniz.
 2. **Orduyu Esat Paşa'ya verin.**
    `olgu bogaz = gecilmedi; kisi esat = gorevde; kisi esat tutum +12; ordu o5 kumandan = esat; ordu o5 guc +12; ordu o5 moral +8; ordu o1 guc -10; iliski AL -8; kisi liman tutum -12; mesruiyet +6`
    `eger (bogaz_mayin = gizli): {ordu o5 moral +8; cephe canakkale +8}; eger (bogaz_mayin = ilan): {itibar +5; cephe canakkale +4}`
+   `eger (sec.gir_karanlik_liman = 1): {cephe canakkale +4; ordu o5 moral +2}`
    → Yanya'nın müdafii siperleri yayan gezdi. Liman istifasını yazdı, vermedi.
    ◦ iz: Çanakkale'yi Alman yerine Esat Paşa'ya verdiniz.
 3. **En güçlü günde mütareke yoklayın.**
    `olgu bogaz = gecilmedi; ordu o5 guc +8; ordu o1 guc -6; iliski IN +5; iliski AL -10; kisi enver tutum -12; itibar +8; mesruiyet +4; sira sicak_kagit +3ay`
    `eger (bogaz_mayin = gizli): {ordu o5 moral +8; cephe canakkale +8}; eger (bogaz_mayin = ilan): {itibar +5; cephe canakkale +4}`
+   `eger (sec.gir_karanlik_liman = 1): {cephe canakkale +4; ordu o5 moral +2}`
    → Aracı Cenevre'ye gitti. Londra "henüz" dedi; bu kelimeyi masada saklayın.
    ◦ iz: 18 Mart zaferinin ertesinde barış yokladınız.
 ? Tarihte: Filo büyük kayıpla çekildi ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 88|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 88]]); Beşinci Ordu 24 Mart'ta Liman von Sanders'e verildi ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 92|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 92]]).
@@ -1114,6 +1118,8 @@ Dahiliye "önleyin" diye yazıyor. Tel, önlemesi gerekenlere gidiyor.
 Nisan'da imzaladığınız listeden bir eczacının karısı geldi. Kocasının nerede olduğunu soruyor. Jandarma raporunda "yolda kaçmak isterken" yazıyor; aynı kafiledeki sekiz kişi için aynı kelimelerle, aynı saatte.
 Raporu veren çavuş dokuz saat satmış. Biri eczacının; arkasında adı var.
 [eğer: tehcir = genel] Kadının elinde kendi sevk kâğıdı da duruyor. Üç gün mühleti var.
+[eğer: sec.gir_zohrab_ertesi = 1] Zohrab'ın listesinden geri çağırttıklarınızdan biri eczacıyı tanıyor; aynı vagondaymışlar. Kadına saatin hikâyesini o anlatmış.
+[eğer: sec.gir_zohrab_ertesi = 2 | sec.gir_zohrab_ertesi = 3] Eczacının adı, mayısta Zohrab'ın masanıza koyduğu listede de vardı. On ikinci sırada, yanında mesleğiyle.
 💬 talat: "Bu alçaklıktır. Çavuşu astırırım ve ötekiler de anlar."
 💬 ahmed_riza: "Çavuşu asarsınız. Listeyi kim yazdı, onu kim imzaladı?"
 > Kaynak: [[Talat Paşa'nın Anıları (Talat Paşa)#p. 79|Talat Paşa, *Talat Paşa'nın Anıları*, p. 79]] · [[The Armenian File (Kâmuran Gürün)#p. 285|Kâmuran Gürün, *The Armenian File*, p. 285]] · eczacının karısı tasarım · *Türk resmî tezi, Türk kaynağı*
@@ -1123,6 +1129,7 @@ Raporu veren çavuş dokuz saat satmış. Biri eczacının; arkasında adı var.
    ◦ iz: Yolda öldürülen sürgünler için yalnız jandarmaları yargılattınız.
 2. **Sağ kalan bütün sürgünleri İstanbul'a geri getirin.**
    `guven ermeni +10; kisi talat tutum -10; kisi enver tutum -8; kisi ahmed_riza tutum +12; itibar +5; hazine -3`
+   `eger (sec.gir_zohrab_ertesi = 1): {guven ermeni +5; itibar +2}`
    → Haydarpaşa'ya yüz on altı kişi indi. Karşılayanlar iki yüz otuz beş kişilik yer açmıştı.
    ◦ iz: 24 Nisan sürgünlerinden sağ kalanları geri getirdiniz.
 3. **Dosyayı kapatın.**

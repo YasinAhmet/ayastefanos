@@ -45,4 +45,6 @@ for i in range(24):  # masadaki saat
 k = SR // 2; a[:k] = a[:k] * np.linspace(0, 1, k) + a[-k:] * np.linspace(1, 0, k); a = a[:-k]
 with wave.open(os.path.join(OUT, "oda.wav"), "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a / np.abs(a).max() * 0.35 * 32767).astype("<i2").tobytes())
+# Reddedilen madde: kâğıdın masaya itilişi ve kapanan dosya
+x = kagit(0.4) * 0.5; k = vurus(130, 0.045, 0.3) + 0.3 * band(noise(0.3), 300, 1800) * np.exp(-t(0.3) / 0.02); j = int(0.13 * SR); x[j:j + len(k)] += k[: len(x) - j] * 0.9; yaz("ret", oda(x, 0.3, 0.3), 0.6)
 print(sorted(os.listdir(OUT)))

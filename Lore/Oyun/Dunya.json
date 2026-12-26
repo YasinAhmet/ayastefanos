@@ -826,7 +826,17 @@
    "m": 1,
    "ad": "Wilson'un on dört maddesi",
    "metin": "On ikinci madde bizim: Türk kısımlarına hâkimiyet, ötekilere muhtariyet. Herkes kendi maddesini ezberledi.",
-   "kosul": "",
+   "kosul": "ittifak = alman",
+   "etki": "guven arap -4; guven ermeni -2; itibar +2",
+   "kayma": 0
+  },
+  {
+   "id": "d_wilson_14_b",
+   "y": 1918,
+   "m": 1,
+   "ad": "Wilson'un on dört maddesi",
+   "metin": "On ikinci madde Türk kısımlarına hâkimiyet, ötekilere muhtariyet istiyor. Amerika'yla harpte değiliz; yine de maddeyi Şam'da da Van'da da okudular.",
+   "kosul": "ittifak != alman",
    "etki": "guven arap -4; guven ermeni -2; itibar +2",
    "kayma": 0
   },
@@ -946,7 +956,17 @@
    "m": 1,
    "ad": "Paris'te masa kuruldu",
    "metin": "Yirmi yedi devlet haritaların başına oturdu. Osmanlı'ya sıra en son gelecek.",
-   "kosul": "",
+   "kosul": "mutareke != galip",
+   "etki": "",
+   "kayma": 0
+  },
+  {
+   "id": "d_paris_konferans_b",
+   "y": 1919,
+   "m": 1,
+   "ad": "Paris'te masa kuruldu",
+   "metin": "Yirmi yedi devlet haritaların başına oturdu. Murahhasımızın sandalyesi var; Yunan murahhasınınkine bir kol boyu.",
+   "kosul": "mutareke = galip",
    "etki": "",
    "kayma": 0
   },
@@ -956,7 +976,7 @@
    "m": 3,
    "ad": "Mısır ayaklandı",
    "metin": "İngilizler Zaglul'ü Malta'ya sürdü, Kahire sokağa çıktı. Londra'nın askeri her yere yetmiyor.",
-   "kosul": "",
+   "kosul": "misir != osmanli",
    "etki": "iliski IN -2; guven arap +3",
    "kayma": 0
   },
@@ -966,8 +986,18 @@
    "m": 6,
    "ad": "Versay'da imza",
    "metin": "Almanya bütün faturayı üstlendi. Aynı kalem bizim için yontuluyor.",
-   "kosul": "",
+   "kosul": "mutareke = mondros | mutareke = onurlu",
    "etki": "itibar -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_versay_b",
+   "y": 1919,
+   "m": 6,
+   "ad": "Versay'da imza",
+   "metin": "Almanya bütün faturayı üstlendi. İstanbul kendi adını listede aradı, bu sefer borçlular arasında bulmadı.",
+   "kosul": "!(mutareke = mondros | mutareke = onurlu)",
+   "etki": "itibar +2",
    "kayma": 0
   }
  ],

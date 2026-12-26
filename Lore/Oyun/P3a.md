@@ -36,6 +36,7 @@ Kâğıdın altında üç imza var, ama aynı mürekkeple yazılmamış. Rus Har
 [eğer: berlin = agir] Üçü de 1878'de imzaladığınız ağır barışı gösteriyor: reddetmek, onlara göre muahedeyi bozmak demek.
 [eğer: dogu_heyeti = hukum] Ekte bir mahkeme ilamı var: on bir köy, üç mahkûm. Sefirler kenarına "demek ki yapılabiliyormuş" yazmış. İlam sizin.
 [eğer: dogu_heyeti = yakildi] İngiliz sefirinin elinde on bir köyün defteri de var. Yaktırdığınız raporun Londra'da basılmış nüshası; kapağında adınız duruyor.
+[eğer: dogu_heyeti = sulh] On bir köyün raporu sizin kasanızda, adları kapalı. İngiliz sefiri yalnız sayısını sordu: "On bir miydi?"
 💬 said_pasa: "Kırk madde varsa kırk itiraz yazarız. Her itiraz bir ay eder."
 💬 sakir_pasa: "Bana yetki verin, tahsisat verin, valileri azledebileyim. Müfettişin adı büyük, eli boş olursa gitmeyeyim daha iyi."
 💬 tahsin_pasa: "Bugün vali yardımcısı isteyen yarın vali ister. Zaman kazanalım efendimiz, güz gelsin."
@@ -43,6 +44,7 @@ Kâğıdın altında üç imza var, ama aynı mürekkeple yazılmamış. Rus Har
 1. **Oyalayın, itirazları madde madde yazın.** (tarihî)
    `iliski IN -8; iliski RU +4; guven ermeni -5; kisi said_pasa tutum +4`
    `eger (dogu_heyeti = hukum): {iliski IN +5; itibar +2}; eger (dogu_heyeti = yakildi): {iliski IN -6; itibar -3}`
+   `eger (dogu_heyeti = sulh): {iliski IN -3}`
    → Kâğıt yaz boyu gidip geliyor. Vilayetlerde herkes bir şeyin geleceğini duydu, kimse ne geleceğini bilmiyor. Kahvelerde "Ermeni beyliği" sözü dolaşıyor.
    ◦ iz: Üç sefirin layihasını yaz boyu oyaladınız.
 2. **Kabul edin; Şakir Paşa tam yetkiyle altı vilayete gitsin.**
@@ -58,6 +60,7 @@ Kâğıdın altında üç imza var, ama aynı mürekkeple yazılmamış. Rus Har
 4. **Petersburg'la anlaşın, Londra'yı yalnız bırakın.**
    `iliski RU +14; iliski IN -16; guven ermeni -8`
    `eger (dogu_heyeti = hukum): {iliski IN +5; itibar +2}; eger (dogu_heyeti = yakildi): {iliski IN -6; itibar -3}`
+   `eger (dogu_heyeti = sulh): {iliski IN -3}`
    → Lobanof memnun: ultimatom yok. Rus sefiri çıkarken Karadeniz kıyısındaki demiryolu etütlerini sordu. Teşekkürün bir sahibi olacak.
    ◦ iz: Layihayı kırmak için Petersburg'a borçlandınız.
 ? Tarihte: Layiha 11 Mayıs 1895'te verildi, Rusya bunu ültimatom saymadı; Şakir Paşa 27 Haziran'da müfettiş tayin edildi, uygulama yıl sonuna kaldı ([[The Armenian File (Kâmuran Gürün)#p. 230|Gürün, *The Armenian File*, p. 230]]).
@@ -98,6 +101,7 @@ Valilerin elinde mühürlü bir talimat, kışlada dolaşmaya hazır taburlar va
 [eğer: sec.babiali_gosterisi = 1] İstanbul'da dilekçenin alındığı haberi doğuya kandan önce vardı.
 [eğer: dogu_heyeti = hukum] Van'ın üç kazasından telgraf yok. Orada rütbeli üç adam mahkûm edilmişti; ağalar hâlâ o hâkimin nereye tayin olduğunu soruyor.
 [eğer: dogu_heyeti = yakildi] Yaktırdığınız defterdeki on bir köyden dokuzunun adı bugünkü listede de var. Yapanların adları da aynı.
+[eğer: dogu_heyeti = sulh] Malı iade ettirip adlarını kapattığınız adamlardan üçü bugünkü telgraflarda yeniden geçiyor. Bu defa mal da iade edilmemiş.
 💬 sakir_pasa: "Talimatı yazmak yetmez. Altına kim öleceği için kimin hesap vereceğini de yazalım."
 💬 riza_pasa: "Alayları kışlaya çekerseniz sınırda boşluk kalır. Şehri kurtarırken Van'ı düşünün."
 💬 tevfik_pasa: "Konsoloslar zaten yazıyor. Bizim masamızda yazarlarsa hiç olmazsa ne yazdıklarını görürüz."
@@ -129,6 +133,7 @@ Harput'ta bir öğretmen, talebesinin defterlerini kiliseye taşımış. Tahrira
 [eğer: dogu_siyaseti = jandarma] Karma jandarmanın kurulduğu iki şehirden telgraf gelmedi. Ötekilerde kadro hâlâ kâğıtta.
 [eğer: dogu_heyeti = hukum] Van'ın üç kazasından telgraf yok. Orada rütbeli üç adam mahkûm edilmişti; ağalar hâlâ o hâkimin nereye tayin olduğunu soruyor.
 [eğer: dogu_heyeti = yakildi] Yaktırdığınız defterdeki on bir köyden dokuzunun adı bugünkü listede de var. Yapanların adları da aynı.
+[eğer: dogu_heyeti = sulh] Malı iade ettirip adlarını kapattığınız adamlardan üçü bugünkü telgraflarda yeniden geçiyor. Bu defa mal da iade edilmemiş.
 💬 sakir_pasa: "Örfî idare isterim. Bugün. Yarın saydığımız başka bir sayı olur."
 💬 riza_pasa: "Asker çağrılınca girsin. Valilerin istemediği yere tabur sokarsam bir de hükûmet kavgası çıkar."
 💬 tevfik_pasa: "Hiç olmazsa soruşturma açalım. Avrupa'ya cevap yazarken elimde bir mahkeme adı olsun."
@@ -464,12 +469,12 @@ Avrupa iki tarafa da itidal tavsiye ediyor. Seferberlik için istenen redif tren
 > Kaynak: [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 26|Hochwächter, *Balkan Savaşı Günlüğü*, p. 26]] · *Alman subay gözüyle* · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 121|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 121]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 701|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 701]] · [[Enver (Murat Bardakçı)#p. 69|Bardakçı, *Enver*, p. 69]]
 1. **Harbi kabul edin; serdar Edhem Paşa.** (tarihî)
    `harp yunan97 basla; ordu o2 kumandan = edhem_pasa; ordu o2 moral +5; iliski YU -20`
-   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {cephe teselya +8; ordu o2 ikmal +5}`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {cephe teselya +8; ordu o5 ikmal +5}`
    → Emir gece yarısı Alasonya'ya varıyor. Edhem Paşa saatine bakıyor, haritayı katlıyor.
    ◦ iz: Yunanistan'la harbi Edhem Paşa'ya verdiniz.
 2. **Serdar Gazi Osman Paşa olsun.** [koşul: plevne = tuttu | plevne = huruc]
    `harp yunan97 basla; kisi osman_pasa = gorevde; ordu o2 kumandan = osman_pasa; ordu o2 moral +12; subay +4; mesruiyet -4; iliski YU -20; sira muzaffer_pasa +7ay`
-   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {cephe teselya +8; ordu o2 ikmal +5}`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {cephe teselya +8; ordu o5 ikmal +5}`
    → Sirkeci'de tren kalkarken "Plevne" diye bağırıyorlar. Kimse "padişah" diye bağırmıyor. Tahsin Paşa bunu da not ediyor.
    ◦ iz: Gazi Osman Paşa'yı Yunan harbine serdar yaptınız.
 3. **Harbe girmeyin; çeteleri sınırda durdurun, Girit'i devletlerle bağlayın.**
@@ -478,7 +483,7 @@ Avrupa iki tarafa da itidal tavsiye ediyor. Seferberlik için istenen redif tren
    ◦ iz: Yunan çetelerine harple cevap vermediniz.
 4. **Önce denizden: abluka, karada savunma.** [koşul: donanma_hal != halic]
    `harp yunan97 basla; ordu o2 kumandan = edhem_pasa; ordu o2 moral -3; donanma -5; asayis girit +6; iliski YU -20; iliski IN -4`
-   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {cephe teselya +8; ordu o2 ikmal +5}`
+   `eger (berlin_subaylari = gitti | berlin_subaylari = hoca): {cephe teselya +8; ordu o5 ikmal +5}`
    → Edhem Paşa tepede bekliyor, gemiler Pire'nin önünde. Atina'nın harbe dayanma süresi un ambarlarıyla ölçülüyor.
    ◦ iz: Yunan harbini önce denizden açtınız.
 ? Tarihte: Harp yaklaşık üç haftada kazanıldı; Hochwächter kumandanların emirleri geç uyguladığını yazar ([[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 26|Hochwächter, *Balkan Savaşı Günlüğü*, p. 26]]).
@@ -848,6 +853,10 @@ Ordu mühendisleri sabah kalktı, yirmi ray eksik. İzler develere bindirildiği
    `olgu hicaz_hatti = yarim; hazine +3; mesruiyet -6; guven arap +5; guney_ikmal -5; kisi serif_huseyin tutum +10`
    → Son istasyonun ötesi yine deve yolu. Mekke rahat bir nefes alıyor. Kazan'dan gelen bir mektup, rayının nereye konduğunu soruyor.
    ◦ iz: Hicaz hattını Medine'ye varmadan durdurdunuz.
+4. **Kuyu defterini ray defterine çevirin: su da ray da onların.** [koşul: hicaz_kuyusu = seyh]
+   `hazine -3; guven arap +10; asayis hicaz +8; guney_ikmal +5; kisi serif_huseyin tutum -4`
+   → Yirmi ray üç gün sonra aynı yerdeydi. Cıvatalardan biri eksikti; onu küçük oğlanda bıraktılar.
+   ◦ iz: Hicaz rayını, kuyularını emanet ettiğiniz şeyhlere bekletmeye başladınız.
 ? Tarihte: Bedeviler hattın yapımına direndi; ray yine de askerin korumasında ilerledi ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 663|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 663]]).
 
 ### 1901-08 · Zuhaf limana giremiyor

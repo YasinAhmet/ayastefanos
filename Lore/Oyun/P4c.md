@@ -343,6 +343,7 @@ Trakya'nın kağnı kolları İstanbul'a akıyor. Sultanahmet Meydanı doldu. Ay
 `id: kolera_siper` · `tur: tepki` · `yer: istanbul` · `iplik: tabur` · `gorsel: A Turkish Red Crescent Staff.jpg`
 İmzaladığınız kâğıt "hastalık geçmiştir" diyordu. Hastalık Hadımköy'e trenle geldi. Neferler su birikintisinden içiyor; ana depoda ilaç bol, koleraya iyi gelen hiçbiri yok.
 Başmühendis istasyonun kapatılmasını istiyor. Hadımköy kapanırsa cephenin tek kapısı kapanır. Terkos'tan su çekilebilir; ama İstanbul da o gölden içiyor.
+[eğer: medrese = fen] Medresesinde sağlık dersi okuyan üç softa çadırların arasında kireç taşıyor. Suyu kaynatmanın farz olduğunu söylüyorlar; er hekime inanmadığına onlara inanıyor.
 💬 hochwachter: "Terkos'a hastalık bulaşırsa payitahtı kaybedersiniz. Hadımköy'le şehrin irtibatını kesin."
 💬 sihhiye_muduru: "O kâğıtta benim imzam yok Paşam. Bugünkünde olsun istiyorum."
 > Kaynak: [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 101|Hochwächter, *Balkan Savaşı Günlüğü*, p. 101]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 223|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 223]]

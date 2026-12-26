@@ -5,7 +5,7 @@ tags: [game-design]
 
 Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. Her satır dünyanın hatırladığı bir şeydir: kim kurar, nerelerde okunur, sonda neye dokunur.
 
-741 olay · 1998 seçenek · 120 olgu
+741 olay · 2001 seçenek · 120 olgu
 
 ## Kars'ın karşı sırtı · `kars_tabya`
 
@@ -112,7 +112,7 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 ## Şıpka'nın kışı · `sipka_kisi`
 
 - **Kış hattı kuruldu** ← Üç günlük ekmek (1877): *Hücumu durdurun; ambarı doldurup hattı kışa hazırlayın*
-- Okuyan 1 olay: Geçitlerde imza (1878)
+- Okuyan 2 olay: Geçitlerde imza (1878) → Harpten sonraki kış (1878)
 
 ## 93 Harbi nerede durdu · `hat_93`
 
@@ -146,17 +146,17 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - Okuyan 14 olay: Haritayı siz açtınız (1878) → Boş iskemle (1878) → Bismarck'ın masası (1878) → Altmış birinci madde (1878) → Harpten sonraki kış (1878) → Doğuya giden üç heyet (1879) → İskenderiye'nin topları (1882) → Kahire'de iki ordugâh (1882) → Beşinci madde (1887) → Nelidof'un tahıl telgrafı (1896) → Theodoli'nin çantası (1911) → Basra'nın anahtarı (1914) → Aynı akşam iki davet (1916) → Yalnız sulhe dair görüşmek isteyen İngiliz (1918)
 - Sonda: Kalan ada, Kiralanan ada
 
+## Erzurum hastanesi · `erzurum_hastanesi`
+
+- **Yalnız askere** ← Erzurum'da kırk yatak (1878): *Askerî hastane olsun, ordu bütçesinden*
+- **Herkese açık** ← Erzurum'da kırk yatak (1878): *Şehir hastanesi olsun, kapısı herkese açık*
+- Okuyan 5 olay: Samsun'dan içeri (1879) → Erzurum'un mezarları (1890) → Kapıda bekleyen çocuklar (1896) → Hasankale'nin yedi yüz yatağı (1915) → Erzurum'un donmuş tabyaları (1916)
+
 ## Bosna'nın hukuku · `bosna_kaydi`
 
 - **Osmanlı bayrağı ve memuru kaldı** ← Anahtar teslimi (1878): *Bosna'da Osmanlı memuru ve bayrağı kalsın diye bastırın*
 - **Süreli idare yazıldı** ← Bismarck'ın masası (1878): *Viyana'yla ayrı oturun: Bosna süreli idareye, oy Rumeli'de* · Boş iskemle (1878): *Viyana'ya gidin: Bosna'nın idaresi karşılığında oyunu alın* · Haritayı siz açtınız (1878): *Viyana'yla ayrı oturun: Bosna süreli idareye, oyları Rumeli'de size*
 - Okuyan 4 olay: Anahtar teslimi (1878) → Yılın son selamlığı (1878) → Selanik'te bir dernek (1893) → Girit marşı (1909)
-
-## Erzurum hastanesi · `erzurum_hastanesi`
-
-- **Yalnız askere** ← Erzurum'da kırk yatak (1878): *Askerî hastane olsun, ordu bütçesinden*
-- **Herkese açık** ← Erzurum'da kırk yatak (1878): *Şehir hastanesi olsun, kapısı herkese açık*
-- Okuyan 4 olay: Samsun'dan içeri (1879) → Erzurum'un mezarları (1890) → Kapıda bekleyen çocuklar (1896) → Hasankale'nin yedi yüz yatağı (1915)
 
 ## Prizren birliği · `prizren`
 
@@ -205,7 +205,7 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - **Kefilli dördü gitti** ← Berlin'e on iki yüzbaşı (1879): *Yalnız sadakatine kefil bulunanları gönderin*
 - **Harbiye'de hoca** ← Yüzbaşıların bavulu (1881): *Mektebe hoca yapın, kıtadan uzak tutun*
 - **Çöle tayin edildi** ← Yüzbaşıların bavulu (1881): *Raporu kilitleyin, kendilerini Yemen'e ve Fizan'a tayin edin*
-- Okuyan 6 olay: Yüzbaşıların bavulu (1881) → Prusyalı miralay (1883) → Milona geçidi (1897) → Selanik'te bir arka oda (1906) → Kıtasını bulan ordu (1912) → Fırtına (1912)
+- Okuyan 7 olay: Yüzbaşıların bavulu (1881) → Prusyalı miralay (1883) → Milona'nın tepeleri (1897) → Milona geçidi (1897) → Selanik'te bir arka oda (1906) → Kıtasını bulan ordu (1912) → Fırtına (1912)
 
 ## Samsun–Sivas yolu · `samsun_yolu`
 
@@ -494,6 +494,13 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - **Tabyasız** ← Adada bir yaz nöbeti (1911): *Garnizonu Anadolu'ya alın*
 - Okuyan 4 olay: Adada bir yaz nöbeti (1911) → Çölün arka kapısı (1911) → İki liman ve bir prens (1912) → İki harbin ortasında bir imza (1912)
 
+## Medrese ve kura · `medrese`
+
+- **Hesap ve sağlık dersi kondu** ← Softanın imtihanı (1910): *Programı birlikte yazın: medreseye hesap, coğrafya, hıfzıssıhha*
+- **Kalan askere gidiyor** ← Softanın imtihanı (1910): *İmtihan sürsün; geçemeyen kışlaya* (tarihî)
+- **Askerlikten muaf** ← Softanın imtihanı (1910): *Muafiyeti geri verin; cuma huzurla geçsin*
+- Okuyan 3 olay: Germencik'te sarı bayrak (1910) → Yüz yirmi tabur (1912) → Siperde kolera (1912)
+
 ## Sofya'yla gizli hat · `sofya_kapisi`
 
 - **Murahhas konuşuyor** ← Sofya'ya giden kürk tüccarı (1910): *Tüccarı gönderin; mektep ve kilise üzerine konuşsun*
@@ -507,13 +514,6 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 - **Hakem heyetinde** ← Dört dilde paydos (1910): *Hakem heyeti kurun: iki işçi, iki depocu, bir kadı*
 - **Kanunla kapatıldı** ← Dört dilde paydos (1910): *Kanun uygulansın: dernek kapansın, depo açılsın* (tarihî)
 - Okuyan 2 olay: Germencik'te sarı bayrak (1910) → Fırınsız kolordu (1910)
-
-## Medrese ve kura · `medrese`
-
-- **Hesap ve sağlık dersi kondu** ← Softanın imtihanı (1910): *Programı birlikte yazın: medreseye hesap, coğrafya, hıfzıssıhha*
-- **Kalan askere gidiyor** ← Softanın imtihanı (1910): *İmtihan sürsün; geçemeyen kışlaya* (tarihî)
-- **Askerlikten muaf** ← Softanın imtihanı (1910): *Muafiyeti geri verin; cuma huzurla geçsin*
-- Okuyan 1 olay: Germencik'te sarı bayrak (1910)
 
 ## Trablusgarp · `trablus`
 
@@ -791,7 +791,7 @@ Bu dosya üretilir (`python3 oyun/araclar/iz_haritasi.py`); elle düzenlenmez. H
 
 - **Yollar kapandı** ← Fırınlanan gömlek (1915): *Yolları kapatın; hasta nerede ise orada kalsın*
 - **Fırın ve hamam hattı** ← Fırınlanan gömlek (1915): *Her menzile bir fırın, bir hamam*
-- Okuyan 4 olay: Üç gün, bir tepe (1915) → Suyun kıyısından geçen yol (1915) → Erzurum'dan çıkan yol (1916) → Sivas'a varanlar (1916)
+- Okuyan 5 olay: Üç gün, bir tepe (1915) → Suyun kıyısından geçen yol (1915) → Erzurum'un donmuş tabyaları (1916) → Erzurum'dan çıkan yol (1916) → Sivas'a varanlar (1916)
 
 ## Kafilelerin yolu · `kafile_ekmegi`
 

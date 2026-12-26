@@ -528,7 +528,7 @@ Paşalar, padişah hükmedemezse kim hükmedecek? Midhat Paşa'nın çantasında
 [eğer: sec.feriye = 3] Hüseyin Avni istifasını yazdı, ama Seraskerlikteki odasını boşaltmadı. Toplantıya da davetsiz geldi.
 💬 midhat: "Sarayın israfını hangi paşa durdurdu? Hiçbiri. Seçilmiş bir meclis bütçeyi okur, o zaman durur."
 💬 huseyin_avni: "Rumeli yanarken köyden mebus mu beklenir? Padişah imzalasın, biz yapalım."
-💬 rustu_pasa: "Efendimiz iyileşebilir. İyileşince kiminle konuşmak isteyeceğini düşünün."
+💬 mehmed_rusdu: "Efendimiz iyileşebilir. İyileşince kiminle konuşmak isteyeceğini düşünün."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 26|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 26]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 636|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 636]] · *Türk ve Fransız kaynağı*
 1. **Yetki kabinede kalsın.** (tarihî)
    `kisi huseyin_avni tutum +10; kisi midhat tutum -6; ordu o2 moral +5; mesruiyet -4`

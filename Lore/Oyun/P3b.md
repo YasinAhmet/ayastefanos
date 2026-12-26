@@ -201,22 +201,26 @@ Tek iyi haber beklenmedik yerden geldi: Atina, Belgrad ve Bükreş, büyüyen bi
 [eğer: rumeli_mektebi = karma] Karma mektebin olduğu üç köyde saman yanmadı. Muallim o gece kapıya iki dilde yazmış: burada herkesin çocuğu var.
 [eğer: eksarh_fermani = berat] Beratını verdiğiniz üç kasabada Bulgar piskoposları kapıya çıkıp cemaati evine yolladı. Komita ikisini hain ilan etti.
 [eğer: eksarh_fermani = oyala] İki kiliseyi de oyaladığınız kasabada iki cemaat ilk defa aynı tarafta: ikisi de size karşı.
+[eğer: eksarh_fermani = saat] Saatle paylaştırdığınız kilisede o gece iki cemaat birden toplandı. Duvardaki saat durmuş; ilk defa kimse ileri almadı.
 💬 tevfik_pasa: "Üç komşu üç mektup bekliyor. Bir kuruş istemezler, yalnız Sofya'nın durmasını isterler."
 💬 riza_pasa: "Anadolu redifi üç haftada Selanik'te olur. Doğu hududunu o üç haftada kim bekler, onu sormayın."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 81|Bardakçı, *Enver*, p. 81]] · [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 347|Troçki, *Balkan Savaşları*, loc. 347]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 692|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 692]]
 1. **Atina, Belgrad ve Bükreş'le sessizce anlaşın.**
    `iliski YU +10; iliski SR +8; iliski RO +6; guven rum +6; olgu makedonya = ates; asayis manastir +10`
-   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o3 moral -2}`
+   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o5 moral -2}`
+   `eger (eksarh_fermani = saat): {asayis uskup +4; guven bulgar +2}`
    → Üç sınır kapandı. Rum çeteleri komitanın yolunu kesti; köylü artık iki kapıyı birden sürgülüyor.
    ◦ iz: Rumeli'yi üç komşunun korkusuyla elde tuttunuz.
 2. **Anadolu redifini getirin.**
    `ordu o4 guc -8; ordu o3 guc +12; nufus bulgar -20 @manastir goc; guven bulgar -14; olgu makedonya = ates`
-   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o3 moral -2}`
+   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o5 moral -2}`
+   `eger (eksarh_fermani = saat): {asayis uskup +4; guven bulgar +2}`
    → Ovaya otuz tabur indi. Yirmi bin insan karla birlikte dağa ve sınıra gitti. Erzurum'da kışla avluları boş.
    ◦ iz: Rumeli için Anadolu redifini kışın yola çıkardınız.
 3. **Jandarmayı Avrupa'dan kendiniz isteyin.**
    `olgu makedonya = mufettis; iliski AV +8; iliski RU +6; mesruiyet -10; ordu o3 moral -4; subay -8`
-   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o3 moral -2}`
+   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o5 moral -2}`
+   `eger (eksarh_fermani = saat): {asayis uskup +4; guven bulgar +2}`
    → Viyana aynı gün kabul etti. Yabancı zabitler Üsküp garında inerken karşılama kıtası selamı yarım verdi.
    ◦ iz: Rumeli'ye yabancı jandarmayı siz çağırdınız.
 
@@ -232,22 +236,26 @@ Bastıracak askeriniz var. Hangi köyün komitaya ekmek verdiğini, hangisinin z
 [eğer: rumeli_mektebi = karma] Karma mektebin olduğu üç köyde saman yanmadı. Muallim o gece kapıya iki dilde yazmış: burada herkesin çocuğu var.
 [eğer: eksarh_fermani = berat] Beratını verdiğiniz üç kasabada Bulgar piskoposları kapıya çıkıp cemaati evine yolladı. Komita ikisini hain ilan etti.
 [eğer: eksarh_fermani = oyala] İki kiliseyi de oyaladığınız kasabada iki cemaat ilk defa aynı tarafta: ikisi de size karşı.
+[eğer: eksarh_fermani = saat] Saatle paylaştırdığınız kilisede o gece iki cemaat birden toplandı. Duvardaki saat durmuş; ilk defa kimse ileri almadı.
 💬 huseyin_hilmi: "Yakılan ev konsolosun raporuna girer, sahibi de komitanın defterine."
 💬 riza_pasa: "Köyü ayrı, eşkıyayı ayrı tutacak vaktimiz yok. Eylülde Sofya hazır olur."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 80|Bardakçı, *Enver*, p. 80]] · [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 347|Troçki, *Balkan Savaşları*, loc. 347]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 692|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 692]]
 1. **En sert bastırma: köy köy, ekime kadar.** (tarihî)
    `asayis manastir +6; nufus bulgar -30 @manastir goc; nufus bulgar -5 @manastir olum; guven bulgar -16; iliski IN -8; iliski FR -6; subay -4; olgu makedonya = ates`
-   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o3 moral -2}`
+   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o5 moral -2}`
+   `eger (eksarh_fermani = saat): {asayis uskup +4; guven bulgar +2}`
    → İsyan sonbaharda söndü. Avrupa gazeteleri iki yüz yanmış köy ve yetmiş bin evsiz yazdı. Bir mülazım evine "kazandık mı bilmiyorum" diye mektup attı.
    ◦ iz: Manastır köylerini yakarak isyanı bastırdınız.
 2. **Kasabayı asker, köyü mahkeme tutsun; evlere dokunulmasın.**
    `ordu o3 moral -4; asayis manastir -4; guven bulgar -4; iliski FR +6; subay +2; olgu makedonya = ates; kisi huseyin_hilmi tutum +8`
-   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o3 moral -2}`
+   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o5 moral -2}`
+   `eger (eksarh_fermani = saat): {asayis uskup +4; guven bulgar +2}`
    → Kırşova geç alındı, bedelini pusularda erler ödedi. Kışın dağdan inenler evlerini yerinde buldu.
    ◦ iz: Rumeli isyanında köylerin yakılmasını yasakladınız.
 3. **Müslüman köylere tüfek dağıtın.**
    `guven turk +8; guven arnavut +6; guven bulgar -20; asayis manastir -14; nufus bulgar -20 @manastir goc; nufus turk -5 @manastir olum; olgu makedonya = ates`
-   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o3 moral -2}`
+   `eger (rumeli_mektebi = karma): {asayis manastir +5; guven bulgar +4}; eger (eksarh_fermani = berat): {guven bulgar +5; asayis uskup +6}; eger (eksarh_fermani = oyala): {asayis uskup -5; ordu o5 moral -2}`
+   `eger (eksarh_fermani = saat): {asayis uskup +4; guven bulgar +2}`
    → Tüfekler imza karşılığı verildi. İsyan bitince sekiz yüz tüfeğin yarısı bile geri gelmedi.
    ◦ iz: Rumeli'de Müslüman köylere tüfek dağıttınız.
 ? Tarihte: İsyan üç ay kadar sürdü ve sertlikle bastırıldı; yanan köyler Avrupa'nın yeni programına gerekçe oldu ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]]).
@@ -875,26 +883,30 @@ Kasada bir maaşlık para var. Bundan ötesi başkasının kapısını çalmak d
 [eğer: yemen = anlasma | yemen = kiyi] Yemen dağlarına redif gitmiyor artık. Kışlada bu yıl hiç değilse o kura çekilmedi.
 [eğer: harp_1897 = kazanc] Teselya'yı kazanan alayın kahve veresiyesi Selanik'te en uzunu.
 [eğer: hassa_kesesi = maas] Selanik'te erler kendi aralarında bir hesap yapmış: devlet altı maaş verdi, padişahın kesesi bir. Yedincisini soruyorlar.
+[eğer: sec.selanik_raporu = 2] Terfisini düzelttiğiniz kırk mülazım, kapıyı zorlayan erlerin önünde durdu. Sonra onlar da maaşı değil, meclisi sordular.
 💬 huseyin_hilmi: "Ya para yollayın efendimiz, ya da yerime birini. Boş kasayla nutuk veremem artık."
 💬 tahsin_pasa: "Önce Hassa. Selanik uzaktır, Yıldız'ın duvarı buradadır."
 💬 [eğer: hicaz_hatti = iane] maliye_nazir: "Hicaz sandığı dolu. Onu açarsanız bağış veren her cemaat sizi cumada anar, hayırla değil."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 712|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 712]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 710|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 710]] · [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 440|Akşin, *100. Yılında Jön Türk Devrimi*, p. 440]] · [[Enver (Murat Bardakçı)#p. 66|Bardakçı, *Enver*, p. 66]]
 1. **Yalnız erlere birkaç aylık verin, subay beklesin.** (tarihî)
    `hazine -6; ordu o3 moral +3; subay -10; kisi niyazi tutum -6`
-   `eger (hassa_kesesi = maas): {ordu o3 moral +5; subay +3}`
+   `eger (hassa_kesesi = maas): {ordu o5 moral +5; subay +3}`
+   `eger (sec.selanik_raporu = 2): {ordu o5 moral +4; subay +3}`
    → Erler parayı alıp köylerine gitti. Subaylar onları uğurladı, bakkala borçlarını bir deftere daha yazdırdı.
    ◦ iz: Rumeli'de erlere ödeyip subayları maaşsız beklettiniz.
 2. **Hicaz sandığını açın: ray dursun, maaşlar ödensin.** [koşul: hicaz_hatti = iane]
    `olgu hicaz_hatti = yarim; subay +14; ordu o3 moral +12; mesruiyet -10; guney_ikmal -8; guven arap -5`
+   `eger (sec.selanik_raporu = 2): {ordu o5 moral +4; subay +3}`
    → Kışlalarda bordro kuyruğu oldu. Çölde işçiler traversleri kuma dizip bıraktı. Hindistan'dan bir cemaat makbuzunu geri yolladı.
    ◦ iz: Hicaz rayının parasıyla subay maaşı ödediniz.
 3. **Tütünü rehin verip yabancı bankadan avans alın.**
    `borc +12; iliski FR +5; subay +12; ordu o3 moral +10; eger (tutun = devlet | tutun = milli): olgu tutun = reji_sinirli`
+   `eger (sec.selanik_raporu = 2): {ordu o5 moral +4; subay +3}`
    → Para on gün içinde geldi. Makbuzda gelecek üç hasadın rakamı vardı.
    ◦ iz: Kışla maaşlarını gelecek tütün hasadıyla ödediniz.
 4. **Hassa'yı doyurun, Rumeli'ye söz verin.**
    `hazine -4; ordu o1 moral +10; subay -14; ordu o3 moral -10; kisi huseyin_hilmi tutum -8`
-   `eger (hassa_kesesi = maas): {ordu o3 moral +5; subay +3}`
+   `eger (hassa_kesesi = maas): {ordu o5 moral +5; subay +3}`
    → İstanbul'da kazanlar kaynadı. Selanik'e yollanan söz telgrafı kahvede yüksek sesle okundu, gülenler oldu.
    ◦ iz: Maaşı Hassa'ya verip Rumeli'yi sözle oyaladınız.
 ? Tarihte: 1908'in ilk yarısında yirmi sekiz kışla isyanı çıktı ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 712|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 712]]); hangi alaya ne ödendiği için işaretli yol varsayımdır.

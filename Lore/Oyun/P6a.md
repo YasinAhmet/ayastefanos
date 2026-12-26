@@ -633,7 +633,7 @@ Kudüs belediye reisi Yafa kapısındaki kahvede sizin ne diyeceğinizi bekliyor
 
 ### 1917-12 · Yafa kapısında Osmanlı nöbetçisi
 `id: kudus_1917_tuttu` · `tur: zorunlu` · `yer: kudus` · `iplik: ordu` · `yuva: kudus_1917` · `alternatif`
-`kosul: tutan.kudus = OS & (hat.filistin >= 3 | ordu.o7.guc >= 60 | ittifak != alman)`
+`kosul: tutan.kudus = OS & (hat.filistin >= 4 | ordu.o7.guc >= 60 | ittifak != alman)`
 Noel yaklaşıyor. Beytüllahim yolunda Osmanlı jandarması hacılara fener tutuyor.
 [eğer: ittifak = alman] Cephe şehirden bir günlük yürüyüşte, top sesi gece duyuluyor. Londra gazeteleri "Noel hediyesi Kudüs" diye başlık hazırlamıştı. Hediye yerine kayıp listesi bastılar.
 [eğer: sec.yildirim_1917 = 2] Cemal'in kazdırdığı üçüncü hat tuttu. İngiliz süvarisi atlarını tel örgünün önünde bıraktı.
@@ -771,6 +771,7 @@ Muhtar Bey Bern'e esir mübadelesi için gitmişti. Bir İngiliz murahhası onu 
 [eğer: gemi_ofkesi = alacak] 1914'te el konan gemiler için aldığınız senet de çantada. Murahhas onu görünce ilk defa gülmüş.
 [eğer: bern_bankeri = mektup] Kapıyı aralayan İngiliz bir cümleyi ezbere biliyor: "Boğaz konuşulabilir." Onu geçen yıl bankacıyla siz yollamıştınız.
 [eğer: bern_bankeri = dinliyor] Bern'deki kulağınız Muhtar Bey'den bir gün önce yazdı: gelen adam yetkili, acelesi var, bunu söylemeyecek.
+[eğer: sec.gir_bern_zarfi = 3] Bankacının zarfını Berlin'e vermiştiniz. Murahhas konuşmadan önce odada bir Alman var mı diye perdenin arkasına baktı.
 💬 cavid: "Amerika girdi, bu harbin sonu belli. Bugün satılan yarın alınamaz, bugün verilen de yarın verilmez."
 💬 [eğer: kisi.enver != surgun] enver: "Rusya çöktü. Kırk yıldır beklediğimiz yıl bu, siz İngiliz'e randevu veriyorsunuz."
 💬 [eğer: sec.kabine_1917 = 2 | sec.rapor_1917 = 2] ahmed_izzet: "Raporları kabineye okuttunuz. Bu odada artık kimse 'bilmiyorduk' diyemez."
@@ -782,10 +783,12 @@ Muhtar Bey Bern'e esir mübadelesi için gitmişti. Bir İngiliz murahhası onu 
 2. **Muhtar Bey'e gizli talimat yollayın.**
    `kisi cavid tutum +12; sira bern_cevap +2ay; eger (sec.kabine_1917 != 2 & sec.rapor_1917 != 2): iliski AL -4`
    `eger (bern_bankeri = mektup): {iliski IN +8; itibar +4}; eger (bern_bankeri = dinliyor): {itibar +4; kisi cavid tutum +4}`
+   `eger (sec.gir_bern_zarfi = 3): {iliski IN -6}`
    → Talimat iki cümleydi: dinle, yazılı iste. Zarf diplomatik kuryeyle değil, bir tütün tüccarının bavulunda gitti.
    ◦ iz: Bern'de Londra'yla gizli sulh teması kurdunuz.
 3. **Mektubu Berlin'e gösterin, fiyatı artırın.**
    `hazine +12; iliski AL +10; iliski IN -12; dogu_ikmal +4`
+   `eger (sec.gir_bern_zarfi = 3): {iliski IN -6}`
    → Alman sefiri mektubu iki defa okudu, sonra kömür miktarını sordu. Bern'deki murahhas otelden ayrıldı.
    ◦ iz: İngiliz sulh mektubunu Berlin'e gösterip kömür aldınız.
 ? Tarihte: Temas uygun görülmedi. Nesimi Bey bunu sonradan Meclis soruşturmasında anlattı; Ahmed Şükrü Bey ise ciddi bir teklif gelmediğini söyledi ([[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 198|Erol Şadi Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 198]], [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 163|Erol Şadi Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 163]]).
@@ -1222,21 +1225,25 @@ Nuri Paşa Derbent'i istiyor. Alman sefiri petrol boru hattının anahtarını s
 [eğer: guven.ermeni >= 45] Telgrafı yazan, yazın sizden yol için rica eden heyetin başkanı.
 [eğer: tehcir = genel] Mahalle 1915'ten kaçanlarla dolu. Osmanlı üniformasını ikinci defa görüyorlar.
 [eğer: baku_petrolu = bizim] Muhafız emrini siz yazdırmıştınız. Şehrin dışındaki alaylara iki gün geç vardı; Ermeni mahallesinin telgrafı o iki günden.
+[eğer: sec.gir_baku_kisi = 1] Kurdurduğunuz karma muhafızdan altmış kişi hâlâ istasyonda. İki mahallenin arasında yatıyorlar; parolayı dört dilde veriyorlar.
 💬 nuri_pasa: "Derbent'e dört günlük yol. Durursak burada niye bulunduğumuzu kimseye anlatamayız."
 💬 [eğer: kisi.liman != surgun] liman: "Tümenlerim nerede? Haritada Hazar'ı gösteriyorlar. Ben Nablus'tayım."
 💬 cavid: "Petrol bize değil, taşıyacak gemisi olana yarar. Bölüşün, para gelsin."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 788|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 788]] (16 Eylül'de Bakü haberi ve İstanbul'daki coşku) · [[Enver (Murat Bardakçı)#p. 157|Murat Bardakçı, *Enver*, p. 157]] (Almanya'yla çatışmaya varan anlaşmazlık) · [[Enver (Murat Bardakçı)#p. 158|Murat Bardakçı, *Enver*, p. 158]] (Nuri Paşa Bakü'de) · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 370|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 370]] (Liman'ın takviye itirazı)
 1. **Azerbaycan hükûmetini koruyun, kuzeye yürüyün.** (tarihî)
    `ordu o3 guc -8; iliski AL -10; kisi nuri_pasa tutum +10; guven ermeni -8; olgu rus_1917 = ileri`
+   `eger (sec.gir_baku_kisi = 1): {guven ermeni +5; itibar +3}`
    → Alay Derbent yoluna çıktı. Şehre giren kuvvete ilk gün için yazılı emir verilmemişti; mahalleden gelen ikinci telgraf yarım kaldı.
    ◦ iz: Bakü'den kuzeye yürüdünüz, şehirdeki mahalleleri emirsiz bıraktınız.
 2. **Mahallelere nöbetçi dikin, petrolü Berlin'le bölüşün.**
    `hazine +12; iliski AL +10; kisi enver tutum -8; guven ermeni +4`
    `eger (baku_petrolu = ortak): {hazine +5; iliski AL +6}; eger (baku_petrolu = bizim): {iliski AL -6; hazine +4}`
+   `eger (sec.gir_baku_kisi = 1): {guven ermeni +5; itibar +3}`
    → İlk emir tek sayfaydı: her sokağa karma nöbet. İkinci sayfada varil başına fiyat vardı.
    ◦ iz: Bakü'de mahalleleri korutup petrolü Almanya'yla bölüştünüz.
 3. **Şehri Azerbaycan'a bırakın, tümenleri Batum'a çekin.**
    `ordu o1 guc +8; ordu o3 guc -4; olgu rus_1917 = brest; kisi enver tutum -12; kisi nuri_pasa tutum -15; guven ermeni +4`
+   `eger (sec.gir_baku_kisi = 1): {guven ermeni +5; itibar +3}`
    → Belediye önünde nöbet devredildi, mahallelere Azerbaycan jandarması girdi. Tümenler Batum rıhtımında İstanbul vapurunu bekliyor.
    ◦ iz: Bakü'yü Azerbaycan'a bırakıp tümenleri geri çektiniz.
 ? Tarihte: Kuvvetler Bakü'de ve kuzeyinde kaldı; Mondros'tan sonra çekildiler ([[Enver (Murat Bardakçı)#p. 158|Murat Bardakçı, *Enver*, p. 158]]).

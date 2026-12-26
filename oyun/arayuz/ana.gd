@@ -293,7 +293,7 @@ func _ekran_koy(e: Control, ad: String) -> void:
 	if ad != "evrak":
 		_perde.create_tween().tween_property(_perde, "modulate:a", 1.0, 0.25)
 	if ad == "evrak" and harita != null and harita.has_method("bosluklar"):
-		harita.call("bosluklar", 0.0, 80.0, clampf(size.x * 0.45, 600.0, 760.0) + 30.0, 0.0)
+		harita.call("bosluklar", 0.0, 80.0, Evrak.eni(size.x) + 24.0, 0.0)
 	_katman.add_child(e)
 	e.connect("kapandi", _ekran_kapandi)
 	e.call("kur", oyun, harita)

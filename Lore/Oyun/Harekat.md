@@ -80,6 +80,10 @@ Alasonya'dan Teselya ovasına tek kapı Milona geçidi. Yunan evzonları tepeler
    `ordu o5 ikmal +10; ordu o5 guc +4; cephe teselya -3; itibar -2`
    → Ordu doydu. Atina'da ise gazeteler geçidin aşılamadığını yazdı, sefirler Yıldız'a akıl vermeye geldi.
    ◦ iz: Milona önünde orduyu toparlamayı seçtiniz.
+4. **Berlin'den dönenlerin cetveliyle üç kol aynı saatte yürüsün.** [koşul: berlin_subaylari = gitti | berlin_subaylari = hoca | berlin_subaylari = secme]
+   `cephe teselya +14; ordu o5 guc -3; subay +3; kisi goltz tutum +5`
+   → Üç kol üç ayrı yoldan çıktı, sekiz dakika arayla tepede buluştu. Paşalardan ikisi hâlâ emrin kendilerine ne zaman geleceğini soruyordu.
+   ◦ iz: Milona'yı Berlin'de okuttuğunuz subayların cetveliyle geçtiniz.
 ? Tarihte: Milona, Velestin, Çatalca ve Dömeke'yle birlikte üç haftada aşıldı; kayıp üç bin kadardı ([[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 26|Hochwächter, p. 26]]).
 
 ### 1897-05 · Velestin'de demiryolu düğümü
@@ -255,14 +259,14 @@ Rus süvarisi hududu geçti, Köprüköy'de durduruldu. On birinci Kolordu iki g
 ? Tarihte: Ordu Rusları durdurdu ama takip etmedi; bir ay sonra kumanda değişti ve çevirme harekâtı başladı ([[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 53|Hafız Hakkı Paşa, p. 53]]).
 
 ### 1914-12 · Dağa vuran iki tümen
-`id: allahuekber_1914` · `tur: harekat` · `cephe: kafkas` · `yer: erzurum` · `iplik: dogu` · `bitis: 1915-01`
-`kosul: harp.buyuk = suruyor & ordu.o3.guc >= 20 & hat.kafkas >= 3 & sarikamis = yok`
+`id: allahuekber_1914` · `tur: zorunlu` · `yer: erzurum` · `iplik: dogu`
+`kosul: harp.buyuk = suruyor & sarikamis = yok & (sec.sarikamis_karar = 1 | sec.sarikamis_karar = 4)`
 Onuncu Kolordu yolunu şaşırdı ya da büyüttü; kimse emin değil. Önünde Allahüekber Dağları, arkasında bir günlük ekmek. Ağırlıklar İd'de kaldı. Dağın öte yanında demiryolu var, Rus'un ambarı da orada. Kılavuz köylü, bu havada koyunu bile çıkarmadığını söylüyor. Bir gece yürünürse şafakta istasyon görünür; yürüyecek adam kalırsa.
 [eğer: kaput_sayimi = dikim] Erzurum'un kaputları bu kolorduda. Yürüyüş ağır, sırtlar terli; yine de kimse paltosunu yolda bırakmadı.
 💬 hafiz_hakki: "Dağın arkasında ekmek var. Ordu ekmeğe yürür."
 > Kaynak: [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 20|Hafız Hakkı Paşa, *Sarıkamış Günlüğü*, p. 20]] · *Türk kaynağı* · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 66|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 66]] · *Alman kaynağı*
 1. **Yürüsünler; şafakta istasyonda olsunlar.** (tarihî)
-   `ordu o3 guc -14; ordu o3 moral -10; ordu o3 ikmal -10; cephe kafkas +4; nufus turk -15 @dogu olum`
+   `ordu o3 guc -4; ordu o3 moral -4; ordu o3 ikmal -3; cephe kafkas +4; nufus turk -10 @dogu olum`
    `eger (kaput_sayimi = dikim): {ordu o3 guc +6; ordu o3 moral +4}`
    → Sabah sırtta oturmuş bölükler vardı. Tüfekleri çatılı, yüzleri doğuya dönük, kimse kalkmadı.
    ◦ iz: İki tümeni kışın Allahüekber Dağları'ndan geçirdiniz.
@@ -400,6 +404,10 @@ Yudeniç kışın ortasında, kimsenin ordu yürütmediği dağdan geliyor. Merk
    `cephe kafkas +14; ordu o3 guc -8; ordu o3 moral +10; kisi vehip tutum +6`
    → Yudeniç'in sol kolu karda kesildi. Tabyalar o kış düşmedi; şehir ilk kez şubatta davul çaldı.
    ◦ iz: Erzurum önünde Yudeniç'e yandan vurdunuz.
+4. **Hastaneden kalkanları tabyaların arasına dizin.** [koşul: bit_ocagi = ocak | erzurum_hastanesi = asker]
+   `cephe kafkas +8; ordu o3 guc -5; ordu o3 moral +4; asayis erzurum +3`
+   → Ateşi düşmüş üç bin nefer boş aralıklara girdi. Kurduğunuz koğuşlar olmasa bu üç bin kişi mezarlıkta olacaktı. Hat dört gün daha dayandı.
+   ◦ iz: Erzurum tabyalarının arasını hastaneden kalkan askerle doldurdunuz.
 ? Tarihte: Erzurum şubatta düştü; Karargâh kaybı öyle gizledi ki resmî tebliğde bile yer almadı ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 177|Liman von Sanders, p. 177]]).
 
 ### 1916-08 · Muş ovasına inen kolordu

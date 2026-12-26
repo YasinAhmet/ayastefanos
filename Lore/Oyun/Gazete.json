@@ -1438,6 +1438,48 @@
    "agirlik": 4
   },
   {
+   "y1": 1912,
+   "y2": 1914,
+   "kosul": "tutan.selanik = BU",
+   "t": "SELANİK'TE BULGAR BAYRAĞI: Rıhtımdaki tabelalar bir haftada üç dilden bire indi",
+   "agirlik": 5
+  },
+  {
+   "y1": 1915,
+   "y2": 1916,
+   "kosul": "harp.itilaf = suruyor",
+   "t": "MERİÇ'TE TOP SESİ: Sofya'nın hesabı Edirne'de görülüyor",
+   "agirlik": 7
+  },
+  {
+   "y1": 1916,
+   "y2": 1918,
+   "kosul": "harp.itilaf = suruyor",
+   "t": "SELANİK'TEKİ MÜTTEFİK KARARGÂHINDA beş dil konuşuluyor, emir altıncısında geliyor",
+   "agirlik": 5
+  },
+  {
+   "y1": 1915,
+   "y2": 1916,
+   "kosul": "ittifak = tarafsiz & harbe_giris = yok",
+   "t": "İKİ TARAFA DA UN, İKİ TARAFA DA HAYIR: Nöbetçi hudutta, tüccar limanda",
+   "agirlik": 5
+  },
+  {
+   "y1": 1917,
+   "y2": 1918,
+   "kosul": "harp.tarafsiz = suruyor",
+   "t": "BOĞAZ'DA VE ŞARKTA AYNI GÜN TOP SESİ: Kimsenin safında değildik, herkesin yolundaymışız",
+   "agirlik": 6
+  },
+  {
+   "y1": 1914,
+   "y2": 1916,
+   "kosul": "koltuk = saray & ittifak != yok",
+   "t": "HÜNKÂR HARP MECLİSİNE RİYASET ETTİ: Otuz yıl önceki harita yine masadaydı",
+   "agirlik": 5
+  },
+  {
    "y1": 1873,
    "y2": 1919,
    "kosul": "",

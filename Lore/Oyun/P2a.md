@@ -644,6 +644,7 @@ Fransa subay vermedi, Almanya verdi. Şimdi bu adama ne kadar kapı açacağın�
 [eğer: ilk_emir = ordu] Harpten sonraki ilk emriniz ordu ve mektep içindi. Miralay o iradenin suretini çerçeveli buldu; altındaki sınıfın sobası yoktu.
 [eğer: berlin_subaylari = hoca] Miralay koridorda kendisiyle Almanca konuşan bir hoca buldu: Berlin'e gönderip mektebe verdiğiniz yüzbaşılardan. Tahtadaki kroki onunmuş.
 [eğer: berlin_subaylari = surgun] Berlin'de okuttuğunuz yüzbaşıları adlarıyla sordu. Yemen ve Fizan denince defterini kapattı.
+[eğer: berlin_subaylari = secme] Berlin'e kefille gönderdiğiniz dört yüzbaşıyı imtihan etti. Paşazadelere teşekkür etti, öteki ikisini yanına istedi.
 💬 goltz: "Zabitleriniz cesur ve okuryazar. Ancak hiçbiri bir tümeni arazide görmemiş. Bana arazi verin."
 💬 yusuf_riza: "Manevra dedikleri, dolu tüfekle otuz bin adamın İstanbul civarında yürümesidir."
 💬 osman_pasa: "Plevne'de bize kazmayı Prusyalı öğretmedi. Mektebi ben kurayım, onlar hesap dersi versin."
@@ -656,11 +657,13 @@ Fransa subay vermedi, Almanya verdi. Şimdi bu adama ne kadar kapı açacağın�
 2. **Mektebi ona teslim edin.**
    `olgu ordu_reformu = mektep; iliski AL +12; ordu +6; subay +10; kisi goltz tutum +10; kisi osman_pasa tutum -5`
    `eger (berlin_subaylari = hoca | berlin_subaylari = gitti): {subay +4; ordu o2 moral +3}; eger (berlin_subaylari = surgun): {kisi goltz tutum -6}`
+   `eger (berlin_subaylari = secme): {subay +2}`
    → Sınavda paşazadeler de çavuş oğulları da aynı kâğıdı aldı. İlk sırayı Manastırlı bir demircinin oğlu kazandı. Mezunlar kendilerine "mektepli" diyor; ötekilere ne dediklerini söylemiyorlar.
    ◦ iz: Harbiye'yi Goltz'a teslim edip mektepli bir subay kuşağı yetiştirdiniz.
 3. **Mektep, manevra, depo: hepsini açın.** [koşul: hazine >= 15]
    `olgu ordu_reformu = tam; hazine -15; ordu +12; subay +8; ordu o2 guc +6; ordu o4 guc +4; kisi goltz tutum +20; iliski AL +10; sira manevra_jurnali +7ay; eger (istihbarat = jurnal): mesruiyet -8`
    `eger (berlin_subaylari = hoca | berlin_subaylari = gitti): {subay +4; ordu o2 moral +3}; eger (berlin_subaylari = surgun): {kisi goltz tutum -6}`
+   `eger (berlin_subaylari = secme): {subay +2}`
    → Çatalca'da depo, Erzurum'da redif anbarı, Harbiye'de kurmay sınıfı aynı yaz açıldı. Goltz haritanın üstüne eğildi, kırmızı ve mavi iki kalem istedi. Güz için bir manevra tarihi verdi.
    ◦ iz: Goltz'un bütün programını uyguladınız: mektep, manevra, depo.
 4. **Kurmay sınıfını Osman Paşa kursun, Almanlar öğretmen kalsın.** [koşul: plevne = tuttu | plevne = huruc | hat_93 = balkan]
@@ -1082,6 +1085,7 @@ Berlin Antlaşması size Balkan geçitlerinde asker hakkı veriyor. Rus subaylar
 [eğer: sofya_gozu = casus] Sofya'daki kumaşçınız on gün önce yazmıştı: "Bayramda Filibe'de kumaş çok satılacak." Mektup Mabeyn'de açılmış, altı çizilmemiş duruyor.
 [eğer: sofya_gozu = tuccar] Sofya'daki ticaret memurunuz prensin bir nazırından söz getirdi: Filibe'nin vergisi yine İstanbul'a ödenir, yeter ki trenler asker taşımasın.
 [eğer: sofya_gozu = yandi] Sofya'daki adamınızı Rus sefirine siz vermiştiniz. Bu defa haber, gazetelerden yalnız iki saat önce geldi.
+[eğer: sec.sofya_mektubu = 1] Vaktiyle gizli kapı açtığınız Bulgar nazırlarından biri bu gece kabinede tek başına oy verdi: "İstanbul'a sormadan olmaz." Kapı hâlâ açık.
 💬 osman_pasa: "Yirmi dört saat içinde yürürsek muharebe olmaz. Bir hafta beklersek harp olur."
 💬 yusuf_riza: "Petersburg da istemiyor bu birliği. Bırakın, prensi Çar cezalandırsın."
 💬 said_pasa: "Bu işi köylü yaptı diyen de var, prens yaptırdı diyen de. Kim yaptıysa, bizim ne yapacağımıza bakıyor."
@@ -1098,6 +1102,7 @@ Berlin Antlaşması size Balkan geçitlerinde asker hakkı veriyor. Rus subaylar
 3. **Birliği tanıyın, bedelini alın.**
    `olgu dogu_rumeli = pazarlik; il dogu_rumeli ~BU; hazine +8; iliski BU +15; iliski RU -8; iliski SR -5; guven bulgar +5`
    `eger (sofya_gozu = tuccar): {hazine +5; iliski BU +6}`
+   `eger (sec.sofya_mektubu = 1): {iliski BU +5; hazine +4}`
    → Haraç, Müslüman köylere teminat, bir de Makedonya'ya karışmama sözü. Prens üçünü de imzaladı. Mührünü basarken elinin titrediğini Kâmil Paşa fark etti; Çar'dan izin almamıştı.
    ◦ iz: Bulgar birliğini haraç ve Makedonya sözü karşılığında tanıdınız.
 ? Tarihte: Asker gitmedi, kabine değişti ([[Bir Amerikan Diplomatının İstanbul Anıları (Samuel S. Cox)#p. 709|Cox, *Bir Amerikan Diplomatının İstanbul Anıları*, p. 709]]); prens beş yılda bir tayin edilen vali formülüyle tanındı ([[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 338|Troçki, *Balkan Savaşları*, loc. 338]]).

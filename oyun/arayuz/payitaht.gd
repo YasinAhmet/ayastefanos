@@ -3,6 +3,7 @@ extends Control
 
 const Tema := preload("res://oyun/arayuz/tema.gd")
 const Defter := preload("res://oyun/arayuz/defter.gd")
+const Ses := preload("res://oyun/arayuz/ses.gd")
 
 signal kapandi
 
@@ -18,6 +19,7 @@ var _gorevler: Dictionary = {}
 var _y := 1873
 var _m := 1
 var _kararlar: Array = []
+var _degen: Dictionary = {}
 var _ayrinti: VBoxContainer
 var _ayrinti_kaydir: ScrollContainer
 var _kartlar: Dictionary = {}
@@ -31,6 +33,9 @@ func kur(o: Object, _harita: Control = null) -> void:
 	_y = int(_deger("yil", 1873))
 	_m = int(_deger("ay", 1))
 	_kararlar = Defter.kararlar(o)
+	for k: Dictionary in _kararlar:
+		for x: Variant in (k["degisim"] as Array):
+			_degen[str(Defter._sozluk(x).get("yol", ""))] = true
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var perde := ColorRect.new()
@@ -118,11 +123,18 @@ func kur(o: Object, _harita: Control = null) -> void:
 	belge.add_child(_ayrinti_kaydir)
 	_sec(ilk)
 	Tema.belir(self, 0.25)
+	Ses.cal(self, "sayfa")
 
 
 ## Yüzü bilinenler ve tutumu keskin olanlar öne.
 func _agirlik(id: String) -> float:
-	return absf(_tutum(id) - 50.0) + (60.0 if _portre_yolu(_kisiler[id]) != "" else 0.0)
+	var yol: String = _portre_yolu(_kisiler[id])
+	return absf(_tutum(id) - 50.0) + (60.0 if yol != "" and not yol.contains("_siluet") else 0.0) - (200.0 if _yabanci(id) else 0.0)
+
+
+## Aranızdan hiçbir karar geçmemiş ve veride tutumu boş bırakılmış kişi: düşman değil, yabancıdır.
+func _yabanci(id: String) -> bool:
+	return _tutum(id) <= 0.0 and not _degen.has("kisi.%s.tutum" % id)
 
 
 func _akis() -> HFlowContainer:
@@ -207,6 +219,10 @@ func _kart(id: String, gorev: String) -> Control:
 	ad.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	v.add_child(ad)
 	if _durum(id) != "oldu":
+		if _yabanci(id):
+			v.add_child(Tema.etiket("Henüz sözünüz geçmedi", 14, Tema.SOLUK, "italik"))
+			_tiklama_gecir(h)
+			return b
 		var t: float = _tutum(id)
 		v.add_child(Tema.etiket(_tutum_sozu(t), 14, Tema.SOLUK, "italik"))
 		v.add_child(Tema.cubuk(t, 100.0, _tutum_rengi(t), 5))
@@ -244,7 +260,9 @@ func _sec(id: String) -> void:
 	var du: String = str(_gorevler.get(id, DURUM_AD.get(_durum(id), "")))
 	if du != "" and du != unvan:
 		v.add_child(Tema.etiket(du, 16, Tema.KIRMIZI, "kalin"))
-	if _durum(id) != "oldu":
+	if _durum(id) != "oldu" and _yabanci(id):
+		v.add_child(Tema.etiket("Henüz sözünüz geçmedi", 17, Tema.MUREKKEP_SOLUK, "italik"))
+	elif _durum(id) != "oldu":
 		var t: float = _tutum(id)
 		v.add_child(Tema.etiket(_tutum_sozu(t), 18, _tutum_rengi(t).darkened(0.3), "kalin"))
 		v.add_child(Tema.cubuk(t, 100.0, _tutum_rengi(t), 9))

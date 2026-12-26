@@ -136,21 +136,39 @@ class Onizleme extends Control:
 		draw_set_transform(Vector2.ZERO)
 		var f: Font = Tema.yazi("kalin")
 		var dolu: Array = []
-		for pid: String in etiketler:
+		# payitaht: göz haritada önce İstanbul'u arar
+		var ist := Vector2(28.97, _merk(41.01)) * o + kay
+		draw_circle(ist, 6.0, Color(0.13, 0.07, 0.04))
+		draw_circle(ist, 3.6, Tema.PIRINC_ACIK)
+		dolu.append(Rect2(ist - Vector2(7, 7), Vector2(14, 14)))
+		var sirali: Array = etiketler.keys()
+		sirali.sort_custom(func(a: String, b: String) -> bool: return (etiketler[a] as Vector2).y < (etiketler[b] as Vector2).y)
+		for pid: String in sirali:
 			if vurgu.has(pid) or (yeni.has(pid) and str(yeni[pid]) != str(sahip.get(pid, "OS"))):
 				var p: Vector2 = (etiketler[pid] as Vector2) * o + kay
 				var ad: String = str((get_meta("adlar", {}) as Dictionary).get(pid, pid)).get_slice(" (", 0)
-				var en := f.get_string_size(ad, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-				p.x = clampf(p.x, en / 2.0 + 4.0, size.x - en / 2.0 - 4.0)
-				var yer := Rect2(p - Vector2(en / 2.0, 11), Vector2(en, 17))
-				for _k in 6:
+				var en := f.get_string_size(ad, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+				var tam := Rect2(Vector2.ZERO, size)
+				var yer := Rect2()
+				# yeri boşsa üstünde; değilse yanına çekilir ve ince bir çizgiyle bağlanır
+				for ky: Vector2 in [Vector2.ZERO, Vector2(0, -14), Vector2(0, 14), Vector2(-en / 2.0 - 34, 0), Vector2(en / 2.0 + 34, 0), Vector2(-en / 2.0 - 60, 16),
+						Vector2(-en / 2.0 - 60, -16), Vector2(en / 2.0 + 60, 18), Vector2(-en / 2.0 - 80, 34), Vector2(0, 40), Vector2(-en / 2.0 - 90, 52), Vector2(0, 60), Vector2(0, -40)]:
+					yer = Rect2(p + ky - Vector2(en / 2.0 + 2.0, 9), Vector2(en + 4.0, 17))
+					var bos := tam.encloses(yer)
 					for d: Rect2 in dolu:
-						if d.intersects(yer):
-							yer.position.y = d.end.y + 1.0
-				p.y = yer.position.y + 11.0
+						bos = bos and not d.intersects(yer)
+					if bos:
+						break
+				yer.position.x = clampf(yer.position.x, 2.0, size.x - yer.size.x - 2.0)
 				dolu.append(yer)
-				draw_string_outline(f, p - Vector2(80, -5), ad, HORIZONTAL_ALIGNMENT_CENTER, 160, 15, 5, Tema.KAGIT)
-				draw_string(f, p - Vector2(80, -5), ad, HORIZONTAL_ALIGNMENT_CENTER, 160, 15, Tema.MUREKKEP)
+				var or_ := yer.get_center()
+				if or_.distance_to(p) > 20.0:
+					var uc := Vector2(clampf(p.x, yer.position.x, yer.end.x), clampf(p.y, yer.position.y, yer.end.y))
+					draw_line(uc, p, Color(Tema.MUREKKEP, 0.8), 1.2, true)
+					draw_circle(p, 2.5, Tema.MUREKKEP)
+				var yz := Vector2(yer.position.x + 2.0, or_.y + 5.0)
+				draw_string_outline(f, yz, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 5, Tema.KAGIT)
+				draw_string(f, yz, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Tema.MUREKKEP)
 		draw_rect(Rect2(Vector2.ZERO, size), Tema.PIRINC_KOYU, false, 3.0)
 
 	static func _kutu(a: PackedVector2Array) -> Rect2:

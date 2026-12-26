@@ -445,6 +445,32 @@ static func kaydirma(icerik: Control) -> ScrollContainer:
 	return s
 
 
+## Belgeye iliştirilen arşiv resmi: orana kırpar (dikey resimde yüzler üstte kalır), tek renge indirir.
+static func belge_resmi(yol: String, boyut: Vector2) -> Texture2D:
+	var an := "belge|%s|%d|%d" % [yol, int(boyut.x), int(boyut.y)]
+	if _portreler.has(an):
+		return _portreler[an]
+	var t := resim(yol)
+	if t == null:
+		return null
+	var img := t.get_image()
+	if img == null or img.is_empty():
+		return t
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_L8)
+	var w := float(img.get_width())
+	var h := float(img.get_height())
+	var oran := boyut.x / maxf(boyut.y, 1.0)
+	var gen := minf(w, h * oran)
+	var yuk := gen / oran
+	var ust := (h - yuk) * (0.14 if h > w * 0.95 else 0.42)
+	img = img.get_region(Rect2i(int((w - gen) / 2.0), int(ust), int(gen), int(yuk)))
+	img.generate_mipmaps()
+	_portreler[an] = ImageTexture.create_from_image(img)
+	return _portreler[an]
+
+
 static var _portreler: Dictionary = {}
 ## Gravür çizgileri küçük boyda karıncalanmasın: yüze kırpar, tam boya Lanczos ile indirir, saklar.
 static func portre_doku(yol: String, boyut: Vector2) -> Texture2D:

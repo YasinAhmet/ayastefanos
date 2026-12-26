@@ -111,7 +111,7 @@ Avrupa dört yıldır kendini yiyor; şimdi masa kuruluyor. Siz bu harbi seçmed
 
 ### 1918-10 · Ayakta imza
 `id: mutareke_onurlu` · `tur: zorunlu` · `cipa: C12` · `yuva: mutareke_1918` · `yer: istanbul` · `iplik: baris` · `alternatif`
-`kosul: ittifak = alman & (tutan.suriye = OS | tutan.bagdat = OS) & ((tutan.suriye = OS & tutan.bagdat = OS & ordu >= 30) | skor.buyuk >= 45 | (skor.buyuk >= 20 & (balkan_sonuc = zafer | rumeli_ordusu = saglam)))`
+`kosul: ittifak = alman & (tutan.suriye = OS | tutan.bagdat = OS) & ((tutan.suriye = OS & tutan.bagdat = OS & ordu >= 42) | skor.buyuk >= 60 | (skor.buyuk >= 35 & (balkan_sonuc = zafer | rumeli_ordusu = saglam)))`
 [[Bulgaristan]] çekildi, Berlin yolu kesildi. Yine de haritanın üstünde ordunuzun durduğu yerler sizin. Limni'de bekleyen İngiliz amirali bunu biliyor.
 Murahhaslarınız iki defter götürecek. Birinde istenenler, ötekinde hâlâ tuttuğunuz istasyonların adları var.
 [eğer: rus_1917 = brest] Bakü'ye yürümediğiniz için altı tümen güneyde. Amiral önce onları sordu.
@@ -249,19 +249,19 @@ Bir avuç gazeteci ve hukukçu [[İstanbul]]'da Wilson Prensipleri Cemiyeti'ni k
 Cemiyet Babıâli'den bir şey istiyor. Mektup hükümetin adıyla giderse Başkan okur, yoksa kâtibi okur.
 [eğer: borc_idare = duyun | borc_idare = sert] Tasarının üçüncü maddesi Düyun-u Umumiye'nin yerine tek bir Amerikan müşaviri koyuyor. Maliye bu maddeyi iki kere okumuş.
 [eğer: mutareke = galip] Galip masada otururken neden vasi aradığınızı soran da çok.
-[eğer: yetim_evi = karma] Mektuba Cenevre'de çıkan bir yazı iliştirilmiş: Beyrut'ta adları geri verilen çocuklar. Halide Hanım altını çizmiş: "Başkan bunu okur."
+[eğer: yetim_adi = karma] Mektuba Cenevre'de çıkan bir yazı iliştirilmiş: Beyrut'ta adları geri verilen çocuklar. Halide Hanım altını çizmiş: "Başkan bunu okur."
 💬 halide_edib: "Beş kasabın arasında bir hekim arıyorum. Hekim pahalıysa söyleyin, ötekilerin fiyatını da yazalım."
 💬 cavid: "Amerikan parası gelir. Parayı veren defteri de ister."
 💬 karabekir: "Erzurum'da bunu okutsam vasiyi bana sorarlar."
 > Kaynak: [[Sivas Kongresi (Mahmut Goloğlu)#loc. 2|Goloğlu, *Sivas Kongresi*, loc. 2]] · [[Son Meşrutiyet (Sina Akşin)#loc. 304|Akşin, *Son Meşrutiyet*, loc. 304]] · *Türk kaynağı*
 1. **Mektubu hükümetin imzasıyla gönderin.**
    `itibar +6; mesruiyet -8; iliski IN -5; kisi halide_edib tutum +15; olgu borc_idare = sert`
-   `eger (yetim_evi = karma): {itibar +5; iliski AB +5}`
+   `eger (yetim_adi = karma): {itibar +5; iliski AB +5}`
    → Vaşington bir soru listesi yolladı. İlk sorusu gümrük gelirlerinin kime rehin olduğuydu.
    ◦ iz: Amerikan mandasını hükümet imzasıyla istediniz.
 2. **Müşavir isteyin, manda sözünü çizin.**
    `itibar +4; hazine +5; olgu borc_idare = yerli; kisi halide_edib tutum +5; iliski FR -8`
-   `eger (yetim_evi = karma): {itibar +5; iliski AB +5}`
+   `eger (yetim_adi = karma): {itibar +5; iliski AB +5}`
    → Üç Amerikalı uzman geldi, Maliye'de bir oda istediler. Fransız alacaklılar aynı koridorda oda tuttu.
    ◦ iz: Mandayı geri çevirip Amerikan müşaviri istediniz.
 3. **Cemiyetin mektubu cemiyetindir.** (tarihî)
@@ -335,6 +335,8 @@ Divan-ı harp salonuna on dört sandık evrak indi. İçinde sevk emirleri, eksi
 [eğer: engelleyen_vali = yerinde] Savunmanın "emre karşı gelinemezdi" sözünü Konya'dan gelen bir defter bozuyor. Celal Bey karşı gelmiş; yerinde de kalmış, çünkü onu siz tutmuştunuz.
 [eğer: engelleyen_vali = azil] Şahit olarak çağrılan ilk memur Celal Bey. Emri durdurduğu için onu görevden aldığınızı zabta kendisi geçirtti.
 [eğer: kafile_ekmegi = muhafiz] On dört sandığın birinde Halep kalesinin önünde kurulan dört sehpanın zaptı var: kafileye el uzatanlar. Savcı onu en üste koydu.
+[eğer: sec.gir_vali_defteri = 1] Dokuz vilayet, emrinizle tutulmuş dokuz defter yolladı. Çıkan ile varan yan yana yazılı; savcı ilk defa tahmin değil, sayı okuyor.
+[eğer: sec.gir_vali_defteri = 3] Yağmura bıraktığınız defterin ikinci nüshası çıktı. Celal Bey saklamış; ilk sayfasına da kimin yok ettirdiğini yazmış.
 💬 patrik_vekili: "Bana tazminat cetveli getirdiler. Önce ölülerin listesini istiyorum."
 💬 ahmed_riza: "Ben bunu Âyan'da 1915'te söyledim. O gün zabta geçti, bugün okuyun."
 💬 kara_kemal: "Bu mahkeme Paris için kuruldu. Hüküm verdikçe toprak isteyecekler."
@@ -342,11 +344,13 @@ Divan-ı harp salonuna on dört sandık evrak indi. İçinde sevk emirleri, eksi
 1. **Divan-ı harp işgal komiserlerinin gözü önünde hüküm versin.** (tarihî) [koşul: mutareke = mondros | mutareke = onurlu]
    `iliski IN +8; guven ermeni +5; guven turk -8; mesruiyet -4; sira kemal_bey +4ay`
    `eger (engelleyen_vali = yerinde): {itibar +8; guven ermeni +6}; eger (kafile_ekmegi = muhafiz): {itibar +4; iliski IN +4}`
+   `eger (sec.gir_vali_defteri = 1): {itibar +6; guven ermeni +5}; eger (sec.gir_vali_defteri = 3): {itibar -8; mesruiyet -4}`
    → Mahkeme her gün bir vilayeti açıyor. Salonun ön iki sırası yabancı subaylara ayrılmış, tanıklar arkadan sesleniyor.
    ◦ iz: 1915'in davasını işgal komiserlerinin önünde açtınız.
 2. **Mahkemeyi kendi hâkimlerinizle kurun; emri veren en üstten başlasın.**
    `guven ermeni +12; mesruiyet +6; itibar +10; guven turk -6; kisi talat tutum -20; asayis istanbul -5; sira kemal_bey +4ay`
    `eger (engelleyen_vali = yerinde): {itibar +8; guven ermeni +6}; eger (kafile_ekmegi = muhafiz): {itibar +4; iliski IN +4}`
+   `eger (sec.gir_vali_defteri = 1): {itibar +6; guven ermeni +5}; eger (sec.gir_vali_defteri = 3): {itibar -8; mesruiyet -4}`
    → İddianamenin ilk sayfasında nazır adları var, kaymakamlar üçüncü sayfada başlıyor. Tanıkların yol parasını Adliye ödüyor.
    ◦ iz: 1915'in davasını kendi hâkimlerinizle, en üstteki isimden başlattınız.
 3. **Evrakı mühürleyin, dava barıştan sonraya kalsın.**
@@ -532,25 +536,25 @@ Kaymakam soruyor: Kapıyı kime açayım?
 [eğer: muhacir = basibos] Evi muhacire kimse vermemiş. Kapı açıkmış, kar yağıyormuş, girmişler.
 [eğer: tehcir = sinirli] Kasabada böyle on bir ev var. Komşular hangi ailenin ne zaman döneceğini birbirine soruyor.
 [eğer: mufettis_gozu = arazi] Üç yıl boyunca arazi davası toplayan müfettişin defterinde evin sahibi yazılı. Kaymakam o sayfayı açık bırakmış.
-[eğer: yetim_evi = karma] Beyrut'tan bir liste geldi: numara yerine ad yazılı sekiz yüz çocuk. Kapıdaki üç kişiden biri, on birinci satırda kızını buldu.
-[eğer: yetim_evi = sanat] Beyrut'taki dikiş ocağının defterinde ad yok, numara var. Kapıdaki kadın, kızının kaç numara olduğunu soruyor.
+[eğer: yetim_adi = karma] Beyrut'tan bir liste geldi: numara yerine ad yazılı sekiz yüz çocuk. Kapıdaki üç kişiden biri, on birinci satırda kızını buldu.
+[eğer: yetim_adi = sanat] Beyrut'taki dikiş ocağının defterinde ad yok, numara var. Kapıdaki kadın, kızının kaç numara olduğunu soruyor.
 [eğer: yetim_evi = cemaat] Sivas'ta parasını verdiğiniz yetimhanenin yirmi yıllık defteri duruyor. Dönenler önce ona bakıyor.
 💬 patrik_vekili: "Yetimhanede kendi adını söylemeye korkan çocuklar var. Evden önce adlarını verin."
 💬 maliye_nazir: "İki aileye iki ev lazım. Bütçede bir çatı parası var."
 > Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 306|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 306]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 276|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 276]] · *Türk kaynağı*; kapıdaki iki aile tasarımdır.
 1. **Dönüşe izin verin, her evi mahallî komisyon halletsin.** (tarihî)
    `guven ermeni +4; asayis mamuretulaziz -8; guven turk -3; hazine -3`
-   `eger (yetim_evi = karma | yetim_evi = cemaat): {guven ermeni +7; itibar +4}; eger (yetim_evi = sanat): {guven ermeni -5}`
+   `eger (yetim_adi = karma | yetim_evi = cemaat): {guven ermeni +7; itibar +4}; eger (yetim_adi = sanat): {guven ermeni -5}`
    → Komisyonda dört aza var, dördü de o sokakta ev almış. Aile üç ay kilisenin avlusunda bekledi.
    ◦ iz: Dönen Ermenilerin evini mahallî komisyonlara bıraktınız.
 2. **Ev sahibinindir; muhacire devlet yeni ev yapsın.**
    `guven ermeni +15; hazine -14; borc +6; asayis mamuretulaziz +6; olgu muhacir = iskan`
-   `eger (yetim_evi = karma | yetim_evi = cemaat): {guven ermeni +7; itibar +4}; eger (yetim_evi = sanat): {guven ermeni -5}`
+   `eger (yetim_adi = karma | yetim_evi = cemaat): {guven ermeni +7; itibar +4}; eger (yetim_adi = sanat): {guven ermeni -5}`
    → Anahtar kilide girdi, döndü. Muhacir aile kapıdan çıkarken evin kadını onlara beşiği geri vermedi, "Sizde kalsın" dedi.
    ◦ iz: Sürgünden dönenlere evlerini verip muhacire yeni ev yaptırdınız.
 3. **Dönüşü barışa kadar durdurun; önce yetimleri toplayın.**
    `guven ermeni -10; hazine -5; itibar -5; asayis mamuretulaziz +5; guven kurt -3`
-   `eger (yetim_evi = karma | yetim_evi = cemaat): {guven ermeni +7; itibar +4}; eger (yetim_evi = sanat): {guven ermeni -5}`
+   `eger (yetim_adi = karma | yetim_evi = cemaat): {guven ermeni +7; itibar +4}; eger (yetim_adi = sanat): {guven ermeni -5}`
    → Üç kişilik aile Halep yoluna geri çevrildi. Yetimhanede yüz kırk çocuğun hakiki adı defterlere geçirildi.
    ◦ iz: Dönen Ermenileri kapıdan çevirdiniz, yetimlerin adını kaydettirdiniz.
 ? Tarihte: 1918–1919'da sağ kalanların bir bölümü döndü; mal ve ev iadesi yarım kaldı.
@@ -703,7 +707,7 @@ Tutukladığınız üç paşa hâkimin karşısında oturuyor. Talat harbin kara
 
 ### 1919-05 · İzmir rıhtımı
 `id: izmir_isgal` · `tur: zorunlu` · `yuva: izmir_1919` · `yer: aydin` · `iplik: isgal`
-`kosul: mutareke = mondros & ordu < 45`
+`kosul: mutareke = mondros & ordu < 22`
 Paris'te üç devlet adamı Yunan ordusuna [[İzmir]] için izin verdi. Notayı valiye çıkarmadan bir gün önce okudular. 15 Mayıs sabahı ilk vapurlar Kordon'a yanaştı; bir silah patladı, kışladaki askerin üstüne ateş açıldı. İtilaf kaynakları o gün için üç yüz ile dört yüz Türk ölüsü sayıyor.
 Akşama Aydın köylerinden iki cins telgraf geliyor: Rum köyleri korkuyor, Türk köyleri silah istiyor.
 [eğer: balkan_sonuc = bozgun | balkan_sonuc = edirne] Kordon'daki kalabalıkta 1912'de Selanik'ten gelenler vardı. İkinci defa bir rıhtımda bavul topladılar.

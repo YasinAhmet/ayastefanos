@@ -44,15 +44,18 @@ func kur(o: RefCounted, h: Control = null) -> void:
 
 func _serit() -> void:
 	var p := Tema.panel("ceviz", 9)
+	var st: StyleBox = p.get_theme_stylebox("panel")
+	st.content_margin_left = 24
+	st.content_margin_right = 20
 	p.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(p)
 	var h := Tema.yatay(18)
 	p.add_child(h)
 	var sol := Tema.dikey(0)
-	sol.custom_minimum_size = Vector2(190, 0)
-	_tarih = Tema.baslik("", 24)
-	_koltuk = Tema.etiket("", 15, Tema.SOLUK, "italik")
+	sol.custom_minimum_size = Vector2(196, 0)
+	_tarih = Tema.baslik("", 26)
+	_koltuk = Tema.etiket("", 16, Tema.SOLUK, "italik")
 	sol.add_child(_tarih)
 	sol.add_child(_koltuk)
 	h.add_child(sol)
@@ -75,12 +78,12 @@ func _serit() -> void:
 		v.tooltip_text = str(k.get("aciklama", "")) if str(k.get("aciklama", "")) != "" else str(k["ad"])
 		v.mouse_filter = Control.MOUSE_FILTER_STOP
 		var u := Tema.yatay(5)
-		var ad := Tema.etiket(str(k["ad"]), 16, Tema.SOLUK)
+		var ad := Tema.etiket(str(k["ad"]), 17, Tema.SOLUK)
 		ad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		u.add_child(ad)
 		var fark := Tema.etiket("", 15, Tema.SOLUK, "kalin")
 		u.add_child(fark)
-		var sayi := Tema.etiket("0", 19, Tema.ACIK, "kalin")
+		var sayi := Tema.etiket("0", 20, Tema.ACIK, "kalin")
 		u.add_child(sayi)
 		v.add_child(u)
 		var c := Tema.cubuk(0, 100, Tema.kaynak_rengi(id), 7)
@@ -204,7 +207,7 @@ func _yigin_yenile() -> void:
 
 
 func _dosya(ad: String, id: String, tur: String) -> Button:
-	var b := Tema.dugme(ad, tur, 15)
+	var b := Tema.dugme(ad, tur, 16)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.custom_minimum_size = Vector2(270, 0)
@@ -217,7 +220,7 @@ func haber(t: String) -> void:
 	if t.strip_edges() == "" or (not _haberler.is_empty() and _haberler[_haberler.size() - 1] == t):
 		return
 	_haberler.append(t)
-	var z := Tema.zengin(Evrak.bb(oyun, t), 15, Tema.ACIK)
+	var z := Tema.zengin(Evrak.tirnak(Evrak.bb(oyun, t)), 16, Tema.ACIK)
 	z.custom_minimum_size = Vector2(410, 0)
 	_haber.add_child(z)
 	Tema.belir(z, 0.5)
@@ -272,7 +275,7 @@ func il_karti(id: String) -> void:
 	_il_kart.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_il_kart.offset_right = -30
 	_il_kart.offset_bottom = -30
-	_il_kart.custom_minimum_size = Vector2(420, 0)
+	_il_kart.custom_minimum_size = Vector2(450, 0)
 	add_child(_il_kart)
 	var v := Tema.dikey(7)
 	_il_kart.add_child(v)
@@ -295,7 +298,7 @@ func il_karti(id: String) -> void:
 	var t := str(il.get("metin", ""))
 	if t.length() > 330:
 		t = t.substr(0, t.rfind(" ", 330)) + "…"
-	v.add_child(Tema.zengin(Evrak.bb(oyun, t), 15))
+	v.add_child(Tema.zengin(Evrak.tirnak(Evrak.bb(oyun, t)), 17))
 	var akis: RefCounted = oyun.get("akis")
 	for g: Variant in akis.call("girisimler", id):
 		var e: Dictionary = g if g is Dictionary else Evrak.olay_bul(oyun, str(g))

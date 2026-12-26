@@ -604,16 +604,20 @@ Neredeyse bedava. Ama bir reisin omzuna konan apolet bir daha sökülmez; eski d
 [eğer: sec.musa_bey = 2] Mutki beyleri ilk toplantıya gelmedi: "Musa'yı mahkûm eden devletin sancağını taşımayız."
 [eğer: sec.musa_bey = 3] Listenin başında Musa Bey'in adı var; rütbesi hazır.
 [eğer: mesrutiyet = acik | mesrutiyet = kisitli] Meclis'te bir mebus sordu: "Bu alaylar kanuna mı bağlı, reise mi?" Serasker cevabı yazılı vereceğini söyledi.
+[eğer: sec.yolun_hesabi = 2] Zeki Paşa örnek diye Samsun yolunu gösteriyor: bekçiliğini aşiret atlılarına siz vermiştiniz. Soygun bitti, diyor. Geçiş parasını söylemiyor.
+[eğer: sec.yolun_hesabi = 1] Samsun yolunda yaptırdığınız dokuz karakol hâlâ ayakta. Jandarma isteyenler masaya o yolun soygun cetvelini koydu: iki yıldır boş.
 💬 zeki_pasa: "Bu süvari zaten orada. Bizim olmazsa Rus'un olur."
 💬 goltz: "Disiplini olmayan süvari hududu bozar. İlk harpte ganimete gider, ikinci gün evine döner."
 💬 maliye_nazir: "Jandarma maaş ister, hâkim maaş ister. Aşiret yalnız nişan istiyor."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 696|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 696]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 261|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 261]] · [[Osmanlı Ortadoğu'sunu Yeniden Düşünmek (Cem Emrence)#p. 91|Emrence, *Osmanlı Ortadoğu'sunu Yeniden Düşünmek*, p. 91]]
 1. **Hamidiye alaylarını kurun.** (tarihî)
    `olgu dogu_siyaseti = hamidiye; guven kurt +18; guven ermeni -12; ordu o4 guc +6; asayis bitlis -8; asayis van -6; iliski RU -4; sira alay_koyu +10ay`
+   `eger (sec.yolun_hesabi = 2): {guven kurt +4; asayis sivas -4}`
    → Miran, Milli ve Hayderan reisleri Yıldız'da sancak öptü. Dönüşte bir kısmı ilk iş olarak davalı olduğu köye uğradı.
    ◦ iz: Hamidiye alaylarını kurdunuz.
 2. **Karma jandarma kurun, maaşı bankadan bağlayın.**
    `olgu dogu_siyaseti = jandarma; hazine -15; guven ermeni +10; guven kurt -8; asayis van +8; asayis bitlis +8; kisi zeki_pasa tutum -8`
+   `eger (sec.yolun_hesabi = 1): {hazine +4; asayis sivas +4}`
    → İlk bölüğün yoklamasında üç dilde isim okundu. Maaş gününde gelen beyaz zarf, talimden daha çok işe yaradı.
    ◦ iz: Doğuda maaşlı karma jandarma kurdunuz.
 3. **Çekmecedeki ıslahatı kendiniz ilan edin.**

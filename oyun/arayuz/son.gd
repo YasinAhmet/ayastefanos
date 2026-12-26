@@ -3,6 +3,7 @@ extends Control
 
 const Tema := preload("res://oyun/arayuz/tema.gd")
 const Defter := preload("res://oyun/arayuz/defter.gd")
+const Ses := preload("res://oyun/arayuz/ses.gd")
 
 signal kapandi
 
@@ -13,12 +14,26 @@ const SAYFALAR: Array[String] = ["Hüküm", "Harita", "Nasıl geldik", "Geride k
 const TOPLULUK := {"turk": "Müslüman Türk", "arap": "Arap", "kurt": "Kürt", "ermeni": "Ermeni", "rum": "Rum",
 	"bulgar": "Bulgar", "arnavut": "Arnavut", "yahudi": "Yahudi", "diger": "Öteki"}
 
+## Sonun levhası: hangi görüntüyle hatırlanacağı (gorsel alanı boşsa).
+const LEVHA := {"mondros_samsun": "Agamemnon_at_Mudros_140da0.jpg", "sessiz_masa": "Aspiotis_Moudros_Fleet_263665.jpg",
+	"manda": "Aspiotis_Moudros_Fleet_263665.jpg", "gizli_el": "Averof_painting_1919_Bosporus_5e0740.jpg",
+	"payitaht_yolda": "Averof_painting_1919_Bosporus_5e0740.jpg", "dagilmayan_ordu": "Agamemnon_at_Mudros_140da0.jpg",
+	"galip_mesruti": "A_Sitting_of_the_New_Turkish_Parliament_at_Constantinople_IL_7679d9.jpg",
+	"hanedan_meclis": "A_Sitting_of_the_New_Turkish_Parliament_at_Constantinople_IL_7679d9.jpg",
+	"vilayetler": "A_Sitting_of_the_New_Turkish_Parliament_at_Constantinople_IL_7679d9.jpg",
+	"yildiz": "Istanbul_Abdullah_brothers_Vicen_1820_1902_Hovsep_1830_1908__7bba41.jpg",
+	"rumeli": "Baghdad_Railway_LOC_04665u_8c183d.jpg", "selanik_kongre": "Baghdad_Railway_LOC_04665u_8c183d.jpg",
+	"alacaklilar": "Bagdadbahn_1903_a9e400.jpg"}
+const EKSEN_RENK := {"rejim": Tema.PIRINC_ACIK, "sinir": Tema.KIRMIZI_ACIK, "egemenlik": Tema.MAVI_ACIK,
+	"toplum": Tema.YESIL_ACIK, "hafiza": Tema.KAGIT_KOYU}
+
 var oyun: Object
 var son: Dictionary = {}
 var _govde: Control
 var _sekmeler: Array[Button] = []
 var _sayfa := 0
 var _ileri: Button
+var _defter: Array = []
 
 
 func kur(o: Object, _harita: Control = null) -> void:
@@ -65,6 +80,7 @@ func kur(o: Object, _harita: Control = null) -> void:
 	altta.add_child(_ileri)
 	_ac(0)
 	Tema.belir(self, 0.8)
+	Ses.cal(self, "can")
 
 
 func _yil() -> int:
@@ -78,6 +94,8 @@ func _ac(i: int) -> void:
 	if i >= SAYFALAR.size():
 		kapandi.emit()
 		return
+	if i != _sayfa:
+		Ses.cal(self, "sayfa")
 	_sayfa = i
 	for j: int in _sekmeler.size():
 		_sekmeler[j].add_theme_color_override("font_color", Tema.PIRINC_ACIK if j == i else Tema.SOLUK)
@@ -106,19 +124,50 @@ func _hukum() -> Control:
 	belge.size_flags_stretch_ratio = 1.25
 	h.add_child(belge)
 	var v: VBoxContainer = Tema.dikey(16)
-	var gor: Texture2D = Tema.resim(str(son.get("gorsel", "")) if son.get("gorsel") != null else "")
+	var levha: String = str(son["gorsel"]) if son.get("gorsel") != null else ""
+	if levha == "":
+		levha = "res://oyun/gorsel/olay/" + str(LEVHA.get(str(son.get("id", "")), "Bab_i_Ali_05ee7f.jpg"))
+	var gor: Texture2D = Tema.resim(levha)
 	if gor != null:
 		var r := TextureRect.new()
 		r.texture = gor
 		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		r.custom_minimum_size = Vector2(0, 230)
+		r.custom_minimum_size = Vector2(0, 250 if get_viewport_rect().size.y >= 800.0 else 130)
+		r.modulate = Color(1.0, 0.94, 0.82)   # kâğıda basılmış gibi
 		v.add_child(r)
 	v.add_child(Tema.etiket("Tarihin hükmü · %d" % _yil(), 18, Tema.KIRMIZI, "kalin"))
 	v.add_child(Tema.baslik(str(son.get("ad", "Hesap")), 46, Tema.MUREKKEP, true))
 	v.add_child(Tema.ayrac(true))
 	v.add_child(Tema.zengin(Defter.temiz(str(son.get("metin", ""))), 21))
+	# Hükmü en çok ağırlaştıran üç mühür
+	var agir: Array = Defter._dizi(son.get("zincir")).duplicate()
+	agir.sort_custom(func(a: Variant, b: Variant) -> bool: return float(Defter._sozluk(a).get("puan", 0)) > float(Defter._sozluk(b).get("puan", 0)))
+	if not agir.is_empty():
+		v.add_child(Tema.bosluk(2))
+		v.add_child(Tema.etiket("Bu hükmü yazan mühürler", 17, Tema.KIRMIZI, "kalin"))
+		for j: int in mini(3, agir.size()):
+			var a0: Dictionary = agir[j]
+			var sr: HBoxContainer = Tema.yatay(12)
+			var yy: Label = Tema.baslik(str(int(a0.get("y", 0))), 20, Tema.KIRMIZI)
+			yy.custom_minimum_size.x = 54
+			sr.add_child(yy)
+			sr.add_child(Tema.etiket(str(a0.get("iz", "")), 18, Tema.MUREKKEP, "govde", true))
+			v.add_child(sr)
+			Tema.belir(sr, 0.5, 1.2 + j * 0.45)
 	belge.add_child(Tema.kaydirma(v))
+	var mh: Control = Tema.muhur("", 92)
+	mh.visible = false
+	h.add_child.call_deferred(mh)
+	mh.set_as_top_level(true)
+	belge.resized.connect(func() -> void: mh.global_position = belge.global_position + Vector2(belge.size.x - 138.0, belge.size.y - 134.0))
+	var tw: Tween = belge.create_tween()
+	tw.tween_interval(2.6)
+	tw.tween_callback(func() -> void:
+		mh.global_position = belge.global_position + Vector2(belge.size.x - 138.0, belge.size.y - 134.0)
+		mh.visible = true
+		Tema.muhur_bas(mh)
+		Ses.cal(self, "muhur"))
 	var sag: VBoxContainer = Tema.dikey(10)
 	sag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(sag)
@@ -139,15 +188,36 @@ func _hukum() -> Control:
 		ic.add_child(Tema.baslik(str(d.get("ad", "—")), 23, Tema.ACIK, true))
 		if str(d.get("metin", "")) != "":
 			ic.add_child(Tema.etiket(Defter.temiz(str(d["metin"])), 16, Tema.SOLUK, "govde", true))
+		var nd: Dictionary = _eksen_nedeni(e, str(d.get("ad", "")))
+		if not nd.is_empty():
+			var cl: Label = Tema.etiket("◂ Çünkü %d: %s" % [int(nd.get("y", 0)), str(nd.get("iz", ""))], 16, EKSEN_RENK[e], "italik", true)
+			cl.max_lines_visible = 2
+			cl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			ic.add_child(cl)
 		sag.add_child(p)
 		Tema.belir(p, 0.5, 0.5 + n * 0.35)
 		n += 1
 	return h
 
 
+## Ekseni o hâle getiren en ağır karar: önce adını sonuç olarak taşıyan halka, yoksa eksene değen.
+func _eksen_nedeni(e: String, ad: String) -> Dictionary:
+	var en: Dictionary = {}
+	var puan := -1.0
+	for x: Variant in Defter._dizi(son.get("zincir")):
+		var z: Dictionary = Defter._sozluk(x)
+		if not (e in Defter._dizi(z.get("eksenler"))):
+			continue
+		var p: float = float(z.get("puan", 0)) + (100.0 if ad in Defter._dizi(z.get("sonuc")) else 0.0)
+		if p > puan:
+			puan = p
+			en = z
+	return en
+
+
 # ------------------------------------------------------------------ 2: harita
 
-const DEVLET_EK := {"MI": "Mısır Hıdivliği", "AR": "Arap emirlikleri", "ER": "Ermenistan", "KU": "Kuveyt"}
+const DEVLET_EK := {"MI": "Mısır Hıdivliği", "AR": "Arap emirlikleri", "ER": "Ermenistan", "KU": "Kuveyt", "AB": "Arnavutluk"}
 
 
 func _devlet(kod: String) -> String:
@@ -424,67 +494,191 @@ class Karsilastirma extends Control:
 # ------------------------------------------------------------------ 3: zincir
 
 func _zincir() -> Control:
-	var v: VBoxContainer = Tema.dikey(0)
-	var ust: VBoxContainer = Tema.dikey(10)
-	ust.add_child(Tema.baslik("Bu sona hangi taşlarla geldik", 28))
+	var ust: VBoxContainer = Tema.dikey(8)
+	var bs: HBoxContainer = Tema.yatay(16)
+	bs.add_child(Tema.baslik("Bu sona hangi iplerle geldik", 28))
+	var alt: Label = Tema.etiket("Bir mührün ya da hükmün üstüne gelin: ipi belirir.", 17, Tema.SOLUK, "italik")
+	alt.size_flags_vertical = Control.SIZE_SHRINK_END
+	bs.add_child(alt)
+	ust.add_child(bs)
 	var liste: Array = Defter._dizi(son.get("zincir"))
 	if liste.is_empty():
 		for k: Dictionary in Defter.kararlar(oyun).slice(-10):
-			liste.append({"iz": k["iz"], "y": k["y"], "m": k["m"], "olay": k["olay"], "eksenler": [], "sonuc": []})
+			liste.append({"iz": k["iz"], "y": k["y"], "m": k["m"], "olay": k["olay"], "eksenler": ["son"], "sonuc": []})
 	if liste.is_empty():
-		v.add_child(Tema.etiket("Bu oyunda iz bırakan bir karar kaydedilmedi.", 19, Tema.SOLUK, "italik", true))
-	for i: int in liste.size():
-		var h: Dictionary = Defter._sozluk(liste[i])
-		var s: HBoxContainer = Tema.yatay(18)
-		var yl: Label = Tema.baslik(str(int(h.get("y", 0))), 26, Tema.PIRINC_ACIK)
-		yl.custom_minimum_size.x = 76
-		yl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		s.add_child(yl)
-		var ip := Halka.new()
-		ip.ilk = i == 0
-		ip.son = i == liste.size() - 1
-		s.add_child(ip)
-		var mk := MarginContainer.new()
-		mk.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		mk.add_theme_constant_override("margin_top", 5)
-		mk.add_theme_constant_override("margin_bottom", 5)
-		var kart: PanelContainer = Tema.panel("ince", 12)
-		mk.add_child(kart)
-		var ic: VBoxContainer = Tema.dikey(3)
-		kart.add_child(ic)
-		ic.add_child(Tema.etiket(str(h.get("iz", "")), 20, Tema.ACIK, "govde", true))
-		var et: PackedStringArray = PackedStringArray()
-		for e: Variant in Defter._dizi(h.get("eksenler")):
-			if EKSEN_AD.has(str(e)):
-				et.append(str(EKSEN_AD[str(e)]))
-		var so: PackedStringArray = PackedStringArray()
-		for x: Variant in Defter._dizi(h.get("sonuc")):
-			if str(x) != "" and str(x) != "—" and so.size() < 3:
-				so.append(str(x))
-		if not so.is_empty():
-			ic.add_child(Tema.etiket("▸ " + "  ·  ".join(so), 17, Tema.PIRINC_ACIK, "italik", true))
-		if not et.is_empty():
-			ic.add_child(Tema.etiket(", ".join(et), 14, Tema.SOLUK))
-		s.add_child(mk)
-		v.add_child(s)
-		Tema.belir(s, 0.45, 0.15 + i * 0.22)
-	ust.add_child(Tema.kaydirma(v))
+		ust.add_child(Tema.etiket("Bu oyunda iz bırakan bir karar kaydedilmedi.", 19, Tema.SOLUK, "italik", true))
+		return ust
+	var p := IpTahtasi.new()
+	p.kur(liste, Defter._sozluk(son.get("eksenler")), str(son.get("ad", "")))
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	p.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var sk: ScrollContainer = Tema.kaydirma(p)
+	ust.add_child(sk)
 	return ust
 
 
-class Halka extends Control:
+## Solda kararlar, sağda beş hüküm ve son; aralarında her kararı doğurduğu hükme bağlayan ipler.
+class IpTahtasi extends Control:
 	const T := preload("res://oyun/arayuz/tema.gd")
-	var ilk := false
-	var son := false
+	const S := preload("res://oyun/arayuz/ses.gd")
+	var _sol: Array[PanelContainer] = []
+	var _hedef: Dictionary = {}       # eksen -> PanelContainer
+	var _baglar: Array = []           # [{i, e, puan}]
+	var _ip: Control
+	var _ilerleme := 0.0
+	var _uzeri_i := -1
+	var _uzeri_e := ""
 
-	func _init() -> void:
-		custom_minimum_size = Vector2(26, 0)
+	func kur(liste: Array, eksenler: Dictionary, son_ad: String) -> void:
+		mouse_filter = Control.MOUSE_FILTER_PASS
+		_ip = Control.new()
+		_ip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ip.draw.connect(_ciz)
+		add_child(_ip)
+		for i: int in liste.size():
+			var h: Dictionary = liste[i]
+			var k: PanelContainer = _kart(T.KAGIT, T.KAGIT_KOYU, 7)
+			var s: HBoxContainer = T.yatay(12)
+			k.add_child(s)
+			var y: Label = T.baslik(str(int(h.get("y", 0))), 20, T.KIRMIZI)
+			y.custom_minimum_size.x = 50
+			y.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			s.add_child(y)
+			var l: Label = T.etiket(str(h.get("iz", "")), 16, T.MUREKKEP, "govde", true)
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			l.max_lines_visible = 2
+			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			l.add_theme_constant_override("line_spacing", -3)
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			s.add_child(l)
+			var so: PackedStringArray = PackedStringArray()
+			for x: Variant in h.get("sonuc", []):
+				so.append(str(x))
+			k.tooltip_text = "Doğurduğu: " + ", ".join(so) if not so.is_empty() else ""
+			k.mouse_entered.connect(_uzerinde.bind(i, ""))
+			k.mouse_exited.connect(_uzerinde.bind(-1, ""))
+			add_child(k)
+			_sol.append(k)
+			var ek: Array = h.get("eksenler", [])
+			for e: Variant in ek:
+				_baglar.append({"i": i, "e": str(e), "puan": float(h.get("puan", 1.0))})
+			T.belir(k, 0.35, 0.1 + i * 0.12)
+		for e2: String in EKSEN_AD:
+			var p: PanelContainer = _kart(Color(T.CEVIZ, 0.96), EKSEN_RENK[e2], 12)
+			var v: VBoxContainer = T.dikey(0)
+			v.alignment = BoxContainer.ALIGNMENT_CENTER
+			p.add_child(v)
+			v.add_child(T.etiket(str(EKSEN_AD[e2]), 15, EKSEN_RENK[e2], "kalin"))
+			var ev: Variant = eksenler.get(e2, {})
+			v.add_child(T.baslik(str((ev as Dictionary).get("ad", "—")) if ev is Dictionary else str(ev), 19, T.ACIK, true))
+			_hedef_koy(e2, p)
+		var sn: PanelContainer = _kart(T.KIRMIZI.darkened(0.15), T.PIRINC_ACIK, 12)
+		var v2: VBoxContainer = T.dikey(0)
+		v2.alignment = BoxContainer.ALIGNMENT_CENTER
+		sn.add_child(v2)
+		v2.add_child(T.etiket("Son", 15, T.PIRINC_ACIK, "kalin"))
+		v2.add_child(T.baslik(son_ad, 23, T.ACIK, true))
+		_hedef_koy("son", sn)
+		custom_minimum_size.y = liste.size() * 48.0
+		resized.connect(_yerles)
 
-	func _draw() -> void:
-		var o := Vector2(13, size.y / 2.0)
-		draw_line(Vector2(13, o.y if ilk else 0.0), Vector2(13, o.y if son else size.y), T.PIRINC_KOYU, 3.0)
-		draw_circle(o, 11.0, T.KIRMIZI if son else T.PIRINC_KOYU)
-		draw_circle(o, 6.0, T.PIRINC_ACIK)
+	func _kart(zemin: Color, cerceve: Color, ic: int) -> PanelContainer:
+		var p := PanelContainer.new()
+		var s: StyleBoxFlat = T.duz(zemin, cerceve, 3, ic)
+		s.content_margin_top = 2
+		s.content_margin_bottom = 2
+		s.content_margin_left = 12
+		s.shadow_color = T.GOLGE
+		s.shadow_size = 4
+		p.add_theme_stylebox_override("panel", s)
+		return p
+
+	func _hedef_koy(e: String, p: PanelContainer) -> void:
+		p.mouse_entered.connect(_uzerinde.bind(-1, e))
+		p.mouse_exited.connect(_uzerinde.bind(-1, ""))
+		_hedef[e] = p
+		add_child(p)
+
+	func _ready() -> void:
+		_gecir(self)
+		_yerles()
+		var t: Tween = create_tween()
+		t.tween_interval(0.5)
+		t.tween_callback(func() -> void: S.cal(self, "kalem"))
+		t.tween_method(_yuru, 0.0, 1.0, 2.6).set_trans(Tween.TRANS_SINE)
+
+	func _gecir(n: Node) -> void:
+		for c: Node in n.get_children():
+			for a: Node in c.find_children("*", "Control", true, false):
+				(a as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _yuru(o: float) -> void:
+		_ilerleme = o
+		_ip.queue_redraw()
+
+	func _yerles() -> void:
+		_ip.size = size
+		var sw: float = size.x * 0.47
+		var rh: float = size.y / maxf(_sol.size(), 1.0)
+		for i: int in _sol.size():
+			_sol[i].position = Vector2(0, i * rh + 2.0)
+			_sol[i].size = Vector2(sw, rh - 5.0)
+		var sx: float = size.x * 0.70
+		var th: float = size.y / 6.0
+		var j := 0
+		for e: String in _hedef:
+			var p: PanelContainer = _hedef[e]
+			p.position = Vector2(sx, j * th + 3.0)
+			p.size = Vector2(size.x - sx - 14.0, th - 9.0)
+			j += 1
+		_ip.queue_redraw()
+
+	func _uzerinde(i: int, e: String) -> void:
+		_uzeri_i = i
+		_uzeri_e = e
+		var secili: bool = i >= 0 or e != ""
+		var acik_i := {}
+		var acik_e := {}
+		for b: Dictionary in _baglar:
+			if int(b["i"]) == i or str(b["e"]) == e:
+				acik_i[int(b["i"])] = true
+				acik_e[str(b["e"])] = true
+		for a: int in _sol.size():
+			_sol[a].modulate = Color(0.5, 0.5, 0.5) if secili and not acik_i.has(a) and a != i else Color.WHITE
+		for e2: String in _hedef:
+			(_hedef[e2] as PanelContainer).modulate = Color(0.5, 0.5, 0.5) if secili and not acik_e.has(e2) and e2 != e else Color.WHITE
+		_ip.queue_redraw()
+
+	func _ciz() -> void:
+		var secili: bool = _uzeri_i >= 0 or _uzeri_e != ""
+		for tur: int in 2:                       # önce sönük ipler, üste seçili olanlar
+			for b: Dictionary in _baglar:
+				var i: int = int(b["i"])
+				var e: String = str(b["e"])
+				if not _hedef.has(e):
+					continue
+				var bu: bool = i == _uzeri_i or e == _uzeri_e
+				if secili and bu != (tur == 1) or not secili and tur == 0:
+					continue
+				var yol: float = clampf(_ilerleme * 1.8 - 0.8 * float(i) / maxf(_sol.size(), 1.0), 0.0, 1.0)
+				if yol <= 0.0:
+					continue
+				var a: Vector2 = _sol[i].position + Vector2(_sol[i].size.x, _sol[i].size.y * 0.5)
+				var hp: PanelContainer = _hedef[e]
+				var z: Vector2 = hp.position + Vector2(0, hp.size.y * (0.18 + 0.64 * float(i) / maxf(_sol.size() - 1.0, 1.0)))
+				var dx: float = (z.x - a.x) * 0.5
+				var pts := PackedVector2Array()
+				var n: int = maxi(2, int(30.0 * yol) + 1)
+				for q: int in n:
+					pts.append(a.bezier_interpolate(a + Vector2(dx, 0), z - Vector2(dx, 0), z, yol * q / float(n - 1)))
+				var r: Color = T.KIRMIZI_ACIK if e == "son" else EKSEN_RENK[e]
+				var kal: float = clampf(1.6 + float(b["puan"]) * 0.22, 1.8, 4.6)
+				var al: float = 0.8 if not secili else (1.0 if bu else 0.12)
+				_ip.draw_polyline(pts, Color(T.GOLGE, 0.5 * al), kal + 3.0, true)
+				_ip.draw_polyline(pts, Color(r, al), kal, true)
+				_ip.draw_circle(a, 4.5, Color(T.KIRMIZI, maxf(al, 0.35)))
+				if yol >= 1.0:
+					_ip.draw_circle(z, 4.0, Color(r, al))
 
 
 # ------------------------------------------------------------------ 4: kartlar
@@ -533,28 +727,37 @@ func _kayiplar() -> Control:
 	var h: HBoxContainer = Tema.yatay(30)
 	var kp: Dictionary = _kayip_verisi()
 	var sol: PanelContainer = Tema.belge("rapor", 40)
+	sol.size_flags_stretch_ratio = 1.15
 	sol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(sol)
 	var v: VBoxContainer = Tema.dikey(12)
-	sol.add_child(Tema.kaydirma(v))
-	v.add_child(Tema.baslik("Ölenler", 32, Tema.MUREKKEP))
+	sol.add_child(_payli(v))
+	var bas: HBoxContainer = Tema.yatay(8)
+	bas.add_child(Tema.baslik("Ölenler", 32, Tema.MUREKKEP))
+	bas.add_child(Tema.esnek())
+	var top := 0.0
+	for g0: Variant in kp["olum"]:
+		top += float(kp["olum"][g0])
+	if top >= 1.0:
+		bas.add_child(Tema.baslik(_bin(top), 30, Tema.KIRMIZI))
+	v.add_child(bas)
 	v.add_child(Tema.etiket("Bu satırlar hiçbir hesapta kazanç hanesine yazılmaz.", 17, Tema.MUREKKEP_SOLUK, "italik", true))
 	v.add_child(Tema.ayrac(true))
 	var olum: Dictionary = kp["olum"]
 	if olum.is_empty():
 		v.add_child(Tema.etiket("Kararlarınız toplu bir ölüm kaydı bırakmadı.", 19, Tema.MUREKKEP, "govde", true))
 	for g: Variant in olum:
-		_satir(v, str(TOPLULUK.get(str(g), str(g).capitalize())), _bin(float(olum[g])))
+		_satir(v, str(TOPLULUK.get(str(g), str(g).capitalize())), _bin(float(olum[g])), _yol_nedeni("olu." + str(g)))
 	if not (kp["goc"] as Dictionary).is_empty():
 		v.add_child(Tema.bosluk(6))
 		v.add_child(Tema.baslik("Yerinden olanlar", 24, Tema.MUREKKEP))
 		for g2: Variant in kp["goc"]:
-			_satir(v, str(TOPLULUK.get(str(g2), str(g2).capitalize())), _bin(float(kp["goc"][g2])))
+			_satir(v, str(TOPLULUK.get(str(g2), str(g2).capitalize())), _bin(float(kp["goc"][g2])), _yol_nedeni("goc." + str(g2)))
 	var sag: PanelContainer = Tema.belge("rapor", 40)
 	sag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(sag)
 	var w: VBoxContainer = Tema.dikey(12)
-	sag.add_child(Tema.kaydirma(w))
+	sag.add_child(_payli(w))
 	w.add_child(Tema.baslik("Cepheden dönmeyenler", 32, Tema.MUREKKEP))
 	w.add_child(Tema.ayrac(true))
 	var harpler: Array = kp["harp"]
@@ -575,12 +778,41 @@ func _kayiplar() -> Control:
 	return h
 
 
-func _satir(kap: VBoxContainer, ad: String, deger: String) -> void:
+## Kaydırma çubuğu rakamların üstüne binmesin.
+func _payli(v: VBoxContainer) -> ScrollContainer:
+	var m := MarginContainer.new()
+	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	m.add_theme_constant_override("margin_right", 20)
+	m.add_child(v)
+	return Tema.kaydirma(m)
+
+
+## O haneyi en çok büyüten kayıt: "1915 · iz".
+func _yol_nedeni(yol: String) -> String:
+	if _defter.is_empty():
+		_defter = Defter.kararlar(oyun)
+	var en := 0.5
+	var s := ""
+	for k: Dictionary in _defter:
+		for x: Variant in (k["degisim"] as Array):
+			var g: Dictionary = Defter._sozluk(x)
+			if str(g.get("yol", "")) != yol:
+				continue
+			var f: float = float(g.get("yeni", 0)) - float(g.get("eski", 0) if g.get("eski") != null else 0)
+			if f > en:
+				en = f
+				s = "◂ %d · %s" % [int(k["y"]), str(k["iz"])]
+	return s
+
+
+func _satir(kap: VBoxContainer, ad: String, deger: String, neden := "") -> void:
 	var s: HBoxContainer = Tema.yatay(8)
 	s.add_child(Tema.etiket(ad, 21, Tema.MUREKKEP))
 	s.add_child(Tema.esnek())
 	s.add_child(Tema.etiket(deger, 22, Tema.KIRMIZI, "kalin"))
 	kap.add_child(s)
+	if neden != "":
+		kap.add_child(Tema.etiket(neden, 15, Tema.MUREKKEP_SOLUK, "italik", true))
 	kap.add_child(Tema.ayrac(true))
 
 

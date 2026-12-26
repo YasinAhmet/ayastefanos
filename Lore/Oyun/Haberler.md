@@ -17,7 +17,7 @@ Eski padişahın ölümü için on dokuz hekim aynı kâğıda imza attı. Kahve
 
 ### 1877-01 · Kanun ne içindir
 `id: h_midhat_layiha` · `tur: haber` · `yer: istanbul`
-`kosul: mesrutiyet != yok`
+`kosul: kisi.midhat != surgun`
 Midhat Paşa Kanun-ı Esasi'nin maksadını anlatan bir muhtıra yazdı. Saray muhtırayı aldı, teşekkür etmedi.
 > Kaynak: [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 256|Sina Akşin, *100. Yılında Jön Türk Devrimi*, p. 256]]
 
@@ -67,7 +67,7 @@ Rus karargâhının kurulduğu köşkün önünde balıkçılar ağ kurutuyor. Y
 `kosul: istihbarat = jurnal`
 Tıbbiye talebesi derslerden sonra odunluğun arkasında toplanıyor. Jurnalde "teşrih dersi çalışıyorlar" yazıyor; memur teşrihin ne olduğunu sormuş.
 
-### 1891-03 · Defterde beş yüz at
+### 1891-06 · Defterde beş yüz at
 `id: h_hamidiye_defter` · `tur: haber` · `yer: van`
 `kosul: dogu_siyaseti = hamidiye`
 Müfettiş alayın atlarını saydı. Defterde beş yüz, meydanda üç yüz on. Reis "ötekiler otlakta" dedi. Otlak Ermeni köyünün buğday tarlasıymış.
@@ -191,7 +191,7 @@ Hamal, tramvaycı, tütün işçisi: yazdan güze yüz bin kadar grevci. "Hürri
 
 ### 1908-12 · Mebuslar yerlerini buldu
 `id: h_meclis_1908` · `tur: haber` · `yer: istanbul`
-`kosul: mesrutiyet = acik | mesrutiyet = kisitli`
+`kosul: devrim_1908 != bastirildi & (mesrutiyet = acik | mesrutiyet = kisitli)`
 147 Türk, 60 Arap, 27 Arnavut, 26 Rum, 14 Ermeni, 10 Slav, 4 Yahudi mebus aynı çatının altında. İlk takrir kürsü önündeki perdenin rengi hakkındaydı.
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 739|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 739]]
 
@@ -387,3 +387,75 @@ Boğazlıyan kaymakamı Kemal Bey tehcir davasından asıldı. Cenazesi kalabal�
 `kosul: anadolu = direnis`
 Amasya'dan çıkan tamim telgrafhane telgrafhane dolaşıyor. İstanbul "çekmeyin" emri verdi. Memurlar emri de çekti, tamimi de.
 > Kaynak: [[Sivas Kongresi (Mahmut Goloğlu)#loc. 6|Mahmut Goloğlu, *Sivas Kongresi*, loc. 6]]
+
+### 1909-07 · Hal'de iki defter
+`id: h_iki_defter` · `tur: haber` · `yer: istanbul` · `alternatif`
+`kosul: koltuk = saray`
+Kapanan kulübün masaları Hal'e düştü. Bir manav birinin çekmecesinde iki yüz ismin yazılı olduğu defteri buldu, narları ona sardı.
+
+### 1911-02 · Rıhtımda iki memur
+`id: h_iki_memur` · `tur: haber` · `yer: selanik` · `alternatif`
+Selanik gümrüğünde aynı sandığa iki mühür vuruldu. Memurlardan biri eskiden kalma, öteki yeni tayin. Tüccar iki harç ödedi, bir makbuz aldı.
+
+### 1911-08 · Kuru yaz
+`id: h_kuru_yaz` · `tur: haber` · `yer: ankara` · `alternatif`
+Ankara ovasında harman erken bitti, çünkü biçilecek az şey vardı. Tahsildar geçen yılın defteriyle geldi.
+
+### 1913-04 · Cami avlusunda mektep
+`id: h_avlu_mektep` · `tur: haber` · `yer: istanbul` · `alternatif`
+`kosul: balkan_sonuc = bozgun | tutan.selanik != OS`
+Rumeli'den gelen çocuklara cami avlusunda ders veriliyor. Hoca köylerinin adını sordu. Haritada aradı, sınırın öte yanında buldu.
+
+### 1915-07 · Reji ambarında iki müşteri
+`id: h_iki_musteri` · `tur: haber` · `yer: istanbul` · `alternatif`
+`kosul: ittifak = tarafsiz & harp.tarafsiz != suruyor`
+Aynı tütün için bir Alman, bir İngiliz tüccar pey sürdü. Ambar memuru ikisine de kahve söyledi, fiyatı akşama bıraktı.
+
+### 1915-07 · Rus tayfası Galata'da
+`id: h_rus_tayfa` · `tur: haber` · `yer: istanbul` · `alternatif`
+`kosul: ittifak = itilaf`
+Boğaz'dan geçen buğday vapurunun tayfası Galata'da indi. Kahveci "dün düşmandık" dedi. Tayfa anlamadı, parasını üstüyle bıraktı.
+
+### 1915-09 · Terhis soran mektup
+`id: h_terhis_mektup` · `tur: haber` · `yer: erzurum` · `alternatif`
+`kosul: harbe_giris = yok`
+Hudut taburundan bir nefer evine yazdırdı: "Harp yok, terhis de yok. Tarlayı ağabeyim sürsün." Kâtip bu ay aynı cümleyi kırk kere yazdı.
+
+### 1915-12 · Cepheye giden İngiliz çizmesi
+`id: h_ingiliz_cizmesi` · `tur: haber` · `yer: edirne` · `alternatif`
+`kosul: harp.itilaf = suruyor`
+Trakya kolordusuna Liverpool'dan çizme geldi. Hepsi sol ayak çıktı. Sağ ayakların Selanik'te Fransızlarda olduğu söyleniyor.
+
+### 1915-12 · İki sefaretin balosu
+`id: h_iki_balo` · `tur: haber` · `yer: istanbul` · `alternatif`
+`kosul: harbe_giris = yok & ittifak = tarafsiz`
+İki düşman sefaret aynı geceye davetiye bastırdı. Hariciye kâtibi saat dokuzda birinde, on birde ötekinde göründü. İki yerde de aynı soruyu duydu.
+
+### 1917-07 · Meriç'te takas
+`id: h_meric_takas` · `tur: haber` · `yer: edirne` · `alternatif`
+`kosul: harp.itilaf = suruyor`
+Meriç'in iki yakasında nöbetçiler ip gerip tütünle peynir değiştirdi. Bizimki Filibeliymiş, karşıdaki de. Mülazım ipi kestirdi, peyniri almadı.
+
+### 1918-02 · Limana dönen kömür
+`id: h_komur_dondu` · `tur: haber` · `yer: istanbul` · `alternatif`
+`kosul: ittifak = itilaf | ittifak = tarafsiz`
+Haydarpaşa'ya haftada bir kömür gemisi geliyor. Mektep sobaları bir gün yanıyor, bir gün yanmıyor. Çocuklar paltolarını nöbetleşe veriyor.
+
+### 1918-08 · Harman yerinde kadınlar
+`id: h_harman_kadin` · `tur: haber` · `yer: ankara` · `alternatif`
+`kosul: ittifak != alman`
+Harmanı bu yaz da kadınlar kaldırdı. Muhtar asker maaşını sordu; tahsildar ona makbuz defterini gösterdi, defter boştu.
+
+### 1918-11 · Fener alayı
+`id: h_fener_alayi` · `tur: haber` · `yer: istanbul` · `alternatif`
+`kosul: ittifak = itilaf`
+Mütareke haberi gelince mektepliler fenerle yürüdü. Askeri henüz dönmeyen evler pencerelerini kapattı.
+
+### 1918-11 · Beyoğlu'nda bayrak dükkânı
+`id: h_bayrak_dukkani` · `tur: haber` · `yer: istanbul` · `alternatif`
+`kosul: ittifak = tarafsiz`
+Beyoğlu'nda bir terzi vitrinine bütün galiplerin bayrağını astı. Bizimkini sordular. "O satılık değil, ölçü için duruyor" dedi.
+
+### 1919-08 · Dönenlerin kahvesi
+`id: h_donen_kahve` · `tur: haber` · `yer: sivas` · `alternatif`
+Kasabada terhis olanlar aynı kahvede oturuyor. Kahveci boş sandalyeleri kaldırmak istedi; bırak dediler, gelen olur.

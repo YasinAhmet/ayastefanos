@@ -4,6 +4,7 @@ extends Control
 
 const Tema := preload("res://oyun/arayuz/tema.gd")
 const Defter := preload("res://oyun/arayuz/defter.gd")
+const Ses := preload("res://oyun/arayuz/ses.gd")
 
 signal kapandi
 
@@ -42,6 +43,7 @@ func kur(o: Object, _harita: Control = null) -> void:
 	_dizgi()
 	_gecir(_kagit)
 	Tema.belir(self, 0.2)
+	Ses.cal(self, "sayfa")
 	_ac_animasyonu.call_deferred()
 
 
@@ -101,17 +103,35 @@ func _dizgi() -> void:
 		_kisa(a, hb[0], hb[1], 19)
 	if a.get_child_count() <= 1:
 		_kisa(a, "Taşradan mühim haber yok.", "", 18)
-	s.add_child(Tema.ayrac(true, true))
+	s.add_child(_sutun_cizgisi())
 	var b: VBoxContainer = _sutun(s, "Babıâli'nin yılı", 1.25)
 	if kararlar.is_empty():
 		_kisa(b, "Bu sene mühürlenen mühim bir evrak olmadı.", "", 18)
-	for k: Variant in kararlar.slice(-5):
+	# Yılın levhası: resmi olan son karar gazeteye basılır (az haberli yılda; yer kalsın diye).
+	var dizin: Dictionary = Defter.olay_dizini(oyun)
+	var levhali := false
+	for q: int in range(kararlar.size() - 1, -1, -1):
+		var ol: Dictionary = dizin.get(str(Defter._sozluk(kararlar[q]).get("olay", "")), {})
+		var gor: Texture2D = Tema.resim(Defter._s(ol.get("gorsel")))
+		if gor == null:
+			continue
+		var r2 := TextureRect.new()
+		r2.texture = gor
+		r2.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r2.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		r2.custom_minimum_size = Vector2(0, 170 if get_viewport_rect().size.y >= 800.0 else 120)
+		r2.modulate = Color(0.95, 0.88, 0.74)
+		r2.clip_contents = true
+		b.add_child(r2)
+		levhali = true
+		break
+	for k: Variant in kararlar.slice(-3 if levhali else -5):
 		var kd: Dictionary = Defter._sozluk(k)
 		var l: Label = Tema.etiket("%s. %s" % [Defter.AYLAR[clampi(int(kd.get("m", 0)), 0, 12)], str(kd.get("iz", ""))], 17, Tema.MUREKKEP, "govde", true)
 		l.max_lines_visible = 3
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		b.add_child(l)
-	s.add_child(Tema.ayrac(true, true))
+	s.add_child(_sutun_cizgisi())
 	var c2: VBoxContainer = _sutun(s, "Yılın hesabı", 0.8)
 	var on: Dictionary = Defter._sozluk(_g.get("kaynak_once"))
 	var so: Dictionary = Defter._sozluk(_g.get("kaynak_sonra"))
@@ -160,6 +180,14 @@ func _haber(x: Variant) -> Array[String]:
 	if gov == bas:
 		gov = ""
 	return [Defter.temiz(bas), Defter.temiz(gov)]
+
+
+## Kâğıt hafif eğik durduğu için ince çizgi kopuk çıkar: iki piksel, soluk.
+func _sutun_cizgisi() -> Control:
+	var c: ColorRect = Tema.ayrac(true, true) as ColorRect
+	c.custom_minimum_size.x = 2
+	c.color.a = 0.4
+	return c
 
 
 func _sutun(kap: HBoxContainer, baslik_: String, oran: float) -> VBoxContainer:

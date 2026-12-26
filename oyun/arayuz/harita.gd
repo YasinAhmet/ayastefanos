@@ -83,7 +83,7 @@ const DURAK := {
 }
 
 ## Deniz adları: [ad, boylam, enlem, boy çarpanı]
-const DENIZLER := [["KARADENİZ", 34.6, 43.35, 1.0], ["AKDENİZ", 27.2, 33.7, 1.0], ["BAHR-İ HAZAR", 51.0, 41.6, 0.62], ["ADALAR DENİZİ", 24.75, 38.75, 0.42],
+const DENIZLER := [["KARADENİZ", 34.6, 43.35, 1.0], ["AKDENİZ", 27.2, 33.7, 1.0], ["HAZAR", 50.75, 42.0, 0.6], ["ADALAR DENİZİ", 24.75, 38.75, 0.42],
 	["ADRİYATİK", 16.6, 42.6, 0.5], ["BAHR-İ AHMER", 37.6, 21.6, 0.62], ["BASRA KÖRFEZİ", 50.4, 27.9, 0.55]]
 ## Şehirler: [ad, boylam, enlem, görünme eşiği (genel görünümün katı)]
 const SEHIRLER := [["İstanbul", 28.97, 41.01, 0.0], ["Selanik", 22.94, 40.64, 0.0], ["İzmir", 27.14, 38.42, 0.0], ["Şam", 36.29, 33.51, 0.0], ["Kahire", 31.24, 30.04, 0.0],
@@ -892,15 +892,17 @@ func _bos_mu(r: Rect2, dolu: Array[Rect2]) -> bool:
 
 func _etiket_ciz(dolu: Array[Rect2]) -> void:
 	var f := Tema.yazi("italik")
-	_sehir_ciz(dolu)
+	var sehirler := _sehir_ciz(dolu)
 	# denizler: seyrek harfli, suya batmış
 	for dn: Array in DENIZLER:
 		var o := ekran(Vector2(float(dn[1]), float(dn[2])))
-		var fs := int(clampf(_zoom * 9.0 * float(dn[3]), 11.0, 44.0))
+		var fs := int(minf(_zoom * 9.0 * float(dn[3]), 44.0))
+		if fs < 13:
+			continue
 		var ad := " ".join(str(dn[0]).split(""))
 		var w := f.get_string_size(ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var r := Rect2(o.x - w / 2.0, o.y - fs * 0.7, w, fs * 1.2)
-		if r.end.x < 0.0 or r.position.x > size.x or not _bos_mu(r, dolu):
+		if not Rect2(Vector2.ZERO, size).encloses(r) or not _bos_mu(r, dolu):
 			continue
 		_ust.draw_string(f, r.position + Vector2(0, fs), ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(Tema.DENIZ_DERIN.darkened(0.45), 0.62))
 		dolu.append(r)
@@ -914,6 +916,8 @@ func _etiket_ciz(dolu: Array[Rect2]) -> void:
 		if o.x < -80.0 or o.y < -20.0 or o.x > size.x + 80.0 or o.y > size.y + 20.0:
 			continue
 		var ad := il_adi(id).split(" (")[0]
+		if sehirler.has(ad):
+			continue   # şehrin adı ilin adını da söyler
 		var bizim := tutan(id) == "OS" or str(_sahip.get(id, "")) == "OS"
 		var fs := int(clampf(9.0 + sqrt(float(p["alan"])) * _zoom * 0.75, 12.0, 23.0))
 		if not bizim and float(p["alan"]) > 12.0:
@@ -926,7 +930,7 @@ func _etiket_ciz(dolu: Array[Rect2]) -> void:
 			var r := Rect2(o2.x - w / 2.0 - 4.0, o2.y - fs * 0.62, w + 8.0, fs * 1.1)
 			if ky != Vector2.ZERO and _il_bul(_ekrandan(o2)) != id:
 				continue
-			if not _bos_mu(r, dolu):
+			if r.position.x < 0.0 or r.end.x > size.x or r.end.y > size.y or not _bos_mu(r, dolu):
 				continue
 			dolu.append(r)
 			var yer := o2 + Vector2(-w / 2.0, fs * 0.3)
@@ -936,7 +940,8 @@ func _etiket_ciz(dolu: Array[Rect2]) -> void:
 
 
 ## Şehirler: küçük halka ve ad; payitaht ay yıldızın yıldızıyla.
-func _sehir_ciz(dolu: Array[Rect2]) -> void:
+func _sehir_ciz(dolu: Array[Rect2]) -> Dictionary:
+	var yazilan := {}
 	var f := Tema.yazi("kalin")
 	var kat := _zoom / maxf(minf(_genel_zoom, 3.6), 0.01)
 	for s: Array in SEHIRLER:
@@ -945,15 +950,18 @@ func _sehir_ciz(dolu: Array[Rect2]) -> void:
 		var p := ekran(Vector2(float(s[1]), float(s[2])))
 		if p.x < -20.0 or p.y < float(_pay[1]) - 10.0 or p.x > size.x + 20.0 or p.y > size.y + 20.0:
 			continue
+		if not _bos_mu(Rect2(p - Vector2(3, 3), Vector2(6, 6)), dolu):
+			continue   # üstünde ordu taşı var
 		var bas := str(s[0]) == "İstanbul"
 		var fs := 15 if bas else 12
 		var ad := str(s[0])
 		var w := f.get_string_size(ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var ic := 9.0 if bas else 5.0
+		var ic := 13.0 if bas else 6.0
 		for y: Vector2 in [Vector2(ic, fs * 0.35), Vector2(-ic - w, fs * 0.35), Vector2(-w / 2.0, -ic - 1.0), Vector2(-w / 2.0, ic + fs * 0.85)]:
 			var r := Rect2(p + y - Vector2(2, fs * 0.85), Vector2(w + 4.0, fs * 1.05))
-			if _bos_mu(r, dolu):
+			if Rect2(Vector2.ZERO, size).encloses(r) and _bos_mu(r, dolu):
 				dolu.append(r)
+				yazilan[ad] = true
 				_ust.draw_string_outline(f, p + y, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, Color(0.97, 0.91, 0.78, 0.8))
 				_ust.draw_string(f, p + y, ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Tema.KIRMIZI.darkened(0.25) if bas else Tema.MUREKKEP)
 				break
@@ -967,6 +975,7 @@ func _sehir_ciz(dolu: Array[Rect2]) -> void:
 		else:
 			_ust.draw_circle(p, 3.6, Color(0.13, 0.08, 0.05))
 			_ust.draw_circle(p, 2.0, Tema.KAGIT)
+	return yazilan
 
 
 func _yolda(yol: PackedVector2Array, x: float) -> Vector2:
@@ -1031,7 +1040,7 @@ func _cephe_ciz(cid: String, d: Dictionary, dolu: Array[Rect2]) -> void:
 		if not (ordular[i] is Dictionary):
 			continue
 		var a: Dictionary = ordular[i]
-		var y := o - yon * 40.0 + dik * (i - (n_o - 1) / 2.0) * 56.0
+		var y := o - yon * 40.0 + dik * (i - (n_o - 1) / 2.0) * 62.0
 		var yolda := int(a.get("yol_ay", 0))
 		if yolda > 0:
 			y -= yon * 30.0
@@ -1044,13 +1053,13 @@ func _cephe_ciz(cid: String, d: Dictionary, dolu: Array[Rect2]) -> void:
 		"▲" if str(dus.get("niyet", "")) == "T" else "")
 	_taslar.append({"kutu": dk, "tur": "cephe", "id": cid})
 	_taslar.append({"kutu": Rect2(o - Vector2(22, 22), Vector2(44, 44)), "tur": "cephe", "id": cid})
-	dolu.append(dk)
+	dolu.append(dk.grow_individual(0, 14, 0, 4))
 	dolu.append(Rect2(o - Vector2(boy, boy) * 0.4, Vector2(boy, boy) * 0.8))
 
 
 ## Boyalı tahta ordu taşı: yan yüz, üst yüz, ad, güç; altında güç ve moral çizgisi.
 func _tas(o: Vector2, renk: Color, ad: String, guc: float, ust: float, moral: float, not_: String) -> Rect2:
-	var b := Vector2(50, 30)
+	var b := Vector2(56, 32)
 	var r := Rect2(o - b / 2.0, b)
 	var g := Tema.doku("golge")
 	if g != null:
@@ -1060,9 +1069,12 @@ func _tas(o: Vector2, renk: Color, ad: String, guc: float, ust: float, moral: fl
 	_ust.draw_rect(Rect2(r.position, Vector2(b.x, 2)), renk.lightened(0.35))
 	_ust.draw_rect(r, Color(0.1, 0.06, 0.04, 0.9), false, 1.2)
 	var f := Tema.yazi("kalin")
-	var kisa := ad if ad.length() <= 9 else (ad.split(" ")[0] if ad.split(" ")[0].length() <= 9 else ad.substr(0, 8) + ".")
-	_ust.draw_string(f, r.position + Vector2(0, 12), kisa, HORIZONTAL_ALIGNMENT_CENTER, b.x, 11, Color(1, 0.96, 0.86))
-	_ust.draw_string(f, r.position + Vector2(0, 26), str(int(round(guc))), HORIZONTAL_ALIGNMENT_CENTER, b.x, 15, Color(1, 0.96, 0.86))
+	var kisa := ad if ad.length() <= 10 else ad.split(" ")[0].substr(0, 11)
+	var afs := 12
+	while afs > 9 and f.get_string_size(kisa, HORIZONTAL_ALIGNMENT_LEFT, -1, afs).x > b.x - 5.0:
+		afs -= 1
+	_ust.draw_string(f, r.position + Vector2(0, 12), kisa, HORIZONTAL_ALIGNMENT_CENTER, b.x, afs, Color(1, 0.96, 0.86))
+	_ust.draw_string(f, r.position + Vector2(0, 28), str(int(round(guc))), HORIZONTAL_ALIGNMENT_CENTER, b.x, 17, Color(1, 0.96, 0.86))
 	var oran := clampf(guc / maxf(ust, 1.0), 0.0, 1.0)
 	_ust.draw_rect(Rect2(r.position + Vector2(2, b.y + 1), Vector2(b.x - 4, 3)), Color(0, 0, 0, 0.5))
 	_ust.draw_rect(Rect2(r.position + Vector2(2, b.y + 1), Vector2((b.x - 4) * oran, 3)), Tema.PIRINC_ACIK)

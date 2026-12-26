@@ -712,11 +712,11 @@ Yarısı Müslüman, yarısı Ermeni, bir kısmı kim olduğunu bilmiyor. Bir y�
 💬 cemal: "Doyursun, okutsun, sanat öğretsin. İsim işini harpten sonra konuşuruz."
 > Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 317|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 317]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 306|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 306]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 276|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 276]]
 1. **Her çocuk kendi adıyla, kendi diniyle, aynı sofrada.**
-   `hazine -7; guven ermeni +12; guven arap +5; guven turk -3; itibar +5; olgu yetim_evi = karma`
+   `hazine -7; guven ermeni +12; guven arap +5; guven turk -3; itibar +5; olgu yetim_adi = karma`
    → Numaralar sökülüp bir sandığa kondu. İsimlerini bilmeyen kırk iki çocuk birbirine isim verdi.
    ◦ iz: Yetimhanedeki çocuklara kendi adlarını geri verdiniz.
 2. **Sanat ocağı kurun; asker elbisesi diksinler.**
-   `hazine -3; sanayi +5; ordu o4 ikmal +4; guven ermeni -8; itibar -4; olgu yetim_evi = sanat`
+   `hazine -3; sanayi +5; ordu o4 ikmal +4; guven ermeni -8; itibar -4; olgu yetim_adi = sanat`
    → Günde altmış gömlek dikiliyor. Yakalara numarayı çocuklar kendileri dikiyor, alışmışlar.
    ◦ iz: Yetimleri asker gömleği diken bir ocağa koydunuz.
 3. **Şimdilik kalsın.**
@@ -757,7 +757,7 @@ Bu ay kartpostalda göl dümdüz. Yanında kalın bir zarf var.
 [eğer: bern_bankeri = dinliyor] İçinde rakamlar: Amerika'dan ayda kaç asker geliyor, Avusturya'da kaç gün un kaldı. Son satırda bankacının görüşü: "Bir yıl."
 [eğer: bern_bankeri = mektup] İçinde Londra'nın üç sorusu: Boğaz açılır mı, Araplar ne olur, Enver kalır mı?
 [eğer: rus_1917 != yok] Zarfın içinde bir cümlenin altı çizili: "Rusya'nın düşmesi sizi kurtarmaz, yalnız geciktirir."
-[eğer: yetim_evi = karma] Bankacı bir not eklemiş: Beyrut'taki yetimhaneyi anlatan bir yazı Cenevre'de çıkmış. "Masada bir işe yarar" diyor.
+[eğer: yetim_adi = karma] Bankacı bir not eklemiş: Beyrut'taki yetimhaneyi anlatan bir yazı Cenevre'de çıkmış. "Masada bir işe yarar" diyor.
 💬 cavid: "Rakamı Enver'e göstermeyin; kızar. Göstermezseniz de siz sorumlusunuz."
 💬 halil_mentese: "Üç sorunun ikisine bugün cevap verebiliriz. Üçüncüsü soru değil, şart."
 > Kaynak: [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 198|Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 198]] · [[İttihad ve Terakki Yargılamaları I (Erol Şadi Erdinç)#p. 163|Erdinç, *İttihad ve Terakki Yargılamaları I*, p. 163]]

@@ -653,6 +653,8 @@ Medine'de Faysal'ın gönüllü diye topladığı adamlar sırtını bize dönd�
 [eğer: serif_hesabi = altin] İsyanın ilk ayı sizin altınınızla ödendi. Makbuzlar Harbiye'de, tarihleriyle duruyor.
 [eğer: serif_hesabi = tren] Medine'yi ilk gece zırhlı tren kurtardı. İsyandan önce yolladığınız iki tabur kapıyı içeriden tuttu.
 [eğer: sam_kursusu = arapca] Şam'dan isyana katılan az. Kadılar, Arapça tuttukları defteri kapatmadan işlerine gitti.
+[eğer: sec.gir_serif_makbuzu = 2] Tarihi boş bıraktığınız ferman Kahire'de basıldı. Şerif beyannamesine onu da koymuş: "Beni zaten indireceklerdi."
+[eğer: sec.gir_serif_makbuzu = 3] Sormadan satın aldığınız bin iki yüz tüfek Medine kalesinde. İsyan o yüzden surun dışında kaldı.
 💬 fahreddin: "Medine'yi teslim etmem. Emri ister yazın, ister yazmayın."
 💬 [eğer: sec.aliye_2 != 3] cemal: "Asker verin, yazın Mekke'de olurum."
 💬 [eğer: guven.arap < 30] said_halim: "Martta üç şart istemişti. Şimdi üç cephe istiyor."
@@ -661,12 +663,14 @@ Medine'de Faysal'ın gönüllü diye topladığı adamlar sırtını bize dönd�
    `olgu hicaz = isyan; il hicaz ~AR; kisi fahreddin = gorevde; kisi fahreddin tutum +10; ordu o4 guc -8; guney_ikmal -12; guven arap -5; cephe hicaz +5; mesruiyet -6`
    `eger (hicaz_kuyusu = seyh): {cephe hicaz +8; guney_ikmal +4}; eger (hicaz_kuyusu = vakif): {cephe hicaz -6}; eger (yemen_elcisi = sofra): {cephe hicaz +5; guven arap +3}`
    `eger (serif_hesabi = tren): {cephe hicaz +10; ordu o8 guc +4}; eger (serif_hesabi = altin): {cephe hicaz -4}; eger (sam_kursusu = arapca): {asayis suriye +5; guven arap +4}`
+   `eger (sec.gir_serif_makbuzu = 3): {cephe hicaz +6; ordu o8 guc +3}; eger (sec.gir_serif_makbuzu = 2): {guven arap -5}`
    → Fahreddin Paşa surlara çekildi, tren haftada iki kez dolu geldi. Hutbede Mekke'nin adı okunurken cemaat başını kaldırdı.
    ◦ iz: İsyanda Mekke'yi bırakıp Medine'yi tuttunuz.
 2. **Bir kolordu güneye: Mekke geri alınsın.**
    `olgu hicaz = isyan; il hicaz ~AR; ordu o4 guc -16; cephe hicaz +15; cephe filistin -10; guney_ikmal -15; iliski AL -5; kisi cemal tutum +10; asayis suriye -5`
    `eger (hicaz_kuyusu = seyh): {cephe hicaz +8; guney_ikmal +4}; eger (hicaz_kuyusu = vakif): {cephe hicaz -6}; eger (yemen_elcisi = sofra): {cephe hicaz +5; guven arap +3}`
    `eger (serif_hesabi = tren): {cephe hicaz +10; ordu o8 guc +4}; eger (serif_hesabi = altin): {cephe hicaz -4}; eger (sam_kursusu = arapca): {asayis suriye +5; guven arap +4}`
+   `eger (sec.gir_serif_makbuzu = 3): {cephe hicaz +6; ordu o8 guc +3}; eger (sec.gir_serif_makbuzu = 2): {guven arap -5}`
    → Rabiğ yolunda kuyular dolduruldu. Kolordu Mekke'ye üç konak kala susuzluktan durdu, Şerif ilk defa korktu.
    ◦ iz: Mekke'yi geri almak için kolordu yolladınız.
 3. **Faysal'a yazın: üç şart bugün de kabul.** [koşul: kisi.faysal.tutum >= 35 | arap_siyaseti != daragaci]
@@ -1184,6 +1188,8 @@ Enver Paşa Halep'te yeni bir ihtiyat ordusu düşünüyor. Adı hazır: Yıldı
 [eğer: toros_vardiya = gece] Dağ artık gece de uyumuyor. Açtırdığınız vardiya sayesinde büyük tünelin iki ucu bu kış birbirini duydu; arada iki kol boyu taş kaldı.
 [eğer: toros_vardiya = asker] Tüneli amele taburu kazıyor. Kazma sesi düzenli, sayım değil; her hafta birkaç kişi eksik yazılıyor.
 [eğer: sec.gir_toros = 3] Gece vardiyasını ertelemiştiniz. İsviçreli mühendis hesabını hâlâ saklıyor: gece de kazılsaydı bu yıl biterdi.
+[eğer: sec.gir_toros_gocuk = 2] Dört numaralı galerinin örülü ağzından geçen katarlar düdük çalmıyor. İçeride bıraktıklarınızın alayı onları hâlâ firarda gösteriyor.
+[eğer: sec.gir_toros_gocuk = 1] Dört numaralı galerinin ağzında otuz iki isim yazılı bir taş var. Ustabaşı, işçilerin o günden beri kaçmadığını söylüyor.
 💬 falkenhayn: "Bağdat'a bir ordu. Yolu sonra konuşuruz."
 💬 mustafa_kemal: "Önce yolu konuşalım. Ordu yürürken erir, Bağdat'a kumandanı varır."
 💬 [eğer: sec.aliye_2 != 3] cemal: "O ordu Bağdat'a giderse Kudüs açık kalır. Söyledim, yazın."
@@ -1196,6 +1202,7 @@ Enver Paşa Halep'te yeni bir ihtiyat ordusu düşünüyor. Adı hazır: Yıldı
 2. **Önce tünel: ordu bahara kadar kazma sallasın.**
    `guney_ikmal +18; ordu o7 guc +5; ordu o4 ikmal +8; ordu o6 ikmal +8; iliski AL -5; kisi enver tutum -8`
    `eger (toros_vardiya = gece): {guney_ikmal +10; ordu o4 ikmal +6}; eger (toros_vardiya = asker): {guney_ikmal +5; ordu o4 moral -3}`
+   `eger (sec.gir_toros_gocuk = 1): {guney_ikmal +4}; eger (sec.gir_toros_gocuk = 2): {asayis adana -4}`
    → Ocak'ta Amanos'un iki ucundaki kazma sesleri birbirini duydu. Bağdat bu kış kendi yağıyla kavruldu.
    ◦ iz: Güneye ordu yollamadan önce Toros ve Amanos yolunu açtınız.
 3. **İhtiyat Kudüs önüne, Bağdat kendini savunsun.**

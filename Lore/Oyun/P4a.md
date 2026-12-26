@@ -2,7 +2,7 @@
 
 ### 1908-07 · Meclis'in kapısındaki subaylar
 `id: c6_hukumet` · `tur: zorunlu` · `yer: istanbul` · `iplik: kisla_meclis` · `cipa: C6` · `yuva: c6_1908` · `alternatif` · `gorsel: Jungt_rkische_Parlamentsmitglieder_in_Saloniki_1909_2fec5c.jpg`
-`kosul: mesrutiyet = acik | mesrutiyet = kisitli`
+`kosul: mesrutiyet = acik | (mesrutiyet = kisitli & cemiyet != dagitildi & !(selanik_dinleme = hafiye & istihbarat = jurnal))`
 Reval'den gelen haber kısa: İngiltere Kralı ile Çar aynı yatta buluştu, Makedonya'yı konuştular. Manastır ve Selanik'ten gelen kırk kadar subay sabah Meclis'in kapısına dizildi. Kılıçlarını kapıcıya bıraktılar, listelerini bırakmadılar: "Makedonya'yı satan hükûmet düşsün."
 Dağa çıkan yok. Otuz yıldır açık duran bir kürsü varken kimse dağı düşünmedi. Mebuslar pencerelerden subaylara bakıyor, kabine arka odada istifasını yazıyor.
 [eğer: mesrutiyet = kisitli] Meclis'in yetkisi dar bırakıldığı için sadrazamı düşüremiyor; mebuslar bu yüzden gözlerini size çevirdi.
@@ -38,7 +38,7 @@ Dağa çıkan yok. Otuz yıldır açık duran bir kürsü varken kimse dağı d�
 
 ### 1908-07 · Liste elinizde
 `id: c6_bastir` · `tur: zorunlu` · `yer: selanik` · `iplik: kisla_meclis` · `cipa: C6` · `yuva: c6_1908` · `alternatif` · `gorsel: Ahmed_Niyazi_Bey_a8c94f.jpg`
-`kosul: cemiyet = dagitildi`
+`kosul: cemiyet = dagitildi | (selanik_dinleme = hafiye & istihbarat = jurnal)`
 Kolağası Niyazi Resne'de kasayı açtı, silahları dağıttı, iki yüz adamla dağa çıktı. Arkasından gelecek taburu bekliyor. Gelen yok. Cemiyet'in üye defteri çoktandır Yıldız'ın çekmecesinde; hücreler dağıldı, numaraların karşısına isimler yazıldı.
 Şimdi defteri açıp okumak size düşüyor. İlk sayfada Harbiye'nin birincileri var. Üçüncü sayfada Manastır kurmayının yarısı.
 [eğer: istihbarat = jurnal] Deftere jurnalciler de kendi düşmanlarını eklemiş. Hangi ismin gerçek olduğunu yazan memur bile bilmiyor.

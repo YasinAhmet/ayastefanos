@@ -15,6 +15,12 @@ const TERS := ["borc", "subay"]
 const GUVEN_AD := {"ermeni": "Ermeniler", "arap": "Araplar", "kurt": "Kürtler", "rum": "Rumlar", "bulgar": "Bulgarlar",
 	"arnavut": "Arnavutlar", "turk": "Türkler", "yahudi": "Yahudiler"}
 const DURUM_AD := {"gorevde": "görevde", "bosta": "boşta", "surgun": "sürgünde", "oldu": "öldü"}
+## Derleyicinin `ozel` listesinde olmayan, cümle içinde de büyük kalacak adlar.
+const EK_OZEL := ["Trablus", "Balkan", "Boğaz", "Makedonya", "Derne", "Harbiye", "Galiçya", "Çatalca", "Taba", "Şark", "Köprüköy", "Hamidiye",
+	"Zeytun", "Filistin", "Boğazlıyan", "Samsun–Sivas", "Deveboynu", "Muharrem", "Kızıldeniz", "Tıbbiye", "Sanasaryan", "Yenişehir", "Vardar",
+	"Karadeniz", "Adalar", "Mabeyn", "Kırım", "İğneada", "İngiliz–Rus", "Midye–Enez", "Dedeağaç", "Havran", "Yıldırım", "Port"]
+const ACIKLAMA := "[i]Seçeneğin üstünde durun: kabaca nereye götüreceği yazar.[/i]"
+static var yazi_ek := 0     ## ayarlar: 0 olağan, 2 büyük
 const KOLTUK_AD := {"saray": "Saray", "cemiyet": "Cemiyet", "ahrar": "Ahrar", "mutareke": "Mütareke hükûmeti"}
 
 var oyun: RefCounted
@@ -35,6 +41,11 @@ var _tarih_kutu: Control
 var _tarih_dugme: Button
 var _kilit := false
 var _kapaniyor := false
+var _boy := 18
+var _asagi: Button          # "▾ devamı var": metin kâğıda sığmadıysa
+var _sonra: Button
+var _boy_t: Tween
+var _tur := "mektup"
 
 
 func _init() -> void:
@@ -52,6 +63,7 @@ func kur(o: RefCounted, h: Control = null) -> void:
 		return
 	_yap()
 	resized.connect(_yerles)
+	_kaydir.get_v_scroll_bar().value_changed.connect(func(_v: float) -> void: _asagi_bak())
 	await get_tree().process_frame
 	await _yerles()
 	Tema.sagdan_gel(belge)
@@ -98,9 +110,22 @@ static func belge_turu(e: Dictionary) -> String:
 	for s: String in ["mektup", "rica", "arzuhal", "muhacir", "defter"]:
 		if s in b:
 			return "mektup"
-	if str(e.get("tur", "")) == "evrak":
-		return "rapor"
-	return "irade" if e.get("cipa") != null else "mektup"
+	# başlık söylemiyorsa metnin kendisi söyler: tel mi okunuyor, sefir mi konuşuyor, hesap mı görülüyor
+	var met := " " + b
+	for q: Variant in (e.get("metin", []) as Array).slice(0, 4):
+		met += " " + str((q as Dictionary).get("t", "")).to_lower()
+	for s: String in [" telgraf", " teli", " telin", " tel ", " teller", " şifre"]:
+		if s in met:
+			return "telgraf"
+	for s: String in [" sefir", " elçi", " konferans", " kongre", " muahede", " antlaşma", " nota"]:
+		if s in met:
+			return "nota"
+	if e.get("cipa") != null:
+		return "irade"
+	for s: String in [" faiz", " tahvil", " bütçe", " kupon", " banka", " borç", " maaş", " rapor", " lira", " layiha", " cetvel"]:
+		if s in met:
+			return "rapor"
+	return "rapor" if str(e.get("tur", "")) == "evrak" else "mektup"
 
 
 static func belge_basligi(tur: String, koltuk: String, ay := 99999) -> String:
@@ -171,6 +196,49 @@ static func bb(o: RefCounted, t: String) -> String:
 		out += ("[url=codex:%s][color=#%s]%s[/color][/url]" % [hedef, Tema.MAVI.to_html(false), gor]) if soz.has(hedef) else gor
 		i = b + 2
 	return out + t.substr(i)
+
+
+## Daktilo tırnağı → matbaa tırnağı.
+static func tirnak(t: String) -> String:
+	if not t.contains("\"") and not t.contains("'"):
+		return t
+	var out := ""
+	var ac := true
+	for i in t.length():
+		var c := t[i]
+		if c == "\"":
+			out += "“" if ac else "”"
+			ac = not ac
+		elif c == "'":
+			var once := t[i - 1] if i > 0 else " "
+			out += "‘" if once in [" ", "\n", "“", "(", "]"] else "’"
+		else:
+			out += c
+	return out
+
+
+## "Gürün, The Armenian File, p. 201" + "… p. 202" → tek satır: "… p. 201, 202"
+static func kaynak_topla(l: Array) -> String:
+	var sira: PackedStringArray = []
+	var say := {}
+	var re := RegEx.create_from_string("^(.*,\\s*(?:p|pp|loc|s)\\.)\\s*([0-9–\\-, ]+)$")
+	for q: Variant in l:
+		var t := str(q).strip_edges()
+		var m := re.search(t)
+		var kok := m.get_string(1) if m != null else t
+		if not say.has(kok):
+			say[kok] = PackedStringArray()
+			sira.append(kok)
+		if m != null:
+			var a: PackedStringArray = say[kok]
+			if not a.has(m.get_string(2)):
+				a.append(m.get_string(2))
+			say[kok] = a
+	var out: PackedStringArray = []
+	for k: String in sira:
+		var a: PackedStringArray = say[k]
+		out.append(k + (" " + ", ".join(a) if not a.is_empty() else ""))
+	return " · ".join(out)
 
 
 ## {yol, eski, yeni} → {tur, ad, eski, yeni, sayi, fark, ters, renk, kisi, il} — gösterilmeyecekse {}.
@@ -332,8 +400,15 @@ static func ipucu_yaz(o: RefCounted, etkiler: Array) -> String:
 			var d := float(e["d"])
 			if absf(d) < 0.5:
 				continue
+			if ad.contains(" ") and ad.length() < 26:
+				ad = ad.replace(" ", " ")
 			var ok := ("↑" if d > 0.0 else "↓").repeat(1 if absf(d) <= 5.0 else (2 if absf(d) <= 12.0 else 3))
 			par.append("[color=#%s]%s %s[/color]" % [Tema.fark_rengi(d, ters, false).to_html(false), ad, ok])
+	var tek: PackedStringArray = []
+	for t: String in par:
+		if not tek.has(t):
+			tek.append(t)
+	par = tek
 	if par.size() > 6:
 		par = par.slice(0, 6)
 		par.append("…")
@@ -350,6 +425,8 @@ func _cunku(k: Variant, gorulen: Dictionary) -> Array[String]:
 	if ozel.is_empty():
 		for w: Variant in (oyun.get("veri") as Dictionary).get("ozel", []):
 			ozel[str(w)] = true
+		for w: String in EK_OZEL:
+			ozel[w] = true
 	if k == null:
 		return out
 	var durum: RefCounted = oyun.get("durum")
@@ -390,7 +467,7 @@ static func cunku_yaz(n: Dictionary) -> String:
 	if y > 0 and not iz.contains(str(y)):
 		bas = "%s " % yilda(y)
 	iz = kucult(iz)
-	return "[color=#%s]◂ [i]Çünkü %s%s.[/i][/color]" % [Tema.KIRMIZI.to_html(false), bas, iz]
+	return "[color=#%s]◂ [i]Çünkü %s%s.[/i][/color]" % [Tema.KIRMIZI.to_html(false), bas, tirnak(iz)]
 
 
 # ---------------------------------------------------------------- belge
@@ -404,26 +481,26 @@ func _yap() -> void:
 	var v := Tema.dikey(8)
 	belge.add_child(v)
 
-	var ust := Tema.yatay(10)
-	v.add_child(ust)
-	var y := int(durum.call("deger", "yil"))
-	var m := int(durum.call("deger", "ay"))
-	ust.add_child(Tema.etiket(belge_basligi(tur, koltuk, y * 12 + m - 1), 15, Tema.KIRMIZI, "daktilo_kalin" if tur == "telgraf" else "kalin"))
-	ust.add_child(Tema.esnek())
-	ust.add_child(Tema.etiket("%s %d" % [AYLAR[clampi(m, 0, 12)], y], 16, Tema.MUREKKEP_SOLUK, "daktilo" if tur == "telgraf" else "italik"))
-	if ertelenebilir:
-		var x := Tema.dugme("Sonra", "kagit", 14)
-		x.tooltip_text = "Dosyayı yığına geri koy (Esc)"
-		x.pressed.connect(kapat)
-		ust.add_child(x)
-	v.add_child(Tema.ayrac(true))
-	var bas := Tema.baslik(str(olay.get("baslik", "")), 29, Tema.MUREKKEP, true)
+	_tur = tur
+	_boy = _punto(durum) + yazi_ek
+	_antet(v, tur, koltuk, durum)
+	var bas := Tema.baslik(tirnak(str(olay.get("baslik", ""))), 31, Tema.MUREKKEP, true)
+	if tur in ["nota", "irade"]:
+		bas.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(bas)
 	if bool(olay.get("alternatif", false)):
-		v.add_child(Tema.etiket("Tarihte yaşanmadı; sizin tarihinizde yaşanıyor.", 14, Tema.MOR, "italik"))
+		var al := Tema.etiket("Tarihte yaşanmadı; sizin tarihinizde yaşanıyor.", 15, Tema.MOR, "italik")
+		al.horizontal_alignment = bas.horizontal_alignment
+		v.add_child(al)
 
-	_govde = Tema.dikey(10)
-	_kaydir = Tema.kaydirma(_govde)
+	_govde = Tema.dikey(11)
+	_govde.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var pay := MarginContainer.new()
+	pay.add_theme_constant_override("margin_right", 16)
+	pay.add_theme_constant_override("margin_top", 2)
+	pay.add_theme_constant_override("margin_bottom", 6)
+	pay.add_child(_govde)
+	_kaydir = Tema.kaydirma(pay)
 	v.add_child(_kaydir)
 
 	var gorulen := {}
@@ -433,19 +510,8 @@ func _yap() -> void:
 		if iz != "" and not gorulen.has(iz):
 			gorulen[iz] = true
 			_govde.add_child(Tema.zengin(cunku_yaz(n), 17))
-	var resim := Tema.resim(gorsel_yolu(olay.get("gorsel")))
-	if resim != null:
-		var c := PanelContainer.new()
-		c.add_theme_stylebox_override("panel", Tema.duz(Tema.KAGIT, Tema.MUREKKEP_SOLUK, 0, 4))
-		var tr := TextureRect.new()
-		tr.texture = resim
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		tr.custom_minimum_size = Vector2(0, 190)
-		tr.modulate = Color(1.0, 0.95, 0.85)
-		c.add_child(tr)
-		_govde.add_child(c)
-	var boy := 18 if tur != "telgraf" else 16
+	_fotograf()
+	var boy := _boy if tur != "telgraf" else _boy - 2
 	var metinler: Array = olay.get("metin", [])
 	for p: Dictionary in metinler:
 		var t := str(durum.call("metin", p))
@@ -453,7 +519,7 @@ func _yap() -> void:
 			continue
 		_govde.add_child(_baglantili(bb(oyun, t), boy, "daktilo" if tur == "telgraf" else "govde"))
 		for s: String in _cunku(p.get("k"), gorulen).slice(0, 2):
-			_govde.add_child(Tema.zengin(s, 15))
+			_govde.add_child(Tema.zengin(s, 16))
 	var gor: Array = olay.get("gorus", [])
 	if not gor.is_empty():
 		_govde.add_child(Tema.ayrac(true))
@@ -463,14 +529,145 @@ func _yap() -> void:
 			continue
 		_govde.add_child(_danisman(g, t, gorulen))
 
-	_alt = Tema.dikey(6)
+	v.add_child(_asagi_yap())
+	_alt = Tema.dikey(7)
 	v.add_child(_alt)
-	_alt.add_child(Tema.ayrac(true))
 	_secenekleri_yaz(gorulen)
 
 
+## Kısa evrak iri, uzun evrak sık yazılır.
+func _punto(durum: RefCounted) -> int:
+	var n := 0
+	for k: String in ["metin", "gorus"]:
+		for p: Dictionary in olay.get(k, []):
+			n += str(durum.call("metin", p)).length() + (70 if k == "gorus" else 0)
+	return 20 if n < 800 else (19 if n < 1150 else 18)
+
+
+## Her belge türünün kendi anteti vardır.
+func _antet(v: VBoxContainer, tur: String, koltuk: String, durum: RefCounted) -> void:
+	var y := int(durum.call("deger", "yil"))
+	var m := int(durum.call("deger", "ay"))
+	var tarih := "%s %d" % [AYLAR[clampi(m, 0, 12)], y]
+	var ad := belge_basligi(tur, koltuk, y * 12 + m - 1)
+	var yazi_t := "daktilo" if tur == "telgraf" else "italik"
+	var ust := Tema.yatay(10)
+	v.add_child(ust)
+	var sag := Tema.etiket(tarih, 17, Tema.MUREKKEP_SOLUK, yazi_t)
+	var no := ((durum.get("d") as Dictionary).get("kayit", []) as Array).size() + 1
+	var sol := Tema.etiket("Evrak no. %d" % no, 15, Tema.MUREKKEP_SOLUK, yazi_t)
+	var orta := Tema.etiket(ad, 17, Tema.KIRMIZI, "daktilo_kalin" if tur == "telgraf" else "kalin")
+	if tur in ["nota", "irade"]:
+		# resmî kâğıt: antet ortada
+		sol.custom_minimum_size.x = 120
+		sag.custom_minimum_size.x = 120
+		sag.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		orta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		orta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		for c: Control in [sol, orta, sag]:
+			ust.add_child(c)
+	else:
+		for c: Control in [orta, Tema.esnek(), sag]:
+			ust.add_child(c)
+	if ertelenebilir:
+		_sonra = Tema.dugme("Sonra", "kagit", 14)
+		_sonra.tooltip_text = "Dosyayı yığına geri koy (Esc)"
+		_sonra.pressed.connect(kapat)
+		ust.add_child(_sonra)
+	v.add_child(Tema.ayrac(true))
+	if tur in ["nota", "irade"]:
+		var ci := Tema.bosluk(1)   # çift çizgi
+		ci.add_child(_cizgi())
+		v.add_child(ci)
+	elif tur == "telgraf":
+		var kel := 0
+		for p: Dictionary in olay.get("metin", []):
+			kel += _sade(str(durum.call("metin", p))).split(" ", false).size()
+		var yer := str(olay["yer"]) if olay.get("yer") != null else ""
+		var al := Tema.etiket("%sVARIŞ: DERSAADET   KELİME: %d   NO: %d" % [("MAHREÇ: %s   " % _buyuk(il_adi(oyun, yer))) if yer != "" and yer != "istanbul" else "", kel, no], 14, Tema.MUREKKEP_SOLUK, "daktilo")
+		al.clip_text = true
+		v.add_child(al)
+	elif tur == "rapor":
+		v.add_child(sol)
+
+
+func _cizgi() -> Control:
+	var c := Tema.ayrac(true)
+	c.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	c.offset_top = -5
+	c.offset_bottom = -4
+	return c
+
+
+static func _buyuk(t: String) -> String:
+	return t.replace("i", "İ").replace("ı", "I").to_upper()
+
+
+## Fotoğraf kâğıda basılmaz; belgenin altından haritaya taşan ayrı bir karttır.
+func _fotograf() -> void:
+	var yol := gorsel_yolu(olay.get("gorsel"))
+	var ham := Tema.resim(yol)
+	if ham == null:
+		return
+	var b := Vector2(200, 256) if ham.get_height() > ham.get_width() else Vector2(270, 188)
+	var resim := Tema.belge_resmi(yol, b)
+	var dug := Node2D.new()   # kap onu yerleştirmez, ama belgeyle birlikte kayar
+	dug.show_behind_parent = true
+	dug.position = Vector2(-b.x + 6.0, 64.0)
+	dug.rotation = -0.045
+	belge.add_child(dug)
+	var k := PanelContainer.new()
+	var st := Tema.duz(Tema.KAGIT.lightened(0.35), Tema.KAGIT_KOYU, 2, 9)
+	st.shadow_color = Tema.GOLGE
+	st.shadow_size = 12
+	st.shadow_offset = Vector2(3, 6)
+	k.add_theme_stylebox_override("panel", st)
+	k.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tr := TextureRect.new()
+	tr.texture = resim
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.custom_minimum_size = b
+	tr.modulate = Color(1.0, 0.94, 0.83)
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	k.add_child(tr)
+	dug.add_child(k)
+
+
+func _asagi_yap() -> Control:
+	var h := Tema.yatay(10)
+	for i in 2:
+		var c := Tema.ayrac(true)
+		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(c)
+	_asagi = Tema.dugme("▾ devamı var", "sade", 15)
+	_asagi.focus_mode = Control.FOCUS_NONE
+	for d: String in ["font_color", "font_hover_color", "font_pressed_color"]:
+		_asagi.add_theme_color_override(d, Tema.KIRMIZI)
+	for d: String in ["normal", "hover", "pressed"]:
+		_asagi.add_theme_stylebox_override(d, Tema.bos_stil(0))
+	_asagi.pressed.connect(asagi)
+	h.add_child(_asagi)
+	h.move_child(_asagi, 1)
+	return h
+
+
+## Metni bir sayfa aşağı kaydırır.
+func asagi() -> void:
+	var t := create_tween()
+	t.tween_property(_kaydir, "scroll_vertical", _kaydir.scroll_vertical + int(_kaydir.size.y * 0.8), 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+func _asagi_bak() -> void:
+	if _asagi == null:
+		return
+	var c := _kaydir.get_v_scroll_bar()
+	_asagi.visible = c.max_value - c.page - c.value > 12.0
+
+
 func _baglantili(t: String, boy: int, tur := "govde") -> RichTextLabel:
-	var r := Tema.zengin(t, boy, Tema.MUREKKEP, tur)
+	var r := Tema.zengin(t if tur == "daktilo" else tirnak(t), boy, Tema.MUREKKEP, tur)
 	r.meta_underlined = false
 	r.meta_clicked.connect(func(m: Variant) -> void:
 		sozluk_istendi.emit(str(m).trim_prefix("codex:")))
@@ -480,23 +677,23 @@ func _baglantili(t: String, boy: int, tur := "govde") -> RichTextLabel:
 func _danisman(g: Dictionary, t: String, gorulen: Dictionary) -> Control:
 	var id := str(g.get("kisi", ""))
 	var h := Tema.yatay(12)
-	h.add_child(Tema.portre(kisi_gorseli(oyun, id), kisi_adi(oyun, id), Vector2(64, 78)))
+	h.add_child(Tema.portre(kisi_gorseli(oyun, id), kisi_adi(oyun, id), Vector2(66, 82)))
 	var v := Tema.dikey(1)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(v)
 	var ust := Tema.yatay(8)
-	ust.add_child(Tema.etiket(kisi_adi(oyun, id), 16, Tema.MUREKKEP, "kalin"))
+	ust.add_child(Tema.etiket(kisi_adi(oyun, id), 17, Tema.MUREKKEP, "kalin"))
 	var durum: RefCounted = oyun.get("durum")
 	var tt: Variant = durum.call("deger", "kisi.%s.tutum" % id)
 	if tt is int or tt is float:
 		var tf := float(tt)
 		var soz := "size bağlı" if tf >= 70.0 else ("güveniyor" if tf >= 55.0 else ("mesafeli" if tf >= 35.0 else "size küskün"))
 		if tf > 0.0:
-			ust.add_child(Tema.etiket(soz, 14, Tema.YESIL if tf >= 55.0 else (Tema.MUREKKEP_SOLUK if tf >= 35.0 else Tema.KIRMIZI), "italik"))
+			ust.add_child(Tema.etiket(soz, 15, Tema.YESIL if tf >= 55.0 else (Tema.MUREKKEP_SOLUK if tf >= 35.0 else Tema.KIRMIZI), "italik"))
 	v.add_child(ust)
-	v.add_child(_baglantili("“%s”" % bb(oyun, t).trim_prefix("“").trim_suffix("”").trim_prefix("\"").trim_suffix("\""), 17, "italik"))
+	v.add_child(_baglantili("“%s”" % bb(oyun, t).trim_prefix("“").trim_suffix("”").trim_prefix("\"").trim_suffix("\""), maxi(17, _boy - 1), "italik"))
 	for s: String in _cunku(g.get("k"), gorulen).slice(0, 1):
-		v.add_child(Tema.zengin(s, 14))
+		v.add_child(Tema.zengin(s, 15))
 	return h
 
 
@@ -510,7 +707,7 @@ func _secenekleri_yaz(gorulen: Dictionary) -> void:
 		no += 1
 		var sat := Tema.dikey(1)
 		var acik := bool(s.get("acik", true))
-		var b := Tema.dugme("%d.  %s" % [no, _sade(str(s.get("ad", "")))], "secenek", 17)
+		var b := Tema.dugme("%d.  %s" % [no, tirnak(_sade(str(s.get("ad", ""))))], "secenek", 18 + yazi_ek)
 		b.disabled = not acik
 		b.focus_mode = Control.FOCUS_ALL
 		sat.add_child(b)
@@ -526,10 +723,9 @@ func _secenekleri_yaz(gorulen: Dictionary) -> void:
 			b.mouse_exited.connect(func() -> void: _ipucu.text = _varsayilan())
 			b.pressed.connect(_sec.bind(i, b))
 			for c: String in _cunku(hs.get("k"), gorulen).slice(0, 1):
-				sat.add_child(Tema.zengin("     " + c, 14))
+				sat.add_child(Tema.zengin("     " + c, 15))
 		else:
-			var kt := str(s.get("kilit_nedeni", "")).strip_edges().replace("\n", "   ")
-			sat.add_child(Tema.zengin("     [color=#%s][i]%s[/i][/color]" % [Tema.KIRMIZI.to_html(false), ("Kapalı: " + kt) if kt != "" else "Bu yol bugün kapalı."], 14))
+			_kilit_yaz(b, sat, str(s.get("kilit_nedeni", "")).strip_edges())
 		_dugmeler.append(b)
 		_satirlar.append(sat)
 		_alt.add_child(sat)
@@ -544,7 +740,29 @@ func _secenekleri_yaz(gorulen: Dictionary) -> void:
 
 
 func _varsayilan() -> String:
-	return "[i]Seçeneğin üstünde durun: kabaca nereye götüreceği yazar. (1–%d)[/i]" % maxi(1, _dugmeler.size() if not _dugmeler.is_empty() else 4)
+	return ACIKLAMA
+
+
+## Kapalı yol: nedeninin en açık parçası ve onu doğuran karar tek satırda; tamamı imlecin altında.
+func _kilit_yaz(b: Button, sat: Control, ham: String) -> void:
+	b.tooltip_text = ham
+	var par := ham.split("\n")
+	var neden := ""
+	var kume: PackedStringArray = []
+	for q: String in par[0].split("; ", false):
+		if q.begins_with("ya da ") and not kume.is_empty():
+			kume[kume.size() - 1] += "; " + q
+		else:
+			kume.append(q)
+	for q: String in kume:
+		if neden == "" or q.length() < neden.length():
+			neden = q
+	if neden.length() > 88:
+		neden = neden.substr(0, neden.rfind(" ", 88)).trim_suffix(";") + "…"
+	var t := "Kapalı: " + tirnak(neden.replace("-", "−") if neden.contains("(şimdi -") else neden) if neden != "" else "Bu yol bugün kapalı"
+	if par.size() > 1 and neden.length() < 50:
+		t += "   ◂ Çünkü " + tirnak(kucult(par[1].trim_prefix("◂ Çünkü ").trim_suffix("."))) + "."
+	sat.add_child(Tema.zengin("     [color=#%s][i]%s[/i][/color]" % [Tema.KIRMIZI.to_html(false), t], 15))
 
 
 static func _sade(t: String) -> String:
@@ -553,22 +771,37 @@ static func _sade(t: String) -> String:
 	return re.sub(t.replace("[[", "").replace("]]", ""), "", true)
 
 
-func _yerles() -> void:
+static func eni(ekran_eni: float) -> float:
+	return clampf(ekran_eni * 0.47, 620.0, 780.0) + yazi_ek * 15.0
+
+
+## Kısa evrak kısa kâğıda yazılır; sonuç yazılınca kâğıt yumuşakça boyunu değiştirir.
+func _yerles(akarak := false) -> void:
 	if belge == null:
 		return
-	var en := clampf(size.x * 0.45, 600.0, 760.0)
-	var ust := 88.0
-	var azami := size.y - ust - 32.0
-	belge.size = Vector2(en, azami)
+	var en := eni(size.x)
+	var ust := 86.0
+	var azami := size.y - ust - 20.0
+	if not akarak:
+		belge.size = Vector2(en, azami)
 	if not _kapaniyor and belge.rotation == 0.0:
-		belge.position = Vector2(size.x - en - 36.0, ust)
-	# kısa evrak kısa kâğıda yazılır
+		belge.position = Vector2(size.x - en - 30.0, ust)
 	await get_tree().process_frame
 	if not is_instance_valid(belge) or _kapaniyor:
 		return
-	var fazla := _kaydir.size.y - _govde.get_combined_minimum_size().y - 14.0
-	if fazla > 0.0:
-		belge.size.y = maxf(azami - fazla, minf(470.0, azami))
+	var ic: Control = _kaydir.get_child(0)
+	var hedef := clampf(belge.size.y - _kaydir.size.y + ic.get_combined_minimum_size().y + 4.0, minf(430.0, azami), azami)
+	if _boy_t != null:
+		_boy_t.kill()
+	if akarak:
+		_boy_t = belge.create_tween()
+		_boy_t.tween_property(belge, "size:y", hedef, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		await _boy_t.finished
+	else:
+		belge.size.y = hedef
+	await get_tree().process_frame
+	if is_instance_valid(_kaydir):
+		_asagi_bak()
 
 
 # ---------------------------------------------------------------- karar
@@ -583,11 +816,17 @@ func _sec(i: int, b: Button) -> void:
 		return
 	_kilit = true
 	for d: Button in _dugmeler:
-		d.disabled = true
+		if d != b:
+			d.disabled = true
+	b.release_focus()
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_theme_stylebox_override("normal", Tema.duz(Color(1.0, 0.98, 0.9, 0.85), Tema.KIRMIZI, 3, 8, 2))
+	b.add_theme_stylebox_override("hover", b.get_theme_stylebox("normal"))
+	(b.get_theme_stylebox("normal") as StyleBoxFlat).content_margin_left = 14
 	for s: Control in _satirlar:
 		if s != b.get_parent():
 			s.create_tween().tween_property(s, "modulate:a", 0.25, 0.2)
-	var m := Tema.muhur("OS", 92)
+	var m := Tema.muhur("☪", 92)
 	m.size = Vector2(92, 92)
 	add_child(m)
 	m.global_position = b.global_position + Vector2(b.size.x - 104.0, b.size.y / 2.0 - 46.0)
@@ -598,11 +837,16 @@ func _sec(i: int, b: Button) -> void:
 	Tema.titre(belge, 4.0, 0.22)
 	await get_tree().create_timer(0.5).timeout
 	var r: Dictionary = akis.call("sec", olay_id, i)
-	Tema.kaybol(m, 0.25, true)
+	Tema.kaybol(m, 0.3, true)
+	for c: Control in [_kaydir, _alt]:
+		c.create_tween().tween_property(c, "modulate:a", 0.0, 0.16)
+	await get_tree().create_timer(0.17).timeout
 	bitti = true
 	var deg: Array = r.get("degisimler", [])
 	_sonucu_yaz(i, r, deg)
-	_yerles()
+	for c: Control in [_kaydir, _alt]:
+		c.create_tween().tween_property(c, "modulate:a", 1.0, 0.25)
+	_yerles(true)
 	secildi.emit(deg)
 	_kilit = false
 
@@ -613,16 +857,24 @@ func _sonucu_yaz(i: int, r: Dictionary, deg: Array) -> void:
 	_kaydir.scroll_vertical = 0
 	var ham: Array = olay.get("secenek", [])
 	var hs: Dictionary = ham[i] if i < ham.size() else {}
-	var karar := Tema.zengin("[b]Kararınız[/b]   [i]%s[/i]" % _sade(str(hs.get("ad", ""))), 17, Tema.MUREKKEP_SOLUK)
-	_govde.add_child(karar)
+	if _sonra != null:
+		_sonra.visible = false
+	var ks_ := Tema.yatay(14)
+	var karar := Tema.zengin("[b]Kararınız[/b]\n[i]%s[/i]" % tirnak(_sade(str(hs.get("ad", "")))), 18, Tema.MUREKKEP_SOLUK)
+	karar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ks_.add_child(karar)
+	var mh := Tema.muhur("☪", 68)
+	mh.rotation = -0.12
+	ks_.add_child(mh)
+	_govde.add_child(ks_)
 	var sonuc := str(r.get("sonuc", hs.get("sonuc", "")))
 	if sonuc != "":
-		var s := _baglantili(bb(oyun, sonuc), 21)
+		var s := _baglantili(bb(oyun, sonuc), 21 + yazi_ek)
 		_govde.add_child(s)
 		Tema.belir(s, 0.4)
 	var iz := str(hs.get("iz", ""))
 	if iz != "":
-		var hz := Tema.zengin("[color=#%s]✒ [i]Deftere geçti: %s[/i][/color]" % [Tema.KIRMIZI.to_html(false), iz], 16)
+		var hz := Tema.zengin("[color=#%s]✒ [i]Deftere geçti: %s[/i][/color]" % [Tema.KIRMIZI.to_html(false), tirnak(iz)], 17)
 		_govde.add_child(hz)
 		Tema.belir(hz, 0.4, 0.2)
 	_govde.add_child(Tema.ayrac(true))
@@ -644,21 +896,17 @@ func _sonucu_yaz(i: int, r: Dictionary, deg: Array) -> void:
 		var kv := Tema.dikey(5)
 		kutu.add_child(kv)
 		if bool(hs.get("tarihi", false)):
-			kv.add_child(Tema.zengin("[b]Siz de tarihteki yolu tuttunuz.[/b]", 16, Tema.YESIL))
+			kv.add_child(Tema.zengin("[b]Siz de tarihteki yolu tuttunuz.[/b]", 17, Tema.KIRMIZI))
 		elif tutulan != "":
-			kv.add_child(Tema.zengin("[b]Tarihte tutulan yol:[/b] %s" % tutulan, 16))
+			kv.add_child(Tema.zengin("[b]Tarihte tutulan yol:[/b] %s" % tirnak(tutulan), 17))
 		if tarihte != "":
-			kv.add_child(_baglantili(bb(oyun, tarihte), 17))
+			kv.add_child(_baglantili(bb(oyun, tarihte), 18))
 		var kay: Array = olay.get("kaynak", [])
 		if not kay.is_empty():
-			var ks: PackedStringArray = []
-			for q: Variant in kay:
-				ks.append(str(q))
-			kv.add_child(Tema.zengin("[i]%s[/i]" % bb(oyun, " · ".join(ks)), 13, Tema.MUREKKEP_SOLUK))
+			kv.add_child(Tema.zengin("[i]%s[/i]" % tirnak(bb(oyun, kaynak_topla(kay))), 14, Tema.MUREKKEP_SOLUK))
 		kutu.visible = false
 		_govde.add_child(kutu)
 		_tarih_kutu = kutu
-	_alt.add_child(Tema.ayrac(true))
 	_alt.add_child(_devam_dugmesi())
 
 
@@ -677,9 +925,7 @@ func tarihi_ac() -> void:
 	_tarih_dugme.visible = false
 	Tema.belir(_tarih_kutu, 0.3)
 	Ses.cal(self, "sayfa")
-	_yerles()
-	await get_tree().process_frame
-	await get_tree().process_frame
+	await _yerles(true)
 	if is_instance_valid(_tarih_kutu):
 		_kaydir.ensure_control_visible(_tarih_kutu)
 
@@ -737,7 +983,7 @@ static func degisim_listesi(o: RefCounted, deg: Array, kagitta := true) -> Contr
 			ad.clip_text = true
 			ust.add_child(ad)
 			ust.add_child(Tema.etiket("%s%d" % ["+" if fark > 0.0 else "−", int(absf(round(fark)))], 17, fr, "kalin"))
-			var sayi := Tema.etiket(str(int(float(r["eski"]))), 17, renk)
+			var sayi := Tema.etiket(str(int(float(r["eski"]))).replace("-", "−"), 17, renk)
 			sayi.custom_minimum_size = Vector2(34, 0)
 			sayi.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			ust.add_child(sayi)
@@ -756,7 +1002,7 @@ static func degisim_listesi(o: RefCounted, deg: Array, kagitta := true) -> Contr
 				t.tween_interval(g)
 				t.tween_property(h, "modulate:a", 1.0, 0.2)
 				t.tween_callback(func() -> void:
-					Tema.say(sayi, eski, yeni)
+					sayi.create_tween().tween_method(func(q: float) -> void: sayi.text = str(int(round(q))).replace("-", "−"), eski, yeni, 0.6)
 					Tema.cubuk_ayarla(c, yeni + off)))
 		else:
 			var h := Tema.yatay(10)
@@ -813,6 +1059,8 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		sec_no(k.keycode - KEY_KP_1)
 	elif bitti and k.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
 		kapat()
+	elif not bitti and k.keycode in [KEY_SPACE, KEY_PAGEDOWN]:
+		asagi()
 	elif bitti and k.keycode == KEY_T:
 		tarihi_ac()
 	elif k.keycode == KEY_ESCAPE and ertelenebilir and not bitti:

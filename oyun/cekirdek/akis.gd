@@ -271,40 +271,44 @@ func siradaki_ac() -> String:
 		if d.gorulen.has(id) or _evrakta(id): continue
 		if o.get("yuva"):
 			if not d.yuva.has(o.yuva) and not d.yuva_bekler.has(o.yuva): d.yuva_bekler[o.yuva] = t
+			var acilan: String = _yuva_dene(str(o.yuva), t)   # aynı ayın olayları dosya sırasıyla gelir
+			if acilan != "": return acilan
 			continue
 		if not durum.tutar(o.get("kosul")): continue
 		var tur: String = str(o.get("tur", "zorunlu"))
 		if tur == "zorunlu": return _ac(id)
 		elif tur == "evrak": _evrak_ac(id, son_ay(o, 3))
 		elif tur == "haber": _haber(id)
-	# 3. Yuvalar: dosyada ilk tutan sürüm; tarihi ilerideyse beklenir
+	# 3. Önceki aylardan bekleyen yuvalar
 	for y: String in d.yuva_bekler.keys():
-		if d.yuva.has(y) or t - int(d.yuva_bekler[y]) > YUVA_BEKLEME:
-			d.yuva_bekler.erase(y)
-			continue
-		for id: String in _yuva[y]:
-			var o: Dictionary = olay[id]
-			if not durum.tutar(o.get("kosul")): continue
-			if bas(o) > t: break
-			d.yuva_bekler.erase(y)
-			var tur: String = str(o.get("tur", "zorunlu"))
-			if tur == "evrak":
-				d.yuva[y] = id
-				_evrak_ac(id, maxi(son_ay(o, 3), t + 1))
-				break
-			if tur == "haber":
-				d.yuva[y] = id
-				_haber(id)
-				break
-			return _ac(id)
-	# 4. Süreli zorunlu: bitis verilmişse koşul o aralıkta tutunca da gelir
-	for id: String in d.get("gec", []).duplicate():
+		var acilan: String = _yuva_dene(y, t)
+		if acilan != "": return acilan
+	return ""
+
+
+## Bir yuvanın dosyada ilk tutan sürümünü açar; tarihi ilerideyse bekler. Zorunluyu açtıysa id'si, yoksa "".
+func _yuva_dene(y: String, t: int) -> String:
+	var durum: RefCounted = oyun.durum
+	var d: Dictionary = durum.d
+	if not d.yuva_bekler.has(y): return ""
+	if d.yuva.has(y) or t - int(d.yuva_bekler[y]) > YUVA_BEKLEME:
+		d.yuva_bekler.erase(y)
+		return ""
+	for id: String in _yuva[y]:
 		var o: Dictionary = olay[id]
-		if d.gorulen.has(id) or t > son_ay(o, 0): d.gec.erase(id)
-		elif durum.tutar(o.get("kosul")):
-			d.gec.erase(id)
-			if str(o.get("tur", "")) == "evrak": _evrak_ac(id, son_ay(o, 3))
-			else: return _ac(id)
+		if not durum.tutar(o.get("kosul")): continue
+		if bas(o) > t: return ""
+		d.yuva_bekler.erase(y)
+		var tur: String = str(o.get("tur", "zorunlu"))
+		if tur == "evrak":
+			d.yuva[y] = id
+			_evrak_ac(id, maxi(son_ay(o, 3), t + 1))
+			return ""
+		if tur == "haber":
+			d.yuva[y] = id
+			_haber(id)
+			return ""
+		return _ac(id)
 	return ""
 
 

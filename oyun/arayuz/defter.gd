@@ -3,6 +3,7 @@ extends Control
 ## Statik yardımcıları (kararlar, graf, degisim_sozu) gazete.gd ve son.gd de kullanır.
 
 const Tema := preload("res://oyun/arayuz/tema.gd")
+const Ses := preload("res://oyun/arayuz/ses.gd")
 
 signal kapandi
 
@@ -264,6 +265,96 @@ func kur(o: Object, _harita: Control = null) -> void:
 	_listeyi_ciz()
 	_sec(_en_bagli())
 	Tema.belir(self, 0.25)
+	Ses.cal(self, "sayfa")
+	_listede_goster.call_deferred()
+
+
+## Seçili karar listede görünür olsun: defter o yılın sayfasından açılır.
+func _listede_goster() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	for c: Node in _liste.get_children():
+		if c is Button and int(c.get_meta("i", -1)) == _secili:
+			var sk: ScrollContainer = _ata_kaydirma(c)
+			if sk != null:
+				sk.scroll_vertical = maxi(0, int((c as Button).position.y - sk.size.y * 0.35))
+			return
+
+
+func _ata_kaydirma(n: Node) -> ScrollContainer:
+	var p: Node = n.get_parent()
+	while p != null and not (p is ScrollContainer):
+		p = p.get_parent()
+	return p as ScrollContainer
+
+
+## Seçili kararın içinden geçen en uzun neden-sonuç yolu (en eski kökten en yeni dala); bağlar hep ileri bakar.
+func _soy(i: int) -> Array[int]:
+	var c: Array[int] = [i]
+	for yon: String in ["once", "sonra"]:
+		var bag: Dictionary = _bag[yon]
+		var uz: Dictionary = {}
+		var sonraki: Dictionary = {}
+		var sira: Array = range(_kararlar.size()) if yon == "once" else range(_kararlar.size() - 1, -1, -1)
+		for j: int in sira:
+			uz[j] = 0
+			sonraki[j] = -1
+			for b: Dictionary in (bag[j] as Array):
+				var h: int = int(b["i"])
+				if uz.has(h) and int(uz[h]) + 1 > int(uz[j]):
+					uz[j] = int(uz[h]) + 1
+					sonraki[j] = h
+		var n: int = int(sonraki[i])
+		while n >= 0:
+			if yon == "once":
+				c.push_front(n)
+			else:
+				c.append(n)
+			n = int(sonraki[n])
+	return c
+
+
+## Kökten dala: yılların üstünde yürüyen kırmızı ip; her durak bir karardır.
+func _soy_seridi() -> void:
+	var soy: Array[int] = _soy(_secili)
+	if soy.size() < 3:
+		return
+	var bas: int = int(_kararlar[soy[0]]["y"])
+	var bit: int = int(_kararlar[soy[-1]]["y"])
+	_sag.add_child(Tema.baslik("Kökten dala: %d halka%s" % [soy.size(), ", %d yıl" % (bit - bas) if bit > bas else ""], 19, Tema.KIRMIZI))
+	var f := HFlowContainer.new()
+	f.add_theme_constant_override("h_separation", 4)
+	f.add_theme_constant_override("v_separation", 4)
+	# Uzun soyda baş, son ve seçilinin çevresi kalır.
+	var yer: int = soy.find(_secili)
+	var atlandi := false
+	for q: int in soy.size():
+		if soy.size() > 9 and q > 1 and q < soy.size() - 2 and absi(q - yer) > 2:
+			if not atlandi:
+				f.add_child(Tema.etiket("…", 18, Tema.KIRMIZI, "kalin"))
+			atlandi = true
+			continue
+		atlandi = false
+		var k: Dictionary = _kararlar[soy[q]]
+		if q > 0:
+			var ok: Label = Tema.etiket("▸", 17, Tema.KIRMIZI, "kalin")
+			ok.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			f.add_child(ok)
+		var b: Button = Tema.dugme(str(int(k["y"])), "muhur" if soy[q] == _secili else "kagit", 15)
+		b.tooltip_text = str(k["iz"])
+		b.pressed.connect(_sec.bind(soy[q]))
+		f.add_child(b)
+	_sag.add_child(f)
+	if yer > 0:
+		_sag.add_child(Tema.etiket("%d'%s kökü: %s" % [bas, _iyelik(bas), str(_kararlar[soy[0]]["iz"])], 16, Tema.MUREKKEP_SOLUK, "italik", true))
+	_sag.add_child(Tema.ayrac(true))
+
+
+## Yılın iyelik eki yerine -deki: 1873'teki, 1908'deki, 1916'daki.
+static func _iyelik(y: int) -> String:
+	if y % 10 != 0:
+		return ["", "deki", "deki", "teki", "teki", "teki", "daki", "deki", "deki", "daki"][y % 10]
+	return {10: "daki", 20: "deki", 30: "daki", 40: "taki", 50: "deki", 60: "taki", 70: "teki", 80: "deki", 90: "daki"}.get(y % 100, "deki")
 
 
 ## Açılışta en çok sonuç doğurmuş son karar seçilir: ekran boş değil, bir hikâyeyle açılır.
@@ -346,6 +437,7 @@ func _isaretle() -> void:
 func _sec(i: int) -> void:
 	if _secili >= 0 and i != _secili:
 		_yol.append(_secili)
+		Ses.cal(self, "tik")
 	_goster(i)
 
 
@@ -366,6 +458,7 @@ func _doldur() -> void:
 		g.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		g.pressed.connect(func() -> void: _goster(_yol.pop_back()))
 		_sag.add_child(g)
+	_soy_seridi()
 	_zincir_bolumu("Bunu ne doğurdu", (_bag["once"] as Dictionary)[_secili], "Bu karar kendi zamanının işiydi; ardında eski bir mührünüz yok.")
 
 	var kart: PanelContainer = PanelContainer.new()

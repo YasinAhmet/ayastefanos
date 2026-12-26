@@ -33,6 +33,7 @@ var _alt: HBoxContainer
 var _not: Label
 var _muhurle: Button
 var _hat: HatCizimi
+var _harita_kap: Control
 var _kucuk: Control          ## seçili cephenin canlı haritası
 var _mesgul := false
 var _huner: Dictionary = {}   # kişi -> {t, s, i}: taarruz, savunma, ikmal hüneri
@@ -275,8 +276,8 @@ func kur(p_oyun: Object, p_harita: Control = null) -> void:
 	sk.add_child(ks)
 	var mp := Tema.panel("ince", 3)
 	mp.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	mp.size_flags_stretch_ratio = 1.35
 	sk.add_child(mp)
+	_harita_kap = mp
 	_kucuk = Harita.new()
 	_kucuk.set("etkilesim", false)
 	_kucuk.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -321,6 +322,8 @@ func _tazele() -> void:
 			if not bool(_cephe(str(c)).get("bitti", false)):
 				secili = str(c)
 				break
+	_harita_kap.size_flags_stretch_ratio = 1.35 if liste.size() <= 2 else 0.72
+	_kucuk.call("guncelle")
 	_ust_ciz()
 	_sol_ciz()
 	_orta_ciz()
@@ -392,11 +395,11 @@ func _sol_ciz() -> void:
 		var k := Birakma.new()
 		k.cephe = id
 		var on: bool = id == secili
-		k.add_theme_stylebox_override("panel", Tema.duz(Tema.CEVIZ_ACIK if on else Color(Tema.CEVIZ, 0.9), Tema.PIRINC_ACIK if on else Tema.PIRINC_KOYU, 3, 10, 2 if on else 1))
+		k.add_theme_stylebox_override("panel", Tema.duz(Tema.CEVIZ_ACIK if on else Color(Tema.CEVIZ, 0.9), Tema.PIRINC_ACIK if on else Tema.PIRINC_KOYU, 3, 7, 2 if on else 1))
 		k.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		k.ordu_geldi.connect(_kaydir)
 		k.tiklandi.connect(_cephe_tik)
-		var kol := Tema.dikey(5)
+		var kol := Tema.dikey(2)
 		kol.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var ust := Tema.yatay(6)
 		ust.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -520,6 +523,7 @@ func _orta_ciz() -> void:
 		b.disabled = bitti
 		b.pressed.connect(func() -> void:
 			oyun.harp.emir(secili, kod)
+			_kucuk.call("guncelle")
 			_sol_ciz()
 			_orta_ciz())
 		emir.add_child(b)
