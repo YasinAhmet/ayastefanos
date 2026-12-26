@@ -53,7 +53,7 @@ Sonuçların dört vadesi vardır ve önemli her kararda en az ikisi bulunur:
 
 ## 5. Harp
 
-Harpler olay metni değil, oynanan bir sistemdir ([04-HARP.md](04-HARP.md)). Orduların gücü, morali, ikmali ve kumandanı vardır; cephe hattı duraklar boyunca ilerler ya da geriler; oyuncu her harp turunda duruş, ihtiyat, kumandan ve ikmal kararı verir. Demiryolu, tünel, kaput, hastane gibi yıllar önceki kararlar ikmale girer. Harekât kartları (Plevne huruç, Sarıkamış, Çanakkale, Kanal) belirli anlarda açılır.
+Harpler olay metni değil, oynanan bir sistemdir ([prototip](harp/motor.py), kod: `oyun/cekirdek/harp.gd`). Orduların gücü, morali, ikmali ve kumandanı vardır; cephe hattı duraklar boyunca ilerler ya da geriler; oyuncu her harp turunda duruş, ihtiyat, kumandan ve ikmal kararı verir. Demiryolu, tünel, kaput, hastane gibi yıllar önceki kararlar ikmale girer. Harekât kartları (Plevne huruç, Sarıkamış, Çanakkale, Kanal) belirli anlarda açılır.
 
 ## 6. Barış masası
 

@@ -1,5 +1,19 @@
 # 00 · Bir saatlik koşu planı
 
+> **Koşu yapıldı (26 Aralık 2026, 05:01–05:50).** Sonuç aşağıda; plan olduğu gibi duruyor.
+>
+> | Hedef | Sonuç |
+> |---|---|
+> | Yalnız sayı değiştiren seçenek ≤ %15 | %4 (2.001 seçenek) |
+> | Her olgu en az iki yerde okunsun | 121 olgu, ortanca 7 okuma, tek yerde okunan 0 |
+> | Takılma 0 | 210 oyunluk son koşuda 0; gün içinde 1.000'den çok bot oyununda 0 |
+> | 600 oyun < 90 sn | 210 oyun 18 sn |
+> | En az 12 adlı son, hiçbiri baskın değil | Son koşuda 20'den çok farklı son; en sık görüleni %21 (tarihî bot dahil) |
+> | 1908 sonrası her koltukta boş ay olmasın | Üç koltukta da boş aralık yok |
+> | Hiç gelmeyen olay | 756 olayın 8'i 210 oyunda görülmedi: `ates_yildiz cadir_taif dogu_parasiz enverciler filibe_girdik kahire_garnizonu medine_son usi_yine` |
+>
+> Plandan sapmalar: eski `game/` ve `Lore/Game Design/` silinmedi, Godot'dan gizlendi. Brifler beklenmeden içerik ve motor birlikte başladı; `04-HARP.md` yerine sınanmış prototip (`plan/harp/`) kullanıldı.
+
 > **Başlatma istemi** (yapıştır, gönder):
 > `ultracode: claude/stoic-carson-rpzoob dalındaki plan/00-PLAN.md'yi oku ve bir saatlik koşuyu şimdi başlat. Oyunu baştan yaratıyorsun; istediğin kadar ajan ve token kullan, bana soru sorma, plan sürelerine uy.`
 
@@ -12,8 +26,8 @@ Zaman alan işler **şimdiden yapıldı**: araştırma, kaynak sayfaları, hangi
 | [01-OMURGA.md](01-OMURGA.md) | Tasarım: 12 çıpa, koltuklar, iz, harp, barış, sonlar, tarihsellik |
 | [02-SOZLESME.md](02-SOZLESME.md) | İçerik dili, veri, modül arayüzleri, ekranlar |
 | [03-KAYIT.json](03-KAYIT.json) | Olgu kaydı: dünyanın hatırladığı her şey |
-| [04-HARP.md](04-HARP.md) | Harp ve barış masası: formüller, ordular, cepheler, kartlar |
-| [05-IZ-HARITASI.md](05-IZ-HARITASI.md) | En önemli 25 kararın aylar, yıllar sonraki izi ve sondaki karşılığı |
+| [harp/](harp/) | Harp sisteminin tarihe göre ayarlanmış Python prototipi |
+| [Iz haritasi](../Lore/Oyun/Iz%20haritasi.md) | Üretilen iz haritası: karar → okuyan olaylar → son |
 | [perdeler/](perdeler/) | Altı perdenin kaynaklı yazar brifleri (14 paket) |
 | [kosu/](kosu/) | `hazirlik.sh`, `godot.sh`, örnek veri, üç iş akışı, `sina.mjs` |
 
