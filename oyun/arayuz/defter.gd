@@ -23,6 +23,7 @@ var _kararlar: Array = []
 var _bag: Dictionary = {}
 var _secili := -1
 var _iplik := ""
+var _aranan := ""
 var _kucukler: Dictionary = {}
 var _iplik_kap: HFlowContainer
 var _liste: VBoxContainer
@@ -264,6 +265,7 @@ func kur(o: Object, _harita: Control = null) -> void:
 	_iplik_kap.add_theme_constant_override("h_separation", 6)
 	_iplik_kap.add_theme_constant_override("v_separation", 6)
 	sol.add_child(_iplik_kap)
+	sol.add_child(_arama_kutusu())
 	_liste = Tema.dikey(3)
 	sol.add_child(Tema.kaydirma(_liste))
 	orta.add_child(Tema.ayrac(true, true))
@@ -420,6 +422,33 @@ func _iplikleri_ciz() -> void:
 		_iplik_kap.add_child(b)
 
 
+## Süzgeçlerin altındaki arama: iz ve başlıkta, büyük/küçük harf ve ı/i ayırmadan.
+func _arama_kutusu() -> LineEdit:
+	var a := LineEdit.new()
+	a.placeholder_text = "Defterde ara…"
+	a.clear_button_enabled = true
+	a.add_theme_font_size_override("font_size", 16)
+	for r: String in ["font_color", "font_selected_color", "caret_color"]:
+		a.add_theme_color_override(r, Tema.MUREKKEP)
+	for r: String in ["font_placeholder_color", "clear_button_color"]:
+		a.add_theme_color_override(r, Tema.MUREKKEP_SOLUK)
+	a.add_theme_color_override("clear_button_color_pressed", Tema.KIRMIZI)
+	a.add_theme_color_override("selection_color", Color(Tema.KIRMIZI, 0.25))
+	for h: String in ["normal", "focus"]:
+		var kutu: StyleBoxFlat = Tema.duz(Tema.KAGIT.lightened(0.35), Tema.KIRMIZI if h == "focus" else Tema.MUREKKEP_SOLUK, 3, 6)
+		kutu.content_margin_left = 10
+		kutu.content_margin_right = 10
+		a.add_theme_stylebox_override(h, kutu)
+	a.text_changed.connect(func(t: String) -> void:
+		_aranan = _sade(t.strip_edges())
+		_listeyi_ciz())
+	return a
+
+
+static func _sade(t: String) -> String:
+	return t.replace("İ", "i").replace("I", "i").to_lower().replace("ı", "i")
+
+
 func _listeyi_ciz() -> void:
 	Tema.temizle(_liste)
 	if _kararlar.is_empty():
@@ -433,6 +462,8 @@ func _listeyi_ciz() -> void:
 			continue
 		if _iplik != "" and _iplik != OTEKILER and ia != _iplik:
 			continue
+		if _aranan != "" and not _sade("%s\n%s" % [k["iz"], k["baslik"]]).contains(_aranan):
+			continue
 		if int(k["y"]) != yil:
 			yil = int(k["y"])
 			_liste.add_child(Tema.baslik(str(yil), 20, Tema.KIRMIZI))
@@ -445,6 +476,8 @@ func _listeyi_ciz() -> void:
 			b.tooltip_text = "%d kararı daha etkiledi" % dogurdu
 		b.pressed.connect(_sec.bind(i))
 		_liste.add_child(b)
+	if yil < 0:
+		_liste.add_child(Tema.etiket("Defterde böyle bir iz yok.", 17, Tema.MUREKKEP_SOLUK, "italik", true))
 	_isaretle()
 
 

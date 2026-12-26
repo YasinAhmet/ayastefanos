@@ -1,6 +1,6 @@
 extends Control
 ## Yıl sonu gazetesi: manşet, yılın kararları, haberler ve kasanın yılı. Sekiz saniyede kendiliğinden katlanır;
-## üstüne gelince durur, tıklama ya da boşluk geçer.
+## üstüne gelince durur, tıklama ya da boşluk geçer. "Bundan sonra kısa göster" işaretliyse 2,5 saniyede kapanır.
 
 const Tema := preload("res://oyun/arayuz/tema.gd")
 const Defter := preload("res://oyun/arayuz/defter.gd")
@@ -12,6 +12,11 @@ const KAYNAK_AD := {"hazine": "Hazine", "borc": "Borç", "ordu": "Ordu", "donanm
 const KOLTUK_SOZ := {"saray": "Zât-ı Şâhâne'nin müsaadesiyle neşrolunur", "cemiyet": "Hürriyet, müsavat, uhuvvet",
 	"ahrar": "Her fırkaya açık, hiçbirine bağlı değil", "mutareke": "Sansürden geçmiştir"}
 
+const KISA_SURE := 2.5
+
+## Oyuncunun tercihi: sonraki gazeteler kısa gösterilir.
+static var kisa := false
+
 var oyun: Object
 var _g: Dictionary = {}
 var _kalan := 8.0
@@ -19,6 +24,9 @@ var _sure := 8.0
 var _cubuk: ProgressBar
 var _kagit: PanelContainer
 var _bitti := false
+var _kutu: CheckBox
+var _kisa_mi := false
+var _uzun := 8.0
 
 
 func kur(o: Object, _harita: Control = null) -> void:
@@ -42,6 +50,7 @@ func kur(o: Object, _harita: Control = null) -> void:
 	orta.add_child(_kagit)
 	_dizgi()
 	_gecir(_kagit)
+	_kutu.mouse_filter = Control.MOUSE_FILTER_STOP   # tıklaması gazeteyi kapatmasın
 	Tema.belir(self, 0.2)
 	Ses.cal(self, "sayfa")
 	_ac_animasyonu.call_deferred()
@@ -156,10 +165,44 @@ func _dizgi() -> void:
 	ayak.add_child(Tema.etiket("Tıklayın ya da boşluğa basın", 14, Tema.MUREKKEP_SOLUK, "italik"))
 	_cubuk = Tema.cubuk(100.0, 100.0, Tema.KIRMIZI, 4)
 	ayak.add_child(_cubuk)
+	_kutu = _kisa_kutusu()
+	ayak.add_child(_kutu)
 	v.add_child(ayak)
 	# okuma süresi yazı miktarına göre 6–10 sn
 	_sure = clampf(5.0 + 0.5 * (mansetler.size() + mini(kararlar.size(), 5) + mini(haberler.size(), 4)), 6.0, 10.0)
+	_uzun = _sure
+	_kisa_mi = kisa
+	if _kisa_mi:
+		_sure = KISA_SURE
 	_kalan = _sure
+
+
+## Ayaktaki onay kutusu; tercih sonraki gazetelerde geçerlidir.
+func _kisa_kutusu() -> CheckBox:
+	var k := CheckBox.new()
+	k.text = "Bundan sonra kısa göster"
+	k.button_pressed = kisa
+	k.focus_mode = Control.FOCUS_NONE   # boşluk yine gazeteyi geçsin
+	k.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	k.add_theme_font_override("font", Tema.yazi("italik"))
+	k.add_theme_font_size_override("font_size", 14)
+	for st: String in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
+		k.add_theme_stylebox_override(st, Tema.bos_stil())
+	for r1: String in ["font_color", "font_pressed_color", "checkbox_unchecked_color"]:
+		k.add_theme_color_override(r1, Tema.MUREKKEP)
+	for r2: String in ["font_hover_color", "font_hover_pressed_color", "checkbox_checked_color"]:
+		k.add_theme_color_override(r2, Tema.KIRMIZI)
+	k.toggled.connect(_kutu_degisti)
+	return k
+
+
+## İşaret kaldırılırsa açık gazete de uzun süresine döner.
+func _kutu_degisti(acik: bool) -> void:
+	kisa = acik
+	if not acik and _kisa_mi:
+		_kisa_mi = false
+		_sure = _uzun
+		_kalan = _uzun
 
 
 ## Haber sözlüğünün alan adları kaynağa göre değişir: başlık ve gövde olarak döndürür.
@@ -240,7 +283,7 @@ func _ac_animasyonu() -> void:
 func _process(dt: float) -> void:
 	if _bitti or _kagit == null:
 		return
-	if _kagit.get_global_rect().has_point(get_global_mouse_position()):
+	if not _kisa_mi and _kagit.get_global_rect().has_point(get_global_mouse_position()):
 		return   # okuyan bekletilir
 	_kalan -= dt
 	_cubuk.value = 100.0 * maxf(_kalan, 0.0) / _sure

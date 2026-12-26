@@ -241,26 +241,26 @@ func _ayarlar() -> void:
 		if Ses.acik:
 			Ses.oda(self)
 		ayar_yaz()
-		_ayarlar())
+		_ayarlar()).tooltip_text = "Masa ve oda seslerini açar ya da kapatır."
 	_dugme("Zamanın akışı: %s" % ("ağır" if hiz < 0.9 else ("olağan" if hiz < 1.5 else "hızlı")), func() -> void:
 		hiz = 1.0 if hiz < 0.9 else (2.0 if hiz < 1.5 else 0.5)
 		ayar_yaz()
-		_ayarlar())
+		_ayarlar()).tooltip_text = "Günlerin ne hızla geçeceği: ağır, olağan, hızlı."
 	_dugme("Tempo: %s" % ("özlü (yalnız ağır kararlar)" if tempo == "ozlu" else "ayrıntılı (her evrak)"), func() -> void:
 		tempo = "tam" if tempo == "ozlu" else "ozlu"
 		ayar_yaz()
-		_ayarlar())
+		_ayarlar()).tooltip_text = "Özlü: yalnız ağır kararlar masanıza gelir.\nAyrıntılı: her evrak masanıza gelir."
 	_dugme("Evrak yazısı: %s" % ("büyük" if Evrak.yazi_ek > 0 else "olağan"), func() -> void:
 		Evrak.yazi_ek = 0 if Evrak.yazi_ek > 0 else 2
 		ayar_yaz()
-		_ayarlar())
+		_ayarlar()).tooltip_text = "Evrak metnini büyütür ya da olağan boya döndürür."
 	var tam := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	_dugme("Ekran: %s" % ("tam" if tam else "pencere"), func() -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if tam else DisplayServer.WINDOW_MODE_FULLSCREEN)
-		_ayarlar())
+		_ayarlar()).tooltip_text = "Tam ekran ile pencere arasında geçer."
 	_kutu.add_child(Tema.ayrac())
-	_kutu.add_child(_ortala(Tema.etiket("1–4 seçenek  ·  boşluk devam, durdur, sayfa çevir  ·  T tarihte ne oldu\nD defter  ·  P payitaht  ·  Esc menü", 17, Tema.SOLUK, "italik", true)))
-	_dugme("Geri", _ana)
+	_kutu.add_child(_ortala(Tema.etiket("1–4 seçenek  ·  boşluk devam/durdur  ·  T tarihte ne oldu  ·  D defter\nP payitaht  ·  F5 kaydet  ·  F11 tam ekran  ·  Esc menü", 17, Tema.SOLUK, "italik", true)))
+	_dugme("Geri", _ana).tooltip_text = "Menüye döner."
 
 
 func _unhandled_key_input(e: InputEvent) -> void:

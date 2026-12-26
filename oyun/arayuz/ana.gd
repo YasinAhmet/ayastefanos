@@ -391,6 +391,11 @@ func sozluk_kapat() -> void:
 # ---------------------------------------------------------------- klavye
 func _input(e: InputEvent) -> void:
 	var k := e as InputEventKey
+	if k != null and k.pressed and not k.echo and k.keycode == KEY_F11:   # menüde de çalışır
+		var tam: bool = DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if tam else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		get_viewport().set_input_as_handled()
+		return
 	if _sozluk != null and k != null and k.pressed and k.keycode == KEY_ESCAPE:
 		sozluk_kapat()
 		get_viewport().set_input_as_handled()
@@ -411,6 +416,11 @@ func _unhandled_key_input(e: InputEvent) -> void:
 			ekran_ac("defter")
 		KEY_P:
 			ekran_ac("payitaht")
+		KEY_F5:
+			if ekran_adi == "son":
+				return   # biten oyun kaydedilmez
+			kaydet()
+			masa.call("haber", "[i]Defter kaydedildi.[/i]")
 		_:
 			return
 	get_viewport().set_input_as_handled()
