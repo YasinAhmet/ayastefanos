@@ -5,6 +5,7 @@
 1. Yeni bir sohbet aç, önce aşağıdaki **ortak üslup istemini** yapıştır.
 2. Sonra kişileri aynı sohbette **tek tek** yolla. Fotoğrafı olanlarda yanında yazan dosyayı da ekle; benzerlik böyle tutar.
 3. Çıkan resmi başlıktaki adla `oyun/gorsel/portre/` klasörüne kaydet: `<id>.png`, 1024×1280. Oyun bu adı kendiliğinden alır.
+   (`damat_ferid` ile `damat_ferit` aynı kişidir: resmi iki adla da kaydet. `nureddin` ile `nurettin` de öyle.)
 4. Küçük boylar için bir kez `python3 oyun/araclar/portre.py --kucuk` çalıştır (`<id>_k.png` üretir). Betik elle koyduğun resimlerin üzerine yazmaz.
 
 ⚠ Fotoğrafsız kişilerin görünüş tarifleri kasadaki kitaplardan değil, genel bilgidendir ve yaklaşıktır. "(tip)" yazanlar gerçek kişi değil, oyundaki adsız makamlardır.
@@ -24,9 +25,39 @@ Every portrait must look like it came from the same engraver and the same printi
 I will now send people one by one. Draw one portrait per message in exactly this style.
 ```
 
-## 1. Fotoğrafı olmayanlar (75)
+## 1. Fotoğrafı olmayanlar (79)
 
 Oyunda şimdilik silüetle görünüyorlar; önce bunlar.
+
+### `nazim_doktor.png` · Doktor Nâzım
+
+```text
+Dr Nazim Bey, Unionist central committee member from Salonica, 1912, aged 42. Narrow face, receding hair, dark moustache, small round glasses, feverish conviction in the eyes. Dark western suit, high white collar, bare head. Three-quarter view.
+```
+
+### `ebulhuda.png` · Şeyh Ebülhüda
+
+```text
+Sheikh Abu al-Huda al-Sayyadi, Rifai sheikh at the court of Abdulhamid II, 1890, aged about 40. Full dark beard, kohl-dark persuasive eyes. White wrapped turban, wide embroidered ceremonial robe, star order. Frontal.
+```
+
+### `patrik_nerses.png` · Patrik Nerses
+
+```text
+Nerses Varjabedian, Armenian Patriarch of Constantinople, 1878, aged 41. Dark long beard, sincere worried eyes. Pointed black Armenian clerical hood (veghar), black robe, pectoral cross. Three-quarter view.
+```
+
+### `ibrahim_edhem.png` · İbrahim Edhem Paşa
+
+```text
+Ibrahim Edhem Pasha, Ottoman grand vizier and mining engineer, 1877, aged 58. Fine aged face, short white beard. Fez, embroidered vizier's uniform with sash and star orders. Three-quarter view, courteous.
+```
+
+### `valide_sultan.png` · Pertevniyal Valide Sultan
+
+```text
+Pertevniyal Valide Sultan, mother of Sultan Abdulaziz, 1875, aged about 63. No reliable likeness exists, keep the face half covered: white gauze yashmak veil over nose and mouth, small jewelled headdress, fur-trimmed ferace robe. Frontal, commanding eyes.
+```
 
 ### `said_pasa.png` · Küçük Said Paşa
 
@@ -44,12 +75,6 @@ Sultan Mehmed V Reshad, around 1909, aged 65. Stout, soft round face, short whit
 
 ```text
 Huseyin Hilmi Pasha, Ottoman grand vizier and former inspector-general of Rumelia, 1909, aged 54. Lean face, full neatly trimmed dark beard going grey, tired intelligent eyes. Fez, black frock coat with high white collar. Three-quarter view, overworked and serious.
-```
-
-### `murad_v.png` · Sultan V. Murad
-
-```text
-Sultan Murad V, 1876, aged 35. Slender refined face, dark moustache and very short dark beard, anxious large eyes. Fez, dark uniform with gold-embroidered collar and epaulettes, star order. Slight three-quarter view, distracted, melancholic gaze past the viewer.
 ```
 
 ### `mahmud_nedim.png` · Mahmud Nedim Paşa
@@ -478,9 +503,33 @@ A fictional Ottoman finance minister, 1890s, aged about 60, not a real person. T
 A fictional Ottoman navy minister, 1910, aged about 55, not a real person. Greying short beard. Fez, dark double-breasted admiral's coat with sleeve rings and epaulettes, medals. Frontal.
 ```
 
-## 2. Arşiv fotoğrafı olanlar (48)
+## 2. Arşiv fotoğrafı olanlar (51)
 
 Bunların gravürü zaten hazır; istersen yenisiyle değiştir.
+
+### `murad_v.png` · Sultan V. Murad
+
+Eklenecek fotoğraf: `Lore/Attachments/Images/1840 1904 5murat.jpg`
+
+```text
+Sultan Murad V, 1876, aged 35. Slender refined face, dark moustache and very short dark beard, anxious large eyes. Fez, dark uniform with gold-embroidered collar and epaulettes, star order. Slight three-quarter view, distracted, melancholic gaze past the viewer.
+```
+
+### `ahmed_vefik.png` · Ahmed Vefik Paşa
+
+Eklenecek fotoğraf: `Lore/Attachments/Images/Ahmed Vefik Paşa.jpg`
+
+```text
+Ahmed Vefik Pasha, scholar, governor and first speaker of the Ottoman parliament, 1877, aged 54. Big heavy man, broad face, full dark beard, stubborn bright eyes. Small fez pushed back, loose dark coat over a light shirt. Three-quarter view, eccentric authority.
+```
+
+### `bahaeddin_sakir.png` · Bahaeddin Şakir
+
+Eklenecek fotoğraf: `Lore/Attachments/Images/Bahaeddinsakir.jpg`
+
+```text
+Dr Bahaeddin Shakir, Unionist central committee member, 1912, aged 38. Long face, thick wavy dark hair, dark moustache, cold fixed eyes. Dark suit, white stiff collar and tie, bare head. Three-quarter view, closed and hard.
+```
 
 ### `abdulhamid.png` · Sultan II. Abdülhamid
 
@@ -815,7 +864,7 @@ Halide Edib, Ottoman novelist and orator, 1919, aged 35. Oval face, large sorrow
 Eklenecek fotoğraf: `Lore/Attachments/Images/Hulusi bey.jpg`
 
 ```text
-Salih Hulusi Pasha, Ottoman grand vizier, 1920, aged 56. Narrow face, pointed grey beard. Fez, dark frock coat, high white collar. Near profile, scrupulous.
+Salih Hulusi Pasha, Ottoman general and minister, 1919, aged 55. Narrow face, pointed grey beard. Fez, dark frock coat, high white collar. Near profile, scrupulous.
 ```
 
 ### `ali_riza_pasa.png` · Ali Rıza Paşa

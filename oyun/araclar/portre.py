@@ -7,8 +7,11 @@ yalnız ton -> çizgi taraması dönüşümü yapılır.
   python3 oyun/araclar/portre.py                # hepsi + siluetler + KUNYE.md
   python3 oyun/araclar/portre.py enver talat    # yalnız bu kişiler
   python3 oyun/araclar/portre.py --kontakt /tmp/k.jpg
+  python3 oyun/araclar/portre.py --kucuk        # elle konan <id>.png'lerin <id>_k.png boyu
 
-Gerekenler: pillow, numpy, opencv-python-headless
+Elle konan (512x640 olmayan) <id>.png dosyalarının üzerine yazılmaz.
+
+Gerekenler: pillow, numpy, "opencv-python-headless<5" (5.x'te haar cascade yok)
 """
 import json, os, re, sys, unicodedata
 from concurrent.futures import ProcessPoolExecutor
@@ -34,16 +37,18 @@ MUREKKEP = np.array([40, 26, 16], np.float32)
 #          oran = yüzün kadrajdaki payı, eri = alttan kâğıda erime aralığı, yum = ek yumuşatma.
 KISILER = {
     # sultanlar ve hanedan
-    "abdulaziz": ("Abdulaziz (Sultan of the Ottoman Empire).jpg", None, "Sultan Abdülaziz", dict(yan=.55)),
+    "abdulaziz": ("Abdulaziz (Sultan of the Ottoman Empire).jpg", (0.485, 0.205, 0.205), "Sultan Abdülaziz", dict(sapka=(1.06, .52, -.14), yan=.66)),
     "abdulhamid": ("Abdülhamid II of Turkey.jpg", (.380, .213, .150), "Sultan II. Abdülhamid", dict(sapka=(1.0, .44, .02), oran=.31, yan=.60)),
     "vahdettin": ("1909 10 Resimli Kitab Vahdettin.jpg", (.515, .342, .320), "Sultan VI. Mehmed Vahdettin", dict(sapka=(.93, .42, -.13), yan=.80)),
+    "murad_v": ("1840 1904 5murat.jpg", (.505, .317, .300), "Sultan V. Murad", dict(sapka=(.98, .44, -.05))),
     "yusuf_izzeddin": ("1908 10 01 Resimli Kitab Yusuf Izzeddin Efendi.jpg", (.530, .352, .340), "Yusuf İzzeddin Efendi", dict(sapka=(1.0, .42, -.05))),
     # Tanzimat sonu ve '93 Harbi
-    "midhat": ("Nadar - Portrait of Midhat Pasha.jpg", None, "Midhat Paşa", dict(sapka=(.93, .46, .08), yan=.74)),
+    "midhat": ("Nadar - Portrait of Midhat Pasha.jpg", (0.585, 0.338, 0.365), "Midhat Paşa", dict(sapka=(.80, .46, .06), yan=.72)),
     "huseyin_avni": ("Huseyin avni pasha.jpg", None, "Hüseyin Avni Paşa", {}),
     "hobart": ("Augustus Charles Hobart-Hampden - Project Gutenberg eText 16296.jpg", None, "Hobart Paşa", dict(sapka=(.80, .40, 0))),
     "osman_pasa": ("GhaziOsmanPasha.jpg", None, "Gazi Osman Paşa", {}),
     "ahmed_muhtar": ("Ahmet muhtar.jpg", (.510, .205, .215), "Gazi Ahmed Muhtar Paşa", dict(sapka=(1.08, .50, 0))),
+    "ahmed_vefik": ("Ahmed Vefik Paşa.jpg", (.455, .300, .300), "Ahmed Vefik Paşa", dict(sapka=(.66, .42, 0))),
     "ali_suavi": ("Ali Suavi-2.jpg", (.455, .315, .440), "Ali Suavi", dict(yum=2.6, yan=.75)),
     "hayreddin": ("Hayreddin pasa.jpg", (.514, .245, .300), "Tunuslu Hayreddin Paşa", dict(sapka=(.84, .38, 0))),
     "ignatiyev": ("General Nikolay Ignatev.jpg", None, "General İgnatiyev", {}),
@@ -51,18 +56,19 @@ KISILER = {
     "bismarck": ("Bundesarchiv Bild 146-2005-0057, Otto von Bismarck.jpg", (.450, .360, .480), "Otto von Bismarck", dict(sapka=(.62, .46, .12))),
     # Hamidiye
     "kamil": ("Mehmed Kamil Pasha.jpg", None, "Kıbrıslı Kâmil Paşa", dict(yan=.72)),
-    "goltz": ("Goltz-portrait.jpg", None, "Colmar von der Goltz", dict(sapka=(.86, .34, -.08), yan=.56, omuz=.30)),
-    "edhem_pasa": ("Edhem Pasha with aides-de-camp, 1897.jpg", (0.54, 0.31, 0.12), "Edhem Paşa", dict(sapka=(.80, .40, 0), oran=.31, yan=.58, omuz=.22)),
+    "goltz": ("Goltz-portrait.jpg", (0.5, 0.297, 0.41), "Colmar von der Goltz", dict(sapka=(.77, .40, -.03), yan=.58, omuz=.12)),
+    "edhem_pasa": ("Edhem Pasha with aides-de-camp, 1897.jpg", (0.54, 0.31, 0.12), "Edhem Paşa", dict(sapka=(.74, .36, 0), oran=.31, yan=.58, omuz=.22)),
     "tevfik_pasa": ("Ahmed Tevfik Pasha.jpg", (.571, .200, .122), "Ahmed Tevfik Paşa", dict(sapka=(.90, .38, 0), oran=.38, eri=(.64, .83))),
     "ahmed_riza": ("Ahmed Riza Bey.jpg", None, "Ahmed Rıza Bey", {}),
     "sabahaddin": ("1946 Prince Sabahaddin.jpg", (0.605, 0.405, 0.36), "Prens Sabahaddin", dict(yan=.62, omuz=.10)),
     # Meşrutiyet
     "niyazi": ("Ahmed Niyazi Bey.jpg", None, "Resneli Niyazi", dict(yan=1.25)),
-    "enver": ("ENPER PASHA WARMINISTER.jpg", (0.48, 0.249, 0.209), "Enver Paşa", dict(sapka=(1.14, .46, -.12), yan=.62, omuz=.12)),
+    "enver": ("ENPER PASHA WARMINISTER.jpg", (0.48, 0.249, 0.209), "Enver Paşa", dict(sapka=(1.12, .46, -.12), yan=.62, omuz=.12, tavan=1.24)),
+    "bahaeddin_sakir": ("Bahaeddinsakir.jpg", (.460, .232, .290), "Doktor Bahaeddin Şakir", dict(yan=.70)),
     "talat": ("Idman19140528TalatBey.jpg", (0.53, 0.335, 0.28), "Talat Paşa", dict(sapka=(.74, .42, .04), yan=.60, omuz=.24)),
     "cemal": ("Djemal Pasha2.png", (.540, .350, .330), "Cemal Paşa", dict(sapka=(1.2, .58, -.17))),
     "cavid": ("Djavid Bey.png", None, "Cavid Bey", {}),
-    "mustafa_kemal": ("Mustafa Kemal, 1916.png", None, "Mustafa Kemal", dict(sapka=(1.27, .66, -.08), yan=1.0)),
+    "mustafa_kemal": ("Mustafa Kemal, 1916.png", (0.55, 0.278, 0.318), "Mustafa Kemal", dict(sapka=(1.20, .68, -.12), yan=1.0)),
     "huseyin_cahid": ("Huseyin cahid.jpg", (.484, .190, .275), "Hüseyin Cahid Bey", {}),
     "mahmud_sevket": ("Mahmud Shevket Pasha.png", None, "Mahmud Şevket Paşa", {}),
     "ahmed_izzet": ("Ahmet İzzet Paşa.jpg", None, "Ahmed İzzet Paşa", {}),
@@ -81,11 +87,12 @@ KISILER = {
     "faysal": ("1307109799 king-faisal-i-of-iraq-kopiya.jpg", None, "Emir Faysal", {}),
     # Mütareke
     "damat_ferid": ("Damad Ferid Pasha 1919.jpg", None, "Damat Ferid Paşa", dict(yan=.60)),
+    "damat_ferit": ("Damad Ferid Pasha 1919.jpg", None, "Damat Ferid Paşa", dict(yan=.60)),
     "rauf": ("Hüseyin Rauf Orbay.jpg", None, "Rauf Bey", {}),
     "ismet": ("Binbashi Ismet Bey.jpg", (.410, .205, .270), "İsmet Bey", dict(sapka=(1.05, .54, -.08), yan=.62, omuz=.12)),
     "karabekir": ("Kiazim Karabekir Pasha with Djemaliye.jpg", None, "Kâzım Karabekir", dict(yan=.85)),
     "halide_edib": ("Edib Halide.jpg", (.505, .345, .330), "Halide Edib", dict(sapka=(1.12, .54, .03))),
-    "salih_pasa": ("Hulusi bey.jpg", (0.5, 0.255, 0.36), "Salih Hulusi Paşa", dict(sapka=(.84, .44, -.20), yan=.62, omuz=.24)),
+    "salih_pasa": ("Hulusi bey.jpg", (0.5, 0.255, 0.36), "Salih Hulusi Paşa", dict(sapka=(.82, .44, -.20), yan=.58, omuz=.12, tavan=.96)),
     "ali_riza_pasa": ("Ali riza pasa.jpg", (.507, .230, .215), "Ali Rıza Paşa", dict(sapka=(.98, .42, 0))),
 }
 
@@ -301,6 +308,26 @@ def cerceve(img, w, h):
     return im
 
 
+def elle_mi(kid):
+    """Kullanıcının koyduğu (betiğin ölçüsünde olmayan) resim mi?"""
+    p = os.path.join(CIKTI, kid + ".png")
+    if not os.path.exists(p):
+        return False
+    with Image.open(p) as im:
+        return im.size != (W, H)
+
+
+def kucuk_uret(kid):
+    """Elle konmuş <id>.png'den 160x200 <id>_k.png üretir (4:5 ortadan kırpar)."""
+    im = Image.open(os.path.join(CIKTI, kid + ".png")).convert("RGB")
+    w, h = im.size
+    nw, nh = min(w, int(h * .8)), min(h, int(w * 1.25))
+    im = im.crop(((w - nw) // 2, (h - nh) // 2, (w + nw) // 2, (h + nh) // 2))
+    k = np.asarray(im.resize((KW, KH), Image.LANCZOS)).astype(np.float32)
+    k = np.clip(k + .4 * (k - yumusat(k, 1.0)), 0, 255).astype(np.uint8)
+    Image.fromarray(k).save(os.path.join(CIKTI, kid + "_k.png"), optimize=True)
+
+
 def yaz(im, ad):
     """Tek renk ailesi olduğundan 64 renkli paletli PNG yeter (dosya ~1/3)."""
     hedef = os.path.join(CIKTI, ad)
@@ -310,6 +337,9 @@ def yaz(im, ad):
 
 def portre(kid):
     dosya, kutu, ad, ayar = KISILER[kid]
+    if elle_mi(kid):
+        kucuk_uret(kid)
+        return kid, "elle konmuş resim korundu"
     p = yol(dosya)
     if not p:
         return kid, "dosya yok: " + dosya
@@ -424,9 +454,19 @@ def kunye():
         if not os.path.exists(os.path.join(CIKTI, kid + ".png")):
             continue
         p = satir.get(unicodedata.normalize("NFC", v[0]))
-        yz, li, bg = (p[2] or "bilinmiyor", p[3], p[4]) if p and len(p) >= 5 else ("?", "?", "")
+        yz, li, bg = (p[2] or "bilinmiyor", p[3], p[4]) if p and len(p) >= 5 else ("kayıt yok", "**doğrulanmalı**: Image credits.md'de satırı yok", "")
         o.append(f"| {kid}.png | {v[2]} | {v[0]} | {yz} | {li} | {bg} |")
-    o += ["", "`_siluet_*.png`: kaynak görüntü yoktur; betikte çizilmiş, yüzsüz genel armalardır."]
+        if p and len(p) >= 5 and "SA" in li:
+            o[-1] = o[-1].replace(f"| {li} |", f"| {li} (uyarlama da aynı lisansla) |")
+    o += ["", "`_siluet_*.png`: kaynak görüntü yoktur; betikte çizilmiş, yüzsüz genel armalardır.", "",
+          "## Kasada adı geçip portre yapılmayan görüntüler", "",
+          "| Dosya | Neden |", "|---|---|",
+          "| Ahmet Resat.jpg | Yeni Osmanlılardan Reşad Bey'dir, Sultan V. Mehmed Reşad değil (eski oyun yanlış kullanıyordu). |",
+          "| 1909 05 10 Sultan Resat Yevmi Culus.jpg | Cülus alayı; yüz seçilmez. |",
+          "| 1909 05 10 Sait Pasa Ayastefanos Yat Kulubu Onunde.jpg | Bina önünde uzaktan çekim; yüz seçilmez. |",
+          "| 1326 04 22 Serveti Funun Nazim Pasa Bagdat Valisi.jpg | Kalabalık topluluk; kişi ayırt edilmez. |",
+          "| (Mehmet) Nâzım Bey.jpg | Altyazısı \"Millici Alay Kumandanı Nâzım Bey\" der; Doktor Nâzım değildir. |",
+          "| HüseyinRaufOrbay IstanbulNavalMuseum.jpg | Büst; onun yerine fotoğraf kullanıldı. |"]
     with open(os.path.join(CIKTI, "KUNYE.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(o) + "\n")
 
@@ -447,6 +487,13 @@ def kontakt(hedef, adlar, kucuk=False):
 def main():
     arg = sys.argv[1:]
     hedef = None
+    if "--kucuk" in arg:              # yalnız elle konan resimlerin küçük boyunu üret
+        for d in sorted(os.listdir(CIKTI)):
+            kid = d[:-4]
+            if d.endswith(".png") and not kid.endswith("_k") and elle_mi(kid):
+                kucuk_uret(kid)
+                print(kid, "küçük boy üretildi")
+        return
     if "--kontakt" in arg:
         i = arg.index("--kontakt")
         hedef = arg[i + 1]

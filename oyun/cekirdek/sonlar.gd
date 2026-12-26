@@ -257,8 +257,19 @@ func _zincir() -> Array:
 		if float(a["puan"]) != float(b["puan"]):
 			return float(a["puan"]) > float(b["puan"])
 		return str(a["olay"]) < str(b["olay"]))
-	if h.size() > COK:
-		h.resize(COK)
+	# Zincir bütün oyunu anlatsın: her dönemden en çok dördü, sonra boş kalan yer puan sırasıyla.
+	var secilen: Array = []
+	var kalan: Array = []
+	var donem: Array[int] = [0, 0, 0]
+	for u: Dictionary in h:
+		var i: int = 0 if int(u["y"]) < 1900 else (1 if int(u["y"]) < 1914 else 2)
+		if donem[i] < 4:
+			donem[i] += 1
+			secilen.append(u)
+		else:
+			kalan.append(u)
+	secilen.append_array(kalan.slice(0, COK - secilen.size()))
+	h = secilen
 	h.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		var x: int = int(a["y"]) * 12 + int(a["m"])
 		var y: int = int(b["y"]) * 12 + int(b["m"])

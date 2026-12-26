@@ -8,7 +8,7 @@ Balkan fırtınası, Babıâli ve hesabın görülmesi. Brif: plan/perdeler/P4c.
 Harbiye'nin telgrafı kısa: "Her tabur lazım." Sıhhiye'ninki daha kısa: "Bindirmeyin." Üçüncü bir kâğıt daha var, imzanızı bekliyor. Üzerinde hastalığın geçtiği yazılı. Hangi doktorun baktığı yazılı değil.
 [eğer: yemen = isyan] Suriye'nin taburları geçen yıl Yemen'e gitmişti. Bu otuz beş binin içinde talim görmüş nefer az.
 [eğer: demiryolu = anadolu] Anadolu hattı askeri Ankara'dan ötede bekletmiyor. Kolera da bu yüzden daha hızlı gelir.
-💬 nazim_pasa: "Muharebe bir haftada biter. Hasta olan da zaferden sonra iyileşir."
+💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Muharebe bir haftada biter. Hasta olan da zaferden sonra iyileşir."
 💬 sihhiye_muduru: "Bu trenle hududa ordu değil hastane gönderirsiniz. Karantina kâğıdını imzalayın, ben yatağı bulurum."
 💬 maliye_nazir: "Her çadırın bir faturası var Paşam. Kasada bu ayın maaşı da yok."
 > Kaynak: [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 142|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 142]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 223|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 223]] · [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 101|Hochwächter, *Balkan Savaşı Günlüğü*, p. 101]]
@@ -29,16 +29,19 @@ Harbiye'nin telgrafı kısa: "Her tabur lazım." Sıhhiye'ninki daha kısa: "Bin
 ### 1912-10 · Eksik bir devletle
 `id: c8_catlak` · `tur: zorunlu` · `alternatif` · `cipa: C8` · `yer: uskup` · `iplik: tabur` · `gorsel: Balkan troubles1.jpg` · `yuva: c8_1912`
 `kosul: balkan_ittifak = catlak`
-İlk kurşunu Karadağ attı. On gün sonra ötekiler de yürüdü, ama masadaki bir sandalye boş. O sandalyeyi eylülde siz boşalttınız.
+İlk kurşunu Karadağ attı. On gün sonra ötekiler de yürüdü, ama masadaki bir sandalye boş. O sandalyeyi eylülde siz boşalttınız. Harbi durdurmadı; bir cephe eksiltti.
 [eğer: sec.balkan_kapi = 1] Bulgaristan gelmedi. Meriç köprülerinde nöbetçiler sigara değişiyor; bütün yük Vardar'da.
 [eğer: sec.balkan_kapi = 2] Yunanistan gelmedi. Deniz bizim: İzmir'in redifleri Selanik rıhtımına vapurla iniyor.
 Dışarıda kalan devletin elçisi her sabah kapıda. Bir şey istemiyor, yalnız cephe haritasını soruyor.
-💬 nazim_pasa: "Bir komşu eksik, bir cephe eksik demektir. Bana bir ay verin, Belgrad'da kahve içelim."
-💬 kamil: "Büyük devletler sınırlar değişmeyecek dedi. Bunu kazanırsak da hatırlarlar. Fazla ileri gitmeyin."
-💬 [eğer: guven.arnavut < 40] mahmud_sevket: "Arnavut taburuna güvenmem. Geçen yaz karşımızdaydılar."
+[eğer: harp.trablus != suruyor] Trablus dosyasını yazın kapattınız. Çölden dönen kurmaylar bu harbe ilk günden yetişti.
+[eğer: hat_93 = balkan] Avrupa gazeteleri 93'ü hatırladı: "Bu ordu bir kere daha durabilir."
+[eğer: hazine < 15] Kasada harbin ilk haftasının ekmek parası yok. Levazım, un tüccarına makbuz veriyor; tüccar makbuzu değil anahtarlarını saklıyor.
+💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Bir komşu eksik, bir cephe eksik demektir. Bana bir ay verin, Belgrad'da kahve içelim."
+💬 [eğer: kisi.kamil != surgun] kamil: "Büyük devletler sınırlar değişmeyecek dedi. Bunu kazanırsak da hatırlarlar. Fazla ileri gitmeyin."
+💬 [eğer: (guven.arnavut < 40) & kisi.mahmud_sevket != oldu] mahmud_sevket: "Arnavut taburuna güvenmem. Geçen yaz karşımızdaydılar."
 > Kaynak: [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 256|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 256]] · [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 34|Hochwächter, *Balkan Savaşı Günlüğü*, p. 34]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 17|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 17]]
 1. **Üsküp'te toplanın, Sırp'ı orada karşılayın.**
-   `ordu o5 yer = uskup; ordu o5 moral +8`
+   `ordu o5 yer = uskup; ordu o5 moral +8; ordu o7 ikmal -10; guven arnavut -5`
    `harp balkan basla`
    `eger (sec.balkan_kapi = 1): cephe trakya +40`
    `eger (sec.balkan_kapi = 2): donanma +5; rumeli_ikmal +10; ordu o5 guc +10`
@@ -67,12 +70,17 @@ Dışarıda kalan devletin elçisi her sabah kapıda. Bir şey istemiyor, yalnı
 Dört devlet yürüdü. Eylülde terhis kâğıdını imzalamadığınız için er bölüğünü, bölük yüzbaşısını tanıyor. Şark Demiryolu günde on dokuz tren vadetti. İlk gün üçü geldi; ama binecek olanlar zaten Kırkkilise'de.
 [eğer: ordu_reformu = mektep | ordu_reformu = tam] Kurmaylar bu ovada geçen yıl manevra yaptı. Dereleri adlarıyla biliyorlar.
 Masada iki harita var: birinde ok işaretleri Sofya'ya bakıyor, ötekinde siper çizgileri Edirne'ye dayanıyor.
-💬 nazim_pasa: "Hazır ordu bekletilmez. Kırkkilise'den çıkalım, ilk hafta bizim olsun."
+[eğer: sec.subay_siyaset = 1] Subaylar kulübü geçen yıl bıraktı. Karargâhta bu sabah kimin hangi fırkadan olduğu değil, hangi kolordunun nerede olduğu konuşuluyor.
+[eğer: sec.iki_plan = 1] 1910 kışında yaptırdığınız on iki ambar dolu. Çuvalların üstünde sizin mührünüz var.
+[eğer: sec.iki_plan = 2] Trakya'nın ambarları boş; 1910'un parası dağ topu olup Üsküp'e gitti.
+[eğer: ordu.o2.guc < 30] Kadrolar yerinde, sıralar seyrek. Bölük yoklaması kırk isimden sonra bitiyor.
+[eğer: hazine < 15] Kasada harbin ilk haftasının ekmek parası yok. Levazım, un tüccarına makbuz veriyor; tüccar makbuzu değil anahtarlarını saklıyor.
+💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Hazır ordu bekletilmez. Kırkkilise'den çıkalım, ilk hafta bizim olsun."
 💬 hochwachter: "Seferberlik bitene kadar yer verin. Bulgar hızlı gelecek ve çabuk yorulacak."
-💬 [eğer: rumeli_ikmal < 45] mahmud_sevket: "Ordu var, yol yok. Üç günden fazla ilerlerse ekmeği yetişmez."
+💬 [eğer: (rumeli_ikmal < 45) & kisi.mahmud_sevket != oldu] mahmud_sevket: "Ordu var, yol yok. Üç günden fazla ilerlerse ekmeği yetişmez."
 > Kaynak: [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 31|Hochwächter, *Balkan Savaşı Günlüğü*, p. 31]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 145|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 145]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 43|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 43]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 221|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 221]]
 1. **Goltz'un planı: Kırkkilise–Edirne hattında savunma.**
-   `ordu o2 kumandan = abdullah_pasa; ordu o2 moral +5; ordu o2 ikmal +5; iliski AL +3`
+   `ordu o2 kumandan = abdullah_pasa; ordu o2 moral +5; ordu o2 ikmal +5; ordu o5 moral -8; mesruiyet -3; iliski AL +3`
    `harp balkan basla; cephe trakya +10; cephe makedonya +5`
    `eger (rumeli_ikmal >= 45): ordu o2 ikmal +10`
    → Bulgar kolları siperlere üç gün çarptı. Garp Ordusu yardım istedi; cevap "tutununuz" oldu.
@@ -94,11 +102,16 @@ Masada iki harita var: birinde ok işaretleri Sofya'ya bakıyor, ötekinde siper
 `id: c8_firtina` · `tur: zorunlu` · `cipa: C8` · `yer: edirne` · `iplik: tabur` · `gorsel: Balkans1878 -1912.jpg` · `yuva: c8_1912`
 Karadağ, Sırbistan, Bulgaristan, Yunanistan. Dört harp ilanı, on gün. Şark Demiryolu günde on dokuz tren sözü verdi, ilk gün üç tren çıkardı. İstasyonlarda numarasını kaybetmiş neferler dolaşıyor; bazı taburlar iki yüz elli kişi.
 [eğer: rumeli_ordusu = terhis] Üç hafta önce evine gönderdiğiniz er bugün geri geldi. Onu tanıyan çavuş hâlâ köyünde.
-[eğer: koltuk = saray] Kolordular kâğıt üstünde tamam. Manevra görmüş subay aradınız; Yıldız otuz yıldır manevraya izin vermemişti.
+[eğer: koltuk = saray & ordu_reformu != tam & ordu_reformu != mektep] Kolordular kâğıt üstünde tamam. Manevra görmüş subay aradınız; Yıldız otuz yıldır manevraya izin vermemişti.
 [eğer: makedonya = ates] Rumeli'nin köy yollarında yalnız asker yok. Çeteler köprüleri biliyor.
-💬 nazim_pasa: "Bekleyen ordu bozulur. Hududa yürüyelim, Sofya'da görüşürüz."
+[eğer: sec.subay_siyaset = 2] Aynı karargâhta iki kurmay aynı masaya oturmuyor; biri Cemiyet'ten, öteki Halaskâr. Emri iki nüsha yazdırıyorlar.
+[eğer: sec.iki_plan = 3] 1910'un kış oyununda trenler ikinci gün birbirine girmişti. Dün girdiler.
+[eğer: harp_1897 = kazanc | harp_1897 = bos_zafer] Yaşlı çavuşlar Dömeke'yi anlatıyor: o harpte karşımızda tek devlet vardı.
+[eğer: ordu.o2.guc < 20] Şark Ordusu'nun mevcut cetveli tek sayfaya sığdı.
+[eğer: hazine < 15] Kasada harbin ilk haftasının ekmek parası yok. Levazım, un tüccarına makbuz veriyor; tüccar makbuzu değil anahtarlarını saklıyor.
+💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Bekleyen ordu bozulur. Hududa yürüyelim, Sofya'da görüşürüz."
 💬 hochwachter: "Derhal taarruz yapılabilecek en büyük hatadır. Çorlu'ya, gerekirse Çatalca'ya çekilip toplanın."
-💬 [eğer: harp.trablus = suruyor] mahmud_sevket: "En iyi kurmaylarımız çölde. Haritayı okuyacak adam arıyorum."
+💬 [eğer: (harp.trablus = suruyor) & kisi.mahmud_sevket != oldu] mahmud_sevket: "En iyi kurmaylarımız çölde. Haritayı okuyacak adam arıyorum."
 > Kaynak: [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 88|Hochwächter, *Balkan Savaşı Günlüğü*, p. 88]] · [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 87|Hochwächter, *Balkan Savaşı Günlüğü*, p. 87]] · [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 83|Hochwächter, *Balkan Savaşı Günlüğü*, p. 83]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 138|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 138]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 54|Akşin, *Kısa Türkiye Tarihi*, loc. 54]]
 1. **Hududa yürüyün.** (tarihî)
    `kisi nazim_pasa tutum +8; ordu o2 moral +4; ordu o2 ikmal -12`
@@ -131,7 +144,7 @@ Roma'nın ikinci ültimatomu masada; süre 15 Ekim gece yarısı doluyor. İtaly
 [eğer: hat.trablus < 2] Trablus'ta vahalar da elden gidiyor. Orada tutacak hat kalmadı.
 Heyetin kâğıtlarında iki kelime üzerinde hâlâ pazarlık var: "hâkimiyet" ve "halife".
 💬 noradunkyan: "Yarın sabaha kadar vaktim var. On madde daha isterim, ikisini alırım."
-💬 enver: "Çölü satmayın. Bize bir tüfek, bir de arkamızda duracak devlet yeter."
+💬 [eğer: kisi.enver != surgun] enver: "Çölü satmayın. Bize bir tüfek, bir de arkamızda duracak devlet yeter."
 💬 rauf: "İtalyan filosu Ege'deyken ben o denizden bir vapur asker geçiremem."
 > Kaynak: [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 260|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 260]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 262|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 262]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 263|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 263]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 247|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 247]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 102|Cemal Paşa, *Hatıralar*, p. 102]]
 1. **Masaya oturun, imzayı bu gece atın.** (tarihî)
@@ -150,15 +163,17 @@ Heyetin kâğıtlarında iki kelime üzerinde hâlâ pazarlık var: "hâkimiyet"
 
 ### 1912-11 · Çölden dönenler
 `id: gonullu_donus` · `tur: tepki` · `yer: istanbul` · `iplik: tabur` · `gorsel: Ismail Enver Bey in Cyrenaica.jpg`
-Galata rıhtımına bir vapur yanaştı. İçinde Trablus'tan dönen subaylar var; yüzleri yanık, üniformaları birbirine benzemiyor. Bir yıl boyunca aşiretlere tabur olmayı öğrettiler. Şimdi taburların aşiret gibi dağıldığını öğreniyorlar.
+Galata rıhtımına bir vapur yanaştı. İçinde Trablus'tan dönen subaylar var; yüzleri yanık, üniformaları birbirine benzemiyor. Bir yıl boyunca aşiretlere tabur olmayı öğrettiler.
+[eğer: hat.trakya <= 2] Şimdi taburların aşiret gibi dağıldığını öğreniyorlar.
+[eğer: hat.trakya >= 3] Rıhtımda gazete satan çocuk onlara Trakya hattının tuttuğunu söyledi. Biri gazeteyi iki kere okudu.
 [eğer: tutan.selanik != OS] İçlerinden biri Selanikli. Annesinin nerede olduğunu soruyor, kimse bilmiyor.
 Listeyi önünüze koydular. Nereye giderlerse orası bir ay içinde başka bir yer olur. Bu iyi bir haber değil; yalnızca haber.
-💬 enver: "Edirne kuşatmada, biz rıhtımda kahve içiyoruz. Bana bir kolordunun kurmaylığını verin."
-💬 [eğer: koltuk = ahrar] kamil: "Bunları bir arada bırakmayın. Dördü bir odada toplanınca hükûmet düşer."
+💬 [eğer: (hat.trakya <= 2) & kisi.enver != surgun] enver: "Edirne kuşatmada, biz rıhtımda kahve içiyoruz. Bana bir kolordunun kurmaylığını verin."
+💬 [eğer: (koltuk = ahrar) & kisi.kamil != surgun] kamil: "Bunları bir arada bırakmayın. Dördü bir odada toplanınca hükûmet düşer."
 💬 ahmed_izzet: "Çatalca'da subay yok. Siyasetlerini sormam, piyade idare etsinler."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 57|Akşin, *Kısa Türkiye Tarihi*, loc. 57]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 263|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 263]]
 1. **Cepheye kurmay verin: Bolayır'a ve Çatalca'ya.** (tarihî)
-   `ordu o2 guc +4; ordu o2 moral +6; kisi enver tutum +6; kisi mustafa_kemal = gorevde; kisi mustafa_kemal tutum +4`
+   `ordu o2 guc +4; ordu o2 moral +6; subay +8; asayis istanbul -4; kisi enver tutum +6; kisi mustafa_kemal = gorevde; kisi mustafa_kemal tutum +4`
    → Mustafa Kemal Bolayır'a gitti. Enver tayin emrini cebine koydu, iki gün İstanbul'da kaldı.
    ◦ iz: Trablus'tan dönen subayları Çatalca ve Bolayır'a kurmay verdiniz.
 2. **Onları dağıtın: Erzincan, Bağdat, Yemen.**
@@ -178,7 +193,7 @@ Listeyi önünüze koydular. Nereye giderlerse orası bir ay içinde başka bir 
 Harbiye bu gece yürünmesini istiyor. Yol tek, karanlık tam. İki alay birbirinin parolasını bilmiyor.
 [eğer: ordu.o2.ikmal >= 45] Bu kez erin çantasında iki günlük peksimet var. Kurmaylar bunu ilk satıra yazmış.
 [eğer: ordu.o2.ikmal < 45] İki gündür sıcak yemek çıkmadı. Kurmaylar bunu üçüncü sayfaya yazmış.
-💬 nazim_pasa: "Bulgar da ıslanıyor. Derhal ileri!"
+💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Bulgar da ıslanıyor. Derhal ileri!"
 💬 mahmud_muhtar: "Bir gün istiyorum. Karanlıkta kendi askerimize ateş ederiz."
 > Kaynak: [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 27|Hochwächter, *Balkan Savaşı Günlüğü*, p. 27]] · [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 87|Hochwächter, *Balkan Savaşı Günlüğü*, p. 87]] · [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 42|Hochwächter, *Balkan Savaşı Günlüğü*, p. 42]]
 1. **Derhal ilerleyin.** (tarihî)
@@ -189,7 +204,7 @@ Harbiye bu gece yürünmesini istiyor. Yol tek, karanlık tam. İki alay birbiri
    ◦ iz: Kırkkilise'de gece yürüyüşü emrini verdiniz.
 2. **Lüleburgaz–Pınarhisar'da durun, toplar gelsin.**
    `ordu o2 ikmal +10; ordu o2 moral +4; cephe trakya -6`
-   `eger (kisi.nazim_pasa.tutum < 0): kisi nazim_pasa = bosta`
+   `eger (kisi.nazim_pasa.tutum < 45): kisi nazim_pasa = bosta`
    → Muharebe dört gün burada verildi. Bulgar da yoruldu, kimse kimseyi kovalayamadı.
    ◦ iz: Trakya'da taarruzu durdurup Lüleburgaz'da beklediniz.
 3. **Edirne garnizonu yandan vursun.**
@@ -206,7 +221,8 @@ Paşa sis kalkmadan vurmak istiyor. Haritada otuz kilometre güneyde Vardar dar 
 [eğer: arnavutluk = isyan] Arnavut taburları emri aldı, cevap vermedi. İkisi köylerine dönmüş.
 [eğer: arnavutluk = ozerk] Özerklik fermanı Kosova'da okundu. Beylerin çeteleri Zeki Paşa'nın sol yanını tutuyor.
 💬 halepli_zeki: "Sis bizim örtümüz. Öğleye kalırsak topları bizi görür."
-💬 mustafa_kemal: "Ovada redifle meydan muharebesi verilmez. Geçidi tutun, Sırp sayısını kullanamasın."
+💬 [eğer: (sec.gonulluler = 1) & kisi.mahmud_sevket != oldu] mahmud_sevket: "Bu ovayı bilen kurmaylar Derne'de. Geçidi tutun; redifi ovaya çıkarmayın."
+💬 [eğer: sec.gonulluler != 1] mustafa_kemal: "Ovada redifle meydan muharebesi verilmez. Geçidi tutun, Sırp sayısını kullanamasın."
 > Kaynak: [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 34|Hochwächter, *Balkan Savaşı Günlüğü*, p. 34]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 54|Akşin, *Kısa Türkiye Tarihi*, loc. 54]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 262|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 262]]
 1. **Kumanova'da saldırın.** (tarihî)
    `kisi mustafa_kemal tutum -4`
@@ -313,7 +329,7 @@ Terkos'tan Büyükçekmece'ye bir hat. Bir ucu Karadeniz'de, öteki Marmara'da; 
 Bulgar da aç. Topunu öküzle çekiyor, demiryolu arkasında kaldı. Sofya'dan gelen subayların bir kısmı bu hattın yarılamayacağını söylüyor, ama kralları İstanbul'u görmek istiyor.
 [eğer: sec.kolera_sam = 1] Siperde koleralı olanla olmayan yan yana yatıyor. Ayıracak çadır yok.
 [eğer: donanma_hal = halic] Donanma yıllardır Haliç'te bağlı durdu. İki zırhlı römorkörle yerine çekildi, ateş edebiliyor.
-💬 nazim_pasa: "Bu hat dayanmaz. Siyasî bir çözüm bulun, ben imza istemem."
+💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Bu hat dayanmaz. Siyasî bir çözüm bulun, ben imza istemem."
 💬 mahmud_muhtar: "Tabyaları gezdim. Topçu yerinde. Er bir sıcak çorba görürse durur."
 💬 hochwachter: "Bulgar sizin çektiğinizi çekiyor. Üç gün tutun, dördüncüsünü onlar isteyemez."
 > Kaynak: [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 142|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 142]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 242|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 242]] · [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 101|Hochwächter, *Balkan Savaşı Günlüğü*, p. 101]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 54|Akşin, *Kısa Türkiye Tarihi*, loc. 54]] · [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 149|Trotsky, *Balkan Savaşları*, loc. 149]]
@@ -335,14 +351,16 @@ Bulgar da aç. Topunu öküzle çekiyor, demiryolu arkasında kaldı. Sofya'dan 
 
 ### 1912-11 · Avlonya'da bir bayrak
 `id: arnavut_bagimsiz` · `tur: zorunlu` · `yer: ergiri` · `iplik: soz` · `gorsel: Balkan Wars Boundaries.jpg`
-`kosul: harp.balkan = suruyor`
+`kosul: harp.balkan = suruyor & arnavutluk != kayip & !(arnavutluk = sadik & hat.makedonya >= 3)`
 İsmail Kemal Bey Avlonya'da bir evin balkonuna bayrak astı ve bağımsızlık ilan etti. Yanındaki imzaların mürekkebi Viyana'dan, vapuru Roma'dan. Bu adam daha dün Berat mebusuydu, Meclis'te sizin kanunlarınıza oy veriyordu.
-Yanya'da ve İşkodra'da Arnavut taburları hâlâ bizim bayrağın altında dövüşüyor. Sırp Adriyatik'e iki yürüyüş mesafede.
+Yanya'da ve İşkodra'da Arnavut taburları hâlâ bizim bayrağın altında dövüşüyor.
+[eğer: hat.makedonya <= 2] Sırp Adriyatik'e iki yürüyüş mesafede.
+[eğer: hat.makedonya >= 3] Vardar'da hat tutuluyor. İsmail Kemal'in bunu bilip bilmediği telgraftan anlaşılmıyor.
 [eğer: arnavutluk = isyan] Kosova'nın dağlarında zaten bir yıldır sözünüz geçmiyor. Balkondaki bayrak bunu yalnızca görünür kıldı.
 [eğer: arnavutluk = ozerk] Elinizdeki özerklik fermanı henüz geri alınmadı. İsmail Kemal'in ilk telgrafında "padişahımız" kelimesi geçiyor.
-💬 talat: "Harbin ortasında bayrak asmanın bir adı var. Onu telaffuz etmeyelim, ama unutmayalım."
-💬 kamil: "Müstakil bir Arnavutluk, Sırp Arnavutluk'tan iyidir. Kızmayı barıştan sonraya bırakın."
-💬 ismail_kemal: "Sizi terk etmedik. Sırp bizi sizden önce buldu, hepsi bu."
+💬 [eğer: kisi.talat != surgun] talat: "Harbin ortasında bayrak asmanın bir adı var. Onu telaffuz etmeyelim, ama unutmayalım."
+💬 [eğer: kisi.kamil != surgun] kamil: "Müstakil bir Arnavutluk, Sırp Arnavutluk'tan iyidir. Kızmayı barıştan sonraya bırakın."
+💬 [eğer: hat.makedonya <= 2] ismail_kemal: "Sizi terk etmedik. Sırp bizi sizden önce buldu, hepsi bu."
 > Kaynak: [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 7|Hochwächter, *Balkan Savaşı Günlüğü*, p. 7]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 255|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 255]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 55|Akşin, *Kısa Türkiye Tarihi*, loc. 55]]
 1. **Tanımayın, ses de etmeyin.** (tarihî)
    `olgu arnavutluk = kayip; iliski AV +3; iliski SR -3; guven arnavut -4; kisi ismail_kemal tutum -8`
@@ -361,9 +379,11 @@ Yanya'da ve İşkodra'da Arnavut taburları hâlâ bizim bayrağın altında dö
 ### 1912-12 · Boğaz'ın ağzında bir gemi
 `id: averof_1912` · `tur: zorunlu` · `yer: ege_adalari` · `iplik: averof` · `gorsel: Averof painting 1919 Bosporus.jpg`
 `kosul: harp.balkan = suruyor & !(balkan_ittifak = catlak & sec.balkan_kapi = 2)`
-Livorno tezgâhında satılık duran zırhlıyı hatırlıyorsunuz. Adı artık *Averof*, bayrağını da siz belirlediniz: üç yıl önce, pazarlık masasında.
+Livorno tezgâhında satılık duran zırhlıyı hatırlıyorsunuz. Bugün hangi bayrağı çektiğini üç yıl önce, pazarlık masasında siz belirlediniz.
 [eğer: sec.averof_1909 = 1] Gemi bugün Çanakkale'de, bizim filonun başında. Yunan amirali ufukta onu görünce rotasını değiştiriyor.
-[eğer: sec.averof_1909 != 1] Gemi bugün Çanakkale'nin karşısında, Yunan filosunun başında. Tek başına bizim zırhlılardan hızlı.
+[eğer: sec.gemi_geldi = 1] Dümende Sakızlı Yorgi var. Atina onun için ayrı bir beyanname bastı; Yorgi okuyup dümenin altına koydu.
+[eğer: sec.gemi_geldi = 3] İki yıldır Nara'da yatan geminin karinası midye tutmuş. Sürati kâğıttakinden dört mil eksik.
+[eğer: sec.averof_1909 != 1] Gemi, *Averof* adıyla, bugün Çanakkale'nin karşısında, Yunan filosunun başında. Tek başına bizim zırhlılardan hızlı.
 Limni, Midilli, Sakız telgraf çekiyor. Suriye'den gelecek asker denizden gelemiyor; karadan kırk gün.
 [eğer: donanma_hal = halic] Kaptanların yarısı gemisini açık denizde hiç görmedi. Boğaz'ın ağzı onlara okyanus.
 💬 rauf: "*Hamidiye*'yi gece çıkarırım. Beni ararken Boğaz'ı unuturlar."
@@ -371,8 +391,10 @@ Limni, Midilli, Sakız telgraf çekiyor. Suriye'den gelecek asker denizden gelem
 💬 ahmed_izzet: "O toplar siperde işe yarar. Limanda yaramadı."
 > Kaynak: [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 162|Toprak, *Türkiye'de Milli İktisat*, p. 162]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 241|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 241]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 242|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 242]] · [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 7|Hochwächter, *Balkan Savaşı Günlüğü*, p. 7]]
 1. **Filo Boğaz'da kalsın, *Hamidiye* akına çıksın.** (tarihî)
-   `kisi rauf = gorevde; kisi rauf tutum +12; il ege_adalari ~YU; mesruiyet +4; donanma -3`
-   → *Hamidiye* bir gece ışıksız geçti. Memleket haftalarca tek bir geminin nerede olduğunu konuştu; adalar bu arada elden gitti.
+   `kisi rauf = gorevde; kisi rauf tutum +12; mesruiyet +4; donanma -3`
+   `eger (sec.averof_1909 = 1): asayis ege_adalari -12; rumeli_ikmal -4`
+   `eger (sec.averof_1909 != 1): il ege_adalari ~YU`
+   → *Hamidiye* bir gece ışıksız geçti. Memleket haftalarca tek bir geminin nerede olduğunu konuştu; adalardan gelen telgraflar iç sayfada kaldı.
    ◦ iz: Donanmayı Boğaz'da tutup yalnız Hamidiye'yi akına çıkardınız.
 2. **Meydan muharebesi: adaların önüne çıkın.**
    `ordu o1 moral +2`
@@ -393,7 +415,7 @@ Ekimde imzalamadığınız kâğıt geri geldi. Aynı heyet, aynı otel; bu kez 
 İtalya acele etmiyor. Üç aydır Ege'den tek bir asker vapuru geçiremediniz, bunu sizden iyi biliyorlar.
 [eğer: tutan.selanik != OS] Selanik'e yetişmeyen taburlar hâlâ İzmir'de. Şimdi geçseler de inecekleri rıhtım yok.
 💬 noradunkyan: "Ekimde on madde istiyordum. Bugün üç tanesini kurtarabilirsem şapkamı çıkarırım."
-💬 enver: "Üç ay daha dayandılar. Bunu masada bir madde sayın."
+💬 [eğer: kisi.enver != surgun] enver: "Üç ay daha dayandılar. Bunu masada bir madde sayın."
 > Kaynak: [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 260|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 260]] · [[Trablusgarp Savaşı ve Türk-İtalyan İlişkileri (Timothy W. Childs)#p. 247|Childs, *Trablusgarp Savaşı ve Türk-İtalyan İlişkileri*, p. 247]]
 1. **Bu kez imzalayın.**
    `harp trablus dur; olgu trablus = italya; il trablusgarp IT; iliski IT +8; itibar -5; rumeli_ikmal +8`
@@ -412,9 +434,9 @@ Londra'da elçiler Edirne'yi konuşmuyor; çünkü Edirne'ye tren işliyor. Nuru
 [eğer: koltuk = ahrar] Cemiyet'in önde gelenleri bu sabah tebrike geldi. Gözleri sizde değil, yaverinizin tuttuğu kapıdaydı.
 [eğer: koltuk = cemiyet] Kulüpteki gençler "bizim zaferimiz" diyor. Cephedeki kolordu kumandanları bunu gazeteden okudu.
 [eğer: koltuk = saray] Cuma selamlığında halk iki isim bağırdı: önce sizin, sonra bir kumandanın.
-💬 talat: "Meclis'i açın. Zaferi üç yüz mebus paylaşırsa kimse tek başına yiyemez."
-💬 mahmud_sevket: "Zaferi kimse kulübe götürmesin. Orduya tek amir lazım, o da siyasetten uzak."
-💬 enver: "Tebrik ederim. Diyecek başka bir şeyim yok."
+💬 [eğer: kisi.talat != surgun] talat: "Meclis'i açın. Zaferi üç yüz mebus paylaşırsa kimse tek başına yiyemez."
+💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Zaferi kimse kulübe götürmesin. Orduya tek amir lazım, o da siyasetten uzak."
+💬 [eğer: kisi.enver != surgun] enver: "Tebrik ederim. Diyecek başka bir şeyim yok."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 55|Akşin, *Kısa Türkiye Tarihi*, loc. 55]]
 1. **Meclis'i toplayın, Cemiyet'ten nazır alın.**
    `olgu babiali = yok; olgu mesrutiyet = acik; kisi talat = gorevde; kisi talat tutum +8; mesruiyet +10; subay -5`
@@ -433,12 +455,12 @@ Londra'da elçiler Edirne'yi konuşmuyor; çünkü Edirne'ye tren işliyor. Nuru
 `id: babiali_saray` · `tur: zorunlu` · `alternatif` · `yer: istanbul` · `iplik: kisla` · `gorsel: Istanbul Yildiz Palace and Park May 2014 8168.jpg` · `yuva: babiali_1913`
 `kosul: koltuk = saray`
 Çatalca'dan inen subaylar sarayın kapısında. Sayıları iki yüzü geçmez. Ellerinde kılıç değil defter var: tabur tabur kayıp listeleri. Okumaya başladılar, bir saattir bitmedi.
-[eğer: devrim_1908 = bastirildi] Beş yıl önce Rumeli'de dağa çıkanları astırmıştınız. Listeyi okuyan subay onlardan birinin sınıf arkadaşı.
+[eğer: devrim_1908 = bastirildi] Beş yıl önce Rumeli'de dağa çıkanları sürmüştünüz. Listeyi okuyan subay onlardan birinin sınıf arkadaşı.
 [eğer: devrim_1908 = onden] 1908'de Meclis'i onlardan önce siz açmıştınız. Kapıdakilerin bir kısmı bu yüzden silahını kılıfında tutuyor.
 Muhafız kumandanı pencerede. Emir istemiyor, emrin gelmemesini umuyor.
 💬 mabeyinci: "Efendimiz, bir yaylım ateşi yeter. Sabaha avlu yıkanmış olur."
-💬 kamil: "Hükûmeti bana ve hakikî bir Meclis'e verin. Tahtınız kalır, bu kapı bir daha kapanmaz."
-💬 enver: "Edirne'yi isteyenin huzuruna bu listeyle çıkarız. Cevabı akşama kadar bekleriz."
+💬 [eğer: kisi.kamil != surgun] kamil: "Hükûmeti bana ve hakikî bir Meclis'e verin. Tahtınız kalır, bu kapı bir daha kapanmaz."
+💬 [eğer: kisi.enver != surgun] enver: "Edirne'yi isteyenin huzuruna bu listeyle çıkarız. Cevabı akşama kadar bekleriz."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 117|Bardakçı, *Enver*, p. 117]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 41|Akşin, *Kısa Türkiye Tarihi*, loc. 41]]
 1. **Tahtı Reşad'a, hükûmeti Cemiyet'e bırakın.**
    `olgu babiali = basildi; olgu taht = resad; olgu mesrutiyet = acik; kisi enver = gorevde; kisi talat = gorevde; kisi abdulhamid = surgun; koltuk cemiyet; sira babiali_ertesi +1ay`
@@ -460,7 +482,7 @@ Altı büyük devletin 17 Ocak notası Edirne'yi istiyor. Muhalefette olsaydın�
 [eğer: trablus = italya] Trablus'u bırakmamak için iktidardan çekilmeyi düşünmüştünüz. Trablus gitti, siz buradasınız.
 [eğer: kisi.nazim_pasa = gorevde] Nâzım Paşa'nın adamları kışlaları dolaşıyor. Sizden önce davranmak isteyenler var.
 Cavid Bey kasayı masaya ters çevirdi. İçinden iki maaş borcu ve bir Osmanlı Bankası mektubu çıktı.
-💬 enver: "Notayı yırtın. Ordu Edirne'ye yürüyemezse bile, yürümek istediğini bilsinler."
+💬 [eğer: kisi.enver != surgun] enver: "Notayı yırtın. Ordu Edirne'ye yürüyemezse bile, yürümek istediğini bilsinler."
 💬 cavid: "Banka bir kuruş avans vermiyor. Yarın harp açarsanız öbür gün ekmek alamam."
 💬 said_halim: "Yükü bir şuraya bölelim. Tek imza bir adamı öldürür, kırk imza kimseyi."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 55|Akşin, *Kısa Türkiye Tarihi*, loc. 55]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 53|Akşin, *Kısa Türkiye Tarihi*, loc. 53]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 56|Akşin, *Kısa Türkiye Tarihi*, loc. 56]]
@@ -482,9 +504,9 @@ Cavid Bey kasayı masaya ters çevirdi. İçinden iki maaş borcu ve bir Osmanl�
 Dün saraydaki şurada barış denildi. Edirne'nin adı geçerken kimse başını kaldırmadı. Bugün öğleden sonra yokuşta tekbir ve "Edirne!" sesleri var. Önde Enver Bey. Muhafız taburu yerinde yok, kumandanı da.
 Aşağıda silah sesi. Nâzım Paşa koridora çıkıyor.
 [eğer: sec.c8_firtina = 2] Ekimde Çorlu'ya çekilme emri vermiştiniz. "Korkaklar" sözü o gün bu yokuşta doğdu, bugün merdivene ulaştı.
-[eğer: kisi.enver.tutum >= 20] Enver Bey'in kapıyı vurarak gireceğini düşünüyorsunuz. Tanıdığınız adam vurur.
-💬 kamil: "Bana ne yazacağımı söylemesinler. Kalemim var, imzam da. Yalnız kimin zoruyla olduğunu yazarım."
-💬 nazim_pasa: "Bunlar bana söz vermişti! Beni aldattılar!"
+[eğer: kisi.enver.tutum >= 60] Enver Bey'in kapıyı vurarak gireceğini düşünüyorsunuz. Tanıdığınız adam vurur.
+💬 [eğer: kisi.kamil != surgun] kamil: "Bana ne yazacağımı söylemesinler. Kalemim var, imzam da. Yalnız kimin zoruyla olduğunu yazarım."
+💬 [eğer: kisi.nazim_pasa != oldu] nazim_pasa: "Bunlar bana söz vermişti! Beni aldattılar!"
 💬 [eğer: ordu.o1.moral >= 40] mahmud_muhtar: "Taburun kumandanını sabah değiştirdik. Yenisi emir bekliyor, sizden."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 55|Akşin, *Kısa Türkiye Tarihi*, loc. 55]] · [[Enver (Murat Bardakçı)#p. 116|Bardakçı, *Enver*, p. 116]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 24|Cemal Paşa, *Hatıralar*, p. 24]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 26|Cemal Paşa, *Hatıralar*, p. 26]]
 1. **İstifayı yazın.** (tarihî)
@@ -495,7 +517,7 @@ Aşağıda silah sesi. Nâzım Paşa koridora çıkıyor.
    `olgu babiali = onlendi; kisi enver = surgun; kisi talat = bosta; ordu o2 moral -8; ordu o1 guc -3; mesruiyet -8`
    → Demir kapı kapandı, yokuş akşama kadar dolu kaldı. Edirne'yi veren kâğıtta artık yalnız sizin adınız var.
    ◦ iz: 23 Ocak'ta Babıâli'nin kapısını Enver Bey'e kapattınız.
-3. **Talat'ı içeri alın: ortak kabine, sadaret Mahmud Şevket'in.** [koşul: kisi.talat.tutum >= 0]
+3. **Talat'ı içeri alın: ortak kabine, sadaret Mahmud Şevket'in.** [koşul: kisi.talat.tutum >= 40]
    `olgu babiali = onlendi; kisi mahmud_sevket = gorevde; kisi talat = gorevde; kisi nazim_pasa = bosta; kisi kamil = bosta; ordu o2 moral +5; kisi enver tutum -5; koltuk ahrar`
    → Talat Bey merdiveni yalnız çıktı, şapkasını masaya koydu. Bir saat sonra pencereden kalabalığa el salladınız, yan yana.
    ◦ iz: Baskın günü Talat Bey'i içeri alıp ortak kabine kurdunuz.
@@ -507,11 +529,11 @@ Aşağıda silah sesi. Nâzım Paşa koridora çıkıyor.
 [eğer: kisi.nazim_pasa = oldu] Nâzım Paşa'nın cenazesi parlak oldu. Bütün erkân yürüdü. Tetiği çeken de o sabah vazifesinin başındaydı.
 Avrupa gazeteleri "çete" diyor. İçerideki muhalif gazeteciler henüz bir şey demiyor; ne diyecekleri bugün vereceğiniz emre bağlı.
 💬 cemal: "Salıverelim. İçerideki adam kahraman olur, dışarıdakini ben izlerim."
-💬 talat: "Sabahaddin'e de gidelim. Vatan için uzanan her eli öperiz; sonra hangi el kimin, bakarız."
+💬 [eğer: kisi.talat != surgun] talat: "Sabahaddin'e de gidelim. Vatan için uzanan her eli öperiz; sonra hangi el kimin, bakarız."
 💬 yakup_cemil: "Yarım iş yapılmaz. Bizi asacak olanları biz bırakıyoruz."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 56|Akşin, *Kısa Türkiye Tarihi*, loc. 56]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 24|Cemal Paşa, *Hatıralar*, p. 24]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 26|Cemal Paşa, *Hatıralar*, p. 26]]
 1. **Muhalifleri salıverin, af ve milli birlik ilan edin.** (tarihî)
-   `mesruiyet +7; kisi sabahaddin tutum +5; kisi cemal tutum +6; asayis istanbul +4; guven turk +3`
+   `mesruiyet +7; kisi sabahaddin tutum +5; kisi cemal tutum +6; kisi enver tutum -5; subay +7; asayis istanbul -4; guven turk +3`
    → Müdafaa-i Milliye Cemiyeti iane defteri açtı. İlk sayfada iki eski mahpusun imzası var.
    ◦ iz: Babıâli Baskını'ndan sonra muhalifleri affettiniz.
 2. **Tetiği çekenleri yargılayın.**
@@ -528,10 +550,13 @@ Avrupa gazeteleri "çete" diyor. İçerideki muhalif gazeteciler henüz bir şey
 `id: edirne_kurtarma` · `tur: harekat` · `cephe: trakya` · `yer: edirne` · `iplik: tabur` · `gorsel: Edirne view Üç Şerefeli Mosque.jpg`
 `kosul: harp.balkan = suruyor & hat.trakya <= 2 & tutan.edirne = OS`
 Edirne dördüncü ayında. Şükrü Paşa'nın telsizi un sayısını veriyor, sonra susuyor. Halkın ağaç kabuğu yediği söyleniyor.
-Gelibolu'da bir kolordu hazır, kurmayları Fethi ile Mustafa Kemal. Denizde ikinci bir kolordu var, kurmayı Enver. Plan ikisinin aynı saatte vurmasına bağlı. Saatleri ayarlayacak kimse iki tarafta da kıdemli değil.
+Gelibolu'da bir kolordu hazır. Denizde ikinci bir kolordu var, vapurlarda bekliyor.
+[eğer: sec.gonullu_donus = 1] İlkinin kurmayı Mustafa Kemal, ikincisininki Enver; ikisini de Trablus'tan dönünce buraya siz verdiniz.
+[eğer: sec.gonullu_donus = 2] Trablus'tan dönen subayları Erzincan'a ve Bağdat'a yollamıştınız. İki kolordunun kurmay masasında bugün boş iskemle var.
+ Plan ikisinin aynı saatte vurmasına bağlı. Saatleri ayarlayacak kimse iki tarafta da kıdemli değil.
 [eğer: sec.harekat_kirkkilise = 3] Ekimde garnizonu kaleden çıkarmıştınız. Dönmeyenlerin yerinde şimdi nöbeti çocuklar tutuyor.
 [eğer: babiali = basildi] Bu koltuğa Edirne'yi kurtarmak için oturdunuz. Yokuşta bunu bağıranlar şimdi takvim soruyor.
-💬 enver: "Bolayır'dan onlar, Şarköy'den ben. Akşama aralarında buluşuruz."
+💬 [eğer: kisi.enver != surgun] enver: "Bolayır'dan onlar, Şarköy'den ben. Akşama aralarında buluşuruz."
 💬 ahmed_izzet: "Bu orduyu bu kış harcarsanız yazın elinizde ordu bulunmaz. Yazın lazım olacak."
 💬 cavid: "Bir taarruzun parası var, ikisinin yok. Hangisi olduğunu şimdi söyleyin."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 57|Akşin, *Kısa Türkiye Tarihi*, loc. 57]] · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 86|Allawi, *Irak Kralı I. Faysal*, p. 86]] · [[Enver (Murat Bardakçı)#p. 121|Bardakçı, *Enver*, p. 121]]
@@ -551,6 +576,31 @@ Gelibolu'da bir kolordu hazır, kurmayları Fethi ile Mustafa Kemal. Denizde iki
    ◦ iz: Edirne'yi garnizonunu kurtarmak şartıyla teslim ettiniz.
 ? Tarihte: Şarköy çıkarması gecikti, iki hareket de durduruldu; Edirne 26 Mart'ta teslim oldu. [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 57|Akşin, *Kısa Türkiye Tarihi*, loc. 57]]
 
+### 1913-03 · Hat tutunca
+`id: hat_tutunca` · `tur: zorunlu` · `alternatif` · `yer: edirne` · `iplik: tabur` · `gorsel: Edirne view Üç Şerefeli Mosque.jpg`
+`kosul: harp.balkan = suruyor & hat.trakya >= 3`
+Edirne'nin fırınları çalışıyor. Cephe ekimden beri şehrin batısında duruyor ve karşı siperden ilk defa bir subay beyaz mendille geldi. Yanında üç gazete, bir de soru getirdi: Kim yorulana kadar sürecek?
+Kaybetmediğiniz bir harbin de bedeli var. Hastaneler dolu, Anadolu'da tarlalar ikinci bahara ekilmeden giriyor.
+[eğer: sec.kolera_sam = 1] Ekimde kolerayla gelen taburların mezarları istasyonun arkasında üç sıra oldu.
+[eğer: sec.kolera_sam = 3] Haydarpaşa'daki çadırlar ekimden beri açık. Bu orduda kurşundan ölen, hastalıktan ölenden çok; doktorlar bununla övünüyor.
+[eğer: sec.terhis_1912 = 3] Mevzilerin çoğu eylüldeki manevrada yürüdüğünüz sırtlar. Krokiler o günden.
+💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Bir hamle daha verirsem masaya haritayla gideriz. Vermezsem orduyla."
+💬 cavid: "Her hafta bir yıllık mektep bütçesi. Bunu askere söylemeyin, bana sorun."
+💬 noradunkyan: "Mendille gelen subayı geri yollamayın. Londra'da ondan daha az yetkili adamlarla konuşuyoruz."
+> Kaynak: [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 142|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 142]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 55|Akşin, *Kısa Türkiye Tarihi*, loc. 55]] · Edirne'nin düşmediği bu bahar kurgudur.
+1. **Son bir taarruz.**
+   `cephe trakya +14; cephe makedonya +6; ordu o2 guc -9; ordu o2 ikmal -8; hazine -8; guven turk -4`
+   → İki tepe ve bir köprü alındı. Köprünün adını gazeteler yanlış yazdı, alanların adını hiç yazmadı.
+   ◦ iz: Trakya hattı tutarken 1913 baharında bir taarruz daha istediniz.
+2. **Mendille gelen subaya cevap verin: siperler sussun, masa kurulsun.**
+   `iliski BU +8; iliski IN +5; mesruiyet -5; ordu o2 moral -5; kisi enver tutum -10; ordu o2 guc +3`
+   → Üç hafta top atılmadı. İki siperin arasındaki tarlayı kimin ekeceği konuşuldu; kimse ekmedi.
+   ◦ iz: Trakya'da hat tutarken siperleri susturup masa istediniz.
+3. **Redifleri ekime yollayın, hattı nizamiyeye bırakın.**
+   `ordu o2 guc -7; hazine +7; guven turk +8; mesruiyet +4; cephe trakya -5; cephe makedonya -4`
+   → Sivaslı rediflerin treni gece kalktı. Bulgar ataşesi vagonları saydı, sabaha karşı hat iki yerde birden yoklandı.
+   ◦ iz: Harp bitmeden redifleri tarlaya, ekime yolladınız.
+
 ### 1913-03 · Şükrü Paşa'nın son telgrafı
 `id: edirne_dustu` · `tur: tepki` · `yer: edirne` · `iplik: tabur` · `gorsel: Edirne city emblem.png`
 `kosul: harp.balkan = suruyor & tutan.edirne = OS & hat.trakya <= 2`
@@ -559,7 +609,7 @@ Birazdan size resmî haber gelecek. Ondan önce Şükrü Paşa'ya son bir emir y
 [eğer: sec.edirne_kurtarma = 1] Şubatta Bolayır'da kaybedilen taburlar bugün Çatalca'da eksik. Yeni bir taarruz teklif eden çıkmadı.
 [eğer: sec.edirne_kurtarma = 2] Çatalca'dan yürüyen ordu Edirne'yi ufukta gördü, içeri giremedi. Artık yedek yok.
 💬 sukru_pasa: "Ekmek bitti, cephane bitmedi. Ne yapacağımı biliyorum; yalnız sizin de bildiğinizi göreyim."
-💬 mahmud_sevket: "Beş ay dayandı. Ondan altıncısını istemeye yüzüm yok."
+💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Beş ay dayandı. Ondan altıncısını istemeye yüzüm yok."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 57|Akşin, *Kısa Türkiye Tarihi*, loc. 57]] · [[Balkan Savaşı Günlüğü (Gustav von Hochwächter)#p. 42|Hochwächter, *Balkan Savaşı Günlüğü*, p. 42]]
 1. **"Vicdanınızla hareket ediniz" yazın.** (tarihî)
    `il edirne ~BU; ordu o2 guc -6; ordu o2 moral -4; mesruiyet -6; kisi sukru_pasa tutum +4`
@@ -582,12 +632,15 @@ Mütarekeyi onlar istedi. Büyük devletler harpten önce sınırların değişm
 [eğer: harp_1897 = bos_zafer] 1897'de Atina yolu açıkken de böyle durdurulmuştunuz. O masada kazanılan harpten geriye bir tazminat makbuzu kaldı.
 [eğer: rumeli_ordusu = tam] Taburları terhis etmediğiniz için ordu hâlâ yerinde. Elçiler masaya oturmadan önce onun mevcudunu soruyor.
 Zafer alaylarından geriye tek soru kaldı: ne istiyorsunuz?
-💬 mahmud_sevket: "Tazminat ve dağ geçitleri. Bir daha geldiklerinde yokuş çıksınlar."
-💬 kamil: "Toprağı size yedirmezler. Gümrüğü isteyin; ona hazırlıksızlar."
-💬 talat: "Rumeli'yi öyle idare edelim ki, üç yıl sonra yine kazanmak zorunda kalmayalım."
+[eğer: sec.sofya_esik = 1] Eylülde kopardığınız imza bu masanın yarısını kurdu. Dışarıda kalan komşu kendine teşekkür edilmesini bekliyor.
+[eğer: hat_93 = ayastefanos] 1878'de Rus çadırlarının kurulduğu düzlükten bu ay kazanan bir ordunun trenleri geçiyor.
+Berlin ile Londra'nın ataşeleri aynı akşam aynı soruyu sordu, birbirlerinden habersiz: Bu ordu bir sonraki harpte nerede duracak? Bir sonraki harbin adını ikisi de söylemedi.
+💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Tazminat ve dağ geçitleri. Bir daha geldiklerinde yokuş çıksınlar."
+💬 [eğer: kisi.kamil != surgun] kamil: "Toprağı size yedirmezler. Gümrüğü isteyin; ona hazırlıksızlar."
+💬 [eğer: kisi.talat != surgun] talat: "Rumeli'yi öyle idare edelim ki, üç yıl sonra yine kazanmak zorunda kalmayalım."
 > Kaynak: [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 17|Durgun, *Balkan Harbi'nde Ulaştırma*, p. 17]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 56|Akşin, *Kısa Türkiye Tarihi*, loc. 56]]
 1. **Toprak istemeyin: gümrük, postane, müfettişler gitsin.**
-   `olgu makedonya = islahat; iliski IN +5; iliski FR +4; sanayi +8; guven bulgar +5; mesruiyet -3`
+   `olgu makedonya = islahat; iliski IN +5; iliski FR +4; sanayi +8; guven bulgar +5; mesruiyet -6; ordu o5 moral -8; iliski AL -5`
    `olgu balkan_sonuc = zafer; olgu rumeli_ordusu = saglam; harp balkan dur; baris londra`
    → Elçiler toprak pazarlığına hazırlanmıştı. Gümrük faslı okununca Fransız müsteşar gözlüğünü çıkardı.
    ◦ iz: Balkan zaferinden toprak yerine gümrük ve ıslahat hakkı istediniz.
@@ -608,12 +661,15 @@ Zafer alaylarından geriye tek soru kaldı: ne istiyorsunuz?
 ### 1913-05 · Bölünen Makedonya
 `id: hesap_beraberlik` · `tur: zorunlu` · `alternatif` · `yer: gumulcine` · `iplik: tabur` · `gorsel: Balkan Wars Boundaries.jpg` · `yuva: hesap_1913`
 `kosul: hat.trakya >= 2 | (hat.makedonya >= 2 & hat.trakya >= 1)`
-İki tarafın siperinde de aynı çorba kaynıyor; içinde ot var. Vardar gitti. Ordu ise yerinde duruyor, sancakları ve top numaralarıyla.
+İki tarafın siperinde de aynı çorba kaynıyor; içinde ot var.
+[eğer: hat.makedonya <= 1] Vardar gitti. Ordu ise yerinde duruyor, sancakları ve top numaralarıyla.
+[eğer: hat.makedonya >= 2] Vardar'da iki taraf da aynı köprüye bakıyor. Ne onlar geçebildi ne siz.
+[eğer: tutan.selanik = OS] Selanik rıhtımında hâlâ Osmanlı kolcusu geziyor. Atina bu yüzden her gün yeni bir harita gönderiyor.
 [eğer: tutan.edirne = OS] Edirne bizde. Londra'daki haritada çizgi bu yüzden iki kez silindi.
 [eğer: tutan.selanik != OS] Selanik'te Yunan ve Bulgar nöbetçileri aynı köprünün iki başında. Birbirlerine sırtlarını dönmüyorlar.
 Kalem sizde sayılır. Sınırı nehre mi çekersiniz, bayrağa mı, kasaya mı?
 💬 ahmed_izzet: "Karasu'ya dayanın. Nehir siperden ucuzdur."
-💬 enver: "Bir taarruz daha. Onlar bizden önce acıkacak."
+💬 [eğer: kisi.enver != surgun] enver: "Bir taarruz daha. Onlar bizden önce acıkacak."
 💬 cavid: "İki ay daha harp, bir yıllık bütçe. Bu imza bana Paris'te kapı açar."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 55|Akşin, *Kısa Türkiye Tarihi*, loc. 55]]
 1. **Sınır Karasu olsun: Dedeağaç bizde, Makedonya onların.**
@@ -639,7 +695,7 @@ Londra'da biri cetvelle bir çizgi çekti: Midye'den Enez'e. Edirne çizginin ö
 [eğer: koltuk = ahrar | koltuk = saray] İmza sizden istenecek, suç da. Kulüpler şimdiden sizin adınızı ezberletiyor.
 Adaların ne olacağına altı elçi karar verecek.
 Kâğıdın altında üç satırlık yer bırakmışlar. Şart yazmak için değil, mühür için.
-💬 mahmud_sevket: "İmzalayalım. Ordunun nefes alması bir vilayetten kıymetli artık."
+💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "İmzalayalım. Ordunun nefes alması bir vilayetten kıymetli artık."
 💬 fethi: "Bu bozgunun bir muhasebesi olmazsa Cemiyet de kalmaz, ordu da."
 💬 cavid: "Madem veriyoruz, yanına bir fatura koyalım: gümrük, postaneler, kapitülasyonlar."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 55|Akşin, *Kısa Türkiye Tarihi*, loc. 55]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 56|Akşin, *Kısa Türkiye Tarihi*, loc. 56]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 57|Akşin, *Kısa Türkiye Tarihi*, loc. 57]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 69|Akşin, *Kısa Türkiye Tarihi*, loc. 69]]
@@ -707,23 +763,25 @@ Kâğıdın altında üç satırlık yer bırakmışlar. Şart yazmak için değ
 
 ### 1913-06 · Divanyolu'nda bir otomobil
 `id: suikast_1913` · `tur: zorunlu` · `yer: istanbul` · `iplik: kisla` · `gorsel: Mahmud Shevket Pasha.png`
-İhbar bir haftadır masada. Beyoğlu'nda, İngiliz uyruklu bir kadının evinde Yüzbaşı Çerkez Kâzım ve arkadaşları oturuyor. Arkalarında bir damadın adı geçiyor: Salih Paşa. Sadrazamın otomobili her gün aynı saatte Harbiye'den çıkıp aynı yoldan Babıâli'ye iniyor.
+İhbar bir haftadır masada. Beyoğlu'nda, İngiliz uyruklu bir kadının evinde Yüzbaşı Çerkez Kâzım ve arkadaşları oturuyor. Arkalarında bir damadın adı geçiyor: Salih Paşa. Mahmud Şevket Paşa'nın otomobili her gün aynı saatte Harbiye'den çıkıp aynı yoldan Babıâli'ye iniyor.
 [eğer: babiali = basildi] Beş ay önce o koridorda ölen Nâzım Paşa'nın hesabını sormak istiyorlar.
 [eğer: babiali = onlendi] Bu kez raporda iki grup var. Kapıyı yüzlerine kapattığınız fedailer de aynı otomobilin saatini öğrenmiş.
+[eğer: babiali = yok & balkan_sonuc = zafer] Baskın olmadı, harp kazanıldı. Yine de bir masa Paşa'yı suçlu bulmuş: zaferi onun resmiyle satan gazeteyi yırtmışlar.
+[eğer: babiali = yok & balkan_sonuc = bozgun] Ocakta yokuşta kimse yürümedi. Yürümeyenler o günden beri birbirini suçluyor, şimdi suçlu olarak Paşa'da anlaştılar.
 [eğer: kisi.mahmud_sevket != gorevde] Mahmud Şevket Paşa görevde değil, ama listenin başında yine o var. Ordu onun adını duyunca ayağa kalkıyor.
 💬 cemal: "Aralarında iki adamım oturuyor. Bu gece alayım, sabah elçi bağırsın."
-💬 mahmud_sevket: "Ben bir korkak gibi yol mu değiştireceğim? İş olacağına varır."
-💬 talat: "Elçiliğin kapısını kırarsak dört devlet birden nota verir. Bir çaresini bulalım, sessizce."
+💬 [eğer: kisi.mahmud_sevket != oldu] mahmud_sevket: "Ben bir korkak gibi yol mu değiştireceğim? İş olacağına varır."
+💬 [eğer: kisi.talat != surgun] talat: "Elçiliğin kapısını kırarsak dört devlet birden nota verir. Bir çaresini bulalım, sessizce."
 > Kaynak: [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 41|Cemal Paşa, *Hatıralar*, p. 41]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 42|Cemal Paşa, *Hatıralar*, p. 42]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 54|Cemal Paşa, *Hatıralar*, p. 54]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 58|Akşin, *Kısa Türkiye Tarihi*, loc. 58]] · [[Son Osmanlılar (Murat Bardakçı)#p. 74|Bardakçı, *Son Osmanlılar*, p. 74]] · [[Enver (Murat Bardakçı)#p. 120|Bardakçı, *Enver*, p. 120]]
-1. **İhbarı izleyin, sadrazam yoluna devam etsin.** (tarihî)
+1. **İhbarı izleyin, Paşa yoluna devam etsin.** (tarihî)
    `kisi mahmud_sevket = oldu; kisi said_halim = gorevde; kisi damat_salih = oldu; kisi sabahaddin = surgun; olgu mesrutiyet = tatil; iliski FR -8; iliski IN -8; mesruiyet -4; subay +4`
    → Yol bir cenaze yüzünden kapandı, otomobil durdu. Damat Salih Paşa'nın karısı saraya kadar gitti; darağacı yine de kuruldu.
    ◦ iz: Suikast ihbarını bildiğiniz halde Mahmud Şevket Paşa'nın yolunu değiştirmediniz.
 2. **Evi bu gece basın, elçiliğe rağmen.**
    `kisi mahmud_sevket = gorevde; kisi mahmud_sevket tutum +6; kisi damat_salih = surgun; iliski IN -14; kisi cemal tutum +10; kisi enver tutum -4; itibar -4`
-   → İki saat silah atıldı. Sadrazam ertesi sabah aynı yoldan geçti ve otomobilin camını indirtti.
+   → İki saat silah atıldı. Paşa ertesi sabah aynı yoldan geçti ve otomobilin camını indirtti.
    ◦ iz: İngiliz elçiliğine rağmen suikastçıların evini bastırdınız.
-3. **Damadı Avrupa'ya yollayın, sadrazamı evde tutun, affı genişletin.**
+3. **Damadı Avrupa'ya yollayın, Paşa'yı evde tutun, affı genişletin.**
    `kisi damat_salih = surgun; kisi sabahaddin tutum +12; olgu mesrutiyet = acik; kisi enver tutum -10`
    `eger (guven.turk >= 45 & mesruiyet >= 45): kisi mahmud_sevket = gorevde`
    `eger (!(guven.turk >= 45 & mesruiyet >= 45)): kisi mahmud_sevket = oldu; kisi said_halim = gorevde`
@@ -737,7 +795,9 @@ Humus mebusu Abdülhamid Zahravi Paris'te, Coğrafya Cemiyeti'nin salonunda bir 
 [eğer: balkan_sonuc = bozgun] Rumeli gitti. Bu imparatorluğun yarısından çoğu artık Arapça konuşuyor; dilekçe mahkemede hâlâ Türkçe yazılıyor.
 [eğer: yemen = anlasma] İmam Yahya'ya verdiğiniz fermanın bir sureti salonda elden ele dolaşmış. "Ona verilen bize neden verilmez?" diye sormuşlar.
 [eğer: arnavutluk = kayip] Arnavut'a sözü geç vermiştiniz. Avlonya'daki bayrağın tarihi salonda herkesin aklında.
-💬 talat: "Birkaç âyan sandalyesi, mektepte Arapça. Ucuza gelir, geç kalırsak ucuza gelmez."
+[eğer: trablus = satildi] Bir hatip Trablus'un kaça satıldığını sordu. Rakamı bilenler çıktı.
+[eğer: trablus = direnis] Kürsüye Trablus'ta hâlâ dövüşen bir şeyhin mektubu getirildi. Salon onu ayakta dinledi, sizin de alkışlandığınız tek an oydu.
+💬 [eğer: kisi.talat != surgun] talat: "Birkaç âyan sandalyesi, mektepte Arapça. Ucuza gelir, geç kalırsak ucuza gelmez."
 💬 cemal: "Hepsini izlettim. Mektepli, terbiyeli, sabırsız. Fransız salonu bedava vermiş, bunu unutmam."
 💬 zahravi: "Ayrılmak isteyen Paris'e değil, Kahire'ye gider. Biz size yazıyoruz."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 69|Akşin, *Kısa Türkiye Tarihi*, loc. 69]] · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 83|Allawi, *Irak Kralı I. Faysal*, p. 83]] · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 82|Allawi, *Irak Kralı I. Faysal*, p. 82]]
@@ -746,23 +806,50 @@ Humus mebusu Abdülhamid Zahravi Paris'te, Coğrafya Cemiyeti'nin salonunda bir 
    → Zahravi âyan rozetiyle döndü. Arkadaşlarının yarısı onu rıhtımda karşıladı, öteki yarısı mektuplarına cevap vermedi.
    ◦ iz: Paris'teki Arap kongresiyle uzlaşıp Arapçayı mekteplere soktunuz.
 2. **Vilayet kanunu çıkarın: meclis, yerli asker, yerli vergi.** [koşul: koltuk = ahrar | mesrutiyet = acik]
-   `olgu arap_siyaseti = rahat; guven arap +18; kisi sabahaddin tutum +10; kisi zahravi = gorevde; ordu o1 guc -4; hazine -8; guven turk -5`
+   `olgu arap_siyaseti = ozerk; guven arap +18; kisi sabahaddin tutum +10; kisi zahravi = gorevde; ordu o1 guc -4; hazine -8; guven turk -5`
    → Beyrut meclisi ilk oturumda rıhtım rüsumunu konuştu. Maliye, gelmeyen paranın yazısını aynı gün gördü.
    ◦ iz: Arap vilayetlerine meclis ve yerli askerlik hakkı verdiniz.
 3. **Kongreye katılanları memuriyetten çıkarın.**
-   `kisi zahravi = surgun; guven arap -15; iliski FR -5; kisi serif_huseyin tutum -10; asayis suriye -8; subay -4`
+   `olgu arap_siyaseti = merkez; kisi zahravi = surgun; guven arap -15; guven turk +4; asayis beyrut +4; iliski FR -5; kisi serif_huseyin tutum -10; asayis suriye -8; subay -4`
    → On altı memur, dört subay. Subaylar üniformayı çıkardı, birbirlerinin adresini aldı.
    ◦ iz: Paris'teki kongreye katılan Arapları memuriyetten çıkardınız.
 ? Tarihte: Hükûmet mektepte ve mahkemede Arapçaya yol verdi, Araplardan âyan üyeleri seçti. [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 69|Akşin, *Kısa Türkiye Tarihi*, loc. 69]]
 
+### 1913-07 · Yenilenlerin kavgası
+`id: ikinci_balkan_zafer` · `tur: zorunlu` · `alternatif` · `yer: selanik` · `iplik: tabur` · `gorsel: KingFerdinand I Portrait.jpg` · `yuva: temmuz_1913`
+`kosul: balkan_sonuc = zafer | (balkan_ittifak = catlak & sec.balkan_kapi = 1) | (balkan_sonuc = beraberlik & tutan.edirne = OS)`
+Harp bitti, müttefikler hesaplaşıyor. Belgrad Sofya'yı, Sofya Atina'yı suçluyor; üçü birden Petersburg'a kırgın. Ganimet beklendiği kadar çıkmayınca fatura paylaşılıyor.
+[eğer: balkan_sonuc = zafer] Bizim ordular Rumeli'de, terhis edilmemiş, talimli. Viyana'da ve Petersburg'da haritalar yeniden çizildi; Osmanlı kolordularının üstünde artık soru işareti yok.
+[eğer: balkan_sonuc = beraberlik] Makedonya bölündü, ordu bölünmedi. Edirne'nin batısındaki siperlerde nöbet değişiyor, toplar yerinde.
+[eğer: balkan_ittifak = catlak & sec.balkan_kapi = 1] Sofya eylüldeki imzanın hatırına Meriç'te kaldı. Edirne'nin karşısındaki Bulgar nöbetçisi bizimkilerle aynı kuyudan su çekiyor.
+[eğer: tutan.selanik = OS] Selanik limanına bu hafta bir Avusturya, bir İngiliz, bir Alman gemisi demirledi. Üçünün de kömür ihtiyacı yok.
+[eğer: donanma_hal = dretnot] İngiliz tersanesi ilk dretnotun fotoğrafını yolladı. Atina aynı fotoğrafı bizden önce almış.
+Bir sonraki kavganın Balkanlar'da çıkacağını elçilerin hepsi söylüyor. Bu kavgayı önleyecek kuvvetiniz yok; o gün nerede duracağınızı seçecek kuvvetiniz var.
+💬 ahmed_izzet: "Kazanan ordu iki yıl içinde eskir. Ya şimdi besleyin ya şimdi küçültün; ortası pahalıdır."
+💬 cavid: "Bir harp kazandık diye Paris faizi yarım puan indirdi. İkincisini kazanmaya param yok."
+💬 fethi: "Sofya bugün yalnız. Yalnız devlet, elini tutanı unutmaz; tutmayanı da."
+> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 56|Akşin, *Kısa Türkiye Tarihi*, loc. 56]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 68|Cemal Paşa, *Hatıralar*, p. 68]] · Osmanlı'nın Rumeli'de ayakta kaldığı 1913 kurgudur.
+1. **Orduyu silah altında tutun; Rumeli'de iki yıl daha.**
+   `olgu rumeli_ordusu = saglam; hazine -14; ordu o2 guc +6; ordu o5 guc +6; mesruiyet -5; iliski AV -4; iliski RU -4`
+   → Terhis bekleyen erler bir yıl daha kaldı. Berlin askerî ataşesini bir yarbaydan bir generale yükseltti.
+   ◦ iz: Balkan Harbi'nden sonra Rumeli ordularını silah altında tuttunuz.
+2. **Sofya'yla savunma antlaşması: Meriç'te kimse kimseye ateş etmesin.**
+   `iliski BU +18; iliski SR -10; iliski RU -8; iliski YU -6; guven bulgar +6; guven turk -5; ordu o2 guc -4`
+   → İmzayı General Savof attı, kalemi cebine koydu. Belgrad'ın sefiri o akşam Rus sefaretinde yemek yedi.
+   ◦ iz: Balkan Harbi'nin ertesinde Bulgaristan'la savunma antlaşması yaptınız.
+3. **Orduyu yarıya indirin, zaferi borçlanmadan ödeyin.**
+   `olgu rumeli_ordusu = terhis; hazine +12; borc -8; sanayi +5; ordu o2 guc -10; ordu o5 guc -10; iliski IN +5; iliski FR +6; subay +8`
+   → Trenler bu defa bandoyla uğurlandı. Paris bir taksiti erteledi; Selanik kışlasının üçte biri mektep oldu.
+   ◦ iz: Balkan Harbi'nden sonra orduyu küçültüp borç ödediniz.
+
 ### 1913-07 · Müttefikler birbirine girince
-`id: ikinci_balkan` · `tur: zorunlu` · `yer: edirne` · `iplik: tabur` · `gorsel: KingFerdinand I Portrait.jpg`
+`id: ikinci_balkan` · `tur: zorunlu` · `yer: edirne` · `iplik: tabur` · `gorsel: KingFerdinand I Portrait.jpg` · `yuva: temmuz_1913`
 Bulgaristan ganimeti paylaşamadı, eski dostlarına saldırdı ve üç haftada yenildi. Romen süvarisi Sofya yolunda. Trakya'da Bulgar askeri kalmadı; köylüler boş karakolların kiremidini söküyor.
 [eğer: tutan.edirne != OS] Edirne'nin kapısında nöbetçi yok. Londra ise Midye–Enez'i geçerseniz İstanbul'u da kaybedeceğinizi söylüyor.
 [eğer: tutan.edirne = OS] Edirne zaten bizde. Bugünkü soru Meriç'in öte yakası.
 [eğer: sec.edirne_kurtarma = 3] Şubatta kaleyi verip garnizonu kurtarmıştınız. Yürüyecek ordunun yarısı o garnizon.
 [eğer: tutun = milli | tutun = devlet] Reji'nin müdürü Mösyö Weyl yine geldi. Yıllar önce kapıda bıraktığınız şirket, bir buçuk milyon lirayla içeri girmek istiyor.
-💬 enver: "Bize yalnız 'yürü' deyin. Edirne'ye bir gecede varırım."
+💬 [eğer: kisi.enver != surgun] enver: "Bize yalnız 'yürü' deyin. Edirne'ye bir gecede varırım."
 💬 ahmed_izzet: "İki sorum var. Siyasî tehlike nedir? Ordunun ekmek parası nerede?"
 💬 weyl: "Bir buçuk milyon lira, bu hafta. Karşılığında on beş yıl; tütünü siz zaten bize alıştırdınız."
 > Kaynak: [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 66|Cemal Paşa, *Hatıralar*, p. 66]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 67|Cemal Paşa, *Hatıralar*, p. 67]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 68|Cemal Paşa, *Hatıralar*, p. 68]] · [[Enver (Murat Bardakçı)#p. 120|Bardakçı, *Enver*, p. 120]] · [[Enver (Murat Bardakçı)#p. 121|Bardakçı, *Enver*, p. 121]]
@@ -791,7 +878,7 @@ Bulgaristan ganimeti paylaşamadı, eski dostlarına saldırdı ve üç haftada 
 
 ### 1913-08 · Anahtarı geri isteyenler
 `id: garbi_haber` · `tur: tepki` · `yer: edirne` · `iplik: soz` · `gorsel: Edirne view Üç Şerefeli Mosque.jpg`
-`kosul: tutan.edirne = OS`
+`kosul: balkan_sonuc = edirne & tutan.edirne = OS`
 Edirne'ye ordu girdikten bir hafta sonra ahali girdi. Kış boyunca İstanbul camilerinde yatanlar anahtarlarını getirmiş. Bazı kapılar açılıyor; bazılarının arkasında başka bir aile var, o da yazın nereden kaçtıysa oradan gelmiş.
 Bulgar köylerinden kaçmayıp kalanlar da kapılarını içeriden sürgüledi. Geçen kış o köylerden kimin ne yaptığını herkes biliyor, ya da bildiğini söylüyor.
 [eğer: muhacir = iskan] İskân komisyonunun defteri burada işe yaradı. Kimin evi kimin, iki sütunda yazılı.
@@ -816,7 +903,7 @@ Bulgar köylerinden kaçmayıp kalanlar da kapılarını içeriden sürgüledi. 
 
 ### 1913-08 · Meriç'in öte yakası
 `id: garbi_trakya` · `tur: zorunlu` · `yer: gumulcine` · `iplik: soz` · `gorsel: Balkan Wars Boundaries.jpg`
-`kosul: tutan.edirne = OS`
+`kosul: balkan_sonuc = edirne & tutan.edirne = OS`
 Hükûmet devletlere "Meriç'i geçmeyeceğiz" diye söz verdi. Süleyman Askerî Bey hükûmet değil, geçti. Gümülcine'de belediye reisinin başkanlığında bir geçici hükûmet ilan edildi. Ahalinin büyük çoğunluğu Müslüman; bayrakları var, kaymakamları eski kaymakamlar.
 İstanbul'da Bulgar heyeti bekliyor. General Savof iki kaza için gelmediğini söylüyor. Bir dahaki harpte yan yana durmayı konuşmak istiyor.
 [eğer: tutan.gumulcine = OS] Gümülcine barışta bizde kaldı. Geçici hükûmet orada da kuruldu; bu kez size karşı da müstakil.
@@ -853,6 +940,6 @@ Prens Sabahaddin'in hususî kâtibi Satvet Lütfi'nin hükûmeti devirmek için 
 
 ### 1913-09 · İstanbul'da barış
 `id: h_istanbul_1913` · `tur: haber` · `yer: istanbul` · `iplik: soz`
-`kosul: tutan.edirne = OS & harp.balkan != suruyor`
+`kosul: balkan_sonuc = edirne & tutan.edirne = OS & harp.balkan != suruyor`
 Bulgar heyetiyle İstanbul'da barış imzalandı. Edirne garında iki bayrak yan yana asıldı, akşam yalnız biri indirildi.
 > Kaynak: [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 71|Cemal Paşa, *Hatıralar*, p. 71]]

@@ -7,7 +7,7 @@ for p in 0 1 2; do
   A=$((N * p / 3 + 1)); B=$((N * (p + 1) / 3)); [ "$B" -lt "$A" ] && continue
   EK=(); [ -n "$VERI" ] && EK=(--veri "$VERI")
   "$KOK/plan/kosu/godot.sh" --headless --path "$KOK" -s res://oyun/testler/sim.gd -- \
-    --tohum "$A..$B" --bot "$BOT" --cikti "$CIK/p$p.json" "${EK[@]}" >"$CIK/p$p.log" 2>&1 & PID+=($!)
+    --tohum "$A..$B" --bot "$BOT" --sure "${SN:-85}" --cikti "$CIK/p$p.json" "${EK[@]}" >"$CIK/p$p.log" 2>&1 & PID+=($!)
 done
 for x in "${PID[@]}"; do wait "$x"; done
 python3 - "$CIK" "$(echo "$(date +%s.%N) - $T0" | bc 2>/dev/null || echo 0)" "$N" <<'PY'

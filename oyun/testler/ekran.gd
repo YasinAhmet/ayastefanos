@@ -64,7 +64,10 @@ func _canli() -> void:
 	var durum: RefCounted = oyun.get("durum")
 	var son := ""
 	var ayni := 0
-	for i in 200:
+	var bas := Time.get_ticks_msec()
+	for i in 400:
+		if Time.get_ticks_msec() - bas > 55000:
+			break
 		await _bekle(0.3)
 		var ad := str(ana.get("ekran_adi"))
 		if ad == "evrak":
@@ -87,6 +90,8 @@ func _canli() -> void:
 		if ayni == 25:
 			print("canlı: TAKILDI ", iz)
 			break
+		if iz != son:
+			print("canlı: ", iz)
 		son = iz
 	print("canlı: ", son, " · karar ", ((durum.get("d") as Dictionary)["kayit"] as Array).size())
 	quit()
