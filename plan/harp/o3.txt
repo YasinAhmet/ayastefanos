@@ -1,0 +1,189 @@
+BÜYÜK tarihi
+   kafkas
+     t 1 taarruz/T B 18 D 27 Δ -78 hat3 b -78 güç 34 m58 i30 kb10.8 kd4.0 
+     t 2 tut    /T B 10 D 13 Δ -38 hat2 b  -9 güç 13 m26 i30 kb2.6 kd1.8 kayıp→Erzurum–Van
+     t 3 tut    /S B  8 D 11 Δ  -6 hat2 b -13 güç 16 m24 i32 kb1.3 kd0.2 
+     t 4 tut    /T B 12 D 43 Δ-215 hat0 b -30 güç 20 m30 i27 kb8.2 kd2.2 kayıp→Erzincan–Trabzon, kayıp→Sivas–Kızılırmak, SON HAT
+     t 5 tut    /T B 16 D 45 Δ-142 hat0 b-100 güç 15 m26 i30 kb7.7 kd3.0 ÇÖKÜŞ
+     t 6 tut    /T B 46 D 41 Δ  +9 hat0 b -91 güç 49 m47 i39 kb6.7 kd8.6 
+     t 7 tut    /S B 30 D 33 Δ  -2 hat0 b -70 güç 50 m45 i30 kb6.5 kd0.6 
+     t 8 tut    /S B 27 D 17 Δ  +4 hat0 b -49 güç 52 m42 i32 kb3.7 kd0.5 
+     t 9 tut    /S B 28 D 12 Δ  +7 hat0 b -29 güç 54 m41 i33 kb3.3 kd0.6 
+     t10 taarruz/S B 19 D  5 Δ+216 hat1 b +86 güç 51 m46 i37 kb8.3 kd2.5 ileri→Erzincan–Trabzon
+     t11 taarruz/S B 31 D  6 Δ+253 hat4 b +39 güç 55 m62 i43 kb2.9 kd4.1 ileri→Erzurum–Van, ileri→Köprüköy hududu, ileri→Sarıkamış–Kars
+     t12 taarruz/S B 36 D  9 Δ+223 hat6 b +60 güç 58 m72 i39 kb2.3 kd4.9 ileri→Ardahan–Batum, ileri→Tiflis–Bakü
+   irak
+     t 1 tut    /T B 10 D 21 Δ-110 hat4 b  -6 güç 14 m40 i28 kb3.9 kd1.8 kayıp→Kurna–Amara
+     t 2 tut    /T B  9 D 12 Δ -41 hat4 b -47 güç 14 m37 i29 kb2.8 kd1.7 
+     t 3 tut    /T B  7 D 14 Δ -92 hat3 b -24 güç 12 m27 i27 kb2.9 kd1.4 kayıp→Kut
+     t 4 taarruz/S B 10 D 15 Δ -26 hat3 b -50 güç 17 m36 i28 kb4.3 kd1.3 
+     t 5 tut    /S B  8 D 12 Δ  -7 hat3 b -45 güç 17 m34 i39 kb1.4 kd0.2 
+     t 6 tut    /S B  9 D 15 Δ  -9 hat3 b -43 güç 19 m34 i35 kb0.8 kd0.2 
+     t 7 tut    /T B 12 D 28 Δ-124 hat2 b -40 güç 16 m25 i30 kb4.7 kd2.2 kayıp→Bağdat–Selmanıpak
+     t 8 tut    /T B  9 D 17 Δ -92 hat1 b -74 güç 15 m16 i27 kb3.3 kd1.6 kayıp→Samarra
+     t 9 tut    /S B  6 D 14 Δ -13 hat1 b -69 güç 16 m14 i29 kb1.5 kd0.1 
+     t10 tut    /S B  7 D 14 Δ -12 hat1 b -63 güç 16 m13 i29 kb1.4 kd0.1 
+     t11 tut    /S B  7 D 14 Δ -12 hat1 b -59 güç 16 m11 i30 kb1.4 kd0.1 
+     t12 tut    /T B  8 D 12 Δ -64 hat0 b -30 güç 24 m31 i32 kb2.6 kd1.4 kayıp→Musul önü, SON HAT
+   filistin
+     t 1 tut    /S B 21 D 34 Δ  -9 hat4 b  -9 güç 33 m57 i52 kb1.1 kd0.4 
+     t 2 tut    /S B 23 D 36 Δ  -8 hat4 b -14 güç 35 m57 i48 kb0.7 kd0.5 
+     t 3 tut    /S B 22 D 34 Δ  -7 hat4 b -18 güç 34 m56 i45 kb0.7 kd0.5 
+     t 4 tut    /S B 20 D 36 Δ -10 hat4 b -23 güç 34 m56 i44 kb0.7 kd0.4 
+     t 5 tut    /S B 21 D 38 Δ -10 hat4 b -27 güç 33 m56 i44 kb0.9 kd0.4 
+     t 6 tut    /S B 17 D 42 Δ -15 hat4 b -35 güç 28 m55 i43 kb1.0 kd0.4 
+     t 7 tut    /T B 22 D 50 Δ-113 hat3 b -29 güç 23 m47 i41 kb6.9 kd4.2 kayıp→Gazze–Birüssebi
+     t 8 tut    /T B 21 D 25 Δ -27 hat3 b -56 güç 21 m54 i42 kb3.8 kd3.9 
+     t 9 tut    /S B 14 D 36 Δ -16 hat3 b -58 güç 23 m54 i42 kb1.0 kd0.3 
+     t10 tut    /T B 47 D 76 Δ -72 hat2 b -18 güç 40 m46 i40 kb10.5 kd8.7 kayıp→Nablus–Şeria
+     t11 tut    /T B 29 D 29 Δ  +0 hat2 b -18 güç 38 m48 i40 kb4.8 kd5.4 
+     t12 tut    /T B 28 D145 Δ-253 hat0 b -30 güç 29 m43 i40 kb20.4 kd5.3 kayıp→Şam–Humus, kayıp→Halep–Amanos, SON HAT
+   canakkale
+     t 2 tut    /T B 95 D112 Δ -25 hat4 b +30 güç 58 m59 i71 kb33.3 kd39.2 
+     t 3 tut    /T B 70 D 84 Δ -28 hat4 b  +2 güç 41 m54 i76 kb25.1 kd28.9 
+     t 4 tut    /S B 40 D 16 Δ  +8 hat4 b +10 güç 50 m54 i79 kb0.7 kd1.8 
+   hicaz
+     t 5 tut    /T B  7 D 25 Δ-202 hat2 b  -2 güç  9 m33 i28 kb3.9 kd1.4 kayıp→Rabiğ–Bedir, kayıp→Medine
+     t 6 tut    /T B 14 D 12 Δ +14 hat2 b +12 güç 15 m45 i29 kb2.8 kd2.6 
+     t 7 tut    /T B 12 D  5 Δ +57 hat2 b +60 güç 15 m44 i29 kb1.8 kd2.2 
+     t 8 tut    /S B  8 D  5 Δ  +5 hat2 b +50 güç 15 m42 i30 kb1.1 kd0.2 
+     t 9 tut    /T B 12 D  5 Δ +57 hat2 b +60 güç 14 m42 i30 kb1.7 kd2.3 
+     t10 tut    /S B  8 D  5 Δ  +4 hat2 b +49 güç 14 m39 i30 kb1.0 kd0.2 
+     t11 tut    /S B  7 D  6 Δ  +2 hat2 b +38 güç 14 m36 i30 kb1.0 kd0.1 
+     t12 tut    /T B 12 D  7 Δ +43 hat2 b +60 güç 13 m36 i30 kb1.8 kd2.3 
+   ordu kaynağı 31 kayıp biz/düşman (bin) 444 313
+    kafkas {6: 100}
+    irak {0: 100}
+    filistin {0: 100}
+    canakkale {4: 100}
+    hicaz {2: 100}
+    ort. kayıp (bin) biz 443 düşman 318 · ordu kaynağı 31 · SKOR -9
+BÜYÜK hazırlıklı, kış taarruzu yok, Şerif sadık
+   kafkas
+     t 1 tut    /T B 41 D 27 Δ +31 hat3 b +31 güç 42 m67 i52 kb7.4 kd7.7 
+     t 2 tut    /T B 47 D 40 Δ +12 hat3 b +43 güç 46 m68 i50 kb5.4 kd8.8 
+     t 3 tut    /S B 34 D 36 Δ  -1 hat3 b +31 güç 47 m67 i49 kb0.7 kd0.7 
+     t 4 tut    /T B 89 D 38 Δ +60 hat3 b +60 güç 83 m66 i61 kb5.1 kd16.7 
+     t 5 taarruz/T B 96 D 46 Δ+127 hat4 b +52 güç113 m69 i62 kb10.3 kd21.6 ileri→Sarıkamış–Kars
+     t 6 taarruz/T B 83 D 43 Δ+114 hat5 b +40 güç114 m72 i49 kb9.8 kd18.8 ileri→Ardahan–Batum
+     t 7 tut    /S B 75 D 40 Δ  +5 hat5 b +35 güç112 m69 i37 kb9.9 kd1.5 
+     t 8 taarruz/S B 66 D 26 Δ+130 hat6 b +39 güç110 m72 i33 kb8.9 kd8.9 ileri→Tiflis–Bakü
+     t 9 taarruz/S B 60 D 14 Δ+233 hat6 b +60 güç107 m70 i32 kb8.0 kd8.1 
+     t10 taarruz/S B 36 D  3 Δ+300 hat6 b +60 güç 98 m66 i25 kb15.0 kd4.9 
+     t11 tut    /S B 47 D  2 Δ +17 hat6 b +60 güç 94 m61 i27 kb8.3 kd1.0 
+     t12 tut    /S B 46 D  8 Δ +13 hat6 b +58 güç 92 m56 i29 kb7.2 kd0.9 
+   irak
+     t 1 tut    /T B 13 D 21 Δ -67 hat5 b -67 güç 19 m55 i41 kb3.3 kd2.5 
+     t 2 tut    /T B 13 D 13 Δ  +2 hat5 b -65 güç 20 m57 i42 kb2.1 kd2.5 
+     t 3 tut    /T B 13 D 15 Δ -27 hat5 b -92 güç 19 m57 i42 kb2.3 kd2.4 
+     t 4 tut    /S B 11 D 16 Δ  -7 hat5 b -76 güç 20 m56 i42 kb0.6 kd0.2 
+     t 5 tut    /S B 12 D 15 Δ  -4 hat5 b -61 güç 20 m56 i42 kb0.6 kd0.2 
+     t 6 tut    /S B 11 D 19 Δ  -9 hat5 b -55 güç 21 m55 i52 kb0.7 kd0.2 
+     t 7 tut    /T B 16 D 36 Δ-114 hat4 b -41 güç 19 m48 i54 kb4.8 kd3.0 kayıp→Kurna–Amara
+     t 8 tut    /T B 15 D 21 Δ -53 hat4 b -94 güç 19 m47 i48 kb2.8 kd2.8 
+     t 9 tut    /S B 11 D 20 Δ -10 hat4 b -81 güç 20 m47 i45 kb0.4 kd0.2 
+     t10 tut    /S B 12 D 20 Δ  -9 hat4 b -70 güç 20 m47 i44 kb0.4 kd0.2 
+     t11 tut    /S B 13 D 21 Δ  -9 hat4 b -61 güç 20 m47 i43 kb0.5 kd0.3 
+     t12 tut    /T B 16 D 18 Δ -17 hat4 b -79 güç 18 m50 i42 kb2.6 kd2.9 
+   filistin
+     t 1 tut    /S B 26 D 34 Δ  -5 hat4 b  -5 güç 37 m63 i54 kb0.7 kd0.5 
+     t 2 tut    /S B 27 D 36 Δ  -5 hat4 b  -9 güç 39 m62 i56 kb0.7 kd0.6 
+     t 3 tut    /S B 28 D 34 Δ  -3 hat4 b  -9 güç 40 m62 i56 kb0.7 kd0.6 
+     t 4 tut    /S B 27 D 36 Δ  -5 hat4 b -12 güç 40 m61 i57 kb0.7 kd0.5 
+     t 5 tut    /S B 56 D 37 Δ  +4 hat4 b  -6 güç 74 m62 i58 kb0.8 kd1.1 
+     t 6 tut    /S B 53 D 41 Δ  +2 hat4 b  -2 güç 76 m61 i56 kb0.8 kd1.1 
+     t 7 tut    /T B 69 D 49 Δ +25 hat4 b +23 güç 74 m62 i56 kb6.6 kd13.0 
+     t 8 taarruz/T B 54 D 21 Δ+157 hat5 b +49 güç 73 m67 i62 kb4.7 kd12.1 ileri→Kanal boyu
+     t 9 taarruz/S B 56 D 44 Δ +34 hat5 b +83 güç 71 m65 i65 kb8.3 kd7.5 
+     t10 tut    /T B100 D104 Δ  -6 hat5 b +60 güç 89 m62 i64 kb14.0 kd18.7 
+     t11 taarruz/T B 71 D 32 Δ+134 hat6 b +56 güç 89 m66 i63 kb7.3 kd16.0 ileri→Kahire yolu
+     t12 tut    /T B 64 D276 Δ-233 hat5 b -76 güç 59 m53 i63 kb37.2 kd12.1 kayıp→Kanal boyu
+   canakkale
+     t 2 tut    /T B110 D112 Δ  -3 hat4 b +52 güç 66 m63 i74 kb33.3 kd45.2 
+     t 3 tut    /T B 86 D 81 Δ  +4 hat4 b +56 güç 54 m61 i78 kb24.2 kd35.6 
+     t 4 taarruz/S B 53 D 16 Δ+200 hat5 b +60 güç 61 m65 i67 kb6.6 kd15.8 ileri→Adalar
+   hicaz
+     t 5 tut    /T B 14 D 25 Δ -88 hat4 b -88 güç 17 m55 i38 kb3.4 kd2.6 
+     t 6 tut    /T B 12 D 23 Δ -94 hat3 b -49 güç 14 m48 i31 kb3.6 kd2.2 kayıp→Rabiğ–Bedir
+     t 7 tut    /T B  9 D  8 Δ +11 hat3 b -38 güç 14 m50 i31 kb1.9 kd1.7 
+     t 8 tut    /S B  8 D  7 Δ  +1 hat3 b -27 güç 14 m50 i30 kb1.0 kd0.2 
+     t 9 tut    /T B 10 D  8 Δ +13 hat3 b -14 güç 13 m53 i30 kb2.0 kd1.9 
+     t10 tut    /S B  8 D  8 Δ  +0 hat3 b -11 güç 13 m52 i30 kb1.0 kd0.2 
+     t11 tut    /S B  7 D  9 Δ  -4 hat3 b -12 güç 13 m52 i30 kb1.0 kd0.1 
+     t12 tut    /T B 10 D 10 Δ  +2 hat3 b -10 güç 11 m54 i30 kb2.2 kd2.0 
+   ordu kaynağı 42 kayıp biz/düşman (bin) 560 617
+    kafkas {6: 100}
+    irak {3: 12, 4: 88}
+    filistin {3: 2, 4: 3, 5: 95}
+    canakkale {4: 100}
+    hicaz {3: 100}
+    ort. kayıp (bin) biz 557 düşman 624 · ordu kaynağı 41 · SKOR 37
+İTİLAF orta
+   trakya15
+     t 1 tut    /T B 59 D 56 Δ  +4 hat3 b  +4 güç 73 m61 i64 kb7.6 kd11.1 
+     t 2 tut    /T B 76 D 52 Δ +27 hat3 b +31 güç 78 m62 i68 kb7.1 kd14.2 
+     t 3 taarruz/S B 64 D 44 Δ +54 hat3 b +85 güç 77 m60 i70 kb8.3 kd8.6 
+     t 4 taarruz/S B 61 D 40 Δ +62 hat4 b +28 güç 77 m64 i68 kb7.6 kd8.3 ileri→Gümülcine
+     t 5 tut    /T B 67 D 50 Δ +22 hat4 b +50 güç 78 m65 i67 kb6.8 kd12.6 
+     t 6 tut    /S B 63 D 42 Δ  +4 hat4 b +41 güç 84 m64 i67 kb0.9 kd1.3 
+     t 7 tut    /S B 62 D 46 Δ  +3 hat4 b +34 güç 84 m63 i66 kb0.9 kd1.3 
+     t 8 tut    /S B 59 D 41 Δ  +3 hat4 b +28 güç 84 m62 i66 kb0.8 kd1.2 
+     t 9 taarruz/S B 57 D 20 Δ+145 hat5 b +44 güç 81 m67 i63 kb3.8 kd7.7 ileri→Filibe
+   selanik16
+     t 1 tut    /S B 15 D 30 Δ -12 hat1 b -12 güç 23 m55 i48 kb0.6 kd0.3 
+     t 2 tut    /T B 17 D 28 Δ -74 hat1 b -85 güç 21 m54 i47 kb3.8 kd3.2 
+     t 3 tut    /S B 14 D 26 Δ -11 hat1 b -75 güç 23 m54 i46 kb0.5 kd0.3 
+     t 4 tut    /S B 15 D 26 Δ  -9 hat1 b -66 güç 24 m53 i46 kb0.5 kd0.3 
+     t 5 tut    /S B 14 D 25 Δ -11 hat1 b -60 güç 24 m53 i46 kb0.5 kd0.3 
+     t 6 tut    /S B 15 D 25 Δ  -9 hat1 b -54 güç 25 m53 i46 kb0.5 kd0.3 
+     t 7 tut    /S B 14 D 24 Δ -10 hat1 b -50 güç 25 m53 i46 kb0.5 kd0.3 
+     t 8 tut    /S B 15 D 20 Δ  -5 hat1 b -42 güç 25 m52 i46 kb0.4 kd0.3 
+     t 9 taarruz/S B 17 D 12 Δ +50 hat1 b  +8 güç 23 m52 i46 kb2.3 kd2.3 
+   ordu kaynağı 39 kayıp biz/düşman (bin) 107 148
+    trakya15 {5: 56, 6: 44}
+    selanik16 {1: 100}
+    ort. kayıp (bin) biz 105 düşman 149 · ordu kaynağı 39 · SKOR 39
+İTİLAF zayıf (dagildi)
+    trakya15 {5: 46, 6: 54}
+    selanik16 {0: 100}
+    ort. kayıp (bin) biz 89 düşman 109 · ordu kaynağı 30 · SKOR 2
+İTİLAF Rumeli sağlam
+    trakya15 {6: 100}
+    selanik16 {2: 100}
+    ort. kayıp (bin) biz 168 düşman 239 · ordu kaynağı 48 · SKOR 65
+TARAFSIZ orta
+   canakkale
+     t 1 tut    /T B 84 D100 Δ -27 hat4 b -27 güç 60 m54 i60 kb29.7 kd34.5 
+     t 2 tut    /T B 73 D 67 Δ  +6 hat4 b -21 güç 50 m54 i61 kb19.8 kd30.0 
+     t 3 taarruz/S B 39 D 15 Δ+130 hat5 b  +6 güç 53 m58 i58 kb6.4 kd11.6 ileri→Adalar
+   kafkas
+     t 1 tut    /T B 45 D 56 Δ -33 hat3 b -33 güç 42 m58 i50 kb7.6 kd8.4 
+     t 2 tut    /T B 41 D 48 Δ -22 hat3 b -54 güç 42 m60 i52 kb6.5 kd7.8 
+     t 3 tut    /S B 30 D 40 Δ  -5 hat3 b -46 güç 46 m59 i53 kb0.8 kd0.6 
+     t 4 taarruz/S B 35 D 27 Δ +38 hat3 b  -8 güç 44 m58 i54 kb5.1 kd4.8 
+     t 5 taarruz/S B 36 D 16 Δ+116 hat4 b  +5 güç 46 m63 i51 kb3.0 kd4.8 ileri→Sarıkamış–Kars
+     t 6 taarruz/S B 28 D  3 Δ+300 hat6 b +60 güç 50 m73 i43 kb0.5 kd3.7 ileri→Ardahan–Batum, ileri→Tiflis–Bakü
+     t 7 taarruz/S B 30 D  6 Δ+249 hat6 b +60 güç 51 m72 i40 kb1.5 kd4.0 
+     t 8 taarruz/S B 33 D 10 Δ+197 hat6 b +60 güç 49 m70 i38 kb3.0 kd4.4 
+   ordu kaynağı 41 kayıp biz/düşman (bin) 168 229
+    canakkale {4: 100}
+    kafkas {6: 100}
+    ort. kayıp (bin) biz 165 düşman 232 · ordu kaynağı 41 · SKOR 67
+TARAFSIZ iyi
+    canakkale {4: 100}
+    kafkas {6: 100}
+    ort. kayıp (bin) biz 146 düşman 320 · ordu kaynağı 51 · SKOR 70
+BÜYÜK tarihi ama Sarıkamış ertelendi
+    kafkas {6: 100}
+    irak {0: 97, 1: 3}
+    filistin {0: 100}
+    canakkale {4: 100}
+    hicaz {2: 100}
+    ort. kayıp (bin) biz 470 düşman 346 · ordu kaynağı 31 · SKOR -4
+BÜYÜK Rumeli sağlam (o5 60, ek)
+    kafkas {6: 100}
+    irak {4: 32, 5: 68}
+    filistin {4: 85, 5: 15}
+    canakkale {4: 100}
+    hicaz {4: 100}
+    ort. kayıp (bin) biz 601 düşman 705 · ordu kaynağı 45 · SKOR 38

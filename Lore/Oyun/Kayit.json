@@ -1,0 +1,815 @@
+{
+ "iflas": {
+  "ad": "1875 iflası",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz iflas edilmedi",
+   "tek_tarafli": "Faiz tek taraflı yarıya indirildi",
+   "anlasmali": "Alacaklılarla anlaşıldı",
+   "ic_kesinti": "Saray ve donanma gideri kesildi"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P6"
+  ],
+  "tarihi": "tek_tarafli"
+ },
+ "mesrutiyet": {
+  "ad": "Meclis ve Kanun-ı Esasi",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Meclis yok",
+   "acik": "Meclis çalışıyor",
+   "tatil": "Meclis tatil edildi",
+   "kisitli": "Meclis var ama yetkisi dar"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P3",
+   "P4"
+  ],
+  "tarihi": "tatil"
+ },
+ "midhat": {
+  "ad": "Midhat Paşa'nın kaderi",
+  "baslangic": "gorevde",
+  "degerler": {
+   "gorevde": "Devlette",
+   "surgun": "Avrupa'da sürgün",
+   "taif": "Taif'te",
+   "itibarli": "Meclisin başında"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P3"
+  ],
+  "tarihi": "surgun"
+ },
+ "plevne": {
+  "ad": "Plevne",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Kuşatma yok",
+   "dustu": "Düştü",
+   "huruc": "Osman Paşa huruçla çıktı",
+   "tuttu": "Dayandı"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P3"
+  ],
+  "tarihi": "dustu"
+ },
+ "hat_93": {
+  "ad": "93 Harbi nerede durdu",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Harp bitmedi",
+   "ayastefanos": "Ruslar Ayastefanos'ta",
+   "edirne": "Edirne'de durdu",
+   "balkan": "Balkan geçitlerinde tutuldu"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P5",
+   "P6"
+  ],
+  "tarihi": "ayastefanos"
+ },
+ "berlin": {
+  "ad": "1878 barışı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "İmza yok",
+   "agir": "Ağır barış",
+   "denge": "Berlin dengesi",
+   "hafif": "Hafif barış"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P3",
+   "P5"
+  ],
+  "tarihi": "denge"
+ },
+ "kibris": {
+  "ad": "Kıbrıs",
+  "baslangic": "osmanli",
+  "degerler": {
+   "osmanli": "Bizde",
+   "kira": "İngiliz idaresinde",
+   "reddedildi": "İngiliz teklifi reddedildi"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P5",
+   "P6"
+  ],
+  "tarihi": "kira"
+ },
+ "elviye": {
+  "ad": "Kars, Ardahan, Batum",
+  "baslangic": "osmanli",
+  "degerler": {
+   "osmanli": "Bizde",
+   "rus": "Rusya'da",
+   "bolunmus": "Kars bizde, Batum Rusya'da"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P3",
+   "P5",
+   "P6"
+  ],
+  "tarihi": "rus"
+ },
+ "muhacir": {
+  "ad": "Muhacirler",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Göç yok",
+   "basibos": "Kendi hallerinde",
+   "iskan": "Planlı iskân",
+   "sinir": "Sınır boylarına yerleştirildi"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P4",
+   "P5"
+  ],
+  "tarihi": "basibos"
+ },
+ "borc_idare": {
+  "ad": "Borç idaresi",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Kurulmadı",
+   "duyun": "Düyun-u Umumiye",
+   "yerli": "Osmanlı denetiminde borç komisyonu",
+   "sert": "Genişletilmiş yabancı denetim"
+  },
+  "koyan": "P2",
+  "okuyan": [
+   "P3",
+   "P4",
+   "P6"
+  ],
+  "tarihi": "duyun"
+ },
+ "tutun": {
+  "ad": "Tütün",
+  "baslangic": "devlet",
+  "degerler": {
+   "devlet": "Devlet tekeli",
+   "reji": "Reji",
+   "reji_sinirli": "Kolcusuz Reji",
+   "milli": "Milli idare"
+  },
+  "koyan": "P2",
+  "okuyan": [
+   "P3",
+   "P4"
+  ],
+  "tarihi": "reji"
+ },
+ "misir": {
+  "ad": "Mısır",
+  "baslangic": "hidiv",
+  "degerler": {
+   "hidiv": "Hıdiv idaresinde",
+   "ingiliz": "İngiliz işgalinde",
+   "ortak": "Ortak denetimde",
+   "osmanli": "Osmanlı askeri Kahire'de"
+  },
+  "koyan": "P2",
+  "okuyan": [
+   "P3",
+   "P5",
+   "P6"
+  ],
+  "tarihi": "ingiliz"
+ },
+ "dogu_rumeli": {
+  "ad": "Doğu Rumeli",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Mesele yok",
+   "bulgar": "Bulgaristan'a katıldı",
+   "osmanli": "Osmanlı askeri girdi",
+   "pazarlik": "Bulgar birliği bedelle tanındı"
+  },
+  "koyan": "P2",
+  "okuyan": [
+   "P3",
+   "P4"
+  ],
+  "tarihi": "bulgar"
+ },
+ "istihbarat": {
+  "ad": "Yıldız'ın gözü",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Hafiye ağı yok",
+   "jurnal": "Jurnal ağı",
+   "dar": "Dar ve denetimli istihbarat"
+  },
+  "koyan": "P2",
+  "okuyan": [
+   "P3",
+   "P4"
+  ],
+  "tarihi": "jurnal"
+ },
+ "ordu_reformu": {
+  "ad": "Ordu reformu",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Eski ordu",
+   "kagitta": "Goltz'un raporları rafta",
+   "mektep": "Mektepli subay kadrosu",
+   "tam": "Manevra, depo ve kurmay"
+  },
+  "koyan": "P2",
+  "okuyan": [
+   "P3",
+   "P4",
+   "P5"
+  ],
+  "tarihi": "kagitta"
+ },
+ "donanma_hal": {
+  "ad": "Donanmanın hali",
+  "baslangic": "acikta",
+  "degerler": {
+   "acikta": "Denizde",
+   "halic": "Haliç'te bağlı",
+   "kucuk": "Küçük ama çalışır",
+   "dretnot": "Dretnot programı"
+  },
+  "koyan": "P2",
+  "okuyan": [
+   "P3",
+   "P4",
+   "P5"
+  ],
+  "tarihi": "halic"
+ },
+ "dogu_siyaseti": {
+  "ad": "Doğu vilayetleri",
+  "baslangic": "ihmal",
+  "degerler": {
+   "ihmal": "Islahat sözü rafta",
+   "hamidiye": "Aşiret alayları",
+   "islahat": "Islahat uygulandı",
+   "jandarma": "Karma jandarma"
+  },
+  "koyan": "P2",
+  "okuyan": [
+   "P3",
+   "P4",
+   "P5"
+  ],
+  "tarihi": "hamidiye"
+ },
+ "demiryolu": {
+  "ad": "Büyük hat",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Yok",
+   "alman": "Bağdat hattı Almanlarda",
+   "ingiliz": "Körfez payı İngilizlerde",
+   "ortak": "Çok ortaklı",
+   "anadolu": "Önce Anadolu hattı (Ankara–Sivas–Erzurum)"
+  },
+  "koyan": "P2",
+  "okuyan": [
+   "P3",
+   "P5",
+   "P6"
+  ],
+  "tarihi": "alman"
+ },
+ "hicaz_hatti": {
+  "ad": "Hicaz demiryolu",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Yok",
+   "iane": "İanelerle yapıldı",
+   "yarim": "Yarım kaldı"
+  },
+  "koyan": "P3",
+  "okuyan": [
+   "P5",
+   "P6"
+  ],
+  "tarihi": "iane"
+ },
+ "dogu_1895": {
+  "ad": "1894–96",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "katliam": "Kan döküldü",
+   "onlendi": "Büyük ölçüde önlendi",
+   "mudahale": "Avrupa müdahalesi geldi"
+  },
+  "koyan": "P3",
+  "okuyan": [
+   "P4",
+   "P5",
+   "P6"
+  ],
+  "tarihi": "katliam"
+ },
+ "girit": {
+  "ad": "Girit",
+  "baslangic": "osmanli",
+  "degerler": {
+   "osmanli": "Osmanlı idaresinde",
+   "ozerk": "Özerk",
+   "yunan": "Yunanistan'da"
+  },
+  "koyan": "P3",
+  "okuyan": [
+   "P4"
+  ],
+  "tarihi": "ozerk"
+ },
+ "harp_1897": {
+  "ad": "1897 Yunan harbi",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Çıkmadı",
+   "bos_zafer": "Zafer, masada eridi",
+   "kazanc": "Zafer kazanca çevrildi",
+   "yenilgi": "Teselya'da yenildik"
+  },
+  "koyan": "P3",
+  "okuyan": [
+   "P4"
+  ],
+  "tarihi": "bos_zafer"
+ },
+ "makedonya": {
+  "ad": "Makedonya",
+  "baslangic": "sakin",
+  "degerler": {
+   "sakin": "Sakin",
+   "mufettis": "Avrupa müfettişleri",
+   "islahat": "Kendi ıslahatımız",
+   "ates": "Açık isyan"
+  },
+  "koyan": "P3",
+  "okuyan": [
+   "P4"
+  ],
+  "tarihi": "mufettis"
+ },
+ "cemiyet": {
+  "ad": "Cemiyet'in hali",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Örgüt yok",
+   "yeralti": "Orduda örgütlü",
+   "dagitildi": "Dağıtıldı",
+   "temas": "Sarayla temas kurdu"
+  },
+  "koyan": "P3",
+  "okuyan": [
+   "P4"
+  ],
+  "tarihi": "yeralti"
+ },
+ "devrim_1908": {
+  "ad": "1908",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "ilan": "Baskıyla ilan edildi",
+   "onden": "Padişah önden ilan etti",
+   "bastirildi": "Bastırıldı",
+   "hukumet": "Meclis içi iktidar değişimi"
+  },
+  "koyan": "P4",
+  "okuyan": [
+   "P5",
+   "P6"
+  ],
+  "tarihi": "ilan"
+ },
+ "mart_31": {
+  "ad": "31 Mart",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Çıkmadı",
+   "hareket": "Hareket Ordusu bastırdı",
+   "uzlasi": "Uzlaşıyla söndü",
+   "karsi": "Karşı devrim tuttu"
+  },
+  "koyan": "P4",
+  "okuyan": [
+   "P5"
+  ],
+  "tarihi": "hareket"
+ },
+ "taht": {
+  "ad": "Taht",
+  "baslangic": "aziz",
+  "degerler": {
+   "aziz": "Abdülaziz",
+   "hamid": "Abdülhamid",
+   "resad": "Mehmed Reşad",
+   "vahdettin": "Vahdettin"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P6"
+  ],
+  "tarihi": "hamid"
+ },
+ "arnavutluk": {
+  "ad": "Arnavutluk",
+  "baslangic": "sadik",
+  "degerler": {
+   "sadik": "Sadık",
+   "isyan": "İsyanla küstü",
+   "ozerk": "Özerklik verildi",
+   "kayip": "Bağımsız"
+  },
+  "koyan": "P4",
+  "okuyan": [
+   "P5"
+  ],
+  "tarihi": "kayip"
+ },
+ "trablus": {
+  "ad": "Trablusgarp",
+  "baslangic": "osmanli",
+  "degerler": {
+   "osmanli": "Bizde",
+   "direnis": "Kıyı İtalya'da, iç bölge direnişte",
+   "italya": "İtalya'ya bırakıldı",
+   "satildi": "Bedel karşılığı terk edildi"
+  },
+  "koyan": "P4",
+  "okuyan": [
+   "P5",
+   "P6"
+  ],
+  "tarihi": "italya"
+ },
+ "rumeli_ordusu": {
+  "ad": "Rumeli orduları",
+  "baslangic": "tam",
+  "degerler": {
+   "tam": "Silah altında",
+   "terhis": "120 tabur terhis edildi",
+   "dagildi": "Bozgunda dağıldı",
+   "saglam": "Harpten sağlam çıktı"
+  },
+  "koyan": "P4",
+  "okuyan": [
+   "P5",
+   "P6"
+  ],
+  "tarihi": "dagildi"
+ },
+ "balkan_ittifak": {
+  "ad": "Balkan ittifakı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Kurulmadı",
+   "tam": "Dört devlet birlikte",
+   "catlak": "Biri dışarıda kaldı"
+  },
+  "koyan": "P4",
+  "okuyan": [
+   "P5"
+  ],
+  "tarihi": "tam"
+ },
+ "balkan_sonuc": {
+  "ad": "Balkan Harbi",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "bozgun": "Rumeli kaybedildi",
+   "edirne": "Edirne geri alındı",
+   "beraberlik": "Makedonya bölündü, hat tutuldu",
+   "zafer": "Kazanıldı"
+  },
+  "koyan": "P4",
+  "okuyan": [
+   "P5",
+   "P6"
+  ],
+  "tarihi": "edirne"
+ },
+ "babiali": {
+  "ad": "Babıâli Baskını",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Olmadı",
+   "basildi": "Cemiyet bastı",
+   "onlendi": "Önlendi"
+  },
+  "koyan": "P4",
+  "okuyan": [
+   "P5"
+  ],
+  "tarihi": "basildi"
+ },
+ "arap_siyaseti": {
+  "ad": "Arap vilayetleri",
+  "baslangic": "merkez",
+  "degerler": {
+   "merkez": "Merkeziyetçi",
+   "rahat": "Dil ve memuriyet rahatlaması",
+   "ozerk": "Özerk vilayetler",
+   "daragaci": "Örfî idare ve idamlar"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P6"
+  ],
+  "tarihi": "daragaci"
+ },
+ "islahat_1914": {
+  "ad": "Doğu ıslahatı 1914",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Gündemde değil",
+   "imza": "Müfettişler kabul edildi",
+   "kendi": "Kendi programımız",
+   "red": "Reddedildi"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P6"
+  ],
+  "tarihi": "imza"
+ },
+ "ittifak": {
+  "ad": "Büyük Harp'te saf",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Karar yok",
+   "alman": "Almanya'yla",
+   "itilaf": "İtilaf'la",
+   "tarafsiz": "Silahlı tarafsızlık"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P6"
+  ],
+  "tarihi": "alman"
+ },
+ "harbe_giris": {
+  "ad": "Harbe giriş",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Girilmedi",
+   "baskin": "Karadeniz baskınıyla",
+   "vaktinde": "Hazırlık bitince",
+   "saldiri": "Saldırıya uğrayarak"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P6"
+  ],
+  "tarihi": "baskin"
+ },
+ "sarikamis": {
+  "ad": "Kafkas kışı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "felaket": "Ordu karda kaldı",
+   "ertelendi": "Bahara bırakıldı",
+   "sinirli": "Sınırlı harekât",
+   "zafer": "Kars yolu açıldı"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P6"
+  ],
+  "tarihi": "felaket"
+ },
+ "bogaz": {
+  "ad": "Boğazlar",
+  "baslangic": "kapali",
+  "degerler": {
+   "kapali": "Kapalı",
+   "gecilmedi": "Zorlandı, geçilmedi",
+   "gecildi": "Geçildi",
+   "acik": "Anlaşmayla açık"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P6"
+  ],
+  "tarihi": "gecilmedi"
+ },
+ "tehcir": {
+  "ad": "1915",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Karar yok",
+   "genel": "Genel tehcir ve kitlesel ölüm",
+   "sinirli": "Cephe gerisinde sınırlı sevk",
+   "durduruldu": "Durduruldu, failler yargılandı"
+  },
+  "koyan": "P5",
+  "okuyan": [
+   "P6"
+  ],
+  "tarihi": "genel"
+ },
+ "hicaz": {
+  "ad": "Hicaz",
+  "baslangic": "sadik",
+  "degerler": {
+   "sadik": "Sadık",
+   "isyan": "Şerif isyan etti",
+   "anlasma": "Şerif'le anlaşıldı"
+  },
+  "koyan": "P6",
+  "okuyan": [
+   "P6"
+  ],
+  "tarihi": "isyan"
+ },
+ "rus_1917": {
+  "ad": "Rusya çözülürken",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "brest": "Brest-Litovsk",
+   "ileri": "Bakü'ye yürüyüş",
+   "ayri": "Ayrı ve erken barış"
+  },
+  "koyan": "P6",
+  "okuyan": [
+   "P6"
+  ],
+  "tarihi": "ileri"
+ },
+ "mutareke": {
+  "ad": "Mütareke",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "mondros": "Mondros",
+   "onurlu": "Şartlı mütareke",
+   "erken": "Erken ayrı barış",
+   "galip": "Galip masada"
+  },
+  "koyan": "P6",
+  "okuyan": [
+   "P6"
+  ],
+  "tarihi": "mondros"
+ },
+ "anadolu": {
+  "ad": "Anadolu",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Henüz",
+   "direnis": "Kuva-yı Milliye",
+   "devlet": "Direnişi devlet örgütledi",
+   "sessiz": "Direniş gerekmedi"
+  },
+  "koyan": "P6",
+  "okuyan": [
+   "P6"
+  ],
+  "tarihi": "direnis"
+ },
+ "dogu_sozu": {
+  "ad": "1878 doğu ıslahatı sözü",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Söz verilmedi",
+   "avrupa": "Berlin'in 61. maddesi",
+   "kendi": "Kendi programımız",
+   "ingiliz": "İngiltere'ye söz"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P3",
+   "P5"
+  ],
+  "tarihi": "avrupa"
+ },
+ "bulgar_1876": {
+  "ad": "Bulgar ayaklanması nasıl söndü",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Yok",
+   "kiyim": "Başıbozukla",
+   "nizami": "Nizami askerle",
+   "af": "Afla"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P3",
+   "P4"
+  ],
+  "tarihi": "kiyim"
+ },
+ "kumanda_93": {
+  "ad": "93 Harbi'ni kim yönetti",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Yok",
+   "yildiz": "Yıldız'dan telgrafla",
+   "serdar": "Tek serdar",
+   "meclis": "Harp meclisi"
+  },
+  "koyan": "P1",
+  "okuyan": [
+   "P2",
+   "P3"
+  ],
+  "tarihi": "yildiz"
+ },
+ "sason": {
+  "ad": "Sason'un hesabı",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Yok",
+   "ortuldu": "Örtüldü",
+   "tahkik": "Tahkik edildi",
+   "hesap": "Hesap soruldu"
+  },
+  "koyan": "P2",
+  "okuyan": [
+   "P3",
+   "P5",
+   "P6"
+  ],
+  "tarihi": "tahkik"
+ },
+ "mektepler": {
+  "ad": "Yetişen kuşak",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Yok",
+   "korku": "Gözetim altında",
+   "acik": "Açık mektep"
+  },
+  "koyan": "P2",
+  "okuyan": [
+   "P3",
+   "P4"
+  ],
+  "tarihi": "korku"
+ },
+ "silah": {
+  "ad": "Yeni tüfekler",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Yok",
+   "depoda": "Depolarda",
+   "rumeli": "Rumeli'de",
+   "hassa": "Hassa ordusunda",
+   "dagitildi": "Dağıtıldı"
+  },
+  "koyan": "P3",
+  "okuyan": [
+   "P4",
+   "P5"
+  ],
+  "tarihi": "depoda"
+ },
+ "yemen": {
+  "ad": "Yemen",
+  "baslangic": "yok",
+  "degerler": {
+   "yok": "Sessiz",
+   "isyan": "İsyan",
+   "anlasma": "İmam'la anlaşma",
+   "kiyi": "Yalnız kıyı"
+  },
+  "koyan": "P3",
+  "okuyan": [
+   "P4",
+   "P6"
+  ],
+  "tarihi": "isyan"
+ }
+}
