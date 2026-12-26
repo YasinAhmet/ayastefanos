@@ -2,7 +2,7 @@ extends RefCounted
 ## Bot politikaları. Her durakta oyuncunun vereceği bütün kararları verir: olay, girişim, harp emri, barış masası.
 ##   var oto := Oto.new(oyun, "sahin", tohum);  oto.adim(oyun.ilerle())
 
-const BOTLAR: Array[String] = ["tarihi", "rastgele", "sahin", "guvercin", "tutumlu", "reformcu"]
+const BOTLAR: Array[String] = ["tarihi", "rastgele", "sahin", "guvercin", "tutumlu", "reformcu", "karisik"]
 const TEMEL: Dictionary = {"hazine": 1.0, "borc": -0.8, "ordu": 1.0, "donanma": 0.7, "mesruiyet": 1.0,
 	"itibar": 1.0, "subay": 0.6, "sanayi": 0.8, "dogu_ikmal": 0.7, "guney_ikmal": 0.7, "rumeli_ikmal": 0.7,
 	"iliski": 0.4, "guven": 0.7, "asayis": 0.5, "ordu_guc": 0.8, "il": -8.0, "isgal": -5.0,
@@ -93,11 +93,13 @@ func secim(id: String) -> int:
 			acik.append(v)
 	if acik.is_empty():
 		return -1
-	if ad == "tarihi":
+	# karisik: tarihe yakın durur, kararların üçte birinde sapar (tarihe komşu dalları tarar)
+	var tarihe_uy: bool = ad == "tarihi" or (ad == "karisik" and rng.randf() < 0.67)
+	if tarihe_uy:
 		for s: Dictionary in acik:
 			if bool(s.get("tarihi", false)):
 				return int(s["i"])
-	if ad == "rastgele":
+	if ad == "rastgele" or ad == "karisik":
 		return int(acik[rng.randi() % acik.size()]["i"])
 	var ham: Array = _olay(id).get("secenek", [])
 	var en: float = -INF

@@ -63,7 +63,7 @@ Zarfın üstünde Harbiye'den bir öğrencinin adı var. Kumandan soruyor: Mektu
 💬 midhat: "Altı sayfa bütçe yazmış, bir satır isyan yok. Bizim Maliye'de bunu yazacak adam arıyorum."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 23|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 23]] · *Sürgün belgelidir; mektup ve bu karar tasarımdır*
 1. **Mektup gitsin, çocuğa dokunulmasın.**
-   `subay +5; kisi namik_kemal tutum +8; kisi mahmud_nedim tutum -4`
+   `subay +5; kisi namik_kemal tutum +8; kisi mahmud_nedim tutum -4; itibar -3; ordu o2 moral -3`
    → Mektup koğuşta elden ele dolaştı, kenarlarına notlar düşüldü. Magosa'ya bir battaniye ve kâğıt gönderildi. İkisini de sizin yolladığınız söyleniyor.
    ◦ iz: Magosa'dan gelen mektubu sahibine ulaştırdınız.
 2. **Mektubu alıkoyun, öğrenciyi taşraya verin.**
@@ -236,7 +236,7 @@ Kıtlık ve Hersek geliri yedi. Tartışılan şey ödenip ödenmeyeceği değil
 > Kaynak: [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 36|Bülent Durgun, *Balkan Harbi'nde Ulaştırma*, p. 36]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 37|Bülent Durgun, *Balkan Harbi'nde Ulaştırma*, p. 37]] · *Türk kaynağı; masa başındaki uzlaşma tasarımdır, dayanağı 1881'de gerçekten kurulan düzendir*
 1. **Reisi Osmanlı, üyeleri alacaklı bir komisyon kurun.**
    `olgu iflas = anlasmali; itibar -4; mesruiyet -4; hazine +5; kisi mahmud_nedim tutum -6; sira tahvil_sahipleri +4ay`
-   → Beş yıllık takvim imzalandı. Komisyonun reisi fesli, muhasibi şapkalı. Kupon yarım ödendi; kuyrukta kimse cam kırmadı.
+   → Beş yıllık takvim imzalandı. Komisyonun reisi fesli, muhasibi şapkalı. Kupon yarım ödendi; gişenin camı akşama sağlam çıktı.
    ◦ iz: İflası alacaklılarla aynı masada karşıladınız.
 2. **Anlaşın, ama önce saraydan ve zırhlıdan kesin.**
    `olgu iflas = ic_kesinti; donanma -5; hazine +8; kisi abdulaziz tutum -10; kisi hobart tutum -6; iliski IN +4; sira tahvil_sahipleri +4ay`
@@ -250,11 +250,11 @@ Kıtlık ve Hersek geliri yedi. Tartışılan şey ödenip ödenmeyeceği değil
 ### 1875-10 · Tehir ilanı
 `id: iflas_sessiz` · `tur: zorunlu` · `alternatif` · `cipa: C1` · `yuva: iflas_1875` · `yer: istanbul` · `iplik: para`
 `kosul: sec.butce_1873 = 4 | borc < 50`
-Borcunuz iki yıl öncesinden az. Yetmedi. Kıtlıkta gelmeyen öşür ile Hersek'e giden taburların parası, sonbahar taksidini yine yedi. Maliye bu kez "iflas" demiyor; ilan müsveddesinde "tehir" yazıyor.
+Defterdeki borç, Avrupa'nın sandığından az. Yetmedi. Kıtlıkta gelmeyen öşür ile Hersek'e giden taburların parası, sonbahar taksidini yine yedi. Maliye bu kez "iflas" demiyor; ilan müsveddesinde "tehir" yazıyor.
 
 Londra'da kupon bekleyen küçük tasarruf sahipleri iki kelimenin farkını bilmez. Bankerler bilir, onlar sakin. İlanın altına ne yazacağınız, gelecek yıllarda kapınızı kimin çalacağını belirleyecek.
-💬 galata_bankeri: "Vaktiyle benden borç almadınız, ben de size kızdım. İtiraf edeyim, bugün bu sayede konuşabiliyoruz."
-💬 mahmud_nedim: "Tehir uzun söz. Yarısını kesin, öbür yarısı için bir kâğıt verin. Halk iki günde unutur."
+💬 [eğer: sec.butce_1873 = 4] galata_bankeri: "Vaktiyle benden borç almadınız, ben de size kızdım. İtiraf edeyim, bugün bu sayede konuşabiliyoruz."
+💬 [eğer: kisi.mahmud_nedim != bosta] mahmud_nedim: "Tehir uzun söz. Yarısını kesin, öbür yarısı için bir kâğıt verin. Halk iki günde unutur."
 💬 huseyin_avni: "Taburun maaşı üç aydır verilmedi. Paris'e özür yazarken bunu da bir köşeye yazın."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 25|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 25]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 37|Bülent Durgun, *Balkan Harbi'nde Ulaştırma*, p. 37]] · *Türk kaynakları; hafif iflas tasarımdır*
 1. **Ödemeyi erteleyin, saray ve tezgâh giderini kapatın.**
@@ -272,14 +272,17 @@ Londra'da kupon bekleyen küçük tasarruf sahipleri iki kelimenin farkını bil
 
 ### 1875-10 · Tenzil-i Faiz
 `id: iflas_1875` · `tur: zorunlu` · `cipa: C1` · `yuva: iflas_1875` · `yer: istanbul` · `iplik: para`
-Kasa boş. Bu ayın faizi ödenemiyor. Mahmud Nedim Paşa'nın çözümü tek sayfa: Beş yıl boyunca faizin yarısı nakit ödensin, öbür yarısına yüzde beşlik yeni tahvil verilsin.
+Kasa boş. Bu ayın faizi ödenemiyor. Maliye'nin çözümü tek sayfa: Beş yıl boyunca faizin yarısı nakit ödensin, öbür yarısına yüzde beşlik yeni tahvil verilsin.
 
 O tahvilleri büyük bankalardan çok küçük tasarruf sahipleri almıştı. İlan çıktığı gün gelirleri yarıya inecek. Daha dün size "adam olmaya çalışan devlet" diyorlardı.
 [eğer: sec.butce_1873 = 1] Faizin kaynağı arandığında 1873'ün iki zırhlısı çıkıyor. Biri henüz İstanbul'a varmadı.
 [eğer: sec.dalgali_borc = 1] Galata'nın üç ayı iki kez doldu. Yenilenen senetler taksitlerin üstüne bindi.
 [eğer: sec.anadolu_kitligi = 1] Ankara'nın bu yılki öşür hanesi beyaz. Geçen kış toplanan köyde ekecek kimse kalmamış.
 [eğer: hazine < 10] Memur maaşı için de para yok. Osmanlı Bankası bir aylık avans vermeye hazır; makbuzun altına kendi şartını yazmış.
-💬 mahmud_nedim: "Yarısını veren batmış sayılmaz. İlan edelim, gürültüsü bir hafta sürer."
+[eğer: kisi.mahmud_nedim != bosta] Kâğıdın altında Mahmud Nedim Paşa'nın parafı var; Rus elçisi onu sizden önce okumuş.
+[eğer: sec.dalgali_borc = 3] Mahmud Nedim'in giderayak yazdığı yirmi sayfa da dosyada. On ikinci sayfada bugünün tarihi duruyor; şubatta altıncı sayfadan öteye geçilmemiş.
+[eğer: sec.hidiv_fermani = 1] Kahire'nin tahvili bu sabah sizinkinden pahalıya satıldı. Borç alma iznini ona 1873'te siz vermiştiniz.
+💬 [eğer: kisi.mahmud_nedim != bosta] mahmud_nedim: "Yarısını veren batmış sayılmaz. İlan edelim, gürültüsü bir hafta sürer."
 💬 banka_muduru: "Önce alacaklıyı çağırın. Haberi gazeteden alan adam artık para konuşmaz, intikam konuşur."
 💬 valide_sultan: "Saray tahsisatına dokunulmasın. Padişahın sofrası küçülürse düşman büyür."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 25|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 25]] · [[Balkan Harbi'nde Ulaştırma (Bülent Durgun)#p. 37|Bülent Durgun, *Balkan Harbi'nde Ulaştırma*, p. 37]] · *Türk kaynakları; ilan 6 Ekim 1875*
@@ -474,6 +477,7 @@ Bir rivayete göre annenizi pencereye çağırdınız, topları gösterdiniz. "B
 4 Haziran sabahı Feriye'den bir çığlık geldi. Abdülaziz'i odasında bilekleri kesik buldular. Sakalını düzeltmek için bir makas istemiş, annesi vermiş. Cesedi karakola indirip bir perdeyle örttüler.
 
 Paşalar, masada artık siz oturuyorsunuz. Akşama kadar bir kâğıt yayımlanacak. Saraylılar koridorda "iki bileği birden nasıl kesti" diye soruyor.
+[eğer: sec.hal_direnis = 1] Dolmabahçe'de silahını kendi emriyle bıraktırdığı muhafızlar kapıya geldi. Cenazeyi taşımak istiyorlar.
 [eğer: sec.hal_1876 = 2] Eski padişahın altı muhafızı gece oradaydı. Ne gördükleri henüz sorulmadı.
 [eğer: sec.hal_1876 = 3 | sec.hal_direnis = 2] Ordudan yardım istediği mektup Seraskerin cebindeydi. Bugün iki kişi bunu biliyor.
 💬 huseyin_avni: "Hekim yazsın, imam yıkasın, toprak örtsün. Üç iş, bir gün."
@@ -485,7 +489,7 @@ Paşalar, masada artık siz oturuyorsunuz. Akşama kadar bir kâğıt yayımlana
    → Hekimler raporu imzaladı. Cenaze öğleden sonra kalktı. Merhumun kayınbiraderi, yüzbaşı Çerkes Hasan, tabutun arkasında kimseyle konuşmadı.
    ◦ iz: Abdülaziz'in ölümünü bir günde kapattınız.
 2. **Yabancı hekimlerin de bulunduğu açık bir tahkikat.**
-   `kisi abdulaziz = oldu; kisi midhat tutum +5; kisi huseyin_avni tutum -10; itibar +5; sira cerkes_hasan +1ay; eger (sec.hal_1876 = 2): kisi huseyin_avni tutum +5; mesruiyet +4`
+   `ordu o2 moral -5; kisi abdulaziz = oldu; kisi midhat tutum +5; kisi huseyin_avni tutum -10; itibar +5; sira cerkes_hasan +1ay; eger (sec.hal_1876 = 2): kisi huseyin_avni tutum +5; mesruiyet +4`
    → Elçilik hekimleri odayı ölçtü, makası çizdi, tutanağı altı nüsha yazdı. Bir nüsha Midhat Paşa'nın kasasında. Şehir yine de iki ayrı hikâye anlatıyor.
    ◦ iz: Abdülaziz'in ölümünde açık tahkikat yaptırdınız.
 3. **Nöbetçileri ve kapıyı sorguya çekin.**
@@ -502,6 +506,7 @@ Paşalar, padişah hükmedemezse kim hükmedecek? Midhat Paşa'nın çantasında
 [eğer: sec.softalar = 2] Midhat, mayısta padişahtan alınan sözü masaya koydu. Sözü veren gitti, kâğıdı duruyor.
 [eğer: kisi.abdulaziz = bosta] Topkapı'da yaşayan bir eski padişah var. Rüştü Paşa her cümlesinde onu da hesaba katıyor.
 [eğer: sec.vatan_piyesi = 3] Kapının önünde yine o piyesin yazarı var. Gençler onunla birlikte bekliyor.
+[eğer: sec.feriye = 3] Hüseyin Avni istifasını yazdı, ama Seraskerlikteki odasını boşaltmadı. Toplantıya da davetsiz geldi.
 💬 midhat: "Sarayın israfını hangi paşa durdurdu? Hiçbiri. Seçilmiş bir meclis bütçeyi okur, o zaman durur."
 💬 huseyin_avni: "Rumeli yanarken köyden mebus mu beklenir? Padişah imzalasın, biz yapalım."
 💬 rustu_pasa: "Efendimiz iyileşebilir. İyileşince kiminle konuşmak isteyeceğini düşünün."
@@ -527,6 +532,7 @@ Nazırlar Midhat Paşa'nın konağında toplanmıştı. Yüzbaşı Çerkes Hasan
 Hüseyin Avni Paşa ilk kurşunda düştü. Hariciye Nazırı Râşid Paşa koltuğunda öldü. Hasan'ı yaralı yakaladılar; Abdülaziz'in kayınbiraderiydi. Sırp sınırında asker yığılıyor ve ordunun başında kimse yok.
 [eğer: sec.feriye = 1] Sorguda tek cümle söyledi: "Bir günde kapattınız, ben de bir gecede açtım."
 [eğer: sec.feriye = 2] Üstünden tahkikat tutanağının bir nüshası çıktı. Seraskerin adının altı çizilmiş.
+[eğer: sec.feriye = 3] Hüseyin Avni artık Serasker değildi; mührü devretmek için gelmişti. Hasan'ın bunu bilip bilmediği anlaşılmadı.
 💬 redif_pasa: "Bana tevcih buyurulursa ordu sarayın sözünden çıkmaz. Bundan sonra en çok bu lazım."
 💬 suleyman_pasa: "Mektepte harita okumayı öğrettiğimiz zabitleri artık haritanın başına koyun."
 💬 midhat: "Kanlı halının üstünde söylüyorum. Yeni serasker bir adama yemin etmesin; bir kanuna yemin etsin."
@@ -547,12 +553,14 @@ Hüseyin Avni Paşa ilk kurşunda düştü. Hariciye Nazırı Râşid Paşa kolt
 
 ### 1876-07 · İki prens harp ilan ediyor
 `id: sirp_harbi` · `tur: zorunlu` · `yer: sirbistan` · `iplik: rumeli`
-2 Temmuz'da Sırbistan ve Karadağ aynı gün harp ilan etti. Bağlaşmayı mayısta yapmışlar. Sırp ordusunun başında bir Rus generali var, Çernayev; arkasından gönüllüler, hemşireler, papazlar trenle geliyor.
+2 Temmuz'da Sırbistan ve Karadağ aynı gün harp ilan etti. İttifakı mayısta imzalamışlar. Sırp ordusunun başında bir Rus generali var, Çernayev; arkasından gönüllüler, hemşireler, papazlar trenle geliyor.
 
 Paşalar, elinizde iki cephelik asker ve tek cephelik para bulunuyor. Osman Paşa Vidin'den yazıyor: Zayçar yolu açık. Karadağ'ın tarafında ise Hersek'e silah inen üç geçit var.
 [eğer: sec.andrassy_notasi = 1] Belgrad'da kışın sınırı geçen Hersekli sığınmacılar var. Harp ilanı onların ağzından okundu.
 [eğer: sec.andrassy_notasi = 2] Hersek köylüsü bu kez ayaklanmadı. Karadağlılar geçitte bekledikleri kılavuzları bulamadı.
 [eğer: kisi.huseyin_avni = oldu] Yeni seraskerin imzası telgraflarda henüz yadırganıyor.
+[eğer: bulgar_1876 = kiyim] Çernayev'in gönüllüleri göğsüne Pazarcık'ın adını yazmış. Trenleri Moskova'dan ilahiyle uğurlanıyor.
+[eğer: bulgar_1876 = af] Belgrad, Bulgar köylerinin de kalkacağını hesaplamıştı. Midhat'ın affettiği köylerden kimse gelmedi.
 💬 osman_pasa: "Bana on beş tabur daha verin, Aleksinaç'ta işi bitireyim. Durursam Rus gönüllüsü her gün çoğalır."
 💬 ahmed_muhtar: "Karadağ'ı arkada bırakan Hersek'i de bırakır. Deniz yolunu tutalım, sonra Belgrad'a bakarız."
 💬 maliye_nazir: "Üç ay. Dördüncü ayda ya sulh ya tahvil; tahvili de kimse almıyor."
@@ -580,20 +588,21 @@ Ağabeyiniz Murad üç cumadır selamlığa çıkamıyor. Bu gece paşalar kayı
 [eğer: sec.iki_yol = 3] Murad'ın hâlâ dostları var. Bekleyelim diyenler bu gece çağrılmadı.
 [eğer: kisi.huseyin_avni != oldu & kisi.huseyin_avni != bosta] Hüseyin Avni Paşa kapıya yakın duruyor. İki padişah indirmiş bir adam, üçüncüyü seçerken acele etmiyor.
 [eğer: kisi.abdulaziz = bosta] Amcanız Topkapı'da sağ. İnen bir padişahın yaşayabildiğini biliyorsunuz.
+[eğer: iflas = anlasmali] Osmanlı Bankası'nın müdürü de soruldu: Yeni padişahın imzası eski takvimi bağlar mı? Cevabı siz vereceksiniz.
 💬 midhat: "Bir söz istiyorum. Yazılı olması şart değil. Ama ben hatırlarım."
 💬 redif_pasa: "Sözle tahta çıkan, sözle iner. Şart koşana hatırlatın: Taht Osmanoğlu'nundur."
 💬 galata_bankeri: "Üç ayda üç padişah. Kim çıkarsa çıksın, lütfen kalsın."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 61|Murat Bardakçı, *Enver*, p. 61]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 26|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 26]] · [[Türkiye'de Hükümetler (İhsan Güneş)#p. 36|İhsan Güneş, *Türkiye'de Hükümetler*, p. 36]] · *Türk kaynakları; taahhütname yalnız söylentidir*
 1. **Sözü verin: Anayasa ilan edilecek.** (tarihî)
-   `olgu taht = hamid; kisi murad_v = surgun; kisi midhat = gorevde; kisi midhat tutum +6; mesruiyet +10`
+   `olgu taht = hamid; kisi murad_v = surgun; kisi midhat = gorevde; kisi midhat tutum +6; mesruiyet +10; eger (kisi.huseyin_avni != oldu): kisi huseyin_avni = surgun`
    → 31 Ağustos'ta toplar atıldı. Murad Çırağan'a götürüldü, pencereleri denize bakıyor. Midhat Paşa sözünüzü takvimine yazdı.
    ◦ iz: Tahta Midhat'a anayasa sözü vererek çıktınız.
 2. **Sözü yazıya dökün, encümene Namık Kemal'i de alın.**
-   `olgu taht = hamid; kisi murad_v = surgun; kisi midhat tutum +18; kisi namik_kemal = gorevde; kisi namik_kemal tutum +10; itibar +5; mesruiyet +5; kisi redif_pasa tutum -6`
+   `olgu taht = hamid; kisi murad_v = surgun; kisi midhat tutum +18; kisi namik_kemal = gorevde; kisi namik_kemal tutum +10; itibar +5; mesruiyet +5; kisi redif_pasa tutum -6; eger (kisi.huseyin_avni != oldu): kisi huseyin_avni = surgun`
    → Kâğıtta imzanız var. Namık Kemal encümene geldi, önünüzde eğildi, sonra ilk itirazını okudu.
    ◦ iz: Anayasa sözünü yazılı verip Namık Kemal'i encümene aldınız.
 3. **Tahtı şartsız isteyin.**
-   `olgu taht = hamid; kisi murad_v = surgun; kisi midhat tutum -18; mesruiyet -5; kisi redif_pasa tutum +10; ordu o2 moral +3; eger (sec.iki_yol = 1 & kisi.huseyin_avni != oldu & kisi.huseyin_avni != bosta): mesruiyet -5; subay -4`
+   `olgu taht = hamid; kisi murad_v = surgun; kisi midhat tutum -18; mesruiyet -5; kisi redif_pasa tutum +10; ordu o2 moral +3; eger (sec.iki_yol = 1 & kisi.huseyin_avni != oldu & kisi.huseyin_avni != bosta): mesruiyet -5; subay -4; eger (kisi.huseyin_avni != oldu): kisi huseyin_avni = surgun`
    → Uzun bir sessizlik oldu. Murad'ın hastalığı onlara başka aday bırakmıyordu. Tahta çıktınız; Midhat Paşa biat ederken eteğinizi öptü, yüzünüze bakmadı.
    ◦ iz: Tahtı paşalardan şartsız aldınız.
 ? Tarihte: Abdülhamid Midhat'a meşrutiyet sözü verdi ve 31 Ağustos'ta tahta çıktı ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 26|Sina Akşin, *Kısa Türkiye Tarihi*, loc. 26]]).
@@ -646,8 +655,8 @@ Zaptiye yüksek ulemadan bir çevreyi izliyor. On dört isimlik bir liste masan�
    → Vapur sahurdan önce kalktı. Ertesi cuma hutbeler kısa sürdü. Mayısın meydanı bu kez pencereden baktı.
    ◦ iz: Anayasaya karşı konuşan ulemayı sürdünüz.
 2. **Bir meşveret meclisi toplayın, itirazı orada dinleyin.**
-   `mesruiyet +10; kisi midhat tutum +10; itibar +5; kisi ignatiyev tutum -5; asayis istanbul -3`
-   → İki hoca söz aldı, biri ayetle, biri bağırarak konuştu. Midhat Paşa ikisine de meşveret ayetiyle cevap verdi. Kanun'un ilanı üç hafta gecikti, itirazı ucuzladı.
+   `mesruiyet +10; kisi midhat tutum +10; itibar -4; kisi ignatiyev tutum -5; asayis istanbul -3`
+   → İki hoca söz aldı, biri ayetle, biri bağırarak konuştu. Midhat Paşa ikisine de meşveret ayetiyle cevap verdi. Kanun'un ilanı üç hafta gecikti, elçiler sabırsızlandı, itirazı ucuzladı.
    ◦ iz: Anayasaya itiraz eden ulemayı açık mecliste dinlediniz.
 3. **Listeyi çekmecenize koyun, kimseye söylemeyin.**
    `kisi midhat tutum -10; kisi redif_pasa tutum +6; mesruiyet +4; subay -3`
@@ -663,6 +672,7 @@ General İgnatiyev kâğıdı masaya bırakıp saatini çıkardı. Sırbistan'la
 
 Maliye'nin raporu ayrı duruyor: Seferberliğin bir günü, bir vilayetin aylığını yiyor. Kaput parası bile borçla ödendi.
 [eğer: sec.butce_1873 = 2] Rediflerin elindeki tüfekler 1873'te aldıklarınız. Terhis edilen onları köyüne götürecek.
+[eğer: iflas = tek_tarafli] Geçen yılın ilanından beri dışarıdan tek kuruş gelmiyor; ordu, memurun kesilen maaşıyla yürüyor.
 💬 osman_pasa: "Dört gün verin. Dört gün sonra mütarekeyi Belgrad'da imzalarız."
 💬 maliye_nazir: "Bugün terhis edin. Kışın yürüyecek ordu yazın hiç kalmaz."
 💬 saffet_pasa: "Rus karda yürüyemez. Mütarekeyi imzalayalım, ama çantaları indirmeyelim. Baharda yine gelecek."
@@ -695,7 +705,7 @@ Tahta çıkarken imzaladığınız kâğıt da dosyada. Tersane'de murahhaslar y
 💬 midhat: "Toplar yarın atılsın. Ondan sonra ister kılıç konuşalım, ister kın."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 639|Robert Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 639]] · [[Osmanlı'da Değişim ve Anayasal Rejim Sorunu (İlber Ortaylı)#p. 254|İlber Ortaylı, *Osmanlı'da Değişim ve Anayasal Rejim Sorunu*, p. 254]] · *Fransız ve Türk kaynağı; 113'süz metin tasarımdır*
 1. **Encümenin metnini olduğu gibi ilan edin.**
-   `kisi midhat tutum +10; kisi namik_kemal tutum +10; itibar +10; mesruiyet +5; kisi redif_pasa tutum -6; guven rum +4; guven ermeni +4`
+   `kisi midhat tutum +10; kisi namik_kemal tutum +10; itibar +10; mesruiyet +5; kisi redif_pasa tutum -6; guven rum +4; guven ermeni +4; iliski RU -5; asayis istanbul -3`
    → Yağmurun altında yüz bir pare top atıldı. Kalabalık Midhat'ın konağına, sonra Rum Patrikhanesi'ne yürüdü. Artık kimseyi bir imzayla yollayamıyorsunuz.
    ◦ iz: Kanun-ı Esasi'yi 113. madde olmadan ilan ettiniz.
 2. **Son gece 113'ü geri koyun.**
@@ -748,7 +758,7 @@ Bir madde konuşuluyor yalnız. 113'üncü, hükümdara sakıncalı gördüğü 
    → Yüz bir pare top Tersane'nin camlarını titretti. Saffet Paşa ayağa kalkıp milletin yeni bir devre girdiğini söyledi. Rus murahhası not defterini açmadı bile.
    ◦ iz: Kanun-ı Esasi'yi sürgün maddesiyle ilan ettiniz.
 2. **113'ü çıkarın, geri kalanını ilan edin.**
-   `kisi midhat tutum +10; kisi namik_kemal tutum +8; itibar +10; mesruiyet +4; kisi redif_pasa tutum -6; eger (sec.ramazan_komplosu = 2): mesruiyet +4`
+   `asayis istanbul -4; kisi midhat tutum +10; kisi namik_kemal tutum +8; itibar +10; mesruiyet +4; kisi redif_pasa tutum -6; eger (sec.ramazan_komplosu = 2): mesruiyet +4`
    → Midhat Paşa kalemi elinizden aldı, maddeyi kendisi çizdi, sonra özür diledi. Toplar atıldı. Redif Paşa o gece bütün muhafızları değiştirmeyi teklif etti.
    ◦ iz: Sürgün maddesini anayasadan çıkardınız.
 3. **Seçimi ilan edin, metni Meclis onaylasın.**
@@ -766,6 +776,8 @@ Altı devletin murahhasları Haliç'e bakan salonda oturuyor. Kendi aralarında 
 [eğer: sec.bulgar_ayaklanmasi = 3] Geçen baharın affı masada işinize yarıyor. Denetim isteyenler örnek bulmakta zorlanıyor.
 [eğer: sec.andrassy_notasi = 2] Hersek'in karma jandarması için Avusturya murahhası iyi bir cümle kurdu.
 [eğer: sec.ignatiyev_ultimatomu = 3] Belgrad'da hâlâ askeriniz var. İgnatiyev haritada orayı parmağıyla kapatıyor.
+[eğer: iflas = tek_tarafli] Kapının dışında bir kişi daha var: Londra'daki tahvil sahiplerinin vekili. Çağrılmadan gelmiş; kapıcı ona bir iskemle vermiş.
+[eğer: iflas = ic_kesinti] İngiliz murahhası, 1875'te sarayın kestiği kalemleri biliyor. Mali denetim maddesini o yüzden okumadan geçti.
 💬 midhat: "Hangi maddeyi okurlarsa cevabımız bir: Kanun-ı Esasi'de var. Denetçiyi milletin kendisi yapacak."
 💬 saffet_pasa: "Elçiler kalkarsa arkalarından ordu kalkar. Bana kırılacak değil, eğilecek bir madde verin."
 💬 [eğer: kisi.hobart != bosta] hobart: "Salisbury'yi tanırım. Rus'u sevmez, bizi de sevmez. Bir akşam yemeği verin, hangisini daha az sevdiğini öğreneyim."

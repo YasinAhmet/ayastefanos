@@ -236,6 +236,9 @@ func _sol_kur() -> Control:
 	v.add_child(kh)
 	_koz_cubuk = Tema.cubuk(_kalan(), maxf(1.0, float(_m.get("koz", 1))), Tema.PIRINC, 14)
 	v.add_child(_koz_cubuk)
+	# uzun döküm sütunu taşırmasın: kendi içinde kayar
+	var dokum := Tema.dikey(2)
+	v.add_child(Tema.kaydirma(dokum))
 	var kir: Array = _m.get("koz_kirilimi", []) if _m.get("koz_kirilimi") is Array else []
 	for x: Variant in kir:
 		if x is Dictionary:
@@ -243,11 +246,10 @@ func _sol_kur() -> Control:
 			kr.add_child(Tema.etiket(str((x as Dictionary).get("ad", "")), 16, Tema.SOLUK, "govde", true))
 			var pu := int((x as Dictionary).get("puan", 0))
 			kr.add_child(Tema.etiket("%+d" % pu, 16, Tema.fark_rengi(pu), "kalin"))
-			v.add_child(kr)
-	v.add_child(Tema.etiket("Harcanmayan koz bir işe yaramaz." if not kir.is_empty() else "Cephenin durduğu yer, itibarınız ve dost devletler bu keseyi doldurdu. Harcanmayan koz bir işe yaramaz.", 16, Tema.SOLUK, "italik", true))
+			dokum.add_child(kr)
+	dokum.add_child(Tema.etiket("Harcanmayan koz bir işe yaramaz." if not kir.is_empty() else "Cephenin durduğu yer, itibarınız ve dost devletler bu keseyi doldurdu. Harcanmayan koz bir işe yaramaz.", 16, Tema.SOLUK, "italik", true))
 	if str(_m.get("devrilme", "")) != "" and not _m.get("devrilme") is bool:
 		v.add_child(Tema.etiket(str(_m["devrilme"]), 16, Tema.KIRMIZI_ACIK, "govde", true))
-	v.add_child(Tema.esnek())
 	_not = Tema.etiket("", 17, Tema.KIRMIZI_ACIK, "italik", true)
 	v.add_child(_not)
 	var y := Tema.dugme("Üç adımda barış masası", "sade", 15)

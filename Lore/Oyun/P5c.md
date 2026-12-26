@@ -5,7 +5,7 @@
 ### 1916-01 · Boşalan yarımada
 `id: ocak_alman` · `tur: zorunlu` · `yer: istanbul` · `iplik: saf` · `gorsel: Gallipoli ANZAC Cove Sphinx 2.jpg` · `yuva: ocak_1916`
 `kosul: ittifak = alman & harbe_giris != yok & bogaz = gecilmedi`
-Son İngiliz neferi gece yarısı mavnaya bindi. Siperlerde kurulu tüfekler, kaynamış çay ibrikleri ve toprağa gömülmüş un çuvalları kaldı. [[Çanakkale]] kumandanlığı harpten sonra ilk kez zayiat hanesine "yok" yazdı.
+Son İngiliz neferi gece yarısı mavnaya bindi. Siperlerde kurulu tüfekler, kaynamış çay ibrikleri ve toprağa gömülmüş un çuvalları kaldı. [[Çanakkale and Gelibolu|Çanakkale]] kumandanlığı harpten sonra ilk kez zayiat hanesine "yok" yazdı.
 Yarımadada Osmanlı'nın en tecrübeli fırkaları duruyor. Erzurum takviye istiyor, Kut'ta çember bekliyor, Berlin de haritaya bakıyor.
 [eğer: sarikamis = felaket] Üçüncü Ordu'nun kadrosu Sarıkamış'tan beri kâğıt üstünde dolu, siperde boş.
 [eğer: balkan_sonuc = zafer] Balkan'dan sağlam dönen alaylar da Trakya'da; dört yıl önce kazanılan harp bugün ihtiyat demek.
@@ -110,7 +110,7 @@ Batıya giden yolda ordu ile ahali birbirine karışmış. Kağnıların yanınd
 💬 enver: "Erzurum'un düştüğü gazeteye yazılmaz. Şehir geri alınınca ikisi birden yazılır."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 78|Akşin, *Kısa Türkiye Tarihi*, loc. 78]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 177|Sanders, *Türkiye'de Beş Yıl*, p. 177]] · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 117|Allawi, *Irak Kralı I. Faysal*, p. 117]] · *Türk kaynağı* · *Alman kaynağı* · *Iraklı kaynağı*
 1. **Çekil, Erzincan'da yeni hat kur.** (tarihî)
-   `il erzurum ~RU; il bitlis ~RU; il van ~RU; ordu o3 guc -10; cephe kafkas -15; nufus turk -8% @erzurum olum; nufus turk +120 @sivas goc; olgu muhacir = basibos; sira muhacir_kisi +1ay`
+   `il erzurum ~RU; il bitlis ~RU; il van ~RU; ordu o3 guc -10; cephe kafkas -15; nufus turk -8% @erzurum olum; nufus turk +120 @sivas goc; olgu muhacir = basibos; sira sark_muhaciri +1ay`
    → Hat Tercan'ın batısında yeniden bağlandı. Arkasında kaç kişinin yürüdüğünü kimse bilmiyor.
    ◦ iz: Erzurum'u bırakıp orduyu Erzincan'a çektiniz.
 2. **Önce ahali: vagon, kağnı, menzil ekmeği onlara.**
@@ -118,7 +118,7 @@ Batıya giden yolda ordu ile ahali birbirine karışmış. Kağnıların yanınd
    → Topların yarısı yolda kaldı. Sivas'a varan kafilelerin defteri tutuldu, her köyün adı yazıldı.
    ◦ iz: Erzurum çekilişinde ekmeği ve arabayı ahaliye verdiniz.
 3. **Kale son mermiye kadar savunulsun.**
-   `il erzurum ~RU; il bitlis ~RU; il van ~RU; ordu o3 guc -20; ordu o3 moral -8; iliski RU -5; nufus turk -8% @erzurum olum; cephe kafkas -8; sira muhacir_kisi +1ay`
+   `il erzurum ~RU; il bitlis ~RU; il van ~RU; ordu o3 guc -20; ordu o3 moral -8; iliski RU -5; nufus turk -8% @erzurum olum; cephe kafkas -8; sira sark_muhaciri +1ay`
    → İki tabya dört gün daha dayandı. Rus ilerleyişi durakladı, garnizondan geriye esir kafilesi kaldı.
    ◦ iz: Erzurum garnizonunu son mermiye kadar tuttunuz.
 ? Tarihte: Erzurum 16 Şubat'ta, Rize 8 Mart'ta düştü; Rus 25 Temmuz'da Erzincan'a girdi ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 78|Akşin, *Kısa Türkiye Tarihi*, loc. 78]]).
@@ -149,7 +149,7 @@ Rus sefiri dosyasını masaya açık bıraktı: doğu vilayetleri, iki müfetti�
 ? Tarihte: 1914'te imzalanan ıslahat, harp çıkınca uygulanmadı; iki ülke Ekim 1914'ten beri savaşıyordu ([[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 85|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 85]]).
 
 ### 1916-03 · Sivas'a varanlar
-`id: muhacir_kisi` · `tur: tepki` · `yer: sivas` · `iplik: dogu` · `gorsel: Marcharmenians.jpg`
+`id: sark_muhaciri` · `tur: tepki` · `yer: sivas` · `iplik: dogu` · `gorsel: Marcharmenians.jpg`
 Sivas valisi telgrafında sayı vermiyor, bina adı veriyor: medrese dolu, han dolu, kilise dolu. Erzurum'dan, Van'dan gelenler ayakkabı yerine çuval sarmış. Bir kadın, yolda doğan çocuğuna istasyonun adını koymuş.
 [eğer: tehcir = genel] Kilisenin cemaati geçen yaz aynı yolun tersine yürütüldü. Duvarda hâlâ onların isim levhaları asılı.
 [eğer: muhacir = basibos] 93'te de böyle gelmişlerdi, 1912'de de; memleket her seferinde ilk defa görüyormuş gibi yapıyor.
@@ -212,15 +212,15 @@ Güneye, Zor'a giden yolda erzak konağı kurulmamış. Vilayet "yer kalmadı" d
 💬 said_halim: "Bu kâğıtlarda benim de mührüm var. Harp bitince bize yol sorulmayacak, bu sorulacak."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 292|Gürün, *The Armenian File*, p. 292]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 275|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 275]] · [[Talat Paşa'nın Anıları (Talat Paşa)#p. 80|Talat Paşa, *Talat Paşa'nın Anıları*, p. 80]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 81|Akşin, *Kısa Türkiye Tarihi*, loc. 81]] · *Türk kaynağı*
 1. **Yer yoksa daha güneye; şikâyeti vilayetler incelesin.** (tarihî)
-   `nufus ermeni -45% @halep olum; guven ermeni -10; itibar -12; asayis halep -8; iliski IN -6; sira yetim_defteri +5ay`
+   `nufus ermeni -45% @halep olum; guven ermeni -10; itibar -12; asayis halep -8; iliski IN -6; sira halep_yetimleri +5ay`
    → Kafileler Fırat boyuna yürütüldü. Araksi defterin ikinci cildine başladı; ilk cildin çoğunda çarpı var.
    ◦ iz: Halep'teki kafileleri Zor'a yürüttünüz.
 2. **Bugün dursun. Kamp değil şehir; failler divana.**
-   `olgu tehcir = durduruldu; nufus ermeni -10% @halep olum; guven ermeni +10; itibar +6; kisi talat tutum -20; kisi enver tutum -15; asayis istanbul -8; hazine -10; sira yetim_defteri +5ay`
+   `olgu tehcir = durduruldu; nufus ermeni -10% @halep olum; guven ermeni +10; itibar +6; kisi talat tutum -20; kisi enver tutum -15; asayis istanbul -8; hazine -10; sira halep_yetimleri +5ay`
    → Kervansaraylar açıldı, ordu ambarından un indi. İki vali ile on bir jandarma zabiti Halep'te mahkemeye çıktı. Merkez-i Umumi adınızı toplantıda anmıyor artık; "o" diyor.
    ◦ iz: Sevki 1916 baharında durdurup failleri yargılattınız.
 3. **Halep'te kalsınlar; zanaatkâr, yetim, hasta sevk edilmesin.**
-   `olgu tehcir = sinirli; nufus ermeni -22% @halep olum; guven ermeni -2; kisi talat tutum -8; kisi cemal tutum +4; itibar -4; sira yetim_defteri +5ay`
+   `olgu tehcir = sinirli; nufus ermeni -22% @halep olum; guven ermeni -2; kisi talat tutum -8; kisi cemal tutum +4; itibar -4; sira halep_yetimleri +5ay`
    → Dokumacılar Halep'te iş buldu, yazılmayanlar yola çıkarıldı. Listeye girmek için evlenenler, ad değiştirenler oldu.
    ◦ iz: Halep'te yalnız listeye girebilenleri tuttunuz.
 ? Tarihte: Sevk sürdü. Ölü sayısı için Türk tahminleri 200–300 bin, bir Fransız araştırması 500 bin der; Toynbee 600 bin sayar ([[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 276|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 276]], [[The Armenian File (Kâmuran Gürün)#p. 299|Gürün, *The Armenian File*, p. 299]]).
@@ -361,15 +361,15 @@ Marunî patriği mektubunda sayı yazmamış: "Çanı artık her gün çalmıyor
 ### 1916-04 · Dicle'de beyaz bayrak
 `id: kut_teslim` · `tur: zorunlu` · `yer: bagdat` · `iplik: saf` · `gorsel: Halil Kut.png`
 `kosul: ittifak = alman & harbe_giris != yok & tutan.bagdat = OS`
-Yüz kırk yedi gün sürdü. Kut'ta at kalmadı, sonra ot kalmadı. General Townshend 29 Nisan'da kılıcını Halil Bey'e uzattı, Halil Bey almadı. On üç bin kişi teslim oldu.
-Mareşal Goltz bunu göremedi; on gün önce Bağdat'ta tifüsten öldü. Kırk yıldır yetiştirdiği zabitler tabutunu taşıdı.
+Kış başında kapanan çember bahara dek çözülmedi. Kut'ta at kalmadı, sonra ot kalmadı. General Townshend 29 Nisan'da kılıcını Halil Bey'e uzattı, Halil Bey almadı.
+Mareşal Goltz bunu göremedi; nisanda Bağdat'ta tifüsten öldü. Kırk yıldır yetiştirdiği zabitler tabutunu taşıdı.
 [eğer: ordu_reformu = tam | ordu_reformu = mektep] Kuşatma hattını kuran kurmaylar onun talebesiydi; o dersler yirmi beş yıl önce rafa kalkmamıştı.
 [eğer: ordu_reformu = kagitta] Raporlarının yarısı hâlâ Seraskerlik'te açılmadan duruyor.
 [eğer: misir = ingiliz] 1882'de İskenderiye'yi döven devletin generali, bugün bizden sigara istedi.
 💬 halil_kut: "İngiliz'e ikinci defa bayrak çektirdik. İran'a yürüyelim, moral varken."
 💬 nureddin: "Yürüyüş kolu değil siper lazım. Bağdat'ın önünde kazılmış tek hendek yok."
-💬 cavid: "On üç bin boğaz. Kendi askerimiz arpa yerken esire ne vereceğiz?"
-> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 78|Akşin, *Kısa Türkiye Tarihi*, loc. 78]] · [[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 10|Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 10]] · *Türk kaynağı* · *İngiliz kaynağı*
+💬 cavid: "Binlerce boğaz. Kendi askerimiz arpa yerken esire ne vereceğiz?"
+> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 78|Akşin, *Kısa Türkiye Tarihi*, loc. 78]] · [[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 10|Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 10]] · *Türk kaynağı* · *İngiliz kaynağı* · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 463|Sanders, *Türkiye'de Beş Yıl*, p. 463]] · *Alman kaynağı*
 1. **Kolorduyla İran'a, Hemedan'a.** (tarihî)
    `ordu o6 guc -10; ordu o6 moral +10; cephe irak -8; iliski RU -5; kisi halil_kut tutum +12; guven kurt +4; sira kut_esirleri +1ay`
    → Bayraklar doğuya döndü. Dicle boyunda kazma sesi kesildi.
@@ -435,10 +435,10 @@ Medine'deki depoda gönüllüler için gönderilmiş binlerce tüfek var. Anahta
 ### 1916-05 · Altı Mayıs sabahı
 `id: aliye_2` · `tur: zorunlu` · `yer: suriye` · `iplik: arap` · `gorsel: Djemal Pasha.png`
 `kosul: ittifak != itilaf & tutan.suriye = OS & arap_siyaseti != ozerk`
-Âliye divanı işini bitirdi. Şam'ın Merce, Beyrut'un Burc meydanına yirmi bir sehpa kurulacak. Listede bir âyan azası, iki mebus, bir şair, Şam'dan bir emirin oğlu var. Deliller çoğunlukla 1913'ün mektupları.
+Âliye divanı işini bitirdi. Şam'ın Merce, Beyrut'un Burc meydanına sehpalar kurulacak. Listede bir âyan azası, iki mebus, bir şair, Şam'dan bir emirin oğlu var. Deliller çoğunlukla 1913'ün mektupları.
 Kanuna göre irade gerekir. Cemal Paşa'nın telgrafı "hüküm icra edilecektir" diyor, "edilsin mi" demiyor.
 [eğer: arap_siyaseti = daragaci] Ağustosta on bir kişi asılmıştı. O zaman "bir defaya mahsus" denmişti.
-[eğer: harbe_giris = yok] Harpte değiliz. Bu yirmi bir kişi için harp kanunu bile okunamaz.
+[eğer: harbe_giris = yok] Harpte değiliz. Bu insanlar için harp kanunu bile okunamaz.
 [eğer: midhat = taif] Taif'te boğulan bir sadrazamın hesabı hâlâ soruluyor; ip, imzadan uzun yaşıyor.
 💬 cemal: "Suriye'de tek ayaklanma çıkmadı. Sebebi işte bu meydan."
 💬 faysal: "Bir hafta önce soframda oturdunuz Paşam. Onlar için bir gün daha istiyorum."
@@ -450,7 +450,7 @@ Kanuna göre irade gerekir. Cemal Paşa'nın telgrafı "hüküm icra edilecektir
    ◦ iz: 6 Mayıs 1916'da Şam ve Beyrut'taki idamlara göz yumdunuz.
 2. **İradesiz idam olmaz: cezalar Anadolu'ya sürgün.**
    `olgu arap_siyaseti = merkez; guven arap +4; kisi cemal tutum -20; kisi faysal tutum +12; kisi said_halim tutum +10; nufus arap -2 @suriye goc`
-   → Yirmi bir aile Konya trenine bindi. Cemal Paşa iki gün kimseyi kabul etmedi.
+   → Mahkûmlar aileleriyle Konya trenine bindi. Cemal Paşa iki gün kimseyi kabul etmedi.
    ◦ iz: Âliye'nin idam hükümlerini sürgüne çevirdiniz.
 3. **Affet ve Cemal Paşa'yı geri çağır.**
    `olgu arap_siyaseti = rahat; guven arap +18; kisi cemal = bosta; kisi cemal tutum -30; kisi faysal tutum +25; kisi serif_huseyin tutum +15; asayis suriye -8; ordu o4 guc -5; mesruiyet -4`
@@ -483,6 +483,29 @@ Kanuna göre irade gerekir. Cemal Paşa'nın telgrafı "hüküm icra edilecektir
    → Üç başşehirde aynı metin aynı saatte okundu. Büyükler buna "küçüklerin cüreti" dedi.
    ◦ iz: Romanya ve Yunanistan'la ortak tarafsızlık notası verdiniz.
 ? Tarihte: Osmanlı bu tarihte iki yıldır Almanya'nın müttefikiydi ([[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 141|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 141]]).
+
+### 1916-05 · Esir treni
+`id: kut_esirleri` · `tur: tepki` · `yer: musul` · `iplik: saf` · `gorsel: Halil Kut.png`
+Kut esirleri Musul yolunda. Zabitler arabada, neferler yaya. Bir Hintli çavuş, düşenlerin adını kemerine çentik atarak sayıyor. Kemerde yer kalmamış.
+Menzil kumandanı soruyor: "Kendi hastamı mı bindireyim, onlarınkini mi?"
+[eğer: sec.kut_teslim = 3] General Townshend adada sizinle Londra arasında mektup taşıyor; askerlerinin nasıl yürüdüğünü öğrenirse ne yazacağı belli.
+[eğer: guney_ikmal < 30] Resülayn'da üç gündür tren yok; bizim yaralılarımız da aynı taşın üstünde yatıyor.
+💬 enver: "Payitahttan geçsinler, halk görsün. Bu millet zaferi eliyle tutmak istiyor."
+💬 cavid: "Avrupa harpten sonra esir defterini açacak. Ölen her adam bir faiz."
+> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 78|Akşin, *Kısa Türkiye Tarihi*, loc. 78]] · [[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 10|Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 10]] · *Türk kaynağı* · *İngiliz kaynağı*
+1. **Zabitler İstanbul'a, neferler tünel inşaatına.** (tarihî)
+   `guney_ikmal +6; iliski IN -10; itibar -6; mesruiyet +4`
+   → Alkış Sirkeci'de, kazma sesi Toros'ta. Çavuşun kemeri Amanos'ta bir çadırda bulundu.
+   ◦ iz: Kut'un esir neferlerini Toros tünellerinde çalıştırdınız.
+2. **Nehir yoluyla kalsınlar; hekim ve tayın verin.**
+   `iliski IN +8; itibar +8; ordu o6 ikmal -8; kisi enver tutum -5`
+   → Esir hekimler iki tarafın hastasına baktı. Musul'da tifüs koğuşunda dil sorulmadı.
+   ◦ iz: Kut esirlerini kendi askerinizle aynı tayından beslediniz.
+3. **Değiş tokuş: bizim Mısır'daki esirlerimize karşı.**
+   `iliski IN +6; ordu o6 guc +6; ordu o6 moral +5; iliski AL -4`
+   → İlk değişimde üç yüz kırk nefer döndü. Yarısı bir daha tüfek tutamayacak, hepsi mektup getirdi.
+   ◦ iz: Kut esirlerini Mısır'daki askerlerimizle değiştirdiniz.
+? Tarihte: Kut'ta teslim olan orduyla birlikte Townshend de esir düştü ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 78|Akşin, *Kısa Türkiye Tarihi*, loc. 78]]).
 
 ### 1916-06 · En sağlam erler
 `id: galicya` · `tur: zorunlu` · `yer: avusturya` · `iplik: saf` · `gorsel: Colmar von der Goltz.jpg`
@@ -609,3 +632,512 @@ Selanik'teki İtilaf ordusu "yaza hazırız" diyor. Üçüncü yazdır aynı şe
    → Kinin sandıkları geldi. Yaz bittiğinde kolordu yerinde, müttefik ise "itimadını muhafaza ediyor" idi.
    ◦ iz: Trakya'daki orduyu taarruza kaldırmayıp dinlendirdiniz.
 ? Tarihte: Bulgaristan müttefikimizdi; 1916 sonunda Struma'ya iki Osmanlı fırkası gönderildi ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 172|Sanders, *Türkiye'de Beş Yıl*, p. 172]]).
+
+### 1916-07 · Haritadaki iki renk
+`id: sykes_fisilti` · `tur: zorunlu` · `yer: suriye` · `iplik: arap` · `gorsel: Arms of Sykes baronet, of Sledmere.png`
+İsviçre'den gelen adam haritayı görmediğini, göreni gördüğünü söylüyor. Bir İngiliz ile bir Fransız Suriye'yi, Irak'ı, Kilikya'yı mavi ve kırmızı kalemle boyamış. Ruslara doğu vilayetleri düşmüş.
+Fısıltı doğruysa, Mekke'ye verilen söz de o kalemle çizilmiş.
+[eğer: ittifak = itilaf] Haritayı çizenler bizim müttefikimiz. Londra sefiri sorunca hariciye müsteşarı pencereden yağmura bakmış.
+[eğer: hicaz = isyan] Hüseyin'in adamları bizim trenimizi bu harita için söküyor, bunu bilmiyorlar.
+[eğer: hicaz = anlasma] Faysal soruyor: "Bize sizden fazlasını vaat edenler, bunu mu vaat ediyormuş?"
+[eğer: misir = ingiliz] 1882'de Mısır'a "geçici" girenler, bu sefer haritaya "nüfuz mıntıkası" yazmış.
+💬 cemal: "Bunu Şam'da minareden okuturum. Araplar kimin ipini öptüğünü görsün."
+💬 said_halim: "Elimizde kâğıt yok, fısıltı var. Yalan çıkarsa bir daha doğrumuza da inanmazlar."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 778|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 778]] · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 159|Allawi, *Irak Kralı I. Faysal*, p. 159]] · *Fransız kaynağı* · *Iraklı kaynağı*
+1. **Dosyada kalsın; belge gelmeden konuşulmaz.** (tarihî)
+   `iliski AL +4; kisi cemal tutum -4; guven arap -3; ordu o4 moral -3`
+   → Müsteşar dosyaya "teyide muhtaç" yazdı. Teyit bir buçuk yıl sonra Petersburg'dan gelecek.
+   ◦ iz: Arap topraklarını paylaşan anlaşmanın haberini dosyada tuttunuz.
+2. **Mekke'ye ve Şam'a haber sal.**
+   `guven arap +8; kisi faysal tutum +10; kisi serif_huseyin tutum +6; iliski IN -6; iliski FR -6`
+   → Haber develerle gitti. Hüseyin Kahire'ye tek satır sordu; cevap uzun ve bulanık geldi.
+   ◦ iz: Arap topraklarının paylaşıldığını Mekke'ye siz duyurdunuz.
+3. **Paris'e sor: Suriye'yi size kim verdi?** [koşul: iliski.FR >= -30 | ittifak = itilaf]
+   `iliski FR +8; iliski IN -8; itibar +5; kisi cavid tutum +6; sira yoklama_cevabi +3ay`
+   → Paris inkâr etti, sonra "Lübnan'daki tarihî haklar" üzerine altı sayfa yolladı. Altı sayfa bir itiraftır.
+   ◦ iz: Gizli paylaşım haritasını Fransızlara sordunuz.
+4. **Şam'a kendi haritan: adem-i merkeziyet kanunu.** [koşul: koltuk = ahrar | arap_siyaseti = rahat | arap_siyaseti = ozerk | guven.arap >= 40]
+   `olgu arap_siyaseti = ozerk; guven arap +15; kisi cemal tutum -20; mesruiyet -5; asayis suriye +6`
+   → Kanun iki dilde basıldı. Humus'ta bir muallim "kalemle çizilen iki haritadan bunun altında adımız var" dedi.
+   ◦ iz: Gizli paylaşım haberine özerklik kanunuyla cevap verdiniz.
+? Tarihte: Anlaşma 1916'da yapıldı; Osmanlı kamuoyu metnini Bolşeviklerin 1917'de yayımlamasıyla öğrendi ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 79|Akşin, *Kısa Türkiye Tarihi*, loc. 79]], [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 778|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 778]]).
+
+### 1916-07 · Katya'nın kuyuları
+`id: ikinci_kanal` · `tur: zorunlu` · `yer: kudus` · `iplik: arap` · `gorsel: Aerial view of city of Suez and Suez Canal.jpg`
+`kosul: ittifak = alman & harbe_giris != yok & tutan.kudus = OS`
+Albay Kress'in kolu Sina'nın yarısında: on altı bin kişi, topu kalaslar üstünde yürüten iki Avusturya bataryası, kuyu başına bir nöbetçi. İngiliz, arkasından demiryolu ve su borusu döşeyerek geliyor. Yani acelesi yok.
+[eğer: hicaz = isyan] Arkada Şerif var. Hattın her köprüsü, öne gidecek bir taburu yiyor.
+[eğer: sec.galicya = 1] Bu kola gelecek alayın sağlam erleri Galiçya trenine bindi; yerlerine sıtmalılar geldi.
+[eğer: misir = osmanli] Kanal'ın öte yakasında bizim eski Kahire garnizonunun emeklileri var; bir kısmı geceleri işaret yakıyor.
+[eğer: guney_ikmal >= 50] Toros'taki aktarma hızlandı; develerin yarısı bu defa su değil mermi taşıyor.
+💬 kress: "Kanal'ı geçemeyiz. Topun menziline sokar, gemileri durdururuz. Bu da harptir."
+💬 cemal: "İkinci defa dönersem Suriye bana ayakta bakar."
+💬 [eğer: guven.arap < 30] faysal: "Bedevi, su satan tarafı tutar. Suyu İngiliz döşüyor."
+> Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 194|Sanders, *Türkiye'de Beş Yıl*, p. 194]] · [[Arap İsyanı 1916-1918 (David Murphy)#p. 10|Murphy, *Arap İsyanı 1916-1918*, p. 10]] · [[Osmanlı Piyadesi 1914-1918 (David Nicolle)#p. 10|Nicolle, *Osmanlı Piyadesi 1914-1918*, p. 10]] · *Alman kaynağı* · *İrlandalı kaynağı* · *İngiliz kaynağı*
+1. **Romani'ye hücum.** (tarihî)
+   `ordu o4 guc -14; ordu o4 moral -6; cephe filistin -10; iliski AL +6; kisi kress tutum +8`
+   → 4 Ağustos'ta kum sırtında gün boyu dövüşüldü. Akşam kuyu İngiliz'de kaldı; kol geceleyin döndü.
+   ◦ iz: İkinci Kanal seferinde Romani'ye hücum ettiniz.
+2. **El-Ariş'te dur, siper kaz: gelsinler.**
+   `cephe filistin +10; ordu o4 guc +4; ordu o4 ikmal +6; kisi cemal tutum -6; iliski AL -5`
+   → İngiliz borusu El-Ariş önünde durdu. Kress raporuna tek kelime yazdı: "Yazık."
+   ◦ iz: Kanal'a yürümeyip El-Ariş'te siper kazdınız.
+3. **Su borusunu vur: küçük kollar, gece.**
+   `cephe filistin +5; ordu o4 guc -4; guven arap +4; iliski IN -6; guney_ikmal -5`
+   → Üç gecede yedi yerden patlattılar. Boru bir ayda onarıldı; bir ay, bu cephede çok zamandır.
+   ◦ iz: İngilizlerin Sina su borusunu küçük kollarla patlattınız.
+? Tarihte: Taarruz Romani'de durduruldu; İngiliz demiryolu ve su hattı Filistin'e doğru ilerledi ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 194|Sanders, *Türkiye'de Beş Yıl*, p. 194]]).
+
+### 1916-07 · Defterde olmayan çuval
+`id: vagon_cevabi` · `tur: tepki` · `yer: istanbul` · `iplik: ekmek`
+Unkapanı'nda bir çuval patladı; içinden un değil, kum aktı. Etrafındakiler gülmedi. Fatih'te kadınlar bir fırının önünde oturdu ve kalkmıyor.
+[eğer: sec.ekmek_kavgasi = 1] Çuvalın mührü esnaf şirketinin. Kara Kemal Bey "bir hamalın işi" diyor, hamal üç gündür ortada yok.
+[eğer: sec.ekmek_kavgasi = 2] Belediye defteri çuvalın hangi istasyonda ağırlaştığını gösteriyor. Orada askerî levazımın deposu var.
+[eğer: guven.rum < 35] Mahallede "Rum fırıncı yaptı" diyenler camı kırmaya hazırlanıyor.
+💬 kara_kemal: "Beş kadın için şehri ayağa kaldırmayın. Yarın un gelir."
+💬 cemil_topuzlu: "Çuvalın yolunu takip ettim. İsterseniz adını söyleyeyim, istemezseniz istifamı."
+> Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 164|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 164]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 165|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 165]] · *Türk kaynağı*
+1. **Kadınlara un, fırına mühür; gerisi araştırılsın.** (tarihî)
+   `asayis istanbul +4; guven turk -5; kisi cemil_topuzlu tutum -10; guven rum -4`
+   → Kadınlar kalktı. Tahkikat komisyonu ilk toplantısını ekim için kararlaştırdı.
+   ◦ iz: Kum çuvallı un dosyasını komisyona havale ettiniz.
+2. **Adı söyletin: levazım deposu açılsın.**
+   `kisi ismail_hakki tutum -20; guven turk +10; asayis istanbul +6; kisi enver tutum -8; ordu o1 ikmal -5; mesruiyet +4`
+   → Depoda kırk günlük un, on sandık da ipek çorap çıktı. İsmail Hakkı Paşa çorapları "numune" diye açıkladı.
+   ◦ iz: Ordu levazım deposunu halkın önünde açtırdınız.
+3. **Mahalle ambarları: anahtar kadınlarda.**
+   `guven turk +8; guven rum +6; guven ermeni +4; kisi kara_kemal tutum -10; asayis istanbul +5`
+   → Fatih'te ilk ambarı şehit eşi Zehra Hanım açtı. Terazinin ayarını Rum fırıncı yaptı.
+   ◦ iz: Mahalle un ambarlarının anahtarını kadınlara verdiniz.
+? Tarihte: Esnaf cemiyetlerinin iaşeye karışması bir ara yasaklandı; nüfuzlu tüccar yeni düzenle uğraşmayı sürdürdü ([[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 164|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 164]]).
+
+### 1916-08 · Muş'tan gelen telgraf
+`id: mus_bitlis` · `tur: zorunlu` · `yer: bitlis` · `iplik: dogu` · `gorsel: Bitlis view.jpg`
+`kosul: ittifak = alman & harbe_giris != yok & tutan.bitlis = RU`
+On altıncı Kolordu kumandanı Mustafa Kemal Paşa Bitlis'i ve Muş'u geri aldı. Telgrafında zafer kelimesi yok; şehirde ayakta kalan ev sayısı var, bir de "ekmek yok" cümlesi.
+İkinci Ordu'nun geri kalanı dağda kaldı. İzzet Paşa taarruz planından vazgeçiyor.
+[eğer: tehcir = genel] Muş ovasında ekin biçilmemiş: ekenler geçen yaz gitti. Paşanın yaveri boş köylerin adını deftere yazıyor, liste uzadıkça yazısı küçülüyor.
+[eğer: dogu_siyaseti = hamidiye] Aşiret alaylarının yarısı kendi köyünü bekliyor, öteki yarısı komşununkini.
+💬 mustafa_kemal: "Kışa altı hafta var. Ya un gönderirsiniz ya bu şehri ikinci defa almam için birini."
+💬 enver: "Gazeteler şehri yazsın, kumandanı yazmasın. Adları büyüyen adamlar ağırlaşır."
+> Kaynak: [[Atatürk Hakkında Hatıralar ve Belgeler (Afet İnan)#p. 30|İnan, *Atatürk Hakkında Hatıralar ve Belgeler*, p. 30]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 179|Sanders, *Türkiye'de Beş Yıl*, p. 179]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 180|Sanders, *Türkiye'de Beş Yıl*, p. 180]] · *Türk kaynağı* · *Alman kaynağı*
+1. **Hattı tut; adı gazetede geçmesin.** (tarihî)
+   `il bitlis OS; cephe kafkas +8; kisi mustafa_kemal tutum -6; kisi enver tutum +5; ordu o3 moral +4`
+   → "Kahraman ordumuz" yazıldı. İstanbul'da herkes adı yine de öğrendi.
+   ◦ iz: Bitlis'i geri alan kumandanın adını gazetelerden sakladınız.
+2. **Kışlık un ona gitsin; kumandan İkinci Ordu'nun başına.**
+   `il bitlis OS; cephe kafkas +12; kisi mustafa_kemal tutum +18; kisi enver tutum -10; dogu_ikmal -8; ordu o3 guc +5`
+   → Kasım'da ilk kar düştüğünde Bitlis'te ambar doluydu. Enver Paşa toplantıya geç geldi.
+   ◦ iz: Bitlis'ten sonra Mustafa Kemal'i İkinci Ordu'nun başına geçirdiniz.
+3. **Kışa girmeden geri çekil, ahaliyi de al.**
+   `cephe kafkas -4; ordu o3 guc +6; ordu o3 ikmal +6; nufus kurt +40 @diyarbakir goc; guven kurt +8; kisi mustafa_kemal tutum +4`
+   → Şehir boş teslim edildi. Diyarbakır'da kışı sağ geçirenler bunu yıllarca anlattı.
+   ◦ iz: Bitlis ve Muş ahalisini kıştan önce Diyarbakır'a indirdiniz.
+? Tarihte: Bitlis ile Muş 1916 Ağustos'unda geri alındı ([[Atatürk Hakkında Hatıralar ve Belgeler (Afet İnan)#p. 30|İnan, *Atatürk Hakkında Hatıralar ve Belgeler*, p. 30]]); İkinci Ordu taarruzu 10 Ağustos'ta kesildi ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 180|Sanders, *Türkiye'de Beş Yıl*, p. 180]]).
+
+### 1916-08 · Berlin'in son senedi
+`id: agustos_alman` · `tur: zorunlu` · `alternatif` · `cipa: C10` · `yer: istanbul` · `iplik: saf` · `gorsel: Istanbul and Bosporus big.jpg` · `yuva: agustos_1916`
+`kosul: ittifak = alman & harbe_giris = yok`
+İki yıldır imzamız Berlin'de, ordumuz kışlada. Bu sabah Rus filosu [[Boğazlar]]'ın kuzey ağzındaki fenere ateş açtı. Fenerci ile iki oğlu öldü.
+Petersburg'un notası bir saat sonra geldi: imzalı düşmana altı ay daha göz yumulmayacak. Harp geldi; soru, hangi kapıdan karşılayacağımız.
+[eğer: sarikamis = yok] Üçüncü Ordu hiç dövüşmedi. Taburlar tam, ayakkabılar yeni.
+[eğer: hat_93 = ayastefanos] 1878'de Yeşilköy'e kadar yürümüşlerdi. O günü gören ihtiyarlar bugün çarşıda çocuklara yol gösteriyor.
+💬 [eğer: koltuk = cemiyet] enver: "Nihayet. İki yıl önce girseydik bugün Tiflis'teydik."
+💬 ahmed_izzet: "İki yıl önce girseydik bugün bu ordu yoktu. Doğuda tut, Boğaz'da vur."
+> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 77|Akşin, *Kısa Türkiye Tarihi*, loc. 77]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 96|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 96]] · *Türk kaynağı*
+1. **Boğaz'da mayın ve batarya; bütün ordu doğuya.**
+   `olgu harbe_giris = saldiri; harp buyuk basla; cephe kafkas +15; ordu o3 moral +10; iliski RU -30; iliski AL +15; sira saldiri_sonrasi +2ay`
+   → Taburlar bandosuz yürüdü. Yol kenarında su veren kadınlar kimin saldırdığını biliyordu.
+   ◦ iz: 1916'da saldırıya uğrayınca bütün orduyu doğuya yürüttünüz.
+2. **Alman heyetine kumanda, bize top ve altın.**
+   `olgu harbe_giris = saldiri; harp buyuk basla; iliski AL +20; hazine +12; ordu o1 ikmal +12; mesruiyet -6; kisi liman tutum +10; iliski RU -25; sira saldiri_sonrasi +2ay`
+   → İki haftada on tren top geldi. Emirler de iki dilde gelmeye başladı, Almancası üstte.
+   ◦ iz: Saldırıya uğrayınca kumandayı Alman heyetine açtınız.
+3. **Londra'ya: saldıran biz değiliz, durdurun.**
+   `olgu harbe_giris = saldiri; harp buyuk basla; iliski IN +10; iliski AL -10; iliski RU -20; itibar +10; sira yoklama_cevabi +3ay`
+   → Londra Petersburg'u durdurmadı; fakat Çanakkale'ye gemi de göndermedi. Kâğıtta tek kelime: "müşahede".
+   ◦ iz: Rus saldırısını Londra'ya şikâyet ettiniz.
+? Tarihte: Osmanlı harbe 1914 sonbaharında Karadeniz baskınıyla girdi ([[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 101|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 101]]).
+
+### 1916-08 · Edirne'ye düşen ilk mermi
+`id: agustos_itilaf` · `tur: zorunlu` · `alternatif` · `cipa: C10` · `yer: edirne` · `iplik: saf` · `yuva: agustos_1916`
+`kosul: ittifak = itilaf & harbe_giris = yok`
+Bulgar topçusu Edirne istasyonunu dövdü. İlk mermi bekleme salonuna düştü; orada Selanik'ten gelen Rum bir gelin alayı vardı.
+Sofya "geçit hattını kestik" diyor. Yani dostlarımızın bizden geçen mermisini. Harp, sözünü verdiğimiz taraftan değil, söz verdiğimiz için geldi.
+[eğer: balkan_sonuc = zafer] Dört yıl önce bu istasyondan muzaffer dönmüştük. Peron aynı peron.
+[eğer: balkan_sonuc = bozgun | balkan_sonuc = edirne] 1913'te bu şehri kaybetmenin nasıl olduğunu öğrenmiştik.
+💬 ahmed_izzet: "Selimiye'nin gölgesinde siper kazacağım. İzin istemiyorum, haber veriyorum."
+💬 cavid: "Müttefik kredisini şimdi isteyin. Yarın 'zaten harptesiniz' derler."
+> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 77|Akşin, *Kısa Türkiye Tarihi*, loc. 77]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 172|Sanders, *Türkiye'de Beş Yıl*, p. 172]] · *Türk kaynağı* · *Alman kaynağı*
+1. **Edirne tutulsun: Birinci Ordu Meriç'e.**
+   `olgu harbe_giris = saldiri; harp itilaf basla; cephe trakya15 +12; ordu o1 guc -8; ordu o1 moral +12; guven turk +8; iliski BU -25; iliski AL -20; sira saldiri_sonrasi +2ay`
+   → İlk hafta istasyon üç kere el değiştirdi. Bekleme salonunun saati hep aynı dakikada kaldı.
+   ◦ iz: Bulgar saldırısında Edirne'yi Meriç'te savundunuz.
+2. **Selanik yürümeden kımıldama; şehri boşalt.**
+   `olgu harbe_giris = saldiri; harp itilaf basla; ordu o1 guc +5; cephe trakya15 -10; nufus turk +60 @istanbul goc; olgu muhacir = iskan; iliski FR -5; iliski BU -20; sira saldiri_sonrasi +2ay`
+   → Edirneliler üçüncü defa yola çıktı. Bu kez vagonları vardı ve defterleri tutuldu.
+   ◦ iz: Bulgar saldırısında Edirne ahalisini tahliye ettiniz.
+3. **Kredi, top ve İstanbul teminatı: yazılı, bugün.**
+   `olgu harbe_giris = saldiri; harp itilaf basla; hazine +15; iliski IN +8; iliski RU -10; ordu o1 ikmal +10; itibar +5; iliski BU -20; sira saldiri_sonrasi +2ay`
+   → Londra imzaladı, Paris imzaladı. Petersburg'un sefiri kalemini aradı ve bulamadı.
+   ◦ iz: Harbe girerken müttefiklerden yazılı İstanbul teminatı istediniz.
+? Tarihte: Bulgaristan ile aynı saftaydık; Osmanlı İtilaf'a karşı savaşıyordu ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 77|Akşin, *Kısa Türkiye Tarihi*, loc. 77]]).
+
+### 1916-08 · Boğaz ağzında duman
+`id: agustos_tarafsiz` · `tur: zorunlu` · `alternatif` · `cipa: C10` · `yer: istanbul` · `iplik: saf` · `gorsel: Istanbul and Bosporus big.jpg` · `yuva: agustos_1916`
+`kosul: harbe_giris = yok`
+İki yıl herkesin kapısında bekledik; bu sabah biri kapıyı kırdı. Rus filosu Karadeniz ağzındaki tabyaları dövüyor, Kafkas hududunda iki kolordu yola çıktı. Nota kısa: Boğaz'ı ya Rusya'ya açacaksınız ya da Rusya açacak.
+Harbin üçüncü yazında kimse bir başkasının tarafsızlığını taşımak istemiyor.
+[eğer: bogaz = acik] Boğaz'ı ticarete açmıştık. "Denetim komisyonu yetmez" diyorlar; komisyonun değil, kıyının sahibi olmak istiyorlar.
+[eğer: sec.iki_sefir = 1] Çekmecede İngilizlerle imzaladığınız mektup var. İki satır, bir kelimesi üç saat tartışıldı: "istişare".
+[eğer: sec.iki_sefir = 3] Bükreş ve Atina bir saat arayla aynı cevabı yolladı: ortak nota geçerlidir.
+[eğer: donanma_hal = dretnot] Ufuktaki dumanı gören dretnotumuz kazanlarını yaktı. Rus kumandanı bunu hesaba katmıştı, hoşlanmamıştı.
+💬 ahmed_izzet: "Ordu iki yıldır tam. Bu, ağustos 1914'te olmayan şey. Bizi hazır buldular."
+💬 said_halim: "Bugün mazlumuz. Bir hafta sonra herkes gibi bir muharibiz. Bu haftayı iyi kullanın."
+> Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 77|Akşin, *Kısa Türkiye Tarihi*, loc. 77]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 773|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 773]] · *Türk kaynağı* · *Fransız kaynağı*
+1. **Yalnız dövüş: ne Berlin ne Londra.**
+   `olgu harbe_giris = saldiri; olgu ittifak = tarafsiz; olgu bogaz = kapali; harp tarafsiz basla; ordu o3 moral +12; ordu o1 moral +12; itibar +12; iliski RU -40; mesruiyet +8; sira saldiri_sonrasi +2ay`
+   → Fetva değil beyanname okundu: "Kimsenin harbine girmedik, evimizi savunuyoruz." Gönüllü yazılanların yarısı gayrimüslim mahallelerden.
+   ◦ iz: Rus saldırısına kimsenin safına girmeden karşı koydunuz.
+2. **Berlin'e: teklif iki yıldır masadaydı, bugün imzalıyoruz.** [koşul: iliski.AL >= -20]
+   `olgu harbe_giris = saldiri; olgu ittifak = alman; olgu bogaz = kapali; harp buyuk basla; iliski AL +25; iliski IN -25; iliski FR -20; iliski RU -40; hazine +12; ordu o3 ikmal +10; sira saldiri_sonrasi +2ay`
+   → Berlin 1914'te vereceğinin iki katını verdi, çünkü bu kez istemeye o gelmişti.
+   ◦ iz: Rus saldırısı üzerine Almanya'yla ittifak imzaladınız.
+3. **Londra'ya: müttefikinizi durdurun, Boğaz'ı size açalım.** [koşul: iliski.IN >= -10]
+   `olgu harbe_giris = saldiri; olgu ittifak = tarafsiz; olgu bogaz = acik; harp tarafsiz basla; cephe canakkale +10; iliski IN +12; iliski RU -25; iliski AL -20; mesruiyet -4; sira saldiri_sonrasi +2ay`
+   → Akdeniz filosu Marmara'ya "nezaket ziyareti"ne girdi. Rus gemileri çekildi; Kafkas'taki kolordular emri duymamış gibi yaptı.
+   ◦ iz: Rus saldırısını durdurmak için Boğaz'ı İngilizlere açtınız.
+? Tarihte: Osmanlı harbe 1914'te girdi; Rusya 1915'te müttefiklerinden İstanbul ve Boğazlar'ı istedi ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 77|Akşin, *Kısa Türkiye Tarihi*, loc. 77]]).
+
+### 1916-08 · Emir hangi dilde
+`id: agustos_harpte` · `tur: zorunlu` · `yer: istanbul` · `iplik: saf` · `gorsel: Colmar von der Goltz.jpg` · `yuva: agustos_1916`
+Harbin üçüncü yazı. Masada iki harita var, ikisinde de bizim ordularımız duruyor; birini biz çizdik, ötekini müttefik karargâhı. Oklar birbirine uymuyor.
+[eğer: ittifak = alman] Berlin ortak başkumandanlık istiyor: Alman Kayzeri'nin adıyla verilecek emir, Osmanlı kolordusunu da yürütecek. Metinde "danışarak" kelimesi var, küçük harfle.
+[eğer: ittifak = itilaf] Selanik'teki Fransız karargâhı Trakya kolordularının kendisine bağlanmasını istiyor. Kendi zayiatını saklamıyor; bizimkini de saklamayacağını söylüyor.
+[eğer: ittifak = tarafsiz] Saldırıya uğradığımızdan beri iki taraf da "müşavir" teklif ediyor. İki müşavir aynı otelde, aynı katta kalıyor.
+[eğer: harbe_giris = baskin] İki yıl önce kendi gemilerimizle başlayan harpte emri kimin verdiği hâlâ sorulur.
+💬 [eğer: koltuk = cemiyet] enver: "Tek harp, tek kumanda. Masada da tek ağız oluruz."
+💬 mustafa_kemal: "Kumandayı veren, ordunun nerede öleceğine karar verme hakkını da verir. Geri almak kolay olmaz."
+💬 ahmed_izzet: "Danışsınlar. Fakat emir bizden, zayiat defteri bizden."
+> Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 172|Sanders, *Türkiye'de Beş Yıl*, p. 172]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 174|Sanders, *Türkiye'de Beş Yıl*, p. 174]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 78|Akşin, *Kısa Türkiye Tarihi*, loc. 78]] · *Alman kaynağı* · *Türk kaynağı*
+1. **Ortak kumandaya imza, kendi hudutlarımız hariç.** (tarihî)
+   `eger (ittifak = alman): iliski AL +12; eger (ittifak = itilaf): iliski FR +10; kisi enver tutum +6; kisi mustafa_kemal tutum -8; ordu o5 guc -5; ordu o5 ikmal +8`
+   → Hariç tutulan hudutların listesi iki satırdı, yıl sonunda bir satıra indi.
+   ◦ iz: Osmanlı kolordularını müttefik kumandasına açtınız.
+2. **İmza yok: her cephe kendi kumandanına.**
+   `eger (ittifak = alman): iliski AL -12; eger (ittifak = itilaf): iliski FR -10; kisi mustafa_kemal tutum +12; kisi enver tutum -8; ordu o3 moral +6; ordu o4 moral +6; ordu o5 ikmal -8`
+   → Müttefikin sandıkları gecikti. Alay kumandanları ilk defa kendi haritalarını kendileri çizdi.
+   ◦ iz: Müttefiklerin ortak kumanda isteğini reddettiniz.
+3. **Yalnız ihtiyat ortak: altı fırka, kullanımı bizde.**
+   `ordu o7 guc +12; ordu o5 guc -6; ordu o1 guc -6; kisi ahmed_izzet tutum +10; kisi enver tutum -4; guney_ikmal -4`
+   → Konya'da altı fırkalık bir ordugâh kuruldu. Her cephe kumandanı oraya mektup yazıyor.
+   ◦ iz: Altı fırkalık ihtiyatı kimseye vermeyip Konya'da topladınız.
+? Tarihte: 1916'da yedi kadar Osmanlı fırkası Galiçya, Romanya ve Makedonya'ya gitti; Sanders buna itiraz etti ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 172|Sanders, *Türkiye'de Beş Yıl*, p. 172]]).
+
+### 1916-08 · Araksi'nin ikinci defteri
+`id: halep_yetimleri` · `tur: tepki` · `yer: halep` · `iplik: dogu` · `gorsel: Aleppo Citadel entrance - seen from southeast 9933.jpg`
+Rahibe Araksi'nin yetimhanesinde dört yüz on çocuk var. Yataklar iki kişilik, sırayla. Doktor Asım Bey ilacı askerî depodan "yanlışlıkla" getiriyor.
+Vilayet çocukların bir kısmını Anadolu'daki evlere ve devlet yetimhanelerine dağıtmak istiyor; yeni adlarla.
+[eğer: sec.tahkik = 1] Bahardan beri gelen çocuk azaldı. Araksi bunun iyi haber olmadığını biliyor.
+[eğer: sec.tahkik = 2] Sevk durduğundan beri kapıya çocuk arayan anneler de geliyor. Dün ikisi buldu.
+[eğer: sec.tahkik = 3] Listeye giremeyenlerin çocukları burada kaldı; duvarda babalarının mesleği yazılı.
+💬 halide_edib: "Aç çocuğa ekmek verirken adını almayın. İkisi birden bir insandır."
+💬 talat: "Devlet bakacaksa devletin çocuğu olur."
+> Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 276|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 276]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 317|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 317]] · *Türk kaynağı*
+1. **Dağıtılsın; kaydı yeni adıyla tutulsun.** (tarihî)
+   `guven ermeni -8; itibar -5; nufus ermeni -4 @halep olum; asayis halep +2; kisi halide_edib tutum -8`
+   → Araksi gece eski adları çarşafın kenarına işledi. Kırk yıl sonra bir kadın o iple adını okuyacak.
+   ◦ iz: Halep yetimlerini yeni adlarla dağıttınız.
+2. **Yetimhane kalsın: adı, dili, ekmeği devletten.**
+   `guven ermeni +10; nufus ermeni -1 @halep olum; itibar +5; kisi halide_edib tutum +10; hazine -5; guney_ikmal -2`
+   → Doktor artık ilacı imzayla alıyor. Defterin kapağına "Osmanlı Yetimhanesi" yazıldı, içi iki harfle.
+   ◦ iz: Halep yetimlerinin adını ve dilini koruyup beslediniz.
+3. **Yabancı heyetlere devret; arayan aileye liste ver.**
+   `guven ermeni +6; iliski IN +3; itibar +3; nufus ermeni -2 @halep olum; kisi cemal tutum -4; mesruiyet -2`
+   → Liste kilise kapılarına asıldı. İlk hafta on dokuz ad silindi, çünkü biri gelip almıştı.
+   ◦ iz: Halep yetimlerinin adlarını ailelerine duyurdunuz.
+? Tarihte: Harpteki yetimlerin sayısı bilinmez; devlet ve cemiyet yetimhaneleri ihtiyacın gerisinde kaldı ([[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 317|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 317]]).
+
+### 1916-09 · Tuna'nın öte yakası
+`id: romanya_alman` · `tur: zorunlu` · `yer: romanya` · `iplik: saf` · `yuva: romanya_1916`
+`kosul: ittifak = alman & harbe_giris != yok`
+Romanya İtilaf'ın yanında harbe girdi. Bir haftada İstanbul'un un yolu cephe oldu: Köstence'den gelen buğday, benzin, kereste kesildi.
+Mareşal Mackensen Dobruca'da Osmanlı kolordusu bekliyor. Türk köylerinin çok olduğu ova; Tulça'da hâlâ bizim zamanımızdan kalma çeşmeler var.
+[eğer: sec.galicya = 1] Galiçya'ya giden iki fırkanın yeri hâlâ boş. Bu ikinci kolordu, Çanakkale ordusunun son dilimi.
+[eğer: sec.galicya = 2] Galiçya'ya asker vermemiştiniz; bu yüzden elinizde üç dinlenmiş fırka var ve Berlin bunu biliyor.
+[eğer: hat_93 = balkan] 93'te geçitlerde duran ordunun torunları bu defa Tuna'yı kuzeye geçecek.
+💬 liman: "Galiçya yanlıştı, bu doğrudur. Romanya yürürse Trakya'da siz karşılarsınız."
+💬 cavid: "Köstence'yi alan ekmeği alır. Bu harpte bana ilk defa hesabı tutan bir sefer gösterdiniz."
+> Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 172|Sanders, *Türkiye'de Beş Yıl*, p. 172]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 159|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 159]] · *Alman kaynağı* · *Türk kaynağı*
+1. **Altıncı Kolordu Dobruca'ya.** (tarihî)
+   `ordu o5 guc -12; iliski AL +10; iliski BU +8; iliski RO -20; asayis istanbul +5; itibar +5`
+   → Kasım'da Köstence düştü. Nefer mektupları Türkçe konuşan köylerden geliyor: "Bize ekmek verdiler, baktılar, ağladılar."
+   ◦ iz: Romanya'ya karşı Dobruca'ya kolordu yolladınız.
+2. **Kolordu gitsin; şartı buğday ve petrol yazılı.** [koşul: iliski.AL >= 0]
+   `ordu o5 guc -12; asayis istanbul +12; dogu_ikmal +8; guven turk +8; iliski AL -4; iliski RO -20; hazine +6`
+   → Mackensen'in levazımcısı imzaladı, "Osmanlı bakkal oldu" diye söylendi. Ocak'ta İstanbul'a ilk Romen unu geldi.
+   ◦ iz: Dobruca seferine buğday ve petrol payıyla girdiniz.
+3. **Kolordu Trakya'da, hududun üstünde kalsın.**
+   `ordu o1 guc +10; ordu o5 guc -6; iliski AL -10; iliski BU -8; asayis istanbul -6; iliski RO -5`
+   → Dobruca bizsiz alındı, buğdayı da bizsiz bölüşüldü. Trakya'da herkes sağ.
+   ◦ iz: Romanya seferine asker vermediniz.
+? Tarihte: 15., 25. ve 26. fırkalar Mackensen'in ordusuna katıldı; Sanders bu sevki savunulabilir bulur ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 172|Sanders, *Türkiye'de Beş Yıl*, p. 172]]).
+
+### 1916-09 · Bükreş'ten gelen hesap
+`id: romanya_genel` · `tur: zorunlu` · `alternatif` · `yer: romanya` · `iplik: saf` · `yuva: romanya_1916`
+Bükreş iki yıl fiyat sordu, sonunda İtilaf'a sattı. Alman ve Bulgar kolları Tuna'ya yürüyor. Köstence'de yirmi iki bin ton buğday bizim adımıza bekliyor; parası ödenmiş.
+Sefir soruyor: Köstence düşerse Osmanlı ne yapacak?
+[eğer: ittifak = itilaf] Müttefikimiz sayılırlar. Selanik ordusu yardım için "haritayı inceliyor".
+[eğer: iliski.RO >= 10] Bahardan beri yakınız. Romen kraliçesi Hilal-i Ahmer'e iki vagon yatak yollamıştı.
+[eğer: bogaz = acik] Rus nakliyeleri Boğaz'dan iniyor. İsterlerse bir haftada oradalar, istemiyorlar.
+💬 ahmed_izzet: "Romanya yıkılırsa Bulgar'ın eli boşalır. O el sonra Edirne'yi yoklar."
+💬 cavid: "Askeri bırakın, buğdayı alalım. Vapurlar bu gece kalkmalı."
+> Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 172|Sanders, *Türkiye'de Beş Yıl*, p. 172]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 159|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 159]] · *Alman kaynağı* · *Türk kaynağı*
+1. **Vapurlar kalksın: buğday ve ahali.**
+   `asayis istanbul +10; guven turk +6; iliski RO +8; donanma -5; nufus turk +25 @istanbul goc; olgu muhacir = iskan`
+   → On bir vapur döndü. Çuvalların üstünde Dobrucalı aileler oturuyordu.
+   ◦ iz: Köstence'den buğdayı ve Dobruca ahalisini kaldırdınız.
+2. **Trakya'dan bir gösteri: Bulgar arkasına baksın.**
+   `ordu o1 guc -6; iliski RO +15; iliski BU -15; iliski AL -8; iliski FR +6; eger (harp.itilaf = suruyor): cephe trakya15 +10`
+   → Bulgar iki fırkasını Tuna'dan geri çekti. Bükreş üç hafta daha dayandı.
+   ◦ iz: Romanya için Trakya'da gösteri taarruzu yaptınız.
+3. **Bulgar'a sor: karışmazsak ne verirsiniz?**
+   `iliski BU +15; iliski RO -20; iliski AL +8; itibar -6; hazine +6; ordu o1 moral -4`
+   → Sofya parayı ödedi. Bükreş sefiri veda ziyaretinde elinizi sıkmadı.
+   ◦ iz: Romanya çökerken Bulgar'dan tarafsızlık bedeli aldınız.
+? Tarihte: Osmanlı kolordusu Romanya'ya karşı savaştı ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 172|Sanders, *Türkiye'de Beş Yıl*, p. 172]]).
+
+### 1916-09 · Kongrede okunan rakam
+`id: vagon_defteri` · `tur: zorunlu` · `yer: istanbul` · `iplik: ekmek` · `gorsel: Djavid Bey.png`
+Defterin kapağında "yün" yazıyor. Orduya on üç misline satılmış. İçinde ekmekten, şekerden, gazdan doğan kâr ve bir sütunda vagon numaraları; numaraların yanında mebus adları.
+Şişli'de yeni konaklar yükseliyor. Halk sahiplerine "vagoncu" diyor.
+[eğer: koltuk = cemiyet] Defteri kongreye getiren bir Anadolu murahhası; oğlu Sarıkamış'tan dönmemiş.
+[eğer: koltuk != cemiyet] Cemiyet muhalefette ama şirketler onların. Defterin yarısı onları, yarısı sizin dostlarınızı yakıyor.
+[eğer: sec.ekmek_kavgasi = 1] Nisanda ekmeği bu şirketlere siz bırakmıştınız; ilk sayfada sizin imzanız var.
+[eğer: sec.ekmek_kavgasi = 2] Belediyenin açık defteri olmasaydı bu gizli defterin eksik olduğu anlaşılmazdı.
+[eğer: tutun = reji | tutun = reji_sinirli] Reji kolcusunun yabancı patronuna otuz yıl kızmıştık. Bu patronlar yerli.
+💬 kara_kemal: "Para bende değil, şirketlerde. Milletin ilk sermayesi böyle birikir. İngiliz'inki nasıl birikti?"
+💬 cavid: "Sermaye tasarruftan doğar. Bu, kuyruktan doğmuş."
+💬 talat: "Hepsini yargılarsak kongreyi dağıtmış oluruz."
+> Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 163|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 163]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 164|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 164]] · [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 49|Toprak, *Türkiye'de Milli İktisat*, p. 49]] · [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 52|Toprak, *Türkiye'de Milli İktisat*, p. 52]] · *Türk kaynağı*
+1. **Kâr helal sayılsın, karşılığında millî banka kursunlar.** (tarihî)
+   `sanayi +10; kisi kara_kemal tutum +15; kisi cavid tutum -8; guven turk -12; guven rum -5; asayis istanbul -6; mesruiyet -6`
+   → İtibar-ı Millî'nin levhası pirinçten. Kuyruktakiler camına bakıp içeri girmedi.
+   ◦ iz: Harp kârını helal sayıp millî banka kurdurdunuz.
+2. **Defter mahkemeye, konaklar hastaneye.**
+   `kisi kara_kemal = bosta; kisi kara_kemal tutum -30; kisi talat tutum -12; guven turk +15; asayis istanbul +6; mesruiyet +8; sanayi -6`
+   → Üç konakta yatak açıldı. Birinde, kongreye defteri getiren adamın yeğeni yatıyor.
+   ◦ iz: Harp zenginlerini mahkemeye verip konaklarını hastane yaptınız.
+3. **Harp kazancı vergisi: yarısı hazineye.**
+   `hazine +12; kisi cavid tutum +10; kisi kara_kemal tutum -12; kisi ismail_hakki tutum -8; guven turk +5; iliski AL -3`
+   → Kanun geçti, defterler ince çıktı. Yine de ilk defa vagoncudan makbuzlu para alındı.
+   ◦ iz: Harp zenginlerinin kazancından vergi aldınız.
+4. **Vagonları memur ve köylü kooperatiflerine ver.**
+   `sanayi +4; guven turk +8; guven rum +4; guven ermeni +3; kisi kara_kemal tutum -10; asayis istanbul +5; dogu_ikmal -3`
+   → Kadıköy'de memurların dükkânı açıldı. Fiyat tahtası tebeşirle yazılıyor ve silinirken herkes bakıyor.
+   ◦ iz: Tüccarın vagonlarını tüketim kooperatiflerine devrettiniz.
+? Tarihte: 1916 kongresi kârları kişisel kazanç saydı; bir kısmı banka ve şirket kurmaya bağışlandı ([[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 163|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 163]]).
+
+### 1916-09 · Tarak sesi
+`id: samdan_kacan` · `tur: tepki` · `yer: suriye` · `iplik: arap` · `gorsel: 030Arab.jpg`
+Dördüncü Ordu'nun Arap zabitlerinden on bir kişi bir gecede kayboldu. Yataklarında apoletleri duruyor, yan yana dizilmiş. Şam'da kadınlar 6 Mayıs'ta asılanların adını halı desenine dokuyor; tarağın sesi bütün gün duyuluyor.
+[eğer: hicaz = isyan] Kaçanlar Medine önünde Faysal'ın karargâhında görüldü. Biri bizim top hesabımızı biliyor.
+[eğer: hicaz = sadik] Mekke'ye gitmediler. Nereye gittiklerini Mekke de soruyor.
+💬 cemal: "Halıları toplatacağım."
+💬 faysal: "Desen Türkçe bilmiyor Paşam. Okuyan okuyor."
+> Kaynak: [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 111|Allawi, *Irak Kralı I. Faysal*, p. 111]] · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 120|Allawi, *Irak Kralı I. Faysal*, p. 120]] · [[Cemal Paşa Hatıralar (Cemal Paşa)#p. 17|Cemal Paşa, *Cemal Paşa Hatıralar*, p. 17]] · *Iraklı kaynağı* · *Türk kaynağı*
+1. **Arap zabitleri başka cephelere dağıtın.** (tarihî)
+   `ordu o4 guc -8; ordu o4 moral -6; guven arap -8; ordu o3 guc +4; asayis suriye -4`
+   → Bağdatlı yüzbaşı Kafkas'a, Şamlı mülazım Galiçya'ya. Vagonda vatanın ne kadar büyük olduğunu konuştular.
+   ◦ iz: Arap subayları uzak cephelere dağıttınız.
+2. **Asılanların ailelerine maaş, sürgünlere dönüş.**
+   `guven arap +10; asayis suriye +5; kisi cemal tutum -12; olgu arap_siyaseti = merkez; hazine -4`
+   → Bir anne parayı geri yolladı, içine asılan oğlunun mektep karnesini koyarak. Öteki aileler aldı.
+   ◦ iz: Şam'da asılanların ailelerine maaş bağladınız.
+3. **Cemal Paşa cepheye, Şam'a sivil Arap vali.**
+   `kisi cemal tutum -20; guven arap +12; olgu arap_siyaseti = rahat; ordu o4 guc -3; asayis suriye -5; kisi enver tutum +4`
+   → Yeni vali ilk gün dokuma tezgâhına uğradı, bir halı satın aldı ve duvarına astı.
+   ◦ iz: Suriye'nin idaresini Cemal Paşa'dan alıp Arap valiye verdiniz.
+? Tarihte: Arap birlikleri başka cephelere dağıtılmıştı; idamlar Faysal'ı isyana kesin olarak yaklaştırdı ([[Irak Kralı I. Faysal (Ali A. Allawi)#p. 111|Allawi, *Irak Kralı I. Faysal*, p. 111]], [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 120|Allawi, *Irak Kralı I. Faysal*, p. 120]]).
+
+### 1916-10 · Anahtarı kimde
+`id: tasfiye` · `tur: zorunlu` · `yer: adana` · `iplik: dogu` · `gorsel: Marcharmenians.jpg`
+`kosul: tehcir = genel | tehcir = sinirli`
+Tasfiye komisyonunun defteri düzgün: ev, dükkân, dikiş makinesi, bakır tencere, piyano. Karşısındaki sütun "sahibi" başlığını taşıyor. Sütun boş.
+Kanun malların emaneten satılıp parasının sahibine verileceğini söylüyor. Adana'da bir konak kırk kuruşa gitmiş, alan komisyon reisinin kayınbiraderi.
+[eğer: muhacir = basibos] Yarısında Erzurum'dan gelen muhacirler oturuyor. Onların da başka evi yok.
+[eğer: sason = hesap] Sason'da bir kere hesap sorulmuştu; ihtiyar bir hâkim o dosyanın numarasını hâlâ ezbere biliyor.
+💬 ahmed_riza: "Rızası olmadan bir adamın malını satan kanun, kanun değildir. Âyan'da söyledim, burada da söylerim."
+💬 talat: "Muhaciri sokakta mı bırakayım? Evler boş."
+💬 kara_kemal: "Yerli tüccarın dükkânı oldu. Ben sebebine bakmam, neticesine bakarım."
+> Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 275|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 275]] · [[İç Savaş ve Sevr'de Ölüm (Sina Akşin)#p. 161|Akşin, *İç Savaş ve Sevr'de Ölüm*, p. 161]] · [[İstiklal Harbi ve Anadolu (Mehmet Turgut Argun)#p. 160|Argun, *İstiklal Harbi ve Anadolu*, p. 160]] · *Türk kaynağı*
+1. **Komisyon işine devam etsin.** (tarihî)
+   `guven ermeni -12; itibar -8; sanayi -8; mesruiyet -4; asayis adana -6; kisi ahmed_riza tutum -10`
+   → Değirmen alanın eline geçti, dönmedi: ustası Zor'daydı. Dükkânların kepengi yeni sahibine de zor açılıyor.
+   ◦ iz: Sürülen Ermenilerin mallarının satılmasını sürdürdünüz.
+2. **Satışı durdur, her evin defteri sahibinin adına.**
+   `guven ermeni +8; itibar +5; kisi ahmed_riza tutum +15; kisi talat tutum -12; kisi kara_kemal tutum -10; asayis adana -4; hazine -6`
+   → Boş sütun dolmaya başladı. Bir kâtip, komşusunun adını yazarken kalemi bıraktı ve dışarı çıktı.
+   ◦ iz: Sürülen Ermenilerin mallarını sahiplerinin adına kaydettirdiniz.
+3. **Muhacir kiracı otursun, kira sahibine biriksin.**
+   `olgu muhacir = iskan; guven ermeni +3; guven turk +3; kisi talat tutum -4; itibar +2; hazine -8`
+   → Kira Ziraat Bankası'nda ayrı deftere yazıldı. Bazı hesapların sahibi bir daha hiç gelmedi.
+   ◦ iz: Muhacirleri sürülenlerin evlerine kiracı olarak yerleştirdiniz.
+? Tarihte: Mallar korunacağı yazılı olduğu hâlde ucuza kapatıldı ([[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 275|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 275]]); Sevr bu kanunun kaldırılmasını şart koştu ([[İç Savaş ve Sevr'de Ölüm (Sina Akşin)#p. 161|Akşin, *İç Savaş ve Sevr'de Ölüm*, p. 161]]).
+
+### 1916-10 · Aç ambar, dolu tarla
+`id: harman_dondu` · `tur: tepki` · `yer: ankara` · `iplik: ekmek`
+Haymana'da bu yıl harman kalktı. Kadınların öküzsüz sürdüğü tarlanın yanında, evine yollanan erkeklerin sürdüğü tarla var; ikisi arasındaki boy farkını çocuklar bile gösteriyor.
+Şimdi iki tahsildar aynı köyde: biri ordu ambarı için, öteki aşar mültezimi için.
+[eğer: sec.tarafsiz_fatura = 1] Üçüncüsü bir tüccar: bahar kontratındaki buğdayı istiyor, altınla.
+[eğer: harbe_giris = saldiri] Ağustostan beri celp de geri geldi; ekenlerin bir kısmı biçemeden gitti.
+💬 cavid: "Ambar dolduysa ilk iş borç değil tohumdur. Seneye de yiyeceğiz."
+💬 ismail_hakki: "Köylüye bırakılan çuval, orduya giden çuvaldan eksiktir."
+> Kaynak: [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 143|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 143]] · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 167|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 167]] · [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 418|Toprak, *Türkiye'de Milli İktisat*, p. 418]] · *Türk kaynağı*
+1. **Aşarın yarısı köyün ambarında kalsın.** (tarihî)
+   `guven turk +10; asayis ankara +8; hazine -5; ordu o1 ikmal -4`
+   → Köy ambarının üç anahtarı üç ihtiyarda. Kış ortasında komşu köye borç un verdiler.
+   ◦ iz: Harmanın yarısını köy ambarlarında bıraktınız.
+2. **Hepsi orduya; parası kâğıt.**
+   `ordu o1 ikmal +8; ordu o3 ikmal +8; guven turk -10; asayis ankara -8; borc +4`
+   → Ambarlar doldu. Gelecek bahar aynı köyler tarlanın yarısını ekecek.
+   ◦ iz: Harmanın tamamına kâğıt parayla el koydunuz.
+3. **İstanbul'a: tren gece gündüz un taşısın.**
+   `asayis istanbul +12; asayis ankara -5; guven turk +3; dogu_ikmal -5; kisi kara_kemal tutum -6`
+   → Haydarpaşa'da un indi. Fırıncılar ilk defa vesikaya bakmadan ekmek sattı.
+   ◦ iz: Harmanı trenle İstanbul'a taşıdınız.
+? Tarihte: Seferberlik hasada denk geldi, tarlalar erkeksiz kaldı; devlet harp ziraatı programı başlattı ([[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 143|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 143]], [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 167|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 167]]).
+
+### 1916-10 · Karpatlar'dan mektup
+`id: galicya_mektubu` · `tur: tepki` · `yer: avusturya` · `iplik: saf`
+Zarfın üstünde Avusturya pulu var. "Burada patates tarlası çok," yazıyor onbaşı Hüseyin, "ölülerimizi patatesle yan yana gömüyoruz." Bölükten yüz seksen kişi gelmişti, imzada kırk iki parmak izi var.
+Alman kumandanlığı fırkaların "fevkalade metanetini" övüyor ve beş bin er daha istiyor.
+[eğer: sec.galicya = 3] Kiranın karşılığı geldi: matkaplar Toros'ta dönüyor. Hüseyin Onbaşı matkabı bilmiyor.
+[eğer: tutan.erzurum = RU] Köyünün adını yazmış: Hasankale. Orada şimdi Rus postanesi var.
+💬 enver: "Övgüyü gazeteye verelim, takviyeyi trene."
+💬 mustafa_kemal: "Onları tanırım. Dönenlerden bir ordu kurulur. Dönerse."
+> Kaynak: [[Kumandanım Galiçya Ne Yana Düşer (M. Şevki Yazman)#p. 18|Yazman, *Kumandanım Galiçya Ne Yana Düşer*, p. 18]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 172|Sanders, *Türkiye'de Beş Yıl*, p. 172]] · *Türk kaynağı* · *Alman kaynağı*
+1. **Beş bin er daha gitsin.** (tarihî)
+   `ordu o2 guc -6; iliski AL +8; guven turk -5; kisi enver tutum +4; ordu o5 guc -3`
+   → Kolordu yeniden doldu. Giden trenle dönen tren Sofya'da yan yana durdu.
+   ◦ iz: Galiçya'ya beş bin er daha yolladınız.
+2. **Bu kış dönsünler.**
+   `ordu o7 guc +10; ordu o7 moral +8; iliski AL -12; kisi mustafa_kemal tutum +8; guven turk +6`
+   → Berlin "mevsim müsait değil" dedi, iki ay sonra vagon verdi. Dönenler patates yemiyor.
+   ◦ iz: Galiçya'daki kolorduyu geri çağırdınız.
+3. **Mektup gazetede çıksın, olduğu gibi.**
+   `guven turk +10; mesruiyet +4; iliski AL -6; kisi enver tutum -12; ordu o5 moral -4`
+   → Sansür üç gün direndi. Çıktığı gün gazete kalmadı; Hasankaleli bir kadın onu ezberletti.
+   ◦ iz: Galiçya'dan gelen asker mektubunu sansürsüz bastırdınız.
+? Tarihte: Kolordu Temmuz'dan sonra takviyeyle otuz bine çıkarıldı ([[Kumandanım Galiçya Ne Yana Düşer (M. Şevki Yazman)#p. 18|Yazman, *Kumandanım Galiçya Ne Yana Düşer*, p. 18]]).
+
+### 1916-10 · Yardım teklifinin arka yüzü
+`id: saldiri_sonrasi` · `tur: tepki` · `alternatif` · `yer: istanbul` · `iplik: saf` · `gorsel: Istanbul and Bosporus big.jpg`
+`kosul: harbe_giris = saldiri`
+Harbe iki aydır biz de dahiliz. Hastaneler doldu, gönüllü şubeleri hâlâ sıra bekliyor. İki tarafın gazeteleri de aynı resmi bastı: Boğaz fenerinin yıkıntısı ya da Edirne istasyonunun saati.
+Şimdi yardım teklifleri geliyor. Her birinin arka yüzünde bir liman adı yazılı.
+[eğer: ittifak = tarafsiz] Kimsenin safında değiliz; bu yüzden herkes bizi kendi safında gösteriyor.
+[eğer: ittifak = alman] Berlin denizaltı vermek istiyor, karşılığı İzmir'de bir rıhtım.
+[eğer: ittifak = itilaf] Londra doktor yolluyor, karşılığı Basra'da bir fener.
+[eğer: islahat_1914 = kendi | dogu_siyaseti = jandarma] Van'daki karma jandarma saldırının ilk haftasında hududu tuttu. Yaralı listesinde Mıgırdiç ile Cemşid alt alta.
+💬 said_halim: "Saldırıya uğradık. Bu cümle bir kolordu eder, ucuza harcamayın."
+💬 ahmed_izzet: "Cephede altı haftalık mermi var. Cümle ile namlu dolmaz."
+> Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 773|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 773]] · [[Türkiye'de Milli İktisat (Zafer Toprak)#p. 418|Toprak, *Türkiye'de Milli İktisat*, p. 418]] · *Fransız kaynağı* · *Türk kaynağı*
+1. **Rıhtımı ver, topu al.**
+   `ordu o3 ikmal +10; ordu o1 ikmal +10; itibar -5; mesruiyet -6; olgu demiryolu = ortak; borc +5`
+   → Sandıklar indi. Rıhtımın yeni bekçisi levhayı iki dilde astı.
+   ◦ iz: Savunma harbinde liman imtiyazı karşılığı mühimmat aldınız.
+2. **Almayın; beyannameyi bütün başşehirlere yollayın.**
+   `itibar +12; iliski IN +5; iliski FR +5; ordu o3 ikmal -6; guven ermeni +4; guven rum +4`
+   → Bern'de, Lahey'de ve Amerika'da basıldı. Cephede mermi günde on taneye indirildi.
+   ◦ iz: İmtiyaz karşılığı yardımı reddedip dünyaya beyanname yayımladınız.
+3. **Kendi fabrikan: tersane, Tophane, kadın amele taburu.**
+   `sanayi +15; ordu o1 ikmal +4; ordu o3 ikmal +4; hazine -10; guven turk +5; asayis istanbul +3`
+   → Tophane'de gece vardiyası başladı. İlk kovanı döken Şükriye'nin adı kovanın dibine kazındı.
+   ◦ iz: Savunma harbinde mühimmatı kendi fabrikalarınıza döktürdünüz.
+? Tarihte: Osmanlı 1914'te kendi gemilerinin baskınıyla harbe girmişti; "saldırıya uğradık" sözü inandırıcı bulunmadı ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 77|Akşin, *Kısa Türkiye Tarihi*, loc. 77]]).
+
+### 1916-10 · Cevap iki satır
+`id: yoklama_cevabi` · `tur: tepki` · `alternatif` · `yer: istanbul` · `iplik: saf`
+Yaptığınız yoklamanın cevabı İsviçreli bir saatçinin çantasında geldi. İki satır, imzasız: "Konuşulabilir. Kiminle konuşulacağı belli olmalı."
+Aynı gün müttefik sefiri de uğradı. Hiçbir şey sormadı, yalnız İsviçre saatlerini övdü.
+[eğer: sec.kut_teslim = 3] Townshend'in el yazısını tanıyorsunuz: kâğıdın kenarındaki düzeltme onun.
+[eğer: tehcir = genel] Zarfta üçüncü bir kâğıt daha var: Halep yolunda ölen insanlara dair bir liste. Üstünde "bu da konuşulacak" yazıyor.
+[eğer: tehcir = durduruldu] Zarftaki notta sevki durdurduğunuz tarih yazılı. Altı çizilmiş.
+💬 cavid: "Kapı aralandıysa ayağımızı koyalım. Yalnız ayağı kimin koyduğu bilinsin."
+💬 [eğer: koltuk = cemiyet] enver: "Bu kâğıdı ben görmedim. Bir daha gelirse görürüm."
+> Kaynak: [[Neden Biz (Video transcript)#loc. 11|Video, *Neden Biz*, loc. 11]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 77|Akşin, *Kısa Türkiye Tarihi*, loc. 77]] · *video dökümü (ikincil)* · *Türk kaynağı*
+1. **Cavid'i Bern'e yolla, sessizce.**
+   `kisi cavid tutum +12; kisi enver tutum -12; iliski IN +10; itibar +6; eger (ittifak = alman): iliski AL -10`
+   → Pasaportunda "kaplıca tedavisi" yazıyor. Doktor raporunu Maliye'nin damgasıyla mühürlemişler.
+   ◦ iz: 1916'da Cavid Bey'i gizlice Bern'e yolladınız.
+2. **Kâğıdı müttefike göster, fiyatını iste.**
+   `iliski IN -12; hazine +8; ordu o1 ikmal +6; itibar -5; eger (ittifak = alman): iliski AL +10; eger (ittifak = itilaf): iliski FR +6`
+   → Sefir iki satırı okudu, üçüncü satır aradı. Akşama kredi tezkeresi geldi.
+   ◦ iz: Gizli barış cevabını müttefikinize gösterip para istediniz.
+3. **Beklesin; önce cephe düzelsin.**
+   `ordu o4 moral +4; ordu o3 moral +4; iliski IN -4; kisi cavid tutum -8`
+   → Kâğıt çekmecede. Saatçi iki gün bekledi, sizin saatinizi ayarlayıp gitti.
+   ◦ iz: Londra'nın iki satırlık barış cevabını çekmecede beklettiniz.
+? Tarihte: Aralık 1916'da İtilaf, harp hedefleri arasında Türk idaresindeki halkların "kurtarılmasını" saydı ([[Neden Biz (Video transcript)#loc. 11|Video, *Neden Biz*, loc. 11]]).
+
+### 1916-11 · Toros'ta aktarma
+`id: halep_yolu` · `tur: zorunlu` · `yer: halep` · `iplik: ekmek` · `gorsel: Aleppo-suq-Alp.jpg`
+`kosul: ittifak = alman & harbe_giris != yok & tutan.halep = OS`
+Pozantı'da ray biter. Sandık trenden iner, arabaya biner, deveye geçer, yine trene çıkar. Bir mermi İstanbul'dan Gazze'ye yedi kere yer değiştirir. İki tünel açılana kadar güneydeki her ordu bu dağın gölgesinde aç kalacak.
+Enver Paşa Halep'te yeni bir ihtiyat ordusu düşünüyor. Adı hazır: Yıldırım.
+[eğer: demiryolu = anadolu] Rayları yıllar önce doğuya döşemiştiniz. Doğuda cephane var, burada deve.
+[eğer: demiryolu = alman] Bağdat hattının mühendisleri tüneli "harpten sonra" diye planlamış; bazı büyüklerin hissesi de öyle.
+[eğer: sec.galicya = 3] Galiçya kirasıyla gelen matkaplar Amanos'ta işliyor; tünel iki ay önde.
+[eğer: hicaz = isyan] Aynı hattın öteki ucunda Medine var ve her hafta bir köprüsü eksiliyor.
+💬 falkenhayn: "Bağdat'a bir ordu. Yolu sonra konuşuruz."
+💬 mustafa_kemal: "Önce yolu konuşalım. Ordu yürürken erir, Bağdat'a kumandanı varır."
+💬 cemal: "O ordu Bağdat'a giderse Kudüs açık kalır. Söyledim, yazın."
+> Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 49|Sanders, *Türkiye'de Beş Yıl*, p. 49]] · [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 51|Sanders, *Türkiye'de Beş Yıl*, p. 51]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 78|Akşin, *Kısa Türkiye Tarihi*, loc. 78]] · *Alman kaynağı* · *Türk kaynağı*
+1. **Orduyu topla, tünel arkadan gelsin.** (tarihî)
+   `ordu o7 guc +15; ordu o3 guc -6; ordu o5 guc -6; guney_ikmal -10; kisi enver tutum +6; iliski AL +8; kisi cemal tutum -8`
+   → Halep'te çadır kuruldu. Fırkalar yolda dörtte birini bıraktı: hastane, firar, sıtma.
+   ◦ iz: Toros tüneli açılmadan Halep'te Yıldırım ordusunu topladınız.
+2. **Önce tünel: ordu bahara kadar kazma sallasın.**
+   `guney_ikmal +18; ordu o7 guc +5; ordu o4 ikmal +8; ordu o6 ikmal +8; iliski AL -5; kisi enver tutum -8`
+   → Ocak'ta Amanos'un iki ucundaki kazma sesleri birbirini duydu. Bağdat bu kış kendi yağıyla kavruldu.
+   ◦ iz: Güneye ordu yollamadan önce Toros ve Amanos yolunu açtınız.
+3. **İhtiyat Kudüs önüne, Bağdat kendini savunsun.**
+   `ordu o4 guc +12; cephe filistin +12; cephe irak -8; kisi cemal tutum +10; kisi halil_kut tutum -10; guney_ikmal -6`
+   → Gazze'de üçüncü siper hattı kazıldı. Halil Paşa "hatıra binaen teşekkür ederim" diye yazdı.
+   ◦ iz: Güneydeki ihtiyatı Bağdat'a değil Filistin'e verdiniz.
+? Tarihte: Toros ve Amanos'taki kesinti harbin sonuna kadar sürdü; Halep'e aktarmasız tren ancak 1918 Ekim'inde ulaştı ([[Türkiye'de Beş Yıl (Liman von Sanders)#p. 49|Sanders, *Türkiye'de Beş Yıl*, p. 49]]).
+
+### 1916-12 · Üçüncü kışın kâğıdı
+`id: yoklama` · `tur: zorunlu` · `yer: istanbul` · `iplik: saf` · `gorsel: Talat Pasha.jpg`
+Yıl biterken Avrupa'da ilk defa "sulh" kelimesi gazetelerin birinci sayfasında. İki taraf da istediğini söylüyor, ikisi de şartını saklıyor. Bizden de bir kâğıt bekleniyor: ne istiyoruz, neyi veririz?
+Masanın üstünde yılın bilançosu var. Kabine ilk defa haritaya değil, bir sayfa isme bakıyor.
+[eğer: tutan.erzurum = RU] Haritada Erzurum, Van, Trabzon başka renkte. "Eski hudut" demek bile bir zafer olacak.
+[eğer: tutan.erzurum = OS] Doğuda hudut yerinde. Bu, masaya konabilecek en ağır taş.
+[eğer: hicaz = isyan] Mekke elimizde değil; halifenin mührü bu kâğıtta ilk defa hafif geliyor.
+[eğer: hicaz = anlasma] Mekke'nin mührü bizimkinin yanında duruyor. Londra bunun ne ettiğini biliyor.
+[eğer: tehcir = genel] İtilaf'ın cevabı hazır: "zalim idareden kurtarılacak halklar". Bu cümleyi Halep yolu yazdırdı.
+[eğer: harbe_giris = saldiri] İlk satır kolay: saldıran biz değiliz.
+[eğer: islahat_1914 = kendi] Doğu maddesine eklenecek bir şeyimiz var: kendi yaptığımız ıslahat.
+💬 cavid: "Bugün kapıyı çalarsak yorgun iki adam açar. Seneye biri uyumuş olur."
+💬 talat: "Müttefikin kâğıdına müttefik gibi imza atarız. Yalnız kalırsak ilk bizi yerler."
+💬 mustafa_kemal: "Ordunun hâlini yazayım, kâğıda onu ekleyin. Sonra ne isteyeceğinizi kendiniz bulursunuz."
+> Kaynak: [[Neden Biz (Video transcript)#loc. 11|Video, *Neden Biz*, loc. 11]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 78|Akşin, *Kısa Türkiye Tarihi*, loc. 78]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 79|Akşin, *Kısa Türkiye Tarihi*, loc. 79]] · *video dökümü (ikincil)* · *Türk kaynağı*
+1. **Müttefiklerin ortak cümlesi; kendi şartımız gizli.** (tarihî)
+   `eger (ittifak = alman): iliski AL +8; eger (ittifak = itilaf): iliski FR +8; kisi talat tutum +6; kisi cavid tutum -6; itibar -3; ordu o3 moral -3; ordu o4 moral -3`
+   → Cevap Noel'den önce geldi: hayır. Gazeteler "düşman sulh istemiyor" yazdı, kuyruk okudu ve sırasını bekledi.
+   ◦ iz: 1916 sonunda barış şartınızı müttefiklerin arkasına sakladınız.
+2. **Kendi kâğıdımız: 1914 hududu, kapitülasyonsuz.**
+   `itibar +10; kisi cavid tutum +12; kisi enver tutum -12; iliski IN +8; iliski FR +6; eger (ittifak = alman): iliski AL -12; mesruiyet +5`
+   → Altı madde, bir sayfa. Londra "not edilmiştir" dedi; not, dosyada kaldı ve dosyanın bir numarası var.
+   ◦ iz: 1916 sonunda kendi barış şartlarınızı açıkladınız.
+3. **Petersburg'a ayrı yol: Boğaz'dan buğday, doğudan çekilme.** [koşul: iliski.RU >= -60 | tutan.erzurum = OS]
+   `iliski RU +15; iliski IN -6; olgu dogu_sozu = kendi; cephe kafkas +6; kisi vehip tutum +8; eger (ittifak = alman): iliski AL -8`
+   → Rus subayı sarayın yorgun olduğunu, sokağın daha yorgun olduğunu söyledi. "Baharda konuşalım," dedi. Baharda başka biri olacak.
+   ◦ iz: 1916 kışında Rusya'yla ayrı barış yokladınız.
+4. **Sulh yok; vilayetlere son bir celp.**
+   `ordu o3 guc +8; ordu o4 guc +8; ordu o6 guc +5; guven turk -12; asayis ankara -8; asayis sivas -8; kisi enver tutum +10; sanayi -5`
+   → On sekiz yaşındakiler çağrıldı. İstasyonlarda anneler bu defa el sallamadı, oturdu.
+   ◦ iz: 1916 sonunda barış yerine on sekizlikleri askere aldınız.
+? Tarihte: Harp sürdü. Mart 1917'de Bağdat düştü, aynı ay Çar tahttan çekildi ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 78|Akşin, *Kısa Türkiye Tarihi*, loc. 78]], [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 79|Akşin, *Kısa Türkiye Tarihi*, loc. 79]]).
+

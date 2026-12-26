@@ -8,6 +8,7 @@ Paris'te bir evin salonunda kırk yedi kişi toplandı: sürgünler, eski memurl
 Sefaretin jurnalinde altı çizili bir ad var: Trablus valisi Recep Paşa.
 [eğer: midhat = taif] Beyannamenin ilk satırında Midhat Paşa'nın adı geçiyor. Taif'teki oda hâlâ konuşuyor.
 [eğer: mesrutiyet = acik] Delegelerin çoğu sizin meclisinizin eski mebusları. Bu bir sürgünler toplantısından çok küskünler toplantısı.
+[eğer: dogu_1895 = onlendi] Ermeni delegeler salonda ikiye bölünmüş: bir kısmı 1895'te şehirlerini tutan taburu anıyor.
 💬 tahsin_pasa: "Bir kısmı borçlu, bir kısmı memleket hasretinde. Para yollayalım efendimiz, kongre kalmaz."
 💬 tevfik_pasa: "Nota verirsek gazeteler onları devlet sanır. Susmak en ucuzudur."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 33|Akşin, *Kısa Türkiye Tarihi*, loc. 33]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 707|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 707]] · [[Enver (Murat Bardakçı)#p. 86|Bardakçı, *Enver*, p. 86]]
@@ -20,8 +21,8 @@ Sefaretin jurnalinde altı çizili bir ad var: Trablus valisi Recep Paşa.
    → Yazı İzmir ve Selanik'e kimin bastığı belli olmadan ulaştı. Sabahaddin'in çevresi seyreldi, genç subaylar öteki kanadın dilini öğrendi.
    ◦ iz: Ahmed Rıza'nın yazılarını el altından çoğalttırdınız.
 3. **Sabahaddin'e elçi yollayın: vilayet meclisleri karşılığı dönüş.**
-   `olgu cemiyet = temas; kisi sabahaddin tutum +12; iliski IN +5; guven arap +4; subay -4`
-   → Prens elçiyi iki gün bekletti, sonra uzun bir program verdi. Dönmedi, ama mektubun arkası kesilmedi. Kışlada adı "sarayın damadının oğlu" diye geçiyor.
+   `olgu cemiyet = temas; kisi sabahaddin tutum +12; iliski IN +5; guven arap +4; subay -4; hazine -4; asayis selanik -4`
+   → Prens elçiyi iki gün bekletti, sonra uzun bir program verdi. Dönmedi, ama mektubun arkası kesilmedi. Kışlada adı "sarayın damadının oğlu" diye geçiyor. Programın bir nüshası, kimse vermediği hâlde, Selanik'te basıldı.
    ◦ iz: Prens Sabahaddin'e vilayet meclisi sözüyle elçi yolladınız.
 4. **Recep Paşa'yı Trablus'tan alın.**
    `kisi recep_pasa = surgun; asayis trablusgarp -12; guven arap -4; ordu o3 moral -3`
@@ -35,6 +36,9 @@ Tophane rıhtımında Alman tezgâhından çıkmış sandıklar duruyor: seri at
 [eğer: harp_1897 = bos_zafer] Teselya'da kazanıp masada verdiğiniz harbin subayları bu sandıkları kendi hakları sayıyor.
 [eğer: harp_1897 = yok] Bu tüfekler hiçbir harpte denenmedi. Eskileri de öyle.
 [eğer: ordu_reformu = mektep | ordu_reformu = tam] Harbiyeliler yeni nişangâhın cetvelini ezbere biliyor.
+[eğer: harp_1897 = yenilgi] Teselya geçidinde takılan bölüklerin subayları sandıkların önünden geçerken yürüyüşü yavaşlatıyor.
+[eğer: harp_1897 = kazanc] Teselya'yı eski tüfekle kazandık. Serasker bunu açmamak için, Harbiyeliler açmak için söylüyor.
+[eğer: hat_93 = balkan] Balkan geçitlerini tutan alayların sancakları hâlâ duvarda; altlarında nöbet tutan erin tüfeği de o seneden.
 💬 riza_pasa: "Mühür bendenizde dursun. Dağıtılan silahın anahtarı olmaz."
 💬 mahmud_sevket: "Bu tüfekle talim etmeyen er, harp günü onu sopa diye tutar. Ben Almanya'da saydım, siz burada yağını saydırıyorsunuz."
 💬 [eğer: borc >= 55] maliye_nazir: "Sandıklar açılsa da açılmasa da faizi işliyor."
@@ -63,6 +67,8 @@ Cuma-i Bâlâ'da çıkan ayaklanma bir ayda söndü. Komiteler köylerden vergi 
 Müfettişliğe Hüseyin Hilmi Paşa düşünülüyor. Yanında yalnız bir deri çanta ile uzun bir istek listesi getirmiş.
 [eğer: silah = rumeli] Rumeli'deki taburlar yeni tüfekli. Paşa listenin başına maaşı yazmış.
 [eğer: bulgar_1876 = kiyim] Bulgar köylerinde 1876'yı çocuk yaşta görenler şimdi komitenin kâtibi.
+[eğer: mektepler = acik] Listedeki kurmayların yarısı, öğretimini gevşettiğiniz mektepten. Paşa onları soru sormayı bildikleri için istemiş.
+[eğer: girit = yunan | girit = ozerk] Komitanın köylerde okuduğu bildiri kısa: Girit nasıl aldıysa biz de öyle alacağız.
 💬 huseyin_hilmi: "Yetki verip maaş vermezseniz, efendimiz, bana yalnız düşman göndermiş olursunuz."
 💬 riza_pasa: "Mekteplileri Rumeli'ye yığalım. Hem asayiş, hem sizin uykunuz."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 691|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 691]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 692|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 692]] · [[Enver (Murat Bardakçı)#p. 79|Bardakçı, *Enver*, p. 79]]
@@ -75,20 +81,23 @@ Müfettişliğe Hüseyin Hilmi Paşa düşünülüyor. Yanında yalnız bir deri
    → Mültezimlerin yerine sabit vergi makbuzu geldi. Bir Bulgar köyü komitanın elçisini ekmek vermeden geri çevirdi.
    ◦ iz: Hilmi Paşa'ya Rumeli köylüsü için para ve yetki verdiniz.
 3. **Redif ve köy korucusuyla sert takip.**
-   `ordu o3 guc +4; asayis manastir +4; guven bulgar -14; iliski BU -10; nufus bulgar -2 @manastir goc`
-   → Kış boyu evler arandı. İki bin kadar köylü kar altında sınırı geçti, erkekleri baharda silahla döndü.
+   `ordu o3 guc +4; asayis manastir +4; guven bulgar -14; iliski BU -10; nufus bulgar -2 @manastir goc; kisi huseyin_hilmi = gorevde; kisi huseyin_hilmi tutum -6`
+   → Kış boyu evler arandı. İki bin kadar köylü kar altında sınırı geçti, erkekleri baharda silahla döndü. Hilmi Paşa müfettiş sıfatıyla geldiğinde istek listesinin arkasına ölü adları yazılmıştı.
    ◦ iz: Rumeli köylerini bütün kış redif ve korucuyla arattınız.
 4. **Mekteplileri Rumeli'ye yığmayın; doğuya ve Yemen'e yollayın.**
-   `ordu o4 guc +6; asayis yemen +4; ordu o3 guc -6; subay -3; kisi enver tutum -5`
-   → Kurmaylar üç uzak orduya dağıldı. Manastır kumandanı baharı kaç subayla karşılayacağını sordu, cevap alamadı.
+   `ordu o4 guc +6; asayis yemen +4; ordu o3 guc -6; subay -3; kisi enver tutum -5; kisi huseyin_hilmi = gorevde; kisi enver = gorevde`
+   → Kurmaylar üç uzak orduya dağıldı. Manastır kumandanı baharı kaç subayla karşılayacağını sordu, cevap alamadı. Hilmi Paşa göreve listesi geri çevrilmiş olarak başladı. Üçüncü Ordu'da kalan birkaç mektepliden biri, topçu Enver Efendi, hem bölük hem zabıt yazıyor.
    ◦ iz: Genç subayları Rumeli yerine doğuya ve Yemen'e yolladınız.
 ? Tarihte: Hilmi Paşa müfettiş oldu; mektepliler Rumeli'ye yığıldı ve iki ayda bir maaş alabildi ([[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]]).
 
 ### 1903-03 · Kilometre başına altın
 `id: bagdat_sirketi` · `tur: zorunlu` · `iplik: ray` · `yer: babiali`
-Son mukavele masada. Hat Konya'dan Körfez'e inecek. Şirket her kilometre için devletten asgari gelir güvencesi istiyor; rayın iki yanındaki orman, maden ve kazı hakkı da ek listede. Karşılık diye vilayetlerin aşarı gösterilecek.
+Son mukavele masada; Marschall aylar süren bir hazırlıkla gelmiş. Hat Konya'dan Körfez'e inecek. Şirket her kilometre için devletten asgari gelir güvencesi istiyor; rayın iki yanındaki orman, maden ve kazı hakkı da ek listede. Karşılık diye vilayetlerin aşarı gösterilecek.
 [eğer: demiryolu = alman] Önceki imtiyazı Almanlara siz verdiniz. Marschall mukaveleyi yeni bir iş gibi değil, eski bir borç gibi açıyor.
 [eğer: demiryolu = anadolu] Sivas ve Erzurum için konuşulan hat hâlâ kâğıtta. Bu imza onu ya gömer ya kurtarır.
+[eğer: demiryolu = ingiliz] Marschall'ın dosyasında 1898'de İngilizlere açtığınız teklifin sureti de var. Aynı hattı size daha ucuza çizdiğini söylüyor.
+[eğer: demiryolu = ortak] Kuveyt'te Londra'ya verdiğiniz pay mukavelede bir dipnot. Marschall dipnotun silinmesini istiyor.
+[eğer: sec.karadeniz_hatlari = 1] Kuzeyde ray hakkını 1900'de Petersburg'a tanıdınız. Haritanın üst yarısında bu yüzden kalem yok.
 💬 marschall: "Ekselans, bugün Berlin, yarın Paris. Yalnız Paris'in memuru defterle gelir."
 💬 kamil: "Ortak çoğaldıkça malın sahibi kuvvetlenir. Tek ortak, sahibin kendisi olur."
 💬 maliye_nazir: "Tren geçmese de kilometresini ödeyeceğiz. Hangi vilayetin aşarını yazayım?"
@@ -125,8 +134,8 @@ Limanda Guadalquivir vapuru yandı. Ertesi akşam havagazı kesildi, karanlıkta
    → Şehir üç günde sustu. Yüzlerce Bulgar muallim ve esnaf karakollarda geceledi; dönenler yazı beklemeye başladı.
    ◦ iz: Selanik'te Bulgar mahallesini ev ev arattınız.
 2. **Asker mahalleyi korusun, bombacılar açık mahkemeye çıksın.**
-   `guven bulgar +8; iliski FR +8; ordu o3 moral +4; kisi huseyin_hilmi tutum +8; asayis selanik +3`
-   → Kalabalık süngüyü görünce dağıldı. Mahkemede bombacılar saatlerce konuştu, salonda Fransız muhabirler not aldı.
+   `guven bulgar +8; iliski FR +8; ordu o3 moral +4; kisi huseyin_hilmi tutum +8; asayis selanik +3; guven turk -8; subay -3`
+   → Kalabalık süngüyü görünce dağıldı. Mahkemede bombacılar saatlerce konuştu, salonda Fransız muhabirler not aldı. Üç cenaze çıkan Müslüman mahallesi, süngünün kendisine çevrildiğini unutmadı.
    ◦ iz: Selanik'te askeri Bulgar mahallesini korumaya koydunuz.
 3. **Sofya'ya mühlet verin, sınıra kolordu yürütün.**
    `iliski BU -16; iliski RU -6; ordu o2 guc +4; hazine -6; eger (harp_1897 != kazanc & dogu_rumeli != osmanli): mesruiyet -4`
@@ -143,8 +152,8 @@ Kırşova'da yine de bayrak çekildi. Kasabada birkaç yüz silahlı, çevresind
 💬 enver: "Kaçacak yerleri yok. Bir hafta izin verin, on yıl isyan görmeyin."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 80|Bardakçı, *Enver*, p. 80]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 692|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 692]]
 1. **Köylü korucularla bastırın, taburlar kışlada kalsın.**
-   `guven bulgar +8; asayis manastir +12; ordu o3 moral +6; olgu makedonya = islahat`
-   → Kırşova dördüncü gün pazarlıkla boşaldı. Çan kulesindeki bayrağı kasabanın papazı indirdi.
+   `guven bulgar +8; asayis manastir +12; ordu o3 moral +6; olgu makedonya = islahat; guven turk -6; subay -4`
+   → Kırşova dördüncü gün pazarlıkla boşaldı. Çan kulesindeki bayrağı kasabanın papazı indirdi. Kışlada bekletilen subaylar isyanı köylünün söndürmesini hazmedemedi; dağıtılan korucu tüfekleri de geri istenmedi.
    ◦ iz: Rumeli isyanını köylü korucularla söndürdünüz.
 2. **Fırsat bu: komitanın kökünü kazıyın.**
    `ordu o3 guc +2; guven bulgar -16; olgu makedonya = ates; kisi enver tutum +6; asayis manastir -4`
@@ -162,6 +171,7 @@ Aziz İlyas gecesi Manastır ovasında tepeler yandı, Kırşova'da cumhuriyet i
 Sofya'da hükûmet sallanıyor; bir yandan sizi harple tehdit ediyor, bir yandan sınırdaki birliklerini sayıyor. Avrupa'nın sorduğu artık isyan değil: nerede duracaksınız?
 [eğer: harp_1897 = kazanc] Sefirler 1897'yi hatırlatıyor. O yazda masadan kazanarak kalkmıştınız.
 [eğer: dogu_rumeli = osmanli] Filibe'deki garnizonunuz Sofya'ya iki yürüyüş mesafesinde.
+[eğer: hat_93 = balkan] Yirmi beş yıl önce Rusları Balkan geçitlerinde tutan tabyalar hâlâ sizin elinizde. Sofya'nın kurmayları bunu haritaya, sefirler nezaketlerine işlemiş.
 💬 riza_pasa: "Filibe yolu açık. Bu ordu bir daha bu kadar hazır olmaz."
 💬 tevfik_pasa: "Sofya'nın arkasında Petersburg var. Kazandığınız gün masa kurulur, masayı da biliyorsunuz."
 > Kaynak: [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 347|Troçki, *Balkan Savaşları*, loc. 347]] · [[Enver (Murat Bardakçı)#p. 80|Bardakçı, *Enver*, p. 80]] · [[Enver (Murat Bardakçı)#p. 81|Bardakçı, *Enver*, p. 81]]
@@ -186,8 +196,10 @@ Tek iyi haber beklenmedik yerden geldi: Atina, Belgrad ve Bükreş, büyüyen bi
 [eğer: silah = depoda] Kumandan yeni tüfekleri soruyor. Sandıkların mührü sizde.
 [eğer: silah = hassa] Kumandan yeni tüfekleri soruyor. Hepsi İstanbul'da, saray nöbetinde.
 [eğer: sec.rumeli_islahati = 4] Doğuya yolladığınız kurmayların yeri boş. Bölükleri çavuşlar götürüyor.
+[eğer: hazine < 8] Redife verilecek ekmek bile veresiye. Fırıncılar makbuzdaki imzanın sahibini soruyor.
+[eğer: sec.teselya_kilit = 2 | sec.teselya_kilit = 4] 1897'de Teselya'ya sürdüğünüz Rumeli redifinden sonra bu köyler bir daha düzenli karakol görmedi.
 💬 tevfik_pasa: "Üç komşu üç mektup bekliyor. Bir kuruş istemezler, yalnız Sofya'nın durmasını isterler."
-💬 riza_pasa: "Anadolu redifi üç haftada Selanik'te olur. Kars'ı o üç haftada kim bekler, onu sormayın."
+💬 riza_pasa: "Anadolu redifi üç haftada Selanik'te olur. Doğu hududunu o üç haftada kim bekler, onu sormayın."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 81|Bardakçı, *Enver*, p. 81]] · [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 347|Troçki, *Balkan Savaşları*, loc. 347]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 692|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 692]]
 1. **Atina, Belgrad ve Bükreş'le sessizce anlaşın.**
    `iliski YU +10; iliski SR +8; iliski RO +6; guven rum +6; olgu makedonya = ates; asayis manastir +10`
@@ -209,6 +221,8 @@ Bastıracak askeriniz var. Hangi köyün komitaya ekmek verdiğini, hangisinin z
 [eğer: sec.selanik_bombalari = 2] Selanik'te mahalleyi koruyan taburun adı köylerde duyulmuş. Birkaç muhtar askere kendi geldi.
 [eğer: sec.selanik_bombalari = 1] Nisanda aranan evlerin gençleri bu gece tepelerde.
 [eğer: dogu_rumeli = bulgar] Çeteler sınırı geçtikten sonra Sofya'nın toprağında dinleniyor.
+[eğer: hat_93 = balkan] 1878'de Ruslar bu ovaya inemedi. İsyancılar bu yüzden Petersburg'un ordusunu değil, konsolosunu bekliyor.
+[eğer: harp_1897 = yenilgi] Komita, Teselya'da duran bir ordunun burada da duracağını hesap etmiş.
 💬 huseyin_hilmi: "Yakılan ev konsolosun raporuna girer, sahibi de komitanın defterine."
 💬 riza_pasa: "Köyü ayrı, eşkıyayı ayrı tutacak vaktimiz yok. Eylülde Sofya hazır olur."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 80|Bardakçı, *Enver*, p. 80]] · [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 347|Troçki, *Balkan Savaşları*, loc. 347]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 692|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 692]]
@@ -232,6 +246,7 @@ Manastır'daki Rus konsolosu Rostkofski, karakol önünde kendisine selam vermey
 Divan-ı harp kuruldu. Rus tercüman mahkeme salonunda ayakta, idam istiyor. Zabıt kâtibi Yüzbaşı Enver kanunu açıp okudu: azamî ceza on beş yıl kürek. Petersburg'un gemileri Karadeniz'de.
 [eğer: plevne = huruc | plevne = tuttu] Halim'in babası Osman Paşa'yla Plevne'deymiş. Kışlada bunu herkes biliyor.
 [eğer: sec.rumeli_islahati = 1] Salonun arkasını dolduran genç subayları Manastır'a siz yığdınız.
+[eğer: sec.rumeli_islahati = 4] Kurmayların çoğunu doğuya yolladığınız için zabıt da müdafaa da aynı yüzbaşıya kalmış.
 💬 enver: "Kanun buna azamî on beş yıl verir. Fazlasını Rus sefiri verebilir, biz veremeyiz."
 💬 huseyin_hilmi: "Bir neferi kurtarırken bir limanı kaybedebiliriz. Bunu söylemek bana düşüyor."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 84|Bardakçı, *Enver*, p. 84]] · [[Enver (Murat Bardakçı)#p. 85|Bardakçı, *Enver*, p. 85]] · [[Enver (Murat Bardakçı)#p. 86|Bardakçı, *Enver*, p. 86]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 710|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 710]]
@@ -259,7 +274,7 @@ Fenerci sabah altı baca saymış. Rus filosu İğneada açığında, top menzil
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 710|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 710]] · [[Enver (Murat Bardakçı)#p. 86|Bardakçı, *Enver*, p. 86]]
 1. **Özür dileyin, hükme dokunmayın.**
    `iliski RU +6; mesruiyet -4; subay +3; hazine -3; kisi huseyin_hilmi tutum +4`
-   → Vali başını eğdi, tazminat ödendi. Gemiler ikinci gün döndü. Halim kürek yerine doğru yola çıktı.
+   → Vali başını eğdi, tazminat ödendi. Gemiler ikinci gün döndü. Halim küreğe yollandı; kelepçesini takan çavuş zinciri bir halka gevşek bıraktı.
    ◦ iz: Rus filosuna özür verip Halim'in hükmünü korudunuz.
 2. **Hükmü ağırlaştırın.**
    `iliski RU +12; subay -18; ordu o3 moral -12; kisi enver tutum -25; kisi niyazi tutum -15; sira halim_defteri +2ay`
@@ -277,16 +292,19 @@ Fenerci sabah altı baca saymış. Rus filosu İğneada açığında, top menzil
 [eğer: sec.c5_ilinden = 2] Önsözdeki yanan köy listesi kısa. Fransız konsolosu birkaçını kendi eliyle silmiş.
 [eğer: makedonya = islahat] Maddelerin çoğu zaten sizin iradenizde yazılı. İki elçi kendi tercümesini getirmiş.
 [eğer: sec.rus_konsolosu = 2] Rus elçisi Halim'in adını anmadan ondan söz ediyor.
+[eğer: sec.c5_ates = 3] Yabancı jandarmayı siz çağırmıştınız. Şimdi çağırdığınız zabitlerin yanına iki sivil memur daha ekleniyor.
+[eğer: hat_93 = balkan] Rusları 1878'de Balkan'da tutmuştunuz. Aynı devlet bu defa silahsız geliyor; elinde bir dosya, yanında bir ortak var.
+[eğer: hazine < 10] Programın mali maddesi en uzunu: Rumeli'nin maaşını ödeyemediğiniz ayların listesi ek yapılmış.
 💬 huseyin_hilmi: "Müşavir gelsin, efendimiz, ama masanın bu yanına otursun. Karşıma koyarsanız vali ben olmam."
-💬 marschall: "Yalnız olmadığınızı bilmenizi isterim." 
+💬 marschall: "Yalnız olmadığınızı bilmenizi isterim. Bunu yazılı isterseniz, yazı Berlin'den bir ay sonra gelir."
 💬 riza_pasa: "Yabancı zabite selam duran jandarma, bir gün bize selamı unutur."
 > Kaynak: [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 437|Akşin, *100. Yılında Jön Türk Devrimi*, p. 437]] (program 2 Ekim'de elçiliklerde) · [[Enver (Murat Bardakçı)#p. 81|Bardakçı, *Enver*, p. 81]] (tarihi 24 Ağustos verir) · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 709|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 709]]
 1. **Bir ay direnip imzalayın.** (tarihî)
    `olgu makedonya = mufettis; subay -8; iliski RU +5; iliski AV +5; mesruiyet -5; sira kordelali_zabitler +8ay`
    → Kasımda kabul cevabı gitti. Üsküp Avusturya'nın, Selanik Rusya'nın bölgesi oldu; her birine ayrı üniforma dikildi.
    ◦ iz: Avrupa'nın Rumeli programını imzaladınız.
-2. **Paketi kendi adınıza alın: zabitleri siz seçin, raporlar Hilmi Paşa'ya.** [koşul: sec.rumeli_islahati = 2 | sec.selanik_bombalari = 2 | iliski.AL >= 25 | harp_1897 = kazanc]
-   `olgu makedonya = islahat; hazine -10; subay +4; kisi huseyin_hilmi tutum +10; guven bulgar +6`
+2. **Paketi kendi adınıza alın: zabitleri siz seçin, raporlar Hilmi Paşa'ya.** [koşul: sec.rumeli_islahati = 2 | sec.selanik_bombalari = 2 | sec.c5_sakin = 1 | sec.c5_sakin = 3 | sec.c5_guclu = 3 | iliski.AL >= 25 | harp_1897 = kazanc]
+   `olgu makedonya = islahat; hazine -10; subay +4; kisi huseyin_hilmi tutum +10; guven bulgar +6; iliski RU -8; iliski AV -5`
    → Belçikalı ve İsveçli zabitlerle mukavele yapıldı. Viyana itiraz için bir madde aradı, hepsinin altında sizin mührünüz vardı.
    ◦ iz: Avrupa'nın Rumeli programını kendi mührünüzle uyguladınız.
 3. **Reddedin.**
@@ -303,8 +321,8 @@ Manastır'da subaylar Halim'in anasına para topluyor. Defteri bir tütüncü tu
 💬 huseyin_hilmi: "Ben de verdim, efendimiz. Adım deftere yazılmamış, yazılsın."
 > Kaynak: [[Enver (Murat Bardakçı)#p. 85|Bardakçı, *Enver*, p. 85]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]]
 1. **Defteri geri yollayın, içine kendi ianenizi koyun.**
-   `subay +6; kisi niyazi tutum +6; kisi enver tutum +4; hazine -3; mesruiyet +3; iliski RU -3`
-   → Tütüncü zarfı açınca sandalyesine oturdu. Kimse teşekkür etmedi, ama defter kapandı.
+   `subay +6; kisi niyazi tutum +6; kisi enver tutum +4; hazine -3; mesruiyet +3; iliski RU -3; kisi tahsin_pasa tutum -6`
+   → Tütüncü zarfı açınca sandalyesine oturdu. Kimse teşekkür etmedi, ama defter kapandı. Merkez kumandanı bundan sonra ele geçirdiği kâğıtları size yollamadı.
    ◦ iz: Halim'in anasına saraydan iane yolladınız.
 2. **İlk on ismi uzak garnizonlara sürün.**
    `subay -8; ordu o3 guc -3; ordu o4 guc +2; kisi niyazi tutum -10; kisi tahsin_pasa tutum +5`
@@ -320,12 +338,14 @@ Manastır'da subaylar Halim'in anasına para topluyor. Defteri bir tütüncü tu
 `kosul: dogu_1895 = onlendi`
 Talori'nin üstünde küçük bir çete geziyor. On yıl önce olsa dağın tamamı ayağa kalkardı. Şimdi köyler kararsız: çeteye yatak vermiyor, karakola da haber vermiyor. Muhtarlar ne kışlayı biliyor ne çeteyi; bildikleri, aşiret ağasının her sonbahar geldiği.
 Bitlis valisi üç ayrı teklif yolladı, üçünün de masrafı aynı satırda.
+[eğer: sason = hesap] Köylüler 1895'te yargılattığınız kumandanı adıyla biliyor. Karakola şikâyete gelen ilk muhtar o mahkemenin tanığı.
+[eğer: sason = tahkik] Muhtarlardan biri 1895 heyetine ifade vermiş. O kâğıda ne olduğunu soruyor; vali cevap yazamamış.
 💬 riza_pasa: "Kışla taştan yapılır, içine asker konur. Köylüyle ortak kışla görmedim."
 💬 kamil: "Ağanın aldığını devlet alırsa köylü ilk defa devleti görür. Ağa da görür tabii."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 225|Gürün, *The Armenian File*, p. 225]] · [[The Armenian File (Kâmuran Gürün)#p. 226|Gürün, *The Armenian File*, p. 226]]
 1. **Kışlayı köylülerle kurun; mevcudun yarısı yerli jandarma olsun.**
-   `asayis bitlis +12; guven ermeni +8; hazine -6; olgu dogu_siyaseti = jandarma`
-   → Taşları iki mahalle birlikte taşıdı. Çete yazı görmeden Kafkasya yolunu tuttu.
+   `asayis bitlis +12; guven ermeni +8; hazine -6; olgu dogu_siyaseti = jandarma; guven kurt -8`
+   → Taşları iki mahalle birlikte taşıdı. Çete yazı görmeden Kafkasya yolunu tuttu. Sonbaharda ağa haracını istemeye geldi, nöbetçiyi görüp atını çevirdi.
    ◦ iz: Sason'da kışlayı köylüyle birlikte kurdunuz.
 2. **Çeteyi kovalayın.**
    `guven ermeni -8; asayis bitlis +4; guven kurt +3; ordu o4 moral +3`
@@ -342,6 +362,8 @@ Antranik'in çeteleri yine Sason'da. Dağdaki köylüler on yıl önceki sokakla
 [eğer: sec.van_1896 = 2] İran yolunu açtığınız Van fedailerinden bazıları bu dağda. Verdiğiniz sözü tuttuğunuzu da anlatıyorlar.
 [eğer: sason = ortuldu] Birinci Sason'un raporu rafta duruyor. Köylüye göre o günün hesabı hiç görülmedi.
 [eğer: dogu_1895 = katliam] Bu köylerin yarısında 1895'ten kalma boş ev var.
+[eğer: sason = hesap] 1895'te bir kumandanı divan-ı harbe verdiğinizi hem köylü hatırlıyor hem dağa giren binbaşı. Binbaşı emirleri bu kez yazılı istiyor.
+[eğer: sason = tahkik] Konsoloslar 1895 raporunun rafa kalkan nüshasını yanlarında taşıyor; aynı köylerin adını yeni kâğıda yazıyorlar.
 💬 riza_pasa: "Kışla kararı 1901'den beri kâğıtta. Bu sefer dağı bitirelim."
 💬 ormanyan: "Çeteyi köyden ayırın. Köylünün gidecek Kafkasya'sı yok."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 225|Gürün, *The Armenian File*, p. 225]] · [[The Armenian File (Kâmuran Gürün)#p. 226|Gürün, *The Armenian File*, p. 226]] · [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 220|Troçki, *Balkan Savaşları*, loc. 220]]
@@ -350,8 +372,8 @@ Antranik'in çeteleri yine Sason'da. Dağdaki köylüler on yıl önceki sokakla
    → Takip ağustosa kadar sürdü. Antranik Kafkasya'ya geçti. Geride yanmış ekin, gömülmemiş ölüler ve sayısı her raporda değişen köyler kaldı.
    ◦ iz: Sason dağına ikinci kez taburları sürdünüz.
 2. **Konsolosların teklifini kabul edin: çete çekilsin, köye dokunulmasın.**
-   `mesruiyet -4; guven ermeni +5; iliski IN +3; asayis bitlis +4`
-   → Çete geceleyin sınıra yürüdü. Sabah köylü kapısında asker değil, ekmek isteyen bir komşu buldu.
+   `mesruiyet -4; guven ermeni +5; iliski IN +3; asayis bitlis +4; ordu o4 moral -6; subay -3`
+   → Çete geceleyin sınıra yürüdü. Sabah köylü kapısında asker değil, ekmek isteyen bir komşu buldu. Dağdan inen bir yüzbaşı sınırı geçenleri dürbünle saydı: yüz kırk tüfek. Raporunda "yine gelirler" yazıyor.
    ◦ iz: Sason'da çeteye yol verip köyleri korudunuz.
 3. **Önce aşiret vergisini kaldırın, sonra asker gönderin.**
    `guven kurt -14; guven ermeni +8; hazine -5; olgu dogu_siyaseti = jandarma`
@@ -363,6 +385,7 @@ Antranik'in çeteleri yine Sason'da. Dağdaki köylüler on yıl önceki sokakla
 `id: kordelali_zabitler` · `tur: tepki` · `iplik: subay` · `yer: selanik` · `alternatif`
 Avrupalı jandarma zabitleri Selanik'e indi. Aylıkları ayın birinde, altınla ödeniyor. Aynı karakolda bir Osmanlı mülazımı dört aydır maaş bekliyor. Dün yabancı bir binbaşı ona at bakımı üzerine ders vermiş; mülazım şapkayı değil kapıyı işaret etmiş.
 [eğer: silah = depoda] Binbaşının raporuna göre eski tüfek jandarmaya yakışmıyormuş. Yenilerinin depoda durduğunu mülazım söylemiş.
+[eğer: hazine < 10] Mülazımın maaş bordrosu Selanik'te hazır, altındaki para satırı boş.
 💬 huseyin_hilmi: "İkisine aynı gün maaş verirsem ders de dinlenir. Bugün yalnız birine verebiliyorum."
 💬 tahsin_pasa: "Mülazımı alın, binbaşıya nişan verin. Mesele kapanır."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 709|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 709]] · [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 35|Akşin, *Kısa Türkiye Tarihi*, loc. 35]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 710|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 710]]
@@ -405,6 +428,8 @@ Selanik deposunun damı akmış. Sayım heyeti yüzlerce sandığın dibinde pas
 [eğer: hicaz_hatti = iane] Hicaz rayı Maan'a kadar uzandı. Asker Şam'dan güneye trenle iniyor; kalan yol yine deniz ve dağ.
 [eğer: misir = ingiliz] Kanal'dan geçen her asker için ücret ödeniyor. Makbuzları İngiliz memur kesiyor.
 [eğer: sec.rumeli_islahati = 4] Oraya yolladığınız genç kurmaylardan ilk rapor geldi: haritalar yanlış, kuyular doğru değil.
+[eğer: silah = dagitildi] Yeni tüfekler Rumeli ile doğuya paylaştırıldı. Yemen kafilesi rıhtımda eskilerini kuşanıyor.
+[eğer: hicaz_hatti = yarim] Ray Maan'da kaldı. Sürveyanlar ötesini deveyle tamamlamayı hesaplıyor, deve sayısı tutmuyor.
 💬 riza_pasa: "Otuz tabur. Az yollarsak iki kere yollarız."
 💬 maliye_nazir: "İmam vergiyi zaten topluyor. Toplamayı ona bırakmak bize bir ordu kazandırır."
 💬 ahmed_muhtar: "Ben orayı gördüm. Şehri alırsınız, dağ sizi bekler."
@@ -448,20 +473,22 @@ Cuma selamlığından çıkarken Şeyhülislam'la birkaç söz ettiniz. Arabaya 
 Birkaç gün içinde failler yakalandı. İçlerinde Ermeni komitacılar ve para karşılığı çalışan bir Belçikalı var. Şehir ne yapacağınıza bakıyor.
 [eğer: dogu_1895 = katliam] Kumkapı'da kepenkler inmiş. Dükkânlar 1896'da da böyle kapanmıştı.
 [eğer: dogu_1895 = onlendi] Patrikhane'den ilk ziyaretçi bir saat içinde geldi, yanında üç semtin muhtarı vardı.
+[eğer: dogu_1895 = mudahale] Yabancı müfettişler doğu vilayetlerinde hâlâ duruyor. Sefirler bu sabah tevkif listesini sizden önce istedi.
+[eğer: sec.fevkalade_mahkeme = 3] 1896'da sopa dağıtan memuru da mahkûm ettiğiniz mahkemeyi hatırlayanlar, adliyenin önünde sessizce bekliyor.
 💬 tahsin_pasa: "Her mahallede bir ip ucu var. İzin verin, hepsini çekelim."
 💬 ormanyan: "Üç adamın hesabını seksen bin kişiden sormayın."
 > Kaynak: [[The Armenian File (Kâmuran Gürün)#p. 226|Gürün, *The Armenian File*, p. 226]] · [[The Armenian File (Kâmuran Gürün)#p. 227|Gürün, *The Armenian File*, p. 227]] · [[Şahbaba (Murat Bardakçı)#p. 109|Bardakçı, *Şahbaba*, p. 109]]
 1. **Failleri affedin.** (tarihî)
-   `mesruiyet +8; iliski FR +6; guven ermeni +5; subay -2`
-   → Belçikalı şaşkınlığını gizleyemedi. Bir süre sonra Avrupa'dan sizin için mektup yazmaya başladığı söylendi.
+   `mesruiyet +8; iliski FR +6; guven ermeni +5; subay -2; asayis istanbul -8; kisi tahsin_pasa tutum -10`
+   → Belçikalı şaşkınlığını gizleyemedi. Bir süre sonra Avrupa'dan sizin için mektup yazmaya başladığı söylendi. Ölen arabacının dul karısı kapıya gelip kendi affının ne zaman sorulacağını öğrenmek istedi.
    ◦ iz: Sizi öldürmeye gelen bombacıları affettiniz.
 2. **Mahalle mahalle tevkifat ve sürgün.**
    `olgu istihbarat = jurnal; guven ermeni -14; nufus ermeni -2% @istanbul goc; iliski IN -8; mesruiyet -3`
    → Vapurlar dolu gitti. Hapishanede yer kalmadı; faillerin adını bilen tek kişi listenin dışındaydı.
    ◦ iz: Yıldız bombasının hesabını Ermeni mahallelerinden sordunuz.
 3. **Selamlığı kaldırın, Yıldız'ın kapılarını kapatın.**
-   `mesruiyet -8; kisi tahsin_pasa tutum +10; subay -6; ordu o1 moral +4; olgu istihbarat = yok`
-   → Cuma namazını dört duvar arasında kıldınız. Hafiyeler saray bahçesine toplandı, taşranın kapıları boş kaldı.
+   `mesruiyet -8; kisi tahsin_pasa tutum +10; subay -6; ordu o1 moral +4; olgu istihbarat = yok; ordu o1 guc +6; asayis istanbul +8; hazine +3`
+   → Cuma namazını dört duvar arasında kıldınız. Hafiyeler saray bahçesine toplandı, taşranın kapıları boş kaldı. Taşradaki jurnal tahsisatı kesildi, para muhafız kışlasına gitti.
    ◦ iz: Bombadan sonra Yıldız'ın kapılarını kapattınız.
 4. **Hafiye neden duymadı, onu sorun; ağı küçültün.** [koşul: istihbarat = jurnal]
    `olgu istihbarat = dar; subay +4; mesruiyet +3; kisi tahsin_pasa tutum -12`
@@ -475,6 +502,8 @@ Bir Asya devleti Rusya'yı karada ve denizde yendi. Petersburg'da grevler oldu, 
 [eğer: elviye = rus] Kars'tan gelen bir tüccar, garnizonun yarısının Mançurya'ya gittiğini ve dönmediğini anlatıyor.
 [eğer: mektepler = korku] Muallimin jurnali kürsüden inmeden geldi.
 [eğer: mesrutiyet = acik] Mebuslar ilk defa Petersburg'a acıyarak bakıyor.
+[eğer: mektepler = acik] Dersten sonra talebe muallimi kürsüde tuttu: Japonya bunu kaç yılda yaptı, biz hangi yıldayız?
+[eğer: hat_93 = balkan] Rusları 1878'de Balkan'da biz de durdurmuştuk. Harbiyeliler iki harbi yan yana yazıp aradaki farkı arıyor; tahtada tek kelime kalmış, meclis.
 💬 kamil: "Çar'ın sopa altında verdiğini siz sofrada verin. Aynı ekmek, başka hatır."
 💬 riza_pasa: "Kafkas boş. Şimdi tabya yaparsak kimse elçi yollayamaz."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 34|Akşin, *Kısa Türkiye Tarihi*, loc. 34]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 709|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 709]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 671|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 671]]
@@ -487,7 +516,7 @@ Bir Asya devleti Rusya'yı karada ve denizde yendi. Petersburg'da grevler oldu, 
    → Erzurum tabyalarına yeni toplar çekildi. Horasan yolunda köprüler taş oldu.
    ◦ iz: Rusya sarsılırken Erzurum hattını tahkim ettiniz.
 3. **Şûra'ya vilayetlerden seçilmiş aza çağırın.** [koşul: mesrutiyet != acik]
-   `olgu mesrutiyet = kisitli; mesruiyet +10; subay +8; kisi ahmed_riza tutum +10; kisi tahsin_pasa tutum -12`
+   `olgu mesrutiyet = kisitli; mesruiyet +10; subay +8; kisi ahmed_riza tutum +10; kisi tahsin_pasa tutum -12; hazine -5`
    → İlk gelenler taşra eşrafıydı. Üçüncü toplantıda biri bütçeyi görmek istedi.
    ◦ iz: Kimse zorlamadan Şûra'ya seçilmiş aza aldınız.
 4. **Tokyo'ya heyet, orduya Japon talimnamesi.**
@@ -502,6 +531,7 @@ Devletler Rumeli'nin bütçesini de denetlemek istiyor. Kabul etmezseniz beş de
 [eğer: sec.midilli_1901 = 1] Midilli'nin yolunu 1901'de Fransızlar öğrendi. O gün ödediniz; aynı kapı, aynı anahtar.
 [eğer: sec.midilli_1901 = 4] 1901'de Fransızlara para vermeyip adayı altı ay bırakmıştınız. Bu yüzden bu defa beş bayrak birden geliyor.
 [eğer: donanma_hal = halic] Bahriye'nin raporu bir cümle: Limni'ye varabilecek gemi yok.
+[eğer: girit = yunan | girit = ozerk] Atina gazeteleri Midilli'nin yanına Girit'in resmini basmış. Adalı esnaf aradaki farkı soruyor.
 💬 huseyin_hilmi: "Subayın maaşı bu bütçeden çıkıyor. Kimin denetlediğini değil, gelip gelmediğini soruyorlar."
 💬 maliye_nazir: "Açık zaten var. Açığı saymak için beş devlete ihtiyacımız yoktu."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 710|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 710]] (Kasım 1905) · [[Birinci Dünya Savaşı'nda Türkiye (Ahmet Emin Yalman)#p. 63|Yalman, *Birinci Dünya Savaşı'nda Türkiye*, p. 63]] (Kasım 1905) · [[Enver (Murat Bardakçı)#p. 81|Bardakçı, *Enver*, p. 81]] (işgali 1906 sonbaharına koyar)
@@ -580,8 +610,8 @@ Hicaz rayından Akabe'ye bir kol düşünülünce Kahire Sina'ya karakol kurmaya
    → 3 Mayıs'ta on günlük ültimatom geldi. Rüşdü Bey emri okudu, müfrezeye kuyuyu doldurtmadı. Hudut ekimde Refah'tan Akabe'nin batısına çizildi.
    ◦ iz: Taba'dan İngiliz ültimatomu üzerine çekildiniz.
 2. **Şimdi sessizce çekilin; karşılığında Akabe kolunu yazıya geçirin.**
-   `guney_ikmal +8; iliski IN +4; mesruiyet -3; subay -3`
-   → Londra bir kuyuya karşı bir ray hakkı imzaladı. Kâtipler maddeyi üç kere okudu, yanlış yok.
+   `guney_ikmal +8; iliski IN +4; mesruiyet -3; subay -3; guven arap -6`
+   → Londra bir kuyuya karşı bir ray hakkı imzaladı. Kâtipler maddeyi üç kere okudu, yanlış yok. Mısır gazeteleri kuyuyu birinci sayfaya koydu, ray hakkını yazan çıkmadı.
    ◦ iz: Taba'yı verip Akabe rayının hakkını aldınız.
 3. **Mühleti geçirin.**
    `iliski IN -25; il ege_adalari ~IN; guven arap +10; subay +6; donanma -6; ordu o5 moral +8; sira hudut_taslari +2ay`
@@ -615,12 +645,14 @@ Hicaz rayından Akabe'ye bir kol düşünülünce Kahire Sina'ya karakol kurmaya
 
 ### 1906-05 · Yürümeyen tabur
 `id: erzurum_1906` · `tur: zorunlu` · `iplik: dogu` · `yer: erzurum`
-Erzurum'da esnaf, memur ve subay aynı dilekçeyi imzaladı: şahsî vergi ile hayvan vergisi kalksın, Kanun-ı Esasi gelsin. Vali konağından çıkamıyor. Üzerlerine yollanan tabur kışla kapısında durdu. Çavuş, içeridekilerin akrabaları olduğunu söylemiş.
+Erzurum'da esnaf, memur ve subay aynı dilekçeyi imzaladı: şahsî vergi ile hayvan vergisi kalksın. Vali konağından çıkamıyor. Üzerlerine yollanan tabur kışla kapısında durdu. Çavuş, içeridekilerin akrabaları olduğunu söylemiş.
 Dilekçede Ermeni esnafın da imzası var.
 [eğer: dogu_siyaseti = hamidiye] Üçüncü madde aşiret alaylarının dağıtılması. Alt kısmı kalın mürekkeple yazılmış.
 [eğer: sec.sason_1904 = 3] Aşiret beyleri 1904'ten beri kızgın. Vali yardım istedi, beyler atlarının nalsız olduğunu bildirdi.
 [eğer: dogu_1895 = mudahale] Kalabalık ilk gün yabancı müfettişlerin dairesine gitti ve camlarını indirdi.
 [eğer: sec.yemen_donusu = 2] Yemen'den maaşsız dönen redifler kalabalığın önünde.
+[eğer: mesrutiyet = tatil | mesrutiyet = yok] Dilekçenin son satırı vergiyle ilgili değil: Kanun-ı Esasi gelsin.
+[eğer: mesrutiyet = acik | mesrutiyet = kisitli] Dilekçenin son satırında Erzurum mebusunun oyu soruluyor: bu vergiye kim evet dedi?
 💬 riza_pasa: "Bir tabur yürümediyse yanlış taburdur. Trabzon'dan başkasını getiririm."
 💬 kamil: "Vergiyi konuşmak isteyen adam henüz isyan etmemiştir."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 712|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 712]] · [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 438|Akşin, *100. Yılında Jön Türk Devrimi*, p. 438]]
@@ -637,7 +669,7 @@ Dilekçede Ermeni esnafın da imzası var.
    → Beyler sancaklarını teslim etti, silahlarını eksik saydı. Çarşı üç gün açık kaldı.
    ◦ iz: Erzurum'un isteğiyle aşiret alaylarını dağıttınız.
 4. **Vilayet meclisi toplayın, vergiyi onlar paylaştırsın.**
-   `mesruiyet +6; guven ermeni +6; hazine -4; eger (mesrutiyet = tatil | mesrutiyet = yok): olgu mesrutiyet = kisitli`
+   `mesruiyet +6; guven ermeni +6; hazine -4; eger (mesrutiyet = tatil | mesrutiyet = yok): olgu mesrutiyet = kisitli; guven kurt -6; asayis erzurum +4`
    → Kasap, müftü ve Ermeni kuyumcu aynı deftere eğildi. Van ve Sivas aynı defterden istedi.
    ◦ iz: Vergiyi Erzurum'da toplanan bir meclise paylaştırdınız.
 ? Tarihte: Asker yürümeyi reddetti, şehir haftalarca ayaklananların elinde kaldı ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 712|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 712]]).
@@ -649,6 +681,9 @@ Selanik'te bir evin arka odası. Yeni gelenin gözü bağlı, bir eli Kur'an'da,
 [eğer: istihbarat = dar] Önünüzde üç isim var. Üçü de doğru.
 [eğer: istihbarat = yok] Size ulaşan, bir kahveci dedikodusundan ibaret.
 [eğer: silah = rumeli | silah = dagitildi] Yemindeki tabanca eski. Kışladaki tüfekler yeni.
+[eğer: mesrutiyet = acik] Mecliste kürsü açık. Yeminliler oraya değil bu odaya geliyor; kürsüde Rumeli maaşları üç defa ertelendi.
+[eğer: girit = yunan | girit = ozerk] Yeminin içinde bir ada adı geçiyor: Girit gibi olmasın.
+[eğer: harp_1897 = yenilgi] Yüzbaşı Teselya'dan dönenlerden. Geçitte beklediği ekmeği yemin metnine eklemek istemiş.
 💬 nazim_bey: "Bana yirmi hafiye ve bir kasa verin. Bahara o evin kapısını ben çalarım."
 💬 huseyin_hilmi: "Hepsinin derdini biliyorum, çünkü maaşlarını ödeyemeyen benim."
 > Kaynak: [[Kısa Türkiye Tarihi (Sina Akşin)#loc. 34|Akşin, *Kısa Türkiye Tarihi*, loc. 34]] (Eylül 1906) · [[Enver (Murat Bardakçı)#p. 86|Bardakçı, *Enver*, p. 86]] · [[Enver (Murat Bardakçı)#p. 89|Bardakçı, *Enver*, p. 89]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 711|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 711]] (Ağustos) · [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 473|Akşin, *100. Yılında Jön Türk Devrimi*, p. 473]]
@@ -706,8 +741,8 @@ Selanik'ten dağıttığınız yüzbaşılar Şam'da kendilerine bir kahve buldu
    → Kahvecinin tabureleri sokağa dizildi. Bölük defterleri ertesi ay yine şişti.
    ◦ iz: Sürgün subayların Şam'daki kahvesini de dağıttınız.
 2. **Maaşlarını ödeyip talim işini onlara bırakın.**
-   `hazine -5; subay +7; ordu o5 guc +5; ordu o5 moral +5; kisi tahsin_pasa tutum -4`
-   → Şam'da taburlar sabah ezanıyla talime çıktı. Kahve erken kapanıyor, çünkü yorgunlar.
+   `hazine -5; subay +7; ordu o5 guc +5; ordu o5 moral +5; kisi tahsin_pasa tutum -4; guven arap -5`
+   → Şam'da taburlar sabah ezanıyla talime çıktı. Kahve erken kapanıyor, çünkü yorgunlar. Şamlı eşraf, şehrin gençlerini kimin yetiştirdiğini kumandana sormaya başladı.
    ◦ iz: Sürgün subaylara Şam ordusunun talimini verdiniz.
 3. **Af çıkarın, Selanik'e dönsünler.**
    `olgu cemiyet = yeralti; subay +6; ordu o3 guc +5; ordu o5 guc -2; kisi nazim_bey tutum -8`
@@ -743,9 +778,10 @@ Gümrük zammı da masada: yüzde üç fazla alabilirsiniz, karşılığında Ru
 [eğer: sec.maliye_komisyonu = 4] Midilli ile Limni'de iki yıldır yabancı memur oturuyor. Şimdi anlaşan herkes o dosyayı kapatmaya hazır.
 [eğer: demiryolu = alman] İki devletin aynı masaya oturmasında Bağdat'a giden Alman rayının payı var.
 [eğer: demiryolu = ortak | demiryolu = ingiliz] Londra'nın rayınızda parası var; Petersburg'a sizin için bir cümle eklettirdi, küçük harfle.
+[eğer: kisi.kamil = gorevde & sec.kamil_konsolosluk = 2] Kâmil Paşa sadaret masasından Londra'ya şahsî bir mektup yazmış; cevabı metinden iki gün önce geldi.
 💬 maliye_nazir: "Yüzde üç, efendimiz. Yedi yıldır isteriz, ilk defa veriyorlar."
 💬 marschall: "İki kişi yan yana durunca üçüncünün de bir dosta ihtiyacı olur."
-💬 kamil: "Londra Petersburg'u sevdiği için değil, Berlin'den ürktüğü için gitti. Kapıyı bir çalın."
+💬 [eğer: kisi.kamil != surgun] kamil: "Londra Petersburg'u sevdiği için değil, Berlin'den ürktüğü için gitti. Kapıyı bir çalın."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 670|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 670]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 703|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 703]] · [[Balkan Savaşları (Troçki) (Leon Trotsky)#loc. 336|Troçki, *Balkan Savaşları*, loc. 336]] · [[Mahşerin İki Gemisi - Part II (Video transcript)#loc. 15|*Mahşerin İki Gemisi*, video dökümü, loc. 15]] (video dökümü, ikincil)
 1. **Zammı alın, tavizi verin.** (tarihî)
    `hazine +12; iliski IN +4; iliski RU +4; subay -5; ordu o3 moral -3; eger (tutan.ege_adalari != OS): il ege_adalari OS`
@@ -805,7 +841,7 @@ Roma, memleketinizde yeni postaneler açmak istiyor. Bunun için donanmasını h
    → Banka tapu dairesinde kapalı kapı buldu. Tüfekler Trablus'a zeytinyağı fıçısında indi.
    ◦ iz: Trablus'ta İtalyan bankasına tapuyu kesip milise tüfek verdiniz.
 3. **Berlin'i ve Viyana'yı araya sokun.** [koşul: iliski.AL >= 15]
-   `iliski AL +4; iliski AV +5; iliski IT -4; asayis trablusgarp +2`
+   `iliski AL +4; iliski AV +5; iliski IT -4; asayis trablusgarp +2; mesruiyet -3; borc +3`
    → Filo demirini almadan döndü. Roma, bu iyiliğin Trablus için bir gün hatırlanmasını müttefiklerinden istedi.
    ◦ iz: İtalyan filosunu Berlin ve Viyana eliyle geri çevirttiniz.
 ? Tarihte: Nisan 1908'de İtalyan donanma gösterisi postaneleri kabul ettirdi ([[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 670|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 670]]).
@@ -813,13 +849,18 @@ Roma, memleketinizde yeni postaneler açmak istiyor. Bunun için donanmasını h
 ### 1908-03 · Yılda altı maaş
 `id: kisla_1908` · `tur: zorunlu` · `iplik: subay` · `yer: selanik`
 İkinci sert kış. Ekmek pahalı, Sivas'ta kadınlar hükûmet konağına yürüdü. Rumeli'de erler terhis kâğıtlarını almış, eve dönmüyor; önce hakları olan parayı istiyorlar. Yılın ilk aylarında kışla isyanlarının sayısı geçen yılı geçti.
-Kasada bir maaşlık para var. Üç kapı daha çalınabilir: Osmanlı Bankası, Reji ve Hicaz sandığı.
+Kasada bir maaşlık para var. Bundan ötesi başkasının kapısını çalmak demek.
 [eğer: sec.maliye_komisyonu = 2] Rumeli jandarmasının ve bazı alayların maaşı komisyondan düzenli geliyor. Gelmeyen alaylar bunu biliyor.
 [eğer: sec.erzurum_1906 = 2] Erzurum'da kaldırdığınız verginin yeri hâlâ boş; başka vilayetler de ödemeyi bıraktı.
 [eğer: silah = hassa] Hassa'nın hem maaşı hem tüfeği yeni. Rumeli'de ikisi de yok.
+[eğer: hicaz_hatti = iane] Bir tek Hicaz sandığı dolu. Anahtarı sizde, parası cemaatlerin.
+[eğer: tutun = devlet | tutun = milli] Tütün geliri hâlâ devletin. Osmanlı Bankası'nın müdürü bunu biliyor ve rehin olarak onu istiyor.
+[eğer: yemen = isyan] Terhisini bekleyenlerin bir kısmı Yemen'den dönenlere bakıp kapıyı hiç terk etmiyor.
+[eğer: yemen = anlasma | yemen = kiyi] Yemen dağlarına redif gitmiyor artık. Kışlada bu yıl hiç değilse o kura çekilmedi.
+[eğer: harp_1897 = kazanc] Teselya'yı kazanan alayın kahve veresiyesi Selanik'te en uzunu.
 💬 huseyin_hilmi: "Ya para yollayın efendimiz, ya da yerime birini. Boş kasayla nutuk veremem artık."
 💬 tahsin_pasa: "Önce Hassa. Selanik uzaktır, Yıldız'ın duvarı buradadır."
-💬 maliye_nazir: "Hicaz sandığı dolu. Onu açarsanız bağış veren her cemaat sizi cumada anar, hayırla değil."
+💬 [eğer: hicaz_hatti = iane] maliye_nazir: "Hicaz sandığı dolu. Onu açarsanız bağış veren her cemaat sizi cumada anar, hayırla değil."
 > Kaynak: [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 712|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 712]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 710|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 710]] · [[100. Yılında Jön Türk Devrimi (Sina Akşin)#p. 440|Akşin, *100. Yılında Jön Türk Devrimi*, p. 440]] · [[Enver (Murat Bardakçı)#p. 66|Bardakçı, *Enver*, p. 66]]
 1. **Yalnız erlere birkaç aylık verin, subay beklesin.** (tarihî)
    `hazine -6; ordu o3 moral +3; subay -10; kisi niyazi tutum -6`
@@ -829,7 +870,7 @@ Kasada bir maaşlık para var. Üç kapı daha çalınabilir: Osmanlı Bankası,
    `olgu hicaz_hatti = yarim; subay +14; ordu o3 moral +12; mesruiyet -10; guney_ikmal -8; guven arap -5`
    → Kışlalarda bordro kuyruğu oldu. Çölde işçiler traversleri kuma dizip bıraktı. Hindistan'dan bir cemaat makbuzunu geri yolladı.
    ◦ iz: Hicaz rayının parasıyla subay maaşı ödediniz.
-3. **Reji'den ve Banka'dan avans alın, karşılığı tütün.**
+3. **Tütünü rehin verip yabancı bankadan avans alın.**
    `borc +12; iliski FR +5; subay +12; ordu o3 moral +10; eger (tutun = devlet | tutun = milli): olgu tutun = reji_sinirli`
    → Para on gün içinde geldi. Makbuzda gelecek üç hasadın rakamı vardı.
    ◦ iz: Kışla maaşlarını gelecek tütün hasadıyla ödediniz.
@@ -846,6 +887,7 @@ Raylar Medine'ye birkaç aylık yolda. Develerini hacıya kiralayan Bedeviler, v
 [eğer: sec.akabe = 2] Akabe kolunun hakkı da cebinizde. Hat denize inerse asker Kanal'a uğramadan gelir.
 [eğer: yemen = anlasma] İmam'la anlaştığınızı duyan şerifler sizinle konuşulabileceğini söylüyor.
 [eğer: yemen = isyan] Yemen'e geçen askerleri gören şerifler, trenin ne taşıyacağını biliyor.
+[eğer: yemen = kiyi] San'a garnizonunu deve sırtında geri çektiğinizi gören şerifler, Medine'dekinin de bir gün çekileceğini hesaplıyor.
 💬 riza_pasa: "Medine'ye garnizon, garnizona telgraf. Ray bunun için döşendi."
 💬 serif_huseyin: "On altı yıldır İstanbul'da misafirinizim. Oranın insanına rayı ben anlatırım, süngü anlatamaz."
 > Kaynak: [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 70|Allawi, *Irak Kralı I. Faysal*, p. 70]] · [[Irak Kralı I. Faysal (Ali A. Allawi)#p. 58|Allawi, *Irak Kralı I. Faysal*, p. 58]] · [[Osmanlı Ortadoğu'sunu Yeniden Düşünmek (Cem Emrence)#p. 120|Emrence, *Osmanlı Ortadoğu'sunu Yeniden Düşünmek*, p. 120]] · [[Osmanlı İmparatorluğu Tarihi (Robert Mantran)#p. 663|Mantran, *Osmanlı İmparatorluğu Tarihi*, p. 663]]
@@ -858,8 +900,8 @@ Raylar Medine'ye birkaç aylık yolda. Develerini hacıya kiralayan Bedeviler, v
    → Mühendisler muhafızla çalışıyor. Söktükleri raydan mızrak ucu döven kabileler var.
    ◦ iz: Şeriflerin itirazına rağmen rayı Mekke'ye yürüttünüz.
 3. **Medine'de dursun, şeyhlere hat bekçiliği maaşı bağlayın.**
-   `hazine -5; asayis hicaz +10; guven arap +8; guney_ikmal +4`
-   → Söken eller bekçi oldu. İlk ay altı travers eksildi, ikinci ay hiç.
+   `hazine -5; asayis hicaz +10; guven arap +8; guney_ikmal +4; subay -5; mesruiyet -3`
+   → Söken eller bekçi oldu. İlk ay altı travers eksildi, ikinci ay hiç. Rumeli'de altı aydır bordro bekleyen bölükler Bedevi'nin aylığını gazeteden okudu.
    ◦ iz: Hicaz rayının bekçiliğini Bedevi şeyhlerine verdiniz.
 4. **Şerif Hüseyin'i şimdiden Mekke'ye yollayın.**
    `kisi serif_huseyin = gorevde; guven arap +5; asayis hicaz +4; guney_ikmal +3; kisi tahsin_pasa tutum -5`
@@ -875,6 +917,12 @@ Kral Edward ile Çar 9 Haziran'da Reval'de buluştu. İki gün aynı denizde yat
 [eğer: makedonya = ates] Rumeli hâlâ yanıyor. Kimse bunun dedikodu olduğuna inanmıyor.
 [eğer: cemiyet = yeralti] Merkez kumandanı Nazım Bey ayağından vuruldu. Kurşunu sıkanların arasında kayınbiraderi Enver'in adı geçiyor.
 [eğer: sec.rus_konsolosu = 1] Dağa çıkmaktan söz eden bir mektup ele geçti. İçinde Halim'in adı var.
+[eğer: cemiyet = temas] Hilmi Paşa'nın yazıhanesine gelenler bu hafta koltuğa oturmadı. Verdiğiniz sözün yanına Reval'in tarihini koyup beklediler.
+[eğer: cemiyet = dagitildi] Uzak garnizonlara dağıttığınız yüzbaşılardan üç ayrı şehirden aynı cümleyle telgraf geldi: Rumeli'ye dönmek istiyoruz.
+[eğer: hat_93 = balkan] Kahvede yaşlı bir redif, Rusların 1878'de Balkan'ı geçemediğini anlatıyor. Genç bir mülazım lafını kesti: bu defa geçmelerine gerek yok.
+[eğer: silah = dagitildi | silah = rumeli] Rumeli taburlarının tüfeği yeni, talimi tam. Dağa çıkan olursa onunla çıkacak.
+[eğer: girit = yunan | girit = ozerk] Selanik rıhtımında Giritli bir hamal, herkesin sorduğu soruyu cevaplıyor: önce müfettiş gelir, sonra bayrak iner.
+[eğer: ordu.o3.guc < 25] Kışlaların yarısı boş. Telaşı büyüten de bu: verilecek toprağı tutacak kimse görünmüyor.
 💬 huseyin_hilmi: "Ben burada bir ay daha tutarım, efendimiz. İkinci ayı bana sormayın."
 💬 marschall: "Reval'de sizin haritanız açıldı. Berlin o masada yoktu, bunu unutmayın."
 💬 [eğer: kisi.kamil = gorevde] kamil: "Londra tek vali istiyor, toprak istemiyor. Cevap geç kalırsa sorunun kendisi büyür."
@@ -884,15 +932,15 @@ Kral Edward ile Çar 9 Haziran'da Reval'de buluştu. İki gün aynı denizde yat
    → Heyet otele yerleşti ve isim sormaya başladı. Resne'de bir kolağası üç gecedir uyumuyor.
    ◦ iz: Reval telaşında Selanik'e soruşturma heyetleri yolladınız.
 2. **Rumeli'ye bir hatt-ı hümayun: bir taşı verilmez. Heyetler dönsün.**
-   `mesruiyet +5; subay +6; iliski IN -6; iliski RU -6; kisi huseyin_hilmi tutum +8; ordu o3 moral +5`
-   → Hilmi Paşa hattı kışla avlusunda okudu. Alkış geç başladı, ama uzun sürdü.
+   `mesruiyet +5; subay +6; iliski IN -6; iliski RU -6; kisi huseyin_hilmi tutum +8; ordu o3 moral +5; asayis selanik -8; asayis manastir -6`
+   → Hilmi Paşa hattı kışla avlusunda okudu. Alkış geç başladı, ama uzun sürdü. Heyetler dönünce komitalar da yeminli subaylar da haziranı kimse sormadan geçirdi.
    ◦ iz: Reval'den sonra Rumeli'ye bir taşının verilmeyeceğini yazdınız.
 3. **Londra'ya tek vali şartını kabul ettiğinizi bildirin.**
    `iliski IN +12; iliski RU +5; subay -20; guven arnavut -10; mesruiyet -8; olgu makedonya = mufettis`
    → Telgraf Londra'dan önce Selanik'te okundu. Firzovik'te Arnavutlar çınarların altında toplanmaya başladı.
    ◦ iz: Reval'den sonra Rumeli'ye İngiliz şartlı valiyi kabul ettiniz.
 4. **Berlin'e yazın: Rumeli'ye garanti, karşılığı ordu ıslahı.**
-   `iliski AL +12; iliski IN -8; olgu ordu_reformu = mektep; subay +2; mesruiyet -2`
+   `iliski AL +12; iliski IN -8; olgu ordu_reformu = mektep; subay +2; mesruiyet -2; borc +8`
    → Marschall aynı gece şifre yolladı. Cevabın ağustosta geleceği söyleniyor.
    ◦ iz: Reval'e karşı Berlin'den Rumeli garantisi istediniz.
 ? Tarihte: Soruşturma heyetleri ve tevkif korkusu subayları dağa çıkmaya itti ([[Enver (Murat Bardakçı)#p. 93|Bardakçı, *Enver*, p. 93]]).

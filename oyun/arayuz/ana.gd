@@ -229,6 +229,7 @@ func _durak_ac(durak: String) -> void:
 func evrak_ac(id: String, ertelenebilir := false) -> void:
 	if ekran != null or _mesgul:
 		return
+	masa.call("yenile", true)
 	var e: Control = Evrak.new()
 	e.set("olay_id", id)
 	e.set("ertelenebilir", ertelenebilir)

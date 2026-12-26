@@ -74,8 +74,8 @@ Harp yok. Avrupa'da siperler kazılırken bizim hudutta bir milyona yakın adam 
 `kosul: ittifak = alman & harbe_giris != yok`
 Köprüköy'de Ruslar durduruldu. Üçüncü Ordu kumandanı Hasan İzzet Paşa zaferi yazmak yerine karavanayı yazıyor: iaşe tasavvur olunamayacak kadar güç, askerin bir kısmı yazlık elbiseyle. Kışın taarruz edilemez, diyor.
 Bu telin altına Harbiye'den bir cümle iliştirilmiş: Paşa hocası olmasaymış, onu idam ettirirmiş.
-[eğer: sec.erzurum_kisi = 1] Yazın yolladığınız kaputlar ilk iki alayın sırtında. Öteki alaylar onlara bakıyor.
-[eğer: sec.erzurum_kisi = 4] Yazın parayı Boğaz'a verdiniz. Paşa bunu yazmamış, yalnız eksiklerin listesini eklemiş.
+[eğer: sec.erzurum_kisi_14 = 1] Yazın yolladığınız kaputlar ilk iki alayın sırtında. Öteki alaylar onlara bakıyor.
+[eğer: sec.erzurum_kisi_14 = 4] Yazın parayı Boğaz'a verdiniz. Paşa bunu yazmamış, yalnız eksiklerin listesini eklemiş.
 💬 hafiz_hakki: "Cüret etmeyen kazanamaz. Bana verin, bu ordu yürür."
 💬 ahmed_izzet: "Paşa korkak değildir. Ambarı saymış, askeri saymış, çıkarmış."
 💬 [eğer: sec.corlu_teftisi = 1] liman: "Çorlu'da doğruyu yazan kumandanı geri aldınız. Şimdi ikincisi yazıyor."
@@ -193,7 +193,7 @@ Liman'a soruldu: imkânsız değil, çok zor. Yiyeceği sordu. Hepsinin düşün
 
 ### 1915-01 · Dağdan inen kol
 `id: kis_zafer` · `tur: zorunlu` · `yer: kars` · `iplik: dogu` · `yuva: kafkas_kisi` · `alternatif`
-`kosul: ittifak = alman & harbe_giris != yok & sec.sarikamis_karar != 3 & ordu.o3.ikmal >= 70 & ordu.o3.guc >= 55 & (sec.erzurum_kisi = 1 | demiryolu = anadolu | tutan.kars = OS)`
+`kosul: ittifak = alman & harbe_giris != yok & sec.sarikamis_karar != 3 & ordu.o3.ikmal >= 70 & ordu.o3.guc >= 55 & (sec.erzurum_kisi_14 = 1 | demiryolu = anadolu | tutan.kars = OS)`
 Kol dağdan indi. Sarıkamış istasyonunda Rus ambarı, iki lokomotif, bir sandık çay ele geçti. Raporun ikinci sayfasında ise mevcut var: her üç kişiden biri yolda kalmış.
 Sağ kalanlar kaputu olanlardır. Bir tabur kumandanı şunu yazıyor: kar bizi de onları da saydı, bizi giydirilmiş buldu.
 [eğer: tutan.kars = OS] Kars'tan çıkan fırınlar kolun arkasından yürüdü; asker iki gece sıcak ekmek yedi.
@@ -311,7 +311,7 @@ Tiflis'te ise bir şey yazılıyor. Ermeni gönüllüleri Rus subayının önün
 `id: istanbul_ekmegi` · `tur: zorunlu` · `yer: istanbul` · `iplik: ekmek`
 İstanbul'un ununun dörtte biri, belki üçte biri denizden gelirdi. Şimdi vagon askerin. Sabah altıda fırın önünde kadınlar sıraya giriyor, yedide sıra kavgaya dönüyor.
 Fırkanın İstanbul murahhası Kara Kemal bir kâğıt getirdi. Günde yirmi üç vagon ile bütün değirmenler kendisine verilirse şehri doyuracak. Son maddede hesabın kime verileceği yazmıyor; bunu size o söyledi, gülerek.
-[eğer: sec.ates_agustos = 3] Yaz seferberliğinde harmanı beklettiniz. Ambarlarda fazladan üç haftalık buğday var ve herkes bunu biliyor.
+[eğer: sec.ates_agustos = 3 | sec.ates_guclu = 3 | sec.ates_yildiz = 3 | sec.ates_ahrar = 3] Yaz seferberliğinde harmanı beklettiniz. Ambarlarda fazladan üç haftalık buğday var ve herkes bunu biliyor.
 [eğer: bogaz = acik] Boğaz açık; Romanya unu yine de gelmiyor. Tüccar navlunu üç katına çıkardı.
 💬 talat: "Kim doyurursa şehir onundur. Kemal bizimdir."
 💬 cemil_topuzlu: "Ekmek belediyenin işidir. Fırkanın değirmeni olursa muhalifin ekmeği olmaz."
@@ -341,12 +341,12 @@ Fırkanın İstanbul murahhası Kara Kemal bir kâğıt getirdi. Günde yirmi ü
 Hastalık karla birlikte indi. Erzincan'dan ve Trabzon'dan aynı tel geliyor: hastane var, yer yok. Trabzon'da günde otuz, kırk, elli ölü çıkıyor. İki er bir battaniyede yatıyor; sabah biri ötekinin öldüğünü bitlerin göçünden anlıyor.
 Hafız Hakkı Paşa sıcak yemek emretti, hastaları ayırdı, bulduğu kaputu dağıttı. Dün gece kendisi de öksürüyordu.
 [eğer: sarikamis = felaket] Dağdan dönenler hastalığı köylere taşıdı. Yol üstündeki her evde bir asker yatıyor.
-[eğer: sec.erzurum_kisi = 3] Yazın kurdurduğunuz etüv çalışıyor. O hastanenin ölü defteri ötekilerin üçte biri kadar.
+[eğer: sec.erzurum_kisi_14 = 3] Yazın kurdurduğunuz etüv çalışıyor. O hastanenin ölü defteri ötekilerin üçte biri kadar.
 💬 hafiz_hakki: "Kışı atlattık Beyefendi. Bizi bit yiyor."
 💬 enver: "Tabur yirmi kişiye düştü. Bana er lazım, hekim raporu değil."
 > Kaynak: [[Türkiye'de Beş Yıl (Liman von Sanders)#p. 81|Liman von Sanders, *Türkiye'de Beş Yıl*, p. 81]] · [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 104|Hafız Hakkı Paşa, *Hafız Hakkı Paşa'nın Sarıkamış Günlüğü*, p. 104]] · [[Hafız Hakkı Paşa'nın Sarıkamış Günlüğü (Hafız Hakkı Paşa)#p. 107|Hafız Hakkı Paşa, *Hafız Hakkı Paşa'nın Sarıkamış Günlüğü*, p. 107]] · *Alman kaynağı, Türk kaynağı*
 1. **Menzili kapatın, köyleri ayırın, etüv kurun.**
-   `ordu o3 ikmal -4; ordu o3 moral +6; nufus turk -20 @dogu olum; asayis erzurum +3; hazine -8; eger (sec.erzurum_kisi != 3): kisi hafiz_hakki = oldu`
+   `ordu o3 ikmal -4; ordu o3 moral +6; nufus turk -20 @dogu olum; asayis erzurum +3; hazine -8; eger (sec.erzurum_kisi_14 != 3): kisi hafiz_hakki = oldu`
    → Yolun iki ucuna sarı bayrak dikildi. Ölü yirmi bine yakın; her hafta bir öncekinden az.
    ◦ iz: Tifüse karşı doğu menzilini kapattınız.
 2. **Orduyu Liman'a teklif edin.**
@@ -501,10 +501,10 @@ Atina üç tümen vermeyi teklif etmiş, Petersburg istememiş. İstanbul'a Yuna
 
 ### 1915-03 · On sekiz Mart
 `id: onsekiz_mart` · `tur: zorunlu` · `yer: hudavendigar` · `iplik: saf` · `yuva: bogaz_1915` · `cipa: C10`
-`kosul: ittifak = alman & harbe_giris != yok & (sec.erzurum_kisi = 4 | sec.sultan_osman = 3 | sec.birinci_kanal = 3 | hat.canakkale >= 3 | ordu.o1.guc >= 45)`
+`kosul: ittifak = alman & harbe_giris != yok & (sec.erzurum_kisi_14 = 4 | sec.sultan_osman = 3 | sec.birinci_kanal = 3 | hat.canakkale >= 3 | ordu.o1.guc >= 45)`
 Öğleden sonra üç büyük gemi battı. Filo dönüp açığa çekildi; adalardan dürbünle bakanlar güvertelerde koşuşma gördü. Tabyalarda cephane sayılıyor. Mayın hattını kıyıya koşut, geceleyin döken küçük geminin adını artık herkes biliyor.
 İstanbul'da sarayın sandıkları hâlâ Haydarpaşa'da duruyor. Anadolu'ya gitmek için yüklenmişlerdi.
-[eğer: sec.erzurum_kisi = 4] Tek kalem parayı yazın bu tabyalara vermiştiniz. Mecidiye'deki yeni toplar o paradır.
+[eğer: sec.erzurum_kisi_14 = 4] Tek kalem parayı yazın bu tabyalara vermiştiniz. Mecidiye'deki yeni toplar o paradır.
 [eğer: sec.birinci_kanal = 3] Çölden getirttiğiniz tümenler kıyıda. Esmer yüzlü bir çavuş ilk defa deniz savaşı seyretti.
 [eğer: sec.sultan_osman = 3] Zırhlıyı satıp mayın aldınız diye size küfredenler bugün mayına dua ediyor.
 💬 enver: "Dünyanın en büyük donanmasını durdurduk. Bir daha gelemezler."

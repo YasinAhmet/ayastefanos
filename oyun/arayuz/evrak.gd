@@ -359,12 +359,21 @@ func _cunku(k: Variant, gorulen: Dictionary) -> Array[String]:
 	return out
 
 
+## 1876 → "1876'da"
+static func yilda(y: int) -> String:
+	var b := y % 10
+	var ek: String = ["", "de", "de", "te", "te", "te", "da", "de", "de", "da"][b]
+	if b == 0:
+		ek = ["de", "da", "de", "da", "ta", "de", "ta", "te", "de", "da"][int(y / 10.0) % 10]
+	return "%d'%s" % [y, ek]
+
+
 static func cunku_yaz(n: Dictionary) -> String:
 	var iz := str(n.get("iz", "")).strip_edges().trim_suffix(".")
 	var y := int(n.get("y", 0))
 	var bas := ""
 	if y > 0 and not iz.contains(str(y)):
-		bas = "%d · " % y
+		bas = "%s " % yilda(y)
 	return "[color=#%s]◂ [i]Çünkü %s%s.[/i][/color]" % [Tema.KIRMIZI.to_html(false), bas, iz]
 
 
@@ -673,6 +682,11 @@ static func degisim_listesi(o: RefCounted, deg: Array, kagitta := true) -> Contr
 				continue
 		if y.begins_with("tutan.") and bir.has("sahip." + y.trim_prefix("tutan.")):
 			continue
+		# bir kişinin görevi değiştiyse tutum satırı tekrar edilmez
+		if y.begins_with("kisi.") and y.ends_with(".tutum"):
+			var kok := y.trim_suffix(".tutum")
+			if deg.any(func(q: Dictionary) -> bool: return str(q.get("yol", "")) in [kok, kok + ".durum"]):
+				continue
 		if bir.has(y):
 			(bir[y] as Dictionary)["yeni"] = d.get("yeni")
 		else:
