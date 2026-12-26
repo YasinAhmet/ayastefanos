@@ -365,6 +365,7 @@ Borç indirilecek. Karşılık olarak tuz, içki, pul, balık, ipek ve tütün k
 `kosul: iflas = anlasmali | iflas = ic_kesinti`
 Bay Bourke ile Bay Valfrey kendi iskemlelerini çekip oturdu. Sesleri alçak. 1875'te gece yarısı gazete ilanıyla değil, masada konuşarak durmuştunuz; bunu tahvil sahipleri hatırlıyor.
 [eğer: iflas = ic_kesinti] Sarayın mutfağını, donanmanın kömürünü kestiğiniz yıl Londra'da karikatürünüz çıkmıştı. Bugün aynı gazete sizden "tutumlu hükümdar" diye söz ediyor.
+
 Harp borcu büyüttü. Yine de istenen teminat, korktuğunuzdan küçük.
 💬 galata_bankeri: "Sözünü tutan borçluya faiz de insaflı olur, Efendimiz. Ama kasanın bir anahtarı bizde dursun."
 💬 maliye_nazir: "Tütün en iyi gelirimizdir. Onu masaya koymadan kalkabiliriz."
@@ -387,6 +388,7 @@ Harp borcu büyüttü. Yine de istenen teminat, korktuğunuzdan küçük.
 `kosul: hazine <= 8 | (hazine <= 25 & (borc >= 80 | berlin = agir))`
 Memur maaşı beş aydır verilmiyor. Harbiye Nezareti'nin önünde zabitler battaniye satıyor. Alacaklı murahhasları bunu otelden Babıâli'ye gelirken gördü ve ilk tekliflerini geri çekti.
 [eğer: berlin = agir] Barışın yükü omzunuzda. Rusya da sırada bekliyor, onun tazminatı bu masada adsız oturuyor.
+
 Borç inecek, altı gelir yedi kişilik bir kurula geçecek. Kitaplar imzanın ayında ayrılır, kasanın halinde ayrılmaz.
 💬 maliye_nazir: "Bu ay ekmek parasını kim verecek, Efendimiz? Bunu bilen varsa imzalamayalım."
 💬 said_pasa: "Devlet içinde devlet kuruyoruz. Hiç olmazsa kapısını küçük yapalım."
@@ -536,6 +538,7 @@ Mektuplarınızı saklamış. Bunu siz de biliyorsunuz, artık İngiliz elçisi 
 İskenderiye yanıyor. Altı elçi sizi Mısır'a asker sevkine davet etti. Davetnameyi serasker yüksek sesle okudu, sonra tersanenin raporunu okudu: kömür dört günlük. Maliye'nin raporuna gerek kalmadı.
 [eğer: ordu <= 25] Elinizde yola çıkacak bir ordu yok; Selimiye'nin üç koğuşundan ikisi boş.
 [eğer: ordu > 25] Kışlada asker var. Onu İskenderiye'ye götürecek vapurun kirası yok.
+
 Bir hak var: Mısır hâlâ sizin mülkünüz, bunu Londra da yazıyla kabul ediyor.
 [eğer: borc_idare = yok] İmzalamadığınız borç kararnamesi yüzünden Galata bir vapurun kirasını bile veresiye yazmıyor.
 [eğer: borc_idare = sert] Gümrük parası var, ama anahtar kuruldaki yabancı müdürde. Harp kelimesini duyunca kasayı kapattı.
@@ -733,7 +736,7 @@ Osmanlı Bankası'nın yanında Viyana'dan bir banka, Berlin'den Bleichröder'in
 Sudan'da Mehdi'nin dervişleri ilerliyor, Mısır askeri kıyıyı bırakıyor. Londra 6 Mart'ta bir teklif yolladı: Musavva'dan Zeyla'ya kadar limanları siz tutun. Tutmazsanız biz tutarız. Haritada küçük isimler. Karşı kıyıda Mekke var.
 Said Paşa asker göndermek istiyor. Siz haritada bu limanların arkasında ne kadar çöl olduğuna bakıyorsunuz.
 [eğer: misir = osmanli | misir = ortak] Kahire'deki taburlarınız var. Kızıldeniz'e İstanbul'dan değil, Süveyş'ten bir günde inerler; masrafın yarısı düşer.
-[eğer: misir = ingiliz] İki yıl önce de bir davet gelmişti, uzatmıştınız. Elçi bu defa cevap için gün veriyor.
+[eğer: sec.iskenderiye = 1] İki yıl önce de bir davet gelmişti, uzatmıştınız. Elçi bu defa cevap için gün veriyor.
 [eğer: sec.tunus = 1] Trablusgarp garnizonu yerli yerinde. Roma kendine başka kıyı arıyor.
 💬 said_pasa: "Üç tabur, üç liman. Hicaz'ın kapısı bu kadar ucuza bir daha kapanmaz."
 💬 kamil: "İngiliz bize kendi yükünü taşıtmak istiyor. Peki, taşıyalım; ama ücretini yazdıralım."
@@ -800,8 +803,9 @@ Paşa, kendi eliyle bir teşekkür satırı eklemiş. Altında bir de bütçe te
 On sekiz sayfa, el yazısı titremiyor. Midhat Paşa sürgünden yazıyor. Altı sayfası Mısır, beşi borç, ikisi demiryolu.
 [eğer: mesrutiyet = tatil | mesrutiyet = yok] Son sayfada tek satır: "Meclis'i toplayınız, Efendimiz; yükünüzü paylaşacak kimseniz kalmadı."
 [eğer: mesrutiyet = acik | mesrutiyet = kisitli] Son sayfada tek satır: "Meclis'i kapatmayınız, Efendimiz. Ben olmadan da otursunlar; asıl o zaman meclis olur."
+
 Zarf açılmış ve yeniden yapıştırılmış. Demek sizden önce okuyanlar var.
-[eğer: misir = ingiliz] Mısır sayfalarından birinin kenarında: "Daveti uzatmayacaktınız."
+[eğer: sec.iskenderiye = 1] Mısır sayfalarından birinin kenarında: "Daveti uzatmayacaktınız."
 [eğer: borc_idare = duyun | borc_idare = sert] Borç sayfasında yedi iskemlenin her birine ayrı ayrı isim takmış.
 [eğer: sec.yildiz_cadiri = 4] Mektup Londra postasından geldi. Pulda kraliçe var.
 💬 said_pasa: "Suriye boş, Efendimiz. Bu mektubu yazan adam Suriye'yi idare eder."
@@ -1020,6 +1024,7 @@ Belgrad ve Atina sizden önce ayağa kalktı. Sırp kralı seferberlik emrini im
 Bayram tebriki yarım kaldı. Filibe'de vali devrilmiş, Prens Aleksandr birliği kabul etmiş. Berlin Antlaşması size geçitlere asker sokma hakkı veriyor. Serasker maddeyi okudu, sonra Edirne'nin mevcudunu okudu. Arada uzun bir sessizlik oldu.
 [eğer: ordu.o2.yer = misir] Edirne'nin en iyi taburları Nil kıyısında bekliyor. Oraya siz yolladınız.
 [eğer: ordu.o2.yer != misir] Edirne'de tayın üçte bire inmiş. Zabitler alacak senetlerini yarı fiyatına kırdırıyor.
+
 Kasada bir harbin ilk haftasına yetecek para da yok. Hak ise kâğıtta, taze duruyor.
 💬 kamil: "Yürüyemediğimizi yalnız biz biliyoruz, Efendimiz. Onlara hakkımızı satalım, zaafımızı değil."
 💬 said_pasa: "Protesto edelim. Hakkından vazgeçmeyen devlet, geri dönecek yeri olan devlettir."

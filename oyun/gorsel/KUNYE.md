@@ -39,7 +39,7 @@ Bu görseller Wikimedia Commons / Wikipedia'dandır; kasa kaynağı değildir (�
 | Ali_riza_pasa_5af336.jpg | Ali riza pasa.jpg | Unknown authorUnknown author | Public domain | [link](https://commons.wikimedia.org/wiki/File:Ali_riza_pasa.jpg) |
 | Armenian_Revolutionary_Federation_Flag_53492c.png | Armenian Revolutionary Federation Flag.png | Jeromi Mikhael | CC BY-SA 4.0 | [link](https://commons.wikimedia.org/wiki/File:Armenian_Revolutionary_Federation_Flag.svg) |
 | Armenian_woman_and_her_children_from_Geghi_1899_edit_3f2e9d.jpg | Armenian woman and her children from Geghi, 1899 (edit).jpg | Bain News Service, publisher | Public domain | [link](https://commons.wikimedia.org/wiki/File:Armenian_woman_and_her_children_from_Geghi,_1899_(edit).jpg) |
-| Arms_of_Sykes_baronet_of_Sledmere_18afbf.png | Arms of Sykes baronet, of Sledmere.png | MostEpic | CC BY-SA 4.0 | [link](https://commons.wikimedia.org/wiki/File:Arms_of_Sykes_baronet,_of_Sledmere.svg) |
+| Arms_of_Sykes_baronet_of_Sledmere_18afbf.jpg | Arms of Sykes baronet, of Sledmere.png | MostEpic | CC BY-SA 4.0 | [link](https://commons.wikimedia.org/wiki/File:Arms_of_Sykes_baronet,_of_Sledmere.svg) |
 | Ataturk_Ottoman_War_Academy_1901_72a46e.jpg | Ataturk, Ottoman War Academy, 1901.jpg | Unknown authorUnknown author | Public domain | [link](https://commons.wikimedia.org/wiki/File:Ataturk,_Ottoman_War_Academy,_1901.jpg) |
 | Augustus_Charles_Hobart_Hampden_Project_Gutenberg_eText_1629_7c8725.jpg | Augustus Charles Hobart-Hampden - Project Gutenberg eText 16296.jpg |  | Public domain | [link](https://commons.wikimedia.org/wiki/File:Augustus_Charles_Hobart-Hampden_-_Project_Gutenberg_eText_16296.jpg) |
 | Averof_painting_1919_Bosporus_5e0740.jpg | Averof painting 1919 Bosporus.jpg | Lykourgos Kogevinas | Public domain | [link](https://commons.wikimedia.org/wiki/File:Averof_painting_1919_Bosporus.jpg) |
@@ -61,13 +61,15 @@ Bu görseller Wikimedia Commons / Wikipedia'dandır; kasa kaynağı değildir (�
 | De_Eerste_Balkanoorlog_1912_SFA022816221_35cd6c.jpg | De Eerste Balkanoorlog 1912, SFA022816221.jpg | Unknown authorUnknown author | Public domain | [link](https://commons.wikimedia.org/wiki/File:De_Eerste_Balkanoorlog_1912,_SFA022816221.jpg) |
 | Declaration_of_the_1908_Revolution_in_Ottoman_Empire_5056dd.png | Declaration of the 1908 Revolution in Ottoman Empire.png | Charles Roden Buxton | Public domain | [link](https://commons.wikimedia.org/wiki/File:Declaration_of_the_1908_Revolution_in_Ottoman_Empire.png) |
 | Delegation_to_Abdul_Hamid_II_e64fbb.jpg | Delegation to Abdul Hamid II.jpg | Unknown authorUnknown author | Public domain | [link](https://commons.wikimedia.org/wiki/File:Delegation_to_Abdul_Hamid_II.jpg) |
-| Distribution_of_clothing_to_Turkish_Refugees_at_Shumla_c15a76.png | Distribution of clothing to Turkish Refugees at Shumla.png | Illustrated London News | Public domain | [link](https://commons.wikimedia.org/wiki/File:Distribution_of_clothing_to_Turkish_Refugees_at_Shumla.png) |
+| Distribution_of_clothing_to_Turkish_Refugees_at_Shumla_c15a76.jpg | Distribution of clothing to Turkish Refugees at Shumla.png | Illustrated London News | Public domain | [link](https://commons.wikimedia.org/wiki/File:Distribution_of_clothing_to_Turkish_Refugees_at_Shumla.png) |
+| Djavid_Bey_96153d.jpg | Djavid Bey.png | ? | ? | ? |
 | Djavid_Bey_96153d.png | Djavid Bey.png | ? | ? | ? |
+| Djemal_Pasha2_acb86e.jpg | Djemal Pasha2.png | Unknown authorUnknown author | Public domain | [link](https://commons.wikimedia.org/wiki/File:Djemal_Pasha2.png) |
 | Djemal_Pasha2_acb86e.png | Djemal Pasha2.png | Unknown authorUnknown author | Public domain | [link](https://commons.wikimedia.org/wiki/File:Djemal_Pasha2.png) |
-| Djemal_Pasha_b3f14c.png | Djemal Pasha.png | Unknown authorUnknown author | Public domain | [link](https://commons.wikimedia.org/wiki/File:Djemal_Pasha.png) |
+| Djemal_Pasha_b3f14c.jpg | Djemal Pasha.png | Unknown authorUnknown author | Public domain | [link](https://commons.wikimedia.org/wiki/File:Djemal_Pasha.png) |
 | Dolmabahce_Istanbul_Turkey_60af5c.jpg | Dolmabahce Istanbul Turkey.jpg | flowcomm | CC BY 2.0 | [link](https://commons.wikimedia.org/wiki/File:Dolmabahce_Istanbul_Turkey.jpg) |
 | Edhem_Pasha_with_aides_de_camp_1897_5745b9.jpg | Edhem Pasha with aides-de-camp, 1897.jpg | Original photo credited to J.D. Bitkos (otherwise unknown) | PD-US | [link](https://en.wikipedia.org/wiki/File:Edhem_Pasha_with_aides-de-camp,_1897.jpg) |
-| Edirne_city_emblem_53a6bc.png | Edirne city emblem.png |  | Fair use | [link](https://en.wikipedia.org/wiki/File:Edirne_city_emblem.png) |
+| Edirne_city_emblem_53a6bc.jpg | Edirne city emblem.png |  | Fair use | [link](https://en.wikipedia.org/wiki/File:Edirne_city_emblem.png) |
 | Edirne_view_Uc_Serefeli_Mosque_7a7cfd.jpg | Edirne view Üç Şerefeli Mosque.jpg | User:Ggia | CC BY-SA 3.0 | [link](https://commons.wikimedia.org/wiki/File:Edirne_view_%C3%9C%C3%A7_%C5%9Eerefeli_Mosque.jpg) |
 | Enver_Pasha_1911_624c82.jpg | Enver Pasha 1911.jpg | Nicola Perscheid | Public domain | [link](https://commons.wikimedia.org/wiki/File:Enver_Pasha_1911.jpg) |
 | Enver_kamil_8a4491.jpg | Enver kamil.jpg | Source: Bulgarian postcard (Mehmed Nail Bey collection) | Public domain | [link](https://commons.wikimedia.org/wiki/File:Enver_kamil.jpg) |
@@ -77,12 +79,13 @@ Bu görseller Wikimedia Commons / Wikipedia'dandır; kasa kaynağı değildir (�
 | Gallipoli_ANZAC_Cove_Sphinx_2_813869.jpg | Gallipoli ANZAC Cove Sphinx 2.jpg | Julian Nyča | CC BY-SA 4.0 | [link](https://commons.wikimedia.org/wiki/File:Gallipoli_ANZAC_Cove_Sphinx_2.JPG) |
 | General_Nikolay_Ignatev_ba9be4.jpg | General Nikolay Ignatev.jpg | ? | ? | ? |
 | Gladstone_s_Cabinet_of_1868_by_Lowes_Cato_Dickinson_41f519.jpg | Gladstone's Cabinet of 1868 by Lowes Cato Dickinson.jpg | Lowes Cato Dickinson | Public domain | [link](https://commons.wikimedia.org/wiki/File:Gladstone%27s_Cabinet_of_1868_by_Lowes_Cato_Dickinson.jpg) |
+| Gro_wezir_Prinz_Said_Halim_Pascha_1915_C_Pietzner_077271.jpg | Großwezir Prinz Said Halim Pascha 1915 C. Pietzner.png | ? | ? | ? |
 | Gro_wezir_Prinz_Said_Halim_Pascha_1915_C_Pietzner_077271.png | Großwezir Prinz Said Halim Pascha 1915 C. Pietzner.png | ? | ? | ? |
 | H_seyin_Rauf_Orbay_763474.jpg | Hüseyin Rauf Orbay.jpg | Unknown authorUnknown author | Public domain | [link](https://commons.wikimedia.org/wiki/File:H%C3%BCseyin_Rauf_Orbay.jpg) |
 | Hafiz_Hakki_Pasha_45bdef.jpg | Hafiz Hakki Pasha.jpg | NA | Public domain | [link](https://commons.wikimedia.org/wiki/File:Hafiz_Hakki_Pasha.jpg) |
 | Hagia_Sophia_Trabzon_56d24d.jpg | Hagia Sophia Trabzon.jpg | İhsan Deniz Kılıçoğlu | CC BY-SA 3.0 | [link](https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Trabzon.jpg) |
 | Halide_Edib_HOGR_e5cd10.jpg | Halide Edib HOGR.jpg | Axshazxaf | CC BY 4.0 | [link](https://commons.wikimedia.org/wiki/File:Halide_Edib_HOGR.jpg) |
-| Halil_Kut_0ce07a.png | Halil Kut.png | ? | ? | ? |
+| Halil_Kut_0ce07a.jpg | Halil Kut.png | ? | ? | ? |
 | Halil_Mentese_8d217a.jpg | Halil Mentese.jpg | ? | ? | ? |
 | Halil_Pasha_635253.jpg | Halil Pasha.jpg | NA | Public domain | [link](https://commons.wikimedia.org/wiki/File:Halil_Pasha.jpg) |
 | Huseyin_Rauf_Orbay_763474.jpg | Hüseyin Rauf Orbay.jpg | Unknown authorUnknown author | Public domain | [link](https://commons.wikimedia.org/wiki/File:H%C3%BCseyin_Rauf_Orbay.jpg) |
@@ -104,6 +107,7 @@ Bu görseller Wikimedia Commons / Wikipedia'dandır; kasa kaynağı değildir (�
 | KingFerdinand_I_Portrait_3cf9b0.jpg | KingFerdinand I Portrait.jpg | International News Service; Scan by Pritzker Military Library | CC BY-SA 3.0 | [link](https://commons.wikimedia.org/wiki/File:KingFerdinand_I_Portrait.jpg) |
 | Le_petit_journal_1897_ff5cbc.jpg | Le petit journal 1897.jpg | Le Petit Journal | Public domain | [link](https://commons.wikimedia.org/wiki/File:Le_petit_journal_1897.jpg) |
 | Luleburgaz_Battle_Postcard_607930.jpg | Luleburgaz Battle Postcard.jpg | Unknown authorUnknown author | Public domain | [link](https://commons.wikimedia.org/wiki/File:Luleburgaz_Battle_Postcard.jpg) |
+| Mahmud_Shevket_Pasha_bf91ff.jpg | Mahmud Shevket Pasha.png | Boghos Tarkulian | Public domain | [link](https://commons.wikimedia.org/wiki/File:Mahmud_Shevket_Pasha.png) |
 | Mahmud_Shevket_Pasha_bf91ff.png | Mahmud Shevket Pasha.png | Boghos Tarkulian | Public domain | [link](https://commons.wikimedia.org/wiki/File:Mahmud_Shevket_Pasha.png) |
 | Marcharmenians_754a3d.jpg | Marcharmenians.jpg | Armin T. Wegner | Public domain | [link](https://commons.wikimedia.org/wiki/File:Marcharmenians.jpg) |
 | Mehmed_Kamil_Pasha_94864a.jpg | Mehmed Kamil Pasha.jpg | Edward Frederick Knight | Public domain | [link](https://commons.wikimedia.org/wiki/File:Mehmed_Kamil_Pasha.jpg) |

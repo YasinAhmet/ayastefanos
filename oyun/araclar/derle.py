@@ -35,7 +35,7 @@ OUT_IMG = os.path.join(KOK, "oyun", "gorsel", "olay")
 KUNYE = os.path.join(KOK, "oyun", "gorsel", "KUNYE.md")
 CIKTI = os.path.join(KOK, "oyun", "veri", "oyun.json")
 ORNEK = os.path.join(KOK, "oyun", "veri", "ornek.json")
-MAX_IMG = 1024
+MAX_IMG = 900
 
 LINK = re.compile(r"!?\[\[([^\]|#\\]*)(?:#([^\]|\\]*))?\\?(?:\|([^\]]*))?\]\]")
 HEAD = re.compile(r"^#{1,6} (.+?)\s*$", re.M)
@@ -1000,10 +1000,8 @@ def olay_coz(ad, bas, satirlar, no):
             e.setdefault("etki", [])
             e["etki"] += etkiler((m[1] if m else t).strip("`"), Y(n), ad, oid)
             continue
-        if EGER_ON.match(t):
-            par_kapat()
-        if not par:
-            par_no = n
+        par_kapat()   # yazarlar satır kırmıyor: her satır kendi paragrafıdır, [eğer] yalnız kendi satırını bağlar
+        par_no = n
         par.append(t)
     par_kapat()
     return e
@@ -1126,6 +1124,29 @@ def gorsel_kaynak(ad):
 
 
 GORSEL = {}
+ESLESME = {}   # Gorseller.json: görseli yazılmamış olaylara arşiv eşleştirmesi
+if os.path.exists(os.path.join(KAYNAK, "Gorseller.json")):
+    try:
+        ESLESME = json.load(open(os.path.join(KAYNAK, "Gorseller.json"), encoding="utf-8"))
+    except ValueError:
+        pass
+
+
+PORTRE = os.path.join(KOK, "oyun", "gorsel", "portre")
+ECNEBI = re.compile(r"sefiri|Lord|Sir |Baron|General|Amiral|Kress|Hochw|Alman|İngiliz|Fransız|Rus |Bankas|Kont|Binbaşı von|Ermeni Cumhuriyeti|Avusturya|Franchet|Liman", re.I)
+HARFLE = re.compile(r"Patrik|Ormanyan|piskopos|Sultan(?!ı)|Hanım|Rahibe|Şeyh|İmam|Şerif|ağası|eşraf|reisi, Çerkes|Emir |Edib|Urabi", re.I)
+ZABIT = re.compile(r"kumandan|Miralay|Kaymakam|Binbaşı|Kolağası|Yüzbaşı|zabit|Ferik|Müşir|Serasker|müdafii|Bahriye|Harbiye", re.I)
+
+
+def portre_sec(kid, x):
+    """Kişinin portresi: gravür varsa o; yoksa unvanına göre siluet; din adamı, kadın ve aşiret reisi için baş harf (null)."""
+    if os.path.exists(os.path.join(PORTRE, kid + ".png")):
+        return f"res://oyun/gorsel/portre/{kid}.png"
+    ad = f"{x.get('unvan') or ''} {x.get('ad') or ''} "
+    if kid in ("valide_sultan", "seniha_sultan", "halide_edib") or HARFLE.search(ad):
+        return None
+    tip = "ecnebi" if ECNEBI.search(ad) else "zabit" if ZABIT.search(ad) and "Paşa" not in ad else "pasa" if "Paşa" in ad else "sivil"
+    return f"res://oyun/gorsel/portre/_siluet_{tip}.png"
 
 
 def gorsel_yolu(ad):
@@ -1139,7 +1160,7 @@ def gorsel_yolu(ad):
         g = os.path.basename(p)
     else:
         g = re.sub(r"[^A-Za-z0-9]+", "_", ascii_(n)).strip("_")[:60] or "img"
-        g += "_" + hashlib.md5(os.path.basename(p).encode()).hexdigest()[:6] + (".png" if ext.lower() == ".png" else ".jpg")
+        g += "_" + hashlib.md5(os.path.basename(p).encode()).hexdigest()[:6] + ".jpg"
     GORSEL[g] = p
     return "res://oyun/gorsel/olay/" + g
 
@@ -1593,7 +1614,7 @@ def yaz(yol, temel, T, olaylar, kopuk):
         x["secenek"] = [dict(temizle(s), etki=suz(s["etki"]), iz=s["iz"] or f"{e['baslik']}: {s['ad']}") for s in S]
         if "etki" in x:
             x["etki"] = suz(x["etki"])
-        x["gorsel"] = gorsel_yolu(e["gorsel"])
+        x["gorsel"] = gorsel_yolu(e["gorsel"] or ESLESME.get(e["id"]))
         cikan.append(x)
     v = {"surum": 3, "kaynaklar": temel.get("kaynaklar", []), "olgular": K.olgular}
     for k in ("devletler", "iller", "yerler", "nufus"):
@@ -1610,6 +1631,8 @@ def yaz(yol, temel, T, olaylar, kopuk):
             if g["kisi"] not in kisiler and g["kisi"] not in GOREV:
                 kisiler[g["kisi"]] = {"ad": g["kisi"].replace("_", " ").title(), "unvan": "", "gorsel": None, "tutum": 50,
                                       "durum": "gorevde", "savunur": "", "metin": "", "donem": [1873, 1919], "taslak": True}
+    for k, x in kisiler.items():
+        x["gorsel"] = portre_sec(k, x)
     v["kisiler"], v["kabine"] = kisiler, T["Kisiler"].get("_kabine", [])
     v["ordular"] = temizle(T["Ordular"]) or temel.get("ordular", {})
     v["harpler"] = T["Harpler"].get("harpler") or temel.get("harpler", {})

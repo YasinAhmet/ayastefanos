@@ -721,6 +721,7 @@ Hafiye notu daha kısa: itaatsiz, kendi fikri var. İstanbul'a gelirse oğullar�
 `id: sina_fermani` · `tur: zorunlu` · `yer: misir` · `iplik: misir`
 [eğer: kisi.halim_pasa != gorevde] Tevfik Paşa öldü, yerine oğlu Abbas Hilmi geçti; on yedi yaşında. Fermanını sizden bekliyor.
 [eğer: kisi.halim_pasa = gorevde] Tevfik Paşa sürgünde öldü. Hıdiv yaptığınız Halim Paşa altmışını geçti, yatağından çıkmıyor; koltuğu Tevfik'in oğluna bırakmaya razı oldu. Abbas Hilmi on yedi yaşında, Viyana'dan geldi, fermanını sizden bekliyor.
+
 Hariciye kâtibi bir cümleyi eski haritaya göre yazdı: Mısır'ın doğu hududu Süveyş'ten Ariş'e gidiyor. Yani Sina yarımadası sizin.
 
 Kahire'de kıyamet koptu. Londra'nın Kahire memuru Baring "bu ferman okunmaz" diyor. Muhtar Paşa'nın notu ise tek satır: Kanal'a yaklaşma kapısı burasıdır.
@@ -820,6 +821,7 @@ Ankara'da ahali her sabah istasyon yerine konan taşı yokluyor. Fransız sefiri
 `id: ankara_gari` · `tur: zorunlu` · `yer: ankara` · `iplik: kasa` · `yuva: ankara_gari`
 [eğer: demiryolu != yok] Tren Ankara'da. İlk vagondan buğday tüccarı, ikincisinden vali, üçüncüsünden Kaulla indi.
 [eğer: demiryolu = yok] Ankara'da gar yeri dört yıldır boş; taşın dibinde keçi otluyor. Kaulla İzmit'ten sonrasını yaylı arabayla geldi, tozunu silkmeden haritasını açtı.
+
 Kaulla doğuya bakmadı. "Ötesi taş ve zarar" diyor; Eskişehir'den Konya'ya inmek istiyor, orada ova var.
 
 Zeki Paşa'nın telgrafı aynı gün geldi: Erzurum'a top hâlâ öküzle gidiyor. Hat boyunda ekilmemiş toprak, Eskişehir'de bekleyen muhacir var.
