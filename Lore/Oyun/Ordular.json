@@ -1,0 +1,405 @@
+{
+ "o1": {
+  "ad": "Birinci Ordu (Hassa)",
+  "donem": [
+   1873,
+   1919
+  ],
+  "yer": "istanbul",
+  "kumandan": "",
+  "kumandan_ad": "Hassa kumandanlığı",
+  "guc": 50,
+  "ust": 58,
+  "moral": 58,
+  "ikmal": 56,
+  "metin": "Payitahtın ordusu. Sarayın gözü üstündedir; ihtiyat olarak bekler, en iyi topları önce o alır.",
+  "harpler": {
+   "rus93": {
+    "guc": 16,
+    "moral": 55,
+    "ikmal": 55,
+    "cephe": "tuna",
+    "t": 0,
+    "s": 0,
+    "i": 0
+   },
+   "buyuk": {
+    "guc": 45,
+    "moral": 60,
+    "ikmal": 60,
+    "cephe": "yedek",
+    "t": 0,
+    "s": 8,
+    "i": 0
+   },
+   "itilaf": {
+    "guc": 45,
+    "moral": 62,
+    "ikmal": 60,
+    "cephe": "trakya15",
+    "t": 0,
+    "s": 8,
+    "i": 0
+   },
+   "tarafsiz": {
+    "guc": 50,
+    "moral": 62,
+    "ikmal": 62,
+    "cephe": "canakkale",
+    "t": 0,
+    "s": 8,
+    "i": 0,
+    "kumandan": "liman",
+    "kumandan_ad": "Liman von Sanders"
+   }
+  }
+ },
+ "o2": {
+  "ad": "İkinci Ordu",
+  "donem": [
+   1873,
+   1919
+  ],
+  "yer": "edirne",
+  "kumandan": "",
+  "kumandan_ad": "Rumeli kumandanlığı",
+  "guc": 55,
+  "ust": 63,
+  "moral": 54,
+  "ikmal": 48,
+  "metin": "Edirne'den Tuna'ya ve Trakya ovasına bakan ordu. Payitahta giden yolu o tutar.",
+  "harpler": {
+   "rus93": {
+    "guc": 62,
+    "moral": 55,
+    "ikmal": 50,
+    "cephe": "tuna",
+    "t": -10,
+    "s": -8,
+    "i": 0,
+    "kumandan": "",
+    "kumandan_ad": "Serdar Abdülkerim Paşa"
+   },
+   "balkan": {
+    "guc": 57,
+    "moral": 45,
+    "ikmal": 36,
+    "cephe": "trakya",
+    "t": -5,
+    "s": -5,
+    "i": -5,
+    "kumandan": "",
+    "kumandan_ad": "Abdullah Paşa"
+   },
+   "buyuk": {
+    "guc": 36,
+    "moral": 55,
+    "ikmal": 50,
+    "cephe": "yedek",
+    "t": 0,
+    "s": 8,
+    "i": 0
+   },
+   "itilaf": {
+    "guc": 36,
+    "moral": 57,
+    "ikmal": 52,
+    "cephe": "trakya15",
+    "t": 0,
+    "s": 8,
+    "i": 0
+   },
+   "tarafsiz": {
+    "guc": 40,
+    "moral": 57,
+    "ikmal": 52,
+    "cephe": "canakkale",
+    "t": 0,
+    "s": 8,
+    "i": 0
+   }
+  }
+ },
+ "o3": {
+  "ad": "Üçüncü Ordu",
+  "donem": [
+   1873,
+   1919
+  ],
+  "yer": "erzurum",
+  "kumandan": "ahmed_muhtar",
+  "kumandan_ad": "Ahmed Muhtar Paşa",
+  "guc": 46,
+  "ust": 54,
+  "moral": 60,
+  "ikmal": 40,
+  "metin": "Erzurum'daki doğu ordusu. Düşmanı Rus, ikinci düşmanı kıştır; kaputu ve yolu olmayan nefer karda kalır.",
+  "harpler": {
+   "rus93": {
+    "guc": 46,
+    "moral": 65,
+    "ikmal": 46,
+    "cephe": "kafkas93",
+    "t": 10,
+    "s": 15,
+    "i": 0,
+    "kumandan": "ahmed_muhtar",
+    "kumandan_ad": "Ahmed Muhtar Paşa"
+   },
+   "buyuk": {
+    "guc": 45,
+    "moral": 60,
+    "ikmal": 38,
+    "cephe": "kafkas",
+    "t": 5,
+    "s": 8,
+    "i": 0,
+    "kumandan": "",
+    "kumandan_ad": "Hasan İzzet Paşa"
+   },
+   "tarafsiz": {
+    "guc": 50,
+    "moral": 60,
+    "ikmal": 46,
+    "cephe": "kafkas",
+    "t": 5,
+    "s": 8,
+    "i": 0
+   }
+  }
+ },
+ "o4": {
+  "ad": "Dördüncü Ordu",
+  "donem": [
+   1873,
+   1919
+  ],
+  "yer": "suriye",
+  "kumandan": "",
+  "kumandan_ad": "Suriye kumandanlığı",
+  "guc": 34,
+  "ust": 42,
+  "moral": 56,
+  "ikmal": 42,
+  "metin": "Şam'dan Sina'ya ve Kanal'a uzanan ordu. Suyu deve sırtında taşır.",
+  "harpler": {
+   "buyuk": {
+    "guc": 34,
+    "moral": 58,
+    "ikmal": 42,
+    "cephe": "filistin",
+    "t": 0,
+    "s": 5,
+    "i": 5,
+    "kumandan": "cemal",
+    "kumandan_ad": "Cemal Paşa"
+   }
+  }
+ },
+ "o5": {
+  "ad": "Beşinci Ordu",
+  "donem": [
+   1873,
+   1919
+  ],
+  "yer": "selanik",
+  "kumandan": "",
+  "kumandan_ad": "Rumeli ihtiyatı",
+  "guc": 45,
+  "ust": 53,
+  "moral": 62,
+  "ikmal": 50,
+  "metin": "Makedonya ve Teselya garnizonlarından kurulan ordu; 1915'te aynı numara Çanakkale'dedir.",
+  "harpler": {
+   "rus93": {
+    "guc": 38,
+    "moral": 65,
+    "ikmal": 50,
+    "cephe": "yedek",
+    "t": 10,
+    "s": 0,
+    "i": 0,
+    "kumandan": "",
+    "kumandan_ad": "Süleyman Paşa"
+   },
+   "yunan97": {
+    "guc": 50,
+    "moral": 65,
+    "ikmal": 60,
+    "cephe": "teselya",
+    "t": 5,
+    "s": 5,
+    "i": 3,
+    "kumandan": "edhem_pasa",
+    "kumandan_ad": "Edhem Paşa"
+   },
+   "balkan": {
+    "guc": 60,
+    "moral": 42,
+    "ikmal": 34,
+    "cephe": "makedonya",
+    "t": -5,
+    "s": 0,
+    "i": -5,
+    "kumandan": "ali_riza_pasa",
+    "kumandan_ad": "Ali Rıza Paşa"
+   },
+   "buyuk": {
+    "guc": 46,
+    "moral": 64,
+    "ikmal": 60,
+    "cephe": "canakkale",
+    "t": 0,
+    "s": 14,
+    "i": 0,
+    "kumandan": "liman",
+    "kumandan_ad": "Liman von Sanders",
+    "tur": 1
+   },
+   "itilaf": {
+    "guc": 24,
+    "moral": 55,
+    "ikmal": 50,
+    "cephe": "selanik16",
+    "t": 5,
+    "s": 5,
+    "i": 0
+   }
+  }
+ },
+ "o6": {
+  "ad": "Altıncı Ordu",
+  "donem": [
+   1873,
+   1919
+  ],
+  "yer": "bagdat",
+  "kumandan": "",
+  "kumandan_ad": "Bağdat kumandanlığı",
+  "guc": 18,
+  "ust": 26,
+  "moral": 50,
+  "ikmal": 30,
+  "metin": "Dicle boyunun küçük ve unutulmuş ordusu. Payitahttan top aylar sonra gelir.",
+  "harpler": {
+   "buyuk": {
+    "guc": 18,
+    "moral": 50,
+    "ikmal": 30,
+    "cephe": "irak",
+    "t": 0,
+    "s": 5,
+    "i": 0,
+    "kumandan": "halil_pasa",
+    "kumandan_ad": "Halil Paşa"
+   }
+  }
+ },
+ "o7": {
+  "ad": "Garp ve Yıldırım kolordusu",
+  "donem": [
+   1873,
+   1919
+  ],
+  "yer": "tuna",
+  "kumandan": "osman_pasa",
+  "kumandan_ad": "Osman Paşa",
+  "guc": 26,
+  "ust": 34,
+  "moral": 66,
+  "ikmal": 48,
+  "metin": "Osman Paşa'nın Vidin kolordusu; sonra Arnavutluk kaleleri, sonra Yıldırım. Az kuvvetle uzun dayanmanın ordusu.",
+  "harpler": {
+   "rus93": {
+    "guc": 26,
+    "moral": 72,
+    "ikmal": 50,
+    "cephe": "tuna",
+    "t": 0,
+    "s": 20,
+    "i": 0,
+    "kumandan": "osman_pasa",
+    "kumandan_ad": "Osman Paşa"
+   },
+   "balkan": {
+    "guc": 27,
+    "moral": 50,
+    "ikmal": 34,
+    "cephe": "arnavutluk",
+    "t": 0,
+    "s": 10,
+    "i": 0,
+    "kumandan": "",
+    "kumandan_ad": "Esad Paşa"
+   },
+   "buyuk": {
+    "guc": 26,
+    "moral": 55,
+    "ikmal": 45,
+    "cephe": "filistin",
+    "t": 0,
+    "s": 6,
+    "i": 0,
+    "kumandan": "",
+    "kumandan_ad": "Yıldırım kumandanlığı",
+    "tur": 9
+   }
+  }
+ },
+ "o8": {
+  "ad": "Hicaz Kuvve-i Seferiyesi",
+  "donem": [
+   1873,
+   1919
+  ],
+  "yer": "hicaz",
+  "kumandan": "",
+  "kumandan_ad": "Medine muhafızlığı",
+  "guc": 12,
+  "ust": 20,
+  "moral": 50,
+  "ikmal": 35,
+  "metin": "Haremeyn'in muhafızları. Bir demiryolu hattına asılı yaşar.",
+  "harpler": {
+   "buyuk": {
+    "guc": 12,
+    "moral": 50,
+    "ikmal": 35,
+    "cephe": "hicaz",
+    "t": 0,
+    "s": 12,
+    "i": 0,
+    "kumandan": "fahreddin",
+    "kumandan_ad": "Fahreddin Paşa"
+   }
+  }
+ },
+ "o9": {
+  "ad": "Trablusgarp fırkası",
+  "donem": [
+   1873,
+   1919
+  ],
+  "yer": "trablusgarp",
+  "kumandan": "",
+  "kumandan_ad": "Trablus kumandanlığı",
+  "guc": 12,
+  "ust": 20,
+  "moral": 68,
+  "ikmal": 34,
+  "metin": "Bir avuç nizamiye, yanında vaha süvarisi. Denizden yardım gelmezse yalnızdır.",
+  "harpler": {
+   "trablus": {
+    "guc": 12,
+    "moral": 72,
+    "ikmal": 30,
+    "cephe": "trablus",
+    "t": 10,
+    "s": 15,
+    "i": 0,
+    "kumandan": "enver",
+    "kumandan_ad": "Enver Bey"
+   }
+  }
+ }
+}

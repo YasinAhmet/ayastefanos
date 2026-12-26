@@ -1,0 +1,1462 @@
+{
+ "adlar": [
+  {
+   "kosul": "koltuk = mutareke & anadolu = direnis & yil >= 1919",
+   "ad": "İrade-i Milliye"
+  },
+  {
+   "kosul": "koltuk = mutareke & mesruiyet < 35",
+   "ad": "Alemdar"
+  },
+  {
+   "kosul": "koltuk = mutareke",
+   "ad": "Vakit"
+  },
+  {
+   "kosul": "koltuk = cemiyet & yil >= 1915",
+   "ad": "Tasvir-i Efkâr"
+  },
+  {
+   "kosul": "koltuk = cemiyet",
+   "ad": "Tanin"
+  },
+  {
+   "kosul": "koltuk = ahrar & yil >= 1912",
+   "ad": "Alemdar"
+  },
+  {
+   "kosul": "koltuk = ahrar",
+   "ad": "Yeni Gazete"
+  },
+  {
+   "kosul": "koltuk = saray & yil >= 1909",
+   "ad": "Sabah"
+  },
+  {
+   "kosul": "koltuk = saray & yil >= 1894 & istihbarat = jurnal",
+   "ad": "Sabah"
+  },
+  {
+   "kosul": "koltuk = saray & yil >= 1894",
+   "ad": "İkdam"
+  },
+  {
+   "kosul": "koltuk = saray & yil >= 1878",
+   "ad": "Tercüman-ı Hakikat"
+  },
+  {
+   "kosul": "koltuk = saray & yil >= 1876",
+   "ad": "Vakit"
+  },
+  {
+   "kosul": "koltuk = saray & yil <= 1874",
+   "ad": "Basiret"
+  },
+  {
+   "kosul": "",
+   "ad": "Ceride-i Havadis"
+  }
+ ],
+ "mansetler": [
+  {
+   "y1": 1873,
+   "y2": 1874,
+   "kosul": "",
+   "t": "Gedikpaşa'da VATAN YAHUT SİLİSTRE oynandı; tiyatro kapısında alkış, ertesi gün kapıda zaptiye",
+   "agirlik": 4
+  },
+  {
+   "y1": 1873,
+   "y2": 1874,
+   "kosul": "",
+   "t": "Anadolu'da hububat pahalı: Ankara yolunda koyun sürüleri telef oluyor",
+   "agirlik": 3
+  },
+  {
+   "y1": 1873,
+   "y2": 1875,
+   "kosul": "borc >= 50",
+   "t": "Galata sarrafları faizi yeniden artırdı; Maliye Nezareti \"muvakkat\" diyor",
+   "agirlik": 3
+  },
+  {
+   "y1": 1873,
+   "y2": 1876,
+   "kosul": "donanma >= 50",
+   "t": "DONANMA-YI HÜMAYUN BOĞAZ'DA: Zırhlıların boyası yeni, taksidi eski",
+   "agirlik": 3
+  },
+  {
+   "y1": 1875,
+   "y2": 1877,
+   "kosul": "iflas = tek_tarafli",
+   "t": "FAİZ YARIYA İNDİ. Londra tahvil sahipleri miting tertip etti, küfürleri tercüme etmiyoruz",
+   "agirlik": 6
+  },
+  {
+   "y1": 1875,
+   "y2": 1877,
+   "kosul": "iflas = anlasmali",
+   "t": "ALACAKLILARLA SENET: Kuponlar gecikecek, inkâr edilmeyecek",
+   "agirlik": 6
+  },
+  {
+   "y1": 1875,
+   "y2": 1877,
+   "kosul": "iflas = ic_kesinti",
+   "t": "SARAY MUTFAĞINDAN BAŞLANDI: Tahsisat kesildi, tersanede iki kızak boş",
+   "agirlik": 6
+  },
+  {
+   "y1": 1876,
+   "y2": 1876,
+   "kosul": "taht = hamid",
+   "t": "CÜLUS-I HÜMAYUN: Bir senede üçüncü padişah",
+   "agirlik": 6
+  },
+  {
+   "y1": 1876,
+   "y2": 1878,
+   "kosul": "mesrutiyet = acik",
+   "t": "KANUN-I ESASİ YÜRÜRLÜKTE. Taşradan mebuslar geldi, otellerde yer kalmadı",
+   "agirlik": 6
+  },
+  {
+   "y1": 1876,
+   "y2": 1878,
+   "kosul": "mesrutiyet = kisitli",
+   "t": "Meclis toplandı; reis efendi mebuslara neyin sorulmayacağını hatırlattı",
+   "agirlik": 5
+  },
+  {
+   "y1": 1878,
+   "y2": 1880,
+   "kosul": "mesrutiyet = tatil",
+   "t": "Meclis-i Mebusan'ın tatili temdit olundu. Açılış günü ayrıca ilan edilecektir",
+   "agirlik": 6
+  },
+  {
+   "y1": 1878,
+   "y2": 1890,
+   "kosul": "mesrutiyet = acik",
+   "t": "Bütçe Meclis'te üç gün konuşuldu; Maliye nazırı su istedi",
+   "agirlik": 4
+  },
+  {
+   "y1": 1876,
+   "y2": 1877,
+   "kosul": "bulgar_1876 = kiyim",
+   "t": "Filibe cihetinde asayiş iade edildi. Ecnebi gazetelerinin neşriyatı MÜBALAĞALIDIR",
+   "agirlik": 5
+  },
+  {
+   "y1": 1876,
+   "y2": 1877,
+   "kosul": "bulgar_1876 = nizami",
+   "t": "FİLİBE'DE NİZAMİYE: Başıbozuk kasabaya sokulmadı, çete reisleri mahkemede",
+   "agirlik": 5
+  },
+  {
+   "y1": 1876,
+   "y2": 1877,
+   "kosul": "bulgar_1876 = af",
+   "t": "Balkan köylerine af okundu; silah bırakan tarlasına döndü",
+   "agirlik": 5
+  },
+  {
+   "y1": 1877,
+   "y2": 1878,
+   "kosul": "midhat = surgun",
+   "t": "Midhat Paşa Avrupa'da istirahat buyuruyor. Gazetemiz sebebini bilmez",
+   "agirlik": 5
+  },
+  {
+   "y1": 1877,
+   "y2": 1880,
+   "kosul": "midhat = itibarli",
+   "t": "MİDHAT PAŞA KÜRSÜDE: \"Kanun bir kişinin hatırına yazılmadı\"",
+   "agirlik": 5
+  },
+  {
+   "y1": 1881,
+   "y2": 1884,
+   "kosul": "midhat = taif",
+   "t": "Yıldız'daki muhakeme nihayet buldu; mahkûmlar Hicaz'a sevk edildi",
+   "agirlik": 6
+  },
+  {
+   "y1": 1877,
+   "y2": 1878,
+   "kosul": "plevne = tuttu",
+   "t": "PLEVNE DAYANIYOR! Gazi Osman Paşa: Düşman geldi, düşman durdu",
+   "agirlik": 7
+  },
+  {
+   "y1": 1877,
+   "y2": 1878,
+   "kosul": "plevne = huruc",
+   "t": "PLEVNE ÇEMBERİ YARILDI. Osman Paşa'nın askeri Vit suyunu geçti",
+   "agirlik": 7
+  },
+  {
+   "y1": 1877,
+   "y2": 1878,
+   "kosul": "plevne = dustu",
+   "t": "PLEVNE: Ekmek bitti, tabya bitmedi. Gazi Osman Paşa'ya kılıcını düşmanı geri verdi",
+   "agirlik": 7
+  },
+  {
+   "y1": 1877,
+   "y2": 1878,
+   "kosul": "kumanda_93 = yildiz",
+   "t": "Harekât-ı askeriye Yıldız'dan idare olunuyor; telgraf memurlarına ikramiye",
+   "agirlik": 4
+  },
+  {
+   "y1": 1877,
+   "y2": 1878,
+   "kosul": "kumanda_93 = serdar",
+   "t": "Tuna'dan Balkan'a tek serdar, tek emir",
+   "agirlik": 4
+  },
+  {
+   "y1": 1877,
+   "y2": 1878,
+   "kosul": "kumanda_93 = meclis",
+   "t": "Harp Meclisi gece yarısına kadar toplandı; cephe sabaha kadar bekledi",
+   "agirlik": 4
+  },
+  {
+   "y1": 1878,
+   "y2": 1879,
+   "kosul": "hat_93 = ayastefanos",
+   "t": "AYASTEFANOS'TA İMZA. Rus çadırları surlardan görünüyor",
+   "agirlik": 8
+  },
+  {
+   "y1": 1878,
+   "y2": 1879,
+   "kosul": "hat_93 = edirne",
+   "t": "DÜŞMAN EDİRNE'DE DURDU; payitaht topun sesini duymadı",
+   "agirlik": 7
+  },
+  {
+   "y1": 1878,
+   "y2": 1879,
+   "kosul": "hat_93 = balkan",
+   "t": "ŞIPKA BİZDE: Kar, Rus'tan evvel bizim siperi kapattı, Rus'u da geçirmedi",
+   "agirlik": 8
+  },
+  {
+   "y1": 1878,
+   "y2": 1880,
+   "kosul": "berlin = agir",
+   "t": "BARIŞ: Haritacılar yeni basma harita için sipariş almaya başladı",
+   "agirlik": 6
+  },
+  {
+   "y1": 1878,
+   "y2": 1880,
+   "kosul": "berlin = denge",
+   "t": "BERLİN KONGRESİ DAĞILDI. Herkes bir vilayet aldı, bize teminat verildi",
+   "agirlik": 6
+  },
+  {
+   "y1": 1878,
+   "y2": 1880,
+   "kosul": "berlin = hafif",
+   "t": "BERLİN'DEN DÖNEN HEYET SİRKECİ'DE KARŞILANDI: Vilayetler yerinde",
+   "agirlik": 6
+  },
+  {
+   "y1": 1878,
+   "y2": 1880,
+   "kosul": "kibris = kira",
+   "t": "Kıbrıs'ın İDARESİ İngiltere'ye bırakıldı; adanın kendisi bizdedir, deniyor",
+   "agirlik": 5
+  },
+  {
+   "y1": 1878,
+   "y2": 1880,
+   "kosul": "kibris = reddedildi",
+   "t": "LAYARD CENAPLARI ELİ BOŞ DÖNDÜ: Kıbrıs kiralık değildir",
+   "agirlik": 5
+  },
+  {
+   "y1": 1878,
+   "y2": 1882,
+   "kosul": "elviye = rus",
+   "t": "Kars'tan gelen kafileler Erzurum'da kışlıyor; han kalmadı",
+   "agirlik": 4
+  },
+  {
+   "y1": 1878,
+   "y2": 1882,
+   "kosul": "elviye = bolunmus",
+   "t": "Kars'ın anahtarı kalede, Batum'un vapuru Rus'ta",
+   "agirlik": 4
+  },
+  {
+   "y1": 1878,
+   "y2": 1882,
+   "kosul": "elviye = osmanli",
+   "t": "ŞARK HUDUDU: Kars tabyaları tamir olunuyor",
+   "agirlik": 3
+  },
+  {
+   "y1": 1878,
+   "y2": 1884,
+   "kosul": "muhacir = basibos",
+   "t": "Ayasofya'nın avlusunda muhacir; belediye ekmek dağıttı, yetmedi",
+   "agirlik": 6
+  },
+  {
+   "y1": 1878,
+   "y2": 1884,
+   "kosul": "muhacir = iskan",
+   "t": "ESKİŞEHİR OVASINDA YENİ KÖYLER: Muhacire öküz ve tohumluk verildi",
+   "agirlik": 5
+  },
+  {
+   "y1": 1878,
+   "y2": 1884,
+   "kosul": "muhacir = sinir",
+   "t": "Hudut boyuna muhacir yerleştirildi; komşular memnun değil",
+   "agirlik": 4
+  },
+  {
+   "y1": 1878,
+   "y2": 1883,
+   "kosul": "dogu_sozu = avrupa",
+   "t": "Altmış birinci madde: Vilayat-ı Şarkiye'de ıslahat yapılacak, devletler NEZARET edecek",
+   "agirlik": 4
+  },
+  {
+   "y1": 1878,
+   "y2": 1883,
+   "kosul": "dogu_sozu = kendi",
+   "t": "ŞARK VİLAYETLERİNE KENDİ PROGRAMIMIZLA memur ve hâkim yollandı",
+   "agirlik": 4
+  },
+  {
+   "y1": 1879,
+   "y2": 1883,
+   "kosul": "dogu_sozu = ingiliz",
+   "t": "İngiliz askerî konsolosları Erzurum yolunda; yanlarında not defteri var",
+   "agirlik": 4
+  },
+  {
+   "y1": 1881,
+   "y2": 1885,
+   "kosul": "borc_idare = duyun",
+   "t": "DÜYUN-U UMUMİYE AÇILDI: Tuz, pul, ipek ve balık Cağaloğlu'ndaki daireye bağlandı",
+   "agirlik": 6
+  },
+  {
+   "y1": 1881,
+   "y2": 1885,
+   "kosul": "borc_idare = yerli",
+   "t": "BORÇ KOMİSYONUNDA reis Osmanlı, defter Osmanlı, alacaklı yine Frenk",
+   "agirlik": 6
+  },
+  {
+   "y1": 1881,
+   "y2": 1885,
+   "kosul": "borc_idare = sert",
+   "t": "Gümrük kapısında ecnebi komiser; kayıkçı bile makbuz kesiyor",
+   "agirlik": 6
+  },
+  {
+   "y1": 1890,
+   "y2": 1905,
+   "kosul": "borc_idare = duyun",
+   "t": "Düyun-u Umumiye'nin memuru Maliye'ninkini geçti; konağı da öyle",
+   "agirlik": 3
+  },
+  {
+   "y1": 1883,
+   "y2": 1900,
+   "kosul": "tutun = reji",
+   "t": "REJİ KOLCULARI ile tütün kaçakçıları Samsun yolunda müsademe etti",
+   "agirlik": 5
+  },
+  {
+   "y1": 1883,
+   "y2": 1900,
+   "kosul": "tutun = reji_sinirli",
+   "t": "Reji memuru tarlaya silahsız çıktı; köylü ayran ikram etti",
+   "agirlik": 4
+  },
+  {
+   "y1": 1884,
+   "y2": 1908,
+   "kosul": "tutun = milli",
+   "t": "MİLLİ TÜTÜN İDARESİ ilk kârını bildirdi",
+   "agirlik": 4
+  },
+  {
+   "y1": 1882,
+   "y2": 1884,
+   "kosul": "misir = ingiliz",
+   "t": "MISIR: İngiliz askeri \"asayiş iade olununcaya kadar\" Kahire'de kalacak",
+   "agirlik": 7
+  },
+  {
+   "y1": 1890,
+   "y2": 1906,
+   "kosul": "misir = ingiliz",
+   "t": "İngiliz askeri hâlâ \"muvakkaten\" Mısır'da",
+   "agirlik": 3
+  },
+  {
+   "y1": 1882,
+   "y2": 1885,
+   "kosul": "misir = osmanli",
+   "t": "SANCAK KAHİRE'DE: Asakir-i Şahane Abbasiye kışlasına yerleşti",
+   "agirlik": 7
+  },
+  {
+   "y1": 1882,
+   "y2": 1885,
+   "kosul": "misir = ortak",
+   "t": "Mısır'da iki bayrak, üç defter",
+   "agirlik": 5
+  },
+  {
+   "y1": 1882,
+   "y2": 1886,
+   "kosul": "misir = hidiv",
+   "t": "Hıdiv hazretleri Payitaht'a bağlılığını telgrafla arz etti",
+   "agirlik": 3
+  },
+  {
+   "y1": 1885,
+   "y2": 1887,
+   "kosul": "dogu_rumeli = bulgar",
+   "t": "ŞARKÎ RUMELİ: Vali kapı dışarı edildi. Babıâli keyfiyeti devletlere bildirdi",
+   "agirlik": 6
+  },
+  {
+   "y1": 1885,
+   "y2": 1887,
+   "kosul": "dogu_rumeli = osmanli",
+   "t": "ASKERİMİZ FİLİBE'DE; tek kurşun atılmadan istasyon tutuldu",
+   "agirlik": 6
+  },
+  {
+   "y1": 1885,
+   "y2": 1887,
+   "kosul": "dogu_rumeli = pazarlik",
+   "t": "Filibe'nin bedeli konuşuldu: Vergi peşin, gümrük ortak",
+   "agirlik": 5
+  },
+  {
+   "y1": 1884,
+   "y2": 1900,
+   "kosul": "istihbarat = jurnal",
+   "t": "Zat-ı Şahane'nin sıhhat ve afiyetleri berkemaldir. Başkaca havadis yoktur",
+   "agirlik": 5
+  },
+  {
+   "y1": 1888,
+   "y2": 1907,
+   "kosul": "istihbarat = jurnal",
+   "t": "Gazetemizin dünkü boş sütunları için özür dileriz; mürettip hastaydı",
+   "agirlik": 5
+  },
+  {
+   "y1": 1892,
+   "y2": 1907,
+   "kosul": "istihbarat = jurnal",
+   "t": "Lügatten bazı kelimeler tashih olundu. \"Burun\" bundan böyle coğrafyada dahi kullanılmayacaktır",
+   "agirlik": 4
+  },
+  {
+   "y1": 1884,
+   "y2": 1906,
+   "kosul": "istihbarat = dar",
+   "t": "Zaptiye nazırı: İmzasız ihbar okunmaz, yakılır",
+   "agirlik": 4
+  },
+  {
+   "y1": 1884,
+   "y2": 1896,
+   "kosul": "ordu_reformu = kagitta",
+   "t": "GOLTZ PAŞA layihasını takdim etti. Layiha tetkik olunmak üzere dolaba kondu",
+   "agirlik": 4
+  },
+  {
+   "y1": 1886,
+   "y2": 1906,
+   "kosul": "ordu_reformu = mektep",
+   "t": "Harp Mektebi'nden mezun zabitler alaylara dağıtıldı; alaylı binbaşılar surat astı",
+   "agirlik": 4
+  },
+  {
+   "y1": 1888,
+   "y2": 1908,
+   "kosul": "ordu_reformu = tam",
+   "t": "BÜYÜK MANEVRA: İki kolordu Çorlu ovasında karşılaştı, ecnebi ataşeler not aldı",
+   "agirlik": 5
+  },
+  {
+   "y1": 1880,
+   "y2": 1907,
+   "kosul": "donanma_hal = halic",
+   "t": "Haliç'teki zırhlıların güvertesinde sebze yetiştiği haberi ASILSIZDIR",
+   "agirlik": 4
+  },
+  {
+   "y1": 1882,
+   "y2": 1907,
+   "kosul": "donanma_hal = kucuk",
+   "t": "Torpidolarımız Midilli'ye kadar gidip geldi. Kömür kendi paramızla alındı",
+   "agirlik": 4
+  },
+  {
+   "y1": 1880,
+   "y2": 1907,
+   "kosul": "donanma_hal = acikta",
+   "t": "Filo Akdeniz'den döndü; Maliye kömür faturasını görünce oturdu",
+   "agirlik": 3
+  },
+  {
+   "y1": 1891,
+   "y2": 1908,
+   "kosul": "dogu_siyaseti = hamidiye",
+   "t": "HAMİDİYE ALAYLARI Payitaht'ta resmigeçit yaptı; atlar güzel, defter eksik",
+   "agirlik": 5
+  },
+  {
+   "y1": 1885,
+   "y2": 1908,
+   "kosul": "dogu_siyaseti = islahat",
+   "t": "VAN'DA KARMA MAHKEME: Aşiret reisi ile köylü aynı sıraya oturdu",
+   "agirlik": 5
+  },
+  {
+   "y1": 1885,
+   "y2": 1908,
+   "kosul": "dogu_siyaseti = jandarma",
+   "t": "Bitlis yolunda karma jandarma; kervanbaşı \"ilk defa haraç vermedim\" diyor",
+   "agirlik": 5
+  },
+  {
+   "y1": 1880,
+   "y2": 1893,
+   "kosul": "dogu_siyaseti = ihmal",
+   "t": "Vilayat-ı Şarkiye'den arzuhal geldi. Arzuhal ilgili kaleme havale edildi",
+   "agirlik": 3
+  },
+  {
+   "y1": 1888,
+   "y2": 1896,
+   "kosul": "demiryolu = alman",
+   "t": "ANADOLU HATTI: Haydarpaşa'dan kalkan tren Ankara'ya düdük çaldı",
+   "agirlik": 4
+  },
+  {
+   "y1": 1899,
+   "y2": 1910,
+   "kosul": "demiryolu = alman",
+   "t": "BAĞDAT'A KADAR RAY: İmtiyaz Almanlara verildi, Londra soruyor",
+   "agirlik": 5
+  },
+  {
+   "y1": 1899,
+   "y2": 1910,
+   "kosul": "demiryolu = ingiliz",
+   "t": "Körfez ucu İngiliz, Konya ucu Osmanlı: Ray bir, söz iki",
+   "agirlik": 4
+  },
+  {
+   "y1": 1899,
+   "y2": 1912,
+   "kosul": "demiryolu = ortak",
+   "t": "BAĞDAT HATTI ÜÇ BAYRAKLI: Hisseler Berlin, Paris ve Londra'da",
+   "agirlik": 4
+  },
+  {
+   "y1": 1890,
+   "y2": 1914,
+   "kosul": "demiryolu = anadolu",
+   "t": "TREN SİVAS'A GİRDİ: İlk vagonda buğday, ikincide tabur vardı",
+   "agirlik": 5
+  },
+  {
+   "y1": 1880,
+   "y2": 1893,
+   "kosul": "mektepler = korku",
+   "t": "Tıbbiye'de bazı kitaplar toplandı. Kitapların isimleri mahfuzdur",
+   "agirlik": 4
+  },
+  {
+   "y1": 1880,
+   "y2": 1900,
+   "kosul": "mektepler = acik",
+   "t": "HER VİLAYETE BİR İDADİ: Kastamonu'da talebe sıraya sığmadı",
+   "agirlik": 4
+  },
+  {
+   "y1": 1894,
+   "y2": 1895,
+   "kosul": "sason = ortuldu",
+   "t": "Bitlis cihetinde ehemmiyetsiz bir vaka. Muhabirimizin mektubu gelmedi",
+   "agirlik": 6
+  },
+  {
+   "y1": 1894,
+   "y2": 1896,
+   "kosul": "sason = tahkik",
+   "t": "Sasun'a tahkik heyeti gitti; heyetin yanında ecnebi delegeler de var",
+   "agirlik": 5
+  },
+  {
+   "y1": 1894,
+   "y2": 1896,
+   "kosul": "sason = hesap",
+   "t": "BİTLİS VALİSİ AZLEDİLDİ. Sasun'da köylü mahkemede şahit dinletti",
+   "agirlik": 6
+  },
+  {
+   "y1": 1895,
+   "y2": 1897,
+   "kosul": "dogu_1895 = katliam",
+   "t": "Anadolu'nun bazı mahallerinde esef olunacak vakalar. İşbu sütun Matbuat İdaresi'nce çıkarılmıştır",
+   "agirlik": 8
+  },
+  {
+   "y1": 1897,
+   "y2": 1903,
+   "kosul": "dogu_1895 = katliam",
+   "t": "Harput'ta yetimhane için iane toplanıyor. Yetimlerin adedi yazılmamıştır",
+   "agirlik": 5
+  },
+  {
+   "y1": 1895,
+   "y2": 1897,
+   "kosul": "dogu_1895 = onlendi",
+   "t": "VALİLER HESAP VERDİ: Diyarbekir'de çarşı bir gün kapandı, ertesi gün açıldı",
+   "agirlik": 6
+  },
+  {
+   "y1": 1895,
+   "y2": 1897,
+   "kosul": "dogu_1895 = mudahale",
+   "t": "ALTI SEFİR BİR ARADA: Boğaz'da ecnebi karakol gemileri arttı",
+   "agirlik": 6
+  },
+  {
+   "y1": 1897,
+   "y2": 1898,
+   "kosul": "harp_1897 = bos_zafer",
+   "t": "DÖMEKE'DE ZAFER! Tesalya'nın tahliyesine dair rivayetler MEVSİMSİZDİR",
+   "agirlik": 7
+  },
+  {
+   "y1": 1897,
+   "y2": 1898,
+   "kosul": "harp_1897 = kazanc",
+   "t": "MUZAFFER ORDU, MUZAFFER HEYET: Atina'nın imzası kurudu",
+   "agirlik": 7
+  },
+  {
+   "y1": 1897,
+   "y2": 1898,
+   "kosul": "harp_1897 = yenilgi",
+   "t": "Teselya'da ordumuz evvelden hazırlanan mevzilere çekildi",
+   "agirlik": 6
+  },
+  {
+   "y1": 1897,
+   "y2": 1898,
+   "kosul": "harp_1897 = yok",
+   "t": "Yunan hududunda sükûnet; Edhem Paşa Alasonya'da at yarışı tertip etti",
+   "agirlik": 4
+  },
+  {
+   "y1": 1898,
+   "y2": 1906,
+   "kosul": "girit = ozerk",
+   "t": "Girit'te Osmanlı sancağı yerinde, Osmanlı askeri vapurda",
+   "agirlik": 5
+  },
+  {
+   "y1": 1898,
+   "y2": 1912,
+   "kosul": "girit = yunan",
+   "t": "Hanya'dan gelen vapurda dokuz yüz muhacir; İzmir rıhtımında yatak kalmadı",
+   "agirlik": 5
+  },
+  {
+   "y1": 1898,
+   "y2": 1911,
+   "kosul": "girit = osmanli",
+   "t": "Kandiye'de bayram alayına iki cemaat birlikte çıktı",
+   "agirlik": 3
+  },
+  {
+   "y1": 1898,
+   "y2": 1899,
+   "kosul": "",
+   "t": "KAYZER HAZRETLERİ PAYİTAHT'TA: Dolmabahçe'den Kudüs'e kadar yollar süpürüldü",
+   "agirlik": 5
+  },
+  {
+   "y1": 1900,
+   "y2": 1908,
+   "kosul": "hicaz_hatti = iane",
+   "t": "HİCAZ HATTI İÇİN İANE: Lahor'dan bir dul kadının bileziği geldi",
+   "agirlik": 6
+  },
+  {
+   "y1": 1904,
+   "y2": 1910,
+   "kosul": "hicaz_hatti = yarim",
+   "t": "Hicaz treni Maan'da durdu; ötesi yine deve",
+   "agirlik": 4
+  },
+  {
+   "y1": 1897,
+   "y2": 1908,
+   "kosul": "silah = depoda",
+   "t": "Yeni Mavzerler DEPOLARDA muhafaza altındadır. Kimden muhafaza edildiği sorulmamıştır",
+   "agirlik": 4
+  },
+  {
+   "y1": 1897,
+   "y2": 1908,
+   "kosul": "silah = rumeli",
+   "t": "Rumeli taburları yeni tüfekle atış yaptı; hedef tahtası yetişmedi",
+   "agirlik": 3
+  },
+  {
+   "y1": 1897,
+   "y2": 1908,
+   "kosul": "silah = hassa",
+   "t": "Hassa Ordusu'nun yeni tüfekleri selamlıkta parladı; Manastır'dakiler Martin'le bakıyor",
+   "agirlik": 4
+  },
+  {
+   "y1": 1897,
+   "y2": 1911,
+   "kosul": "silah = dagitildi",
+   "t": "MAVZER HER ORDUDA: Yemen'den Serez'e aynı fişek",
+   "agirlik": 4
+  },
+  {
+   "y1": 1902,
+   "y2": 1911,
+   "kosul": "yemen = isyan",
+   "t": "Yemen'e taze tabur sevk olunuyor. İskelede analar vardı",
+   "agirlik": 5
+  },
+  {
+   "y1": 1904,
+   "y2": 1914,
+   "kosul": "yemen = anlasma",
+   "t": "SANA'DA ANLAŞMA: İmam vergiyi kendi topluyor, sancağı bizimle asıyor",
+   "agirlik": 4
+  },
+  {
+   "y1": 1904,
+   "y2": 1914,
+   "kosul": "yemen = kiyi",
+   "t": "Hudeyde'de asker var; dağda yalnız İmam'ın sesi",
+   "agirlik": 3
+  },
+  {
+   "y1": 1903,
+   "y2": 1907,
+   "kosul": "makedonya = mufettis",
+   "t": "RUMELİ'DE ECNEBİ ZABİTLER: Jandarmanın fesi yerinde, kumandası Fransızca",
+   "agirlik": 6
+  },
+  {
+   "y1": 1903,
+   "y2": 1907,
+   "kosul": "makedonya = islahat",
+   "t": "HÜSEYİN HİLMİ PAŞA KÖY KÖY: Selanik'te müfettiş var, müdahale yok",
+   "agirlik": 5
+  },
+  {
+   "y1": 1903,
+   "y2": 1907,
+   "kosul": "makedonya = ates",
+   "t": "Rumeli'de bazı mahallerde eşkıya takibi devam ediyor. Trenler gündüz işler",
+   "agirlik": 7
+  },
+  {
+   "y1": 1903,
+   "y2": 1907,
+   "kosul": "makedonya = sakin",
+   "t": "Manastır panayırı kalabalık geçti; çeteye rastlanmadı",
+   "agirlik": 3
+  },
+  {
+   "y1": 1904,
+   "y2": 1906,
+   "kosul": "istihbarat = jurnal",
+   "t": "Uzak Şark'ta bir harp cereyan ediyor. Kimin yendiğini yazmamız mahzurludur",
+   "agirlik": 5
+  },
+  {
+   "y1": 1905,
+   "y2": 1906,
+   "kosul": "istihbarat != jurnal",
+   "t": "JAPON RUSU YENDİ! Mektepliler Tokyo'nun yerini haritada arıyor",
+   "agirlik": 5
+  },
+  {
+   "y1": 1906,
+   "y2": 1908,
+   "kosul": "cemiyet = yeralti & koltuk = saray",
+   "t": "Selanik'te bir berber dükkânı kapatıldı. Sebep: gece çok müşterisi varmış",
+   "agirlik": 5
+  },
+  {
+   "y1": 1906,
+   "y2": 1908,
+   "kosul": "cemiyet = dagitildi",
+   "t": "Üçüncü Ordu'dan bazı zabitler Fizan'a nakledildi",
+   "agirlik": 5
+  },
+  {
+   "y1": 1906,
+   "y2": 1908,
+   "kosul": "cemiyet = temas",
+   "t": "YILDIZ'DA GENÇ ZABİTLER: Huzura kılıçsız girdiler, söz alarak çıktılar",
+   "agirlik": 5
+  },
+  {
+   "y1": 1908,
+   "y2": 1909,
+   "kosul": "devrim_1908 = ilan",
+   "t": "HÜRRİYET, MÜSAVAT, UHUVVET! Sansür memuru dün matbaaya gelmedi",
+   "agirlik": 9
+  },
+  {
+   "y1": 1908,
+   "y2": 1909,
+   "kosul": "devrim_1908 = onden",
+   "t": "PADİŞAHIM ÇOK YAŞA, KANUN-I ESASİ ÇOK YAŞA: Meclis hünkârın fermanıyla açılıyor",
+   "agirlik": 9
+  },
+  {
+   "y1": 1908,
+   "y2": 1909,
+   "kosul": "devrim_1908 = bastirildi",
+   "t": "Manastır'da bir avuç serkeş zabit yola getirildi. Umum ahali duacıdır",
+   "agirlik": 8
+  },
+  {
+   "y1": 1908,
+   "y2": 1909,
+   "kosul": "devrim_1908 = hukumet",
+   "t": "KABİNE DÜŞTÜ: Meclis'te güven oyu, kışlada sessizlik",
+   "agirlik": 8
+  },
+  {
+   "y1": 1908,
+   "y2": 1909,
+   "kosul": "",
+   "t": "LİMANDA TATİL-İ EŞGAL: Hamallar iskeleye oturdu, vapurlar yükünü geri götürdü",
+   "agirlik": 4
+  },
+  {
+   "y1": 1909,
+   "y2": 1910,
+   "kosul": "mart_31 = hareket",
+   "t": "HAREKET ORDUSU PAYİTAHT'TA. Köprübaşında darağacı, Yıldız'da boş koltuk",
+   "agirlik": 8
+  },
+  {
+   "y1": 1909,
+   "y2": 1910,
+   "kosul": "mart_31 = uzlasi",
+   "t": "Avcı taburları kışlasına döndü; kimse asılmadı, herkes şaşırdı",
+   "agirlik": 7
+  },
+  {
+   "y1": 1909,
+   "y2": 1910,
+   "kosul": "mart_31 = karsi",
+   "t": "ŞERİAT MEYDANDA: Tanin matbaasının harfleri sokağa döküldü",
+   "agirlik": 7
+  },
+  {
+   "y1": 1909,
+   "y2": 1910,
+   "kosul": "taht = resad",
+   "t": "SULTAN REŞAD KILIÇ KUŞANDI: Halkla konuşan, az konuşan padişah",
+   "agirlik": 5
+  },
+  {
+   "y1": 1910,
+   "y2": 1914,
+   "kosul": "taht = hamid & koltuk != saray",
+   "t": "Abdülhamid Han hâlâ Yıldız'da; kabine evrakı kapıya bırakıp dönüyor",
+   "agirlik": 4
+  },
+  {
+   "y1": 1910,
+   "y2": 1912,
+   "kosul": "arnavutluk = isyan",
+   "t": "ARNAVUTLUK'TA TEDİP: Kulelerin yakıldığı doğru, meselenin bittiği şüpheli",
+   "agirlik": 5
+  },
+  {
+   "y1": 1910,
+   "y2": 1913,
+   "kosul": "arnavutluk = ozerk",
+   "t": "ARNAVUTÇA MEKTEP AÇILDI: Yakova'da bayram, Sofya'da sıkıntı",
+   "agirlik": 5
+  },
+  {
+   "y1": 1912,
+   "y2": 1914,
+   "kosul": "arnavutluk = kayip",
+   "t": "AVLONYA'DA İKİ BAŞLI KARTAL: Meşrutiyet'in Arnavut mebusu şimdi hariciye nazırı",
+   "agirlik": 5
+  },
+  {
+   "y1": 1910,
+   "y2": 1913,
+   "kosul": "arnavutluk = sadik",
+   "t": "Kosova'da tabur tamam; Arnavut redif yoklamaya davulla geldi",
+   "agirlik": 4
+  },
+  {
+   "y1": 1911,
+   "y2": 1912,
+   "kosul": "trablus = direnis",
+   "t": "BİNGAZİ'DE GECE BASKINI: İtalyan, donanma topunun menzilinden dışarı çıkamıyor",
+   "agirlik": 7
+  },
+  {
+   "y1": 1912,
+   "y2": 1913,
+   "kosul": "trablus = italya",
+   "t": "UŞİ'DE İMZA: Trablus gitti, On İki Ada \"muvakkaten\" İtalyan'da",
+   "agirlik": 7
+  },
+  {
+   "y1": 1911,
+   "y2": 1913,
+   "kosul": "trablus = satildi",
+   "t": "TRABLUS'UN BEDELİ hazineye girdi. Okuyucularımız mektup yazıyor, ağırlarını basmıyoruz",
+   "agirlik": 6
+  },
+  {
+   "y1": 1912,
+   "y2": 1913,
+   "kosul": "trablus = osmanli",
+   "t": "İTALYAN FİLOSU EVİNE DÖNDÜ: Trablus kalesinde sancak yerinde",
+   "agirlik": 7
+  },
+  {
+   "y1": 1910,
+   "y2": 1913,
+   "kosul": "donanma_hal = dretnot",
+   "t": "DONANMA CEMİYETİ: Çocuklar kumbarasını, gelinler küpesini verdi. Dretnot kızakta",
+   "agirlik": 5
+  },
+  {
+   "y1": 1912,
+   "y2": 1912,
+   "kosul": "rumeli_ordusu = terhis",
+   "t": "YÜZ YİRMİ TABUR EVİNE GİDİYOR: Harbiye Nezareti sulhten emindir",
+   "agirlik": 7
+  },
+  {
+   "y1": 1912,
+   "y2": 1913,
+   "kosul": "balkan_ittifak = tam",
+   "t": "DÖRT KOMŞU BİR GECEDE DÜŞMAN: Sofya, Belgrad, Atina, Çetine",
+   "agirlik": 6
+  },
+  {
+   "y1": 1912,
+   "y2": 1913,
+   "kosul": "balkan_ittifak = catlak",
+   "t": "İTTİFAKTA BİR SANDALYE BOŞ: Düşman eksik geldi",
+   "agirlik": 6
+  },
+  {
+   "y1": 1912,
+   "y2": 1913,
+   "kosul": "balkan_sonuc = bozgun",
+   "t": "ÇATALCA'DA TOP SESİ. Sirkeci'de muhacir arabası, Ayasofya'da kolera",
+   "agirlik": 9
+  },
+  {
+   "y1": 1913,
+   "y2": 1914,
+   "kosul": "balkan_sonuc = edirne",
+   "t": "EDİRNE BİZDE! Selimiye'de namaz, Rumeli'de yas",
+   "agirlik": 8
+  },
+  {
+   "y1": 1912,
+   "y2": 1914,
+   "kosul": "balkan_sonuc = beraberlik",
+   "t": "HAT TUTULDU, HARİTA İKİYE BÖLÜNDÜ: Selanik'te kahve, Üsküp'te pasaport",
+   "agirlik": 7
+  },
+  {
+   "y1": 1912,
+   "y2": 1914,
+   "kosul": "balkan_sonuc = zafer",
+   "t": "KUMANOVA'DAN ZAFER TELGRAFI: Rumeli ordusu gitmedi, geldi",
+   "agirlik": 9
+  },
+  {
+   "y1": 1913,
+   "y2": 1914,
+   "kosul": "babiali = basildi & koltuk = cemiyet",
+   "t": "KABİNE DEĞİŞTİ: Millet Edirne'yi istedi. Nazım Paşa'nın vefatı teessürle karşılandı",
+   "agirlik": 7
+  },
+  {
+   "y1": 1913,
+   "y2": 1914,
+   "kosul": "babiali = onlendi",
+   "t": "BABIÂLİ'NİN KAPISI KAPALIYDI: Atlı grup merdivende dağıtıldı",
+   "agirlik": 6
+  },
+  {
+   "y1": 1912,
+   "y2": 1914,
+   "kosul": "tutan.selanik = YU",
+   "t": "SELANİK'TEN SON MEKTUP: Postane aynı, pul değişmiş",
+   "agirlik": 5
+  },
+  {
+   "y1": 1913,
+   "y2": 1914,
+   "kosul": "tutan.selanik = OS & balkan_sonuc != yok",
+   "t": "SELANİK LİMANI İŞLİYOR: Tramvayda dört dil, bilette bir tuğra",
+   "agirlik": 5
+  },
+  {
+   "y1": 1910,
+   "y2": 1913,
+   "kosul": "arap_siyaseti = rahat",
+   "t": "BEYRUT'TA ARZUHAL ARAPÇA: Kâtip Efendi memnun, tercüman işsiz",
+   "agirlik": 4
+  },
+  {
+   "y1": 1913,
+   "y2": 1916,
+   "kosul": "arap_siyaseti = ozerk",
+   "t": "ŞAM'DA VİLAYET MECLİSİ: Bütçeyi kendileri yaptı, selamı bize yolladılar",
+   "agirlik": 5
+  },
+  {
+   "y1": 1908,
+   "y2": 1913,
+   "kosul": "arap_siyaseti = merkez",
+   "t": "Şam mahkemesinde ilam Türkçe okundu; davacı neyi kaybettiğini dışarıda sordu",
+   "agirlik": 4
+  },
+  {
+   "y1": 1914,
+   "y2": 1914,
+   "kosul": "islahat_1914 = imza",
+   "t": "ŞARKA İKİ MÜFETTİŞ: Biri Norveçli, biri Felemenkli, ikisi de Türkçe bilmiyor",
+   "agirlik": 5
+  },
+  {
+   "y1": 1914,
+   "y2": 1914,
+   "kosul": "islahat_1914 = kendi",
+   "t": "ŞARK ISLAHATI KENDİ KALEMİMİZDEN: Altı vilayete altı heyet",
+   "agirlik": 5
+  },
+  {
+   "y1": 1914,
+   "y2": 1914,
+   "kosul": "islahat_1914 = red",
+   "t": "PETERSBURG'A HAYIR DENDİ; Van konsolosu telgrafhaneden çıkmıyor",
+   "agirlik": 5
+  },
+  {
+   "y1": 1914,
+   "y2": 1915,
+   "kosul": "ittifak = alman",
+   "t": "BERLİN'LE OMUZ OMUZA: Boğaz'daki iki Alman gemisinin fesi yakıştı",
+   "agirlik": 6
+  },
+  {
+   "y1": 1914,
+   "y2": 1915,
+   "kosul": "ittifak = itilaf",
+   "t": "LONDRA İLE ELE ELE: Moda önünde İngiliz subayı, Beyoğlu'nda Marseyyez",
+   "agirlik": 6
+  },
+  {
+   "y1": 1914,
+   "y2": 1916,
+   "kosul": "ittifak = tarafsiz",
+   "t": "AVRUPA YANIYOR, BİZDE PAZAR KURULDU: Her iki sefaret kapımızda",
+   "agirlik": 6
+  },
+  {
+   "y1": 1914,
+   "y2": 1915,
+   "kosul": "harbe_giris = baskin",
+   "t": "KARADENİZ'DE MÜSADEME: Rus filosunun taarruzuna mukabele edildi (Resmî tebliğdir)",
+   "agirlik": 7
+  },
+  {
+   "y1": 1914,
+   "y2": 1916,
+   "kosul": "harbe_giris = vaktinde",
+   "t": "HARP İLANI: Kaput dikildi, fişek sayıldı, sonra konuşuldu",
+   "agirlik": 6
+  },
+  {
+   "y1": 1914,
+   "y2": 1916,
+   "kosul": "harbe_giris = saldiri",
+   "t": "BİZE ATEŞ AÇTILAR: Harbi biz istemedik, siperi biz kazdık",
+   "agirlik": 7
+  },
+  {
+   "y1": 1915,
+   "y2": 1915,
+   "kosul": "sarikamis = felaket & koltuk = cemiyet",
+   "t": "Kafkas cephesinde harekât KIŞ SEBEBİYLE durdu. Başkumandan vekilinin sıhhati iyidir",
+   "agirlik": 8
+  },
+  {
+   "y1": 1915,
+   "y2": 1915,
+   "kosul": "sarikamis = felaket & koltuk != cemiyet",
+   "t": "ALLAHUEKBER'DE KAÇ KİŞİ KALDI? Harbiye Nezareti cevap vermiyor",
+   "agirlik": 8
+  },
+  {
+   "y1": 1915,
+   "y2": 1915,
+   "kosul": "sarikamis = ertelendi",
+   "t": "ÜÇÜNCÜ ORDU KIŞLAKTA: Yürüyüş bahara kaldı, kaput yetişti",
+   "agirlik": 5
+  },
+  {
+   "y1": 1915,
+   "y2": 1915,
+   "kosul": "sarikamis = sinirli",
+   "t": "KÖPRÜKÖY'DE BASKIN: Alındı, tutuldu, durulup beklendi",
+   "agirlik": 5
+  },
+  {
+   "y1": 1915,
+   "y2": 1915,
+   "kosul": "sarikamis = zafer",
+   "t": "KARS YOLU AÇIK! Sarıkamış istasyonunda Osmanlı nöbetçisi",
+   "agirlik": 8
+  },
+  {
+   "y1": 1915,
+   "y2": 1916,
+   "kosul": "bogaz = gecilmedi",
+   "t": "ÇANAKKALE GEÇİLMEDİ! Düşman gece gitti, çorbası ocakta kaldı",
+   "agirlik": 9
+  },
+  {
+   "y1": 1915,
+   "y2": 1916,
+   "kosul": "bogaz = gecildi",
+   "t": "MARMARA'DA YABANCI DUMAN: Mektepler tatil, Haydarpaşa kalabalık",
+   "agirlik": 9
+  },
+  {
+   "y1": 1914,
+   "y2": 1917,
+   "kosul": "bogaz = acik",
+   "t": "BOĞAZ'DAN BUĞDAY GEÇİYOR: Fener yandı, mayın toplandı",
+   "agirlik": 5
+  },
+  {
+   "y1": 1914,
+   "y2": 1916,
+   "kosul": "bogaz = kapali & ittifak = tarafsiz",
+   "t": "Boğazlar kapalıdır. Sefirlere cevabımız dünkü cevaptır",
+   "agirlik": 4
+  },
+  {
+   "y1": 1915,
+   "y2": 1916,
+   "kosul": "tehcir = genel",
+   "t": "(Bu sütun askerî sansür tarafından kaldırılmıştır.)",
+   "agirlik": 9
+  },
+  {
+   "y1": 1916,
+   "y2": 1917,
+   "kosul": "tehcir = genel",
+   "t": "Halep'te kimsesiz çocuklar için yer aranıyor. Nereden geldikleri yazılamadı",
+   "agirlik": 7
+  },
+  {
+   "y1": 1915,
+   "y2": 1917,
+   "kosul": "tehcir = sinirli",
+   "t": "Cephe gerisindeki köyler Sivas'ta misafir; iaşe defteri vilayetten isteniyor",
+   "agirlik": 6
+  },
+  {
+   "y1": 1915,
+   "y2": 1917,
+   "kosul": "tehcir = durduruldu",
+   "t": "DİVAN-I HARP'TE BİR VALİ: \"Emir aldım\" dedi, reis emri istedi, bulunamadı",
+   "agirlik": 8
+  },
+  {
+   "y1": 1915,
+   "y2": 1917,
+   "kosul": "arap_siyaseti = daragaci",
+   "t": "BEYRUT VE ŞAM'DA İNFAZ: Dördüncü Ordu'nun tebliği aynen dercolundu",
+   "agirlik": 7
+  },
+  {
+   "y1": 1916,
+   "y2": 1917,
+   "kosul": "hicaz = isyan",
+   "t": "HİCAZ'DA BİR GAFLET: Şerif makamından azledildi. Medine'de Fahreddin Paşa var",
+   "agirlik": 7
+  },
+  {
+   "y1": 1916,
+   "y2": 1918,
+   "kosul": "hicaz = anlasma",
+   "t": "ŞERİF HÜSEYİN İLE SENET: Hac yolu açık, tren vaktinde",
+   "agirlik": 6
+  },
+  {
+   "y1": 1916,
+   "y2": 1918,
+   "kosul": "hicaz = sadik & harp.buyuk = suruyor",
+   "t": "MEKKE'DEN DUA TELGRAFI: Sürre bu sene de yola çıktı",
+   "agirlik": 4
+  },
+  {
+   "y1": 1916,
+   "y2": 1916,
+   "kosul": "harp.buyuk = suruyor & tutan.bagdat = OS",
+   "t": "KUT'TAN MÜJDE: İngiliz generali kılıcını, askeri açlığını teslim etti",
+   "agirlik": 7
+  },
+  {
+   "y1": 1916,
+   "y2": 1917,
+   "kosul": "tutan.erzurum = RU",
+   "t": "ERZURUM: Ordumuz şehrin garbında tertibat aldı. Şehirden bahis yoktur",
+   "agirlik": 7
+  },
+  {
+   "y1": 1917,
+   "y2": 1918,
+   "kosul": "tutan.bagdat = IN",
+   "t": "BAĞDAT'TAN TELGRAF ALINAMIYOR",
+   "agirlik": 7
+  },
+  {
+   "y1": 1917,
+   "y2": 1918,
+   "kosul": "tutan.kudus = IN",
+   "t": "KUDÜS: Mukaddes beldeler zarar görmesin diye tahliye olundu",
+   "agirlik": 6
+  },
+  {
+   "y1": 1916,
+   "y2": 1918,
+   "kosul": "harp.buyuk = suruyor",
+   "t": "VESİKA EKMEĞİ: Süpürge tohumu bulunduğu rivayetini fırıncılar reddediyor",
+   "agirlik": 5
+  },
+  {
+   "y1": 1916,
+   "y2": 1918,
+   "kosul": "harp.buyuk = suruyor & hazine < 25",
+   "t": "VAGON TİCARETİ: Şeker Haydarpaşa'ya geldi, bakkala gelmedi",
+   "agirlik": 5
+  },
+  {
+   "y1": 1917,
+   "y2": 1918,
+   "kosul": "harp.itilaf = suruyor",
+   "t": "İNGİLİZ UNU GELDİ, İNGİLİZ KAYMAKAMI DA GELDİ",
+   "agirlik": 5
+  },
+  {
+   "y1": 1916,
+   "y2": 1918,
+   "kosul": "harp.tarafsiz = suruyor",
+   "t": "İKİ YIL BEKLEDİK, HARP KAPIYI ÇALDI: Hudutta taze tümenler",
+   "agirlik": 6
+  },
+  {
+   "y1": 1917,
+   "y2": 1918,
+   "kosul": "rus_1917 = ileri",
+   "t": "KAFKAS İSLAM ORDUSU HAZAR'I GÖRDÜ: Bakü'de petrol kokusu, Berlin'de surat",
+   "agirlik": 6
+  },
+  {
+   "y1": 1918,
+   "y2": 1918,
+   "kosul": "rus_1917 = brest",
+   "t": "BREST'TE İMZA: Üç sancağın adı kırk sene sonra bizim defterde",
+   "agirlik": 6
+  },
+  {
+   "y1": 1917,
+   "y2": 1918,
+   "kosul": "rus_1917 = ayri",
+   "t": "ŞARKTA SULH: Nefer Rus neferiyle tütün değişti",
+   "agirlik": 6
+  },
+  {
+   "y1": 1917,
+   "y2": 1918,
+   "kosul": "taht = vahdettin",
+   "t": "SULTAN VAHDETTİN CÜLUS ETTİ. Araba alayında kimse bağırmadı",
+   "agirlik": 5
+  },
+  {
+   "y1": 1918,
+   "y2": 1919,
+   "kosul": "mutareke = mondros",
+   "t": "MONDROS: \"Müttefikler lüzum gördükleri yeri işgal edebilir.\" Yedinci maddeyi iki kere okuyunuz",
+   "agirlik": 9
+  },
+  {
+   "y1": 1918,
+   "y2": 1919,
+   "kosul": "mutareke = onurlu",
+   "t": "ŞARTLI MÜTAREKE: Ordu silahını kendi deposuna bıraktı",
+   "agirlik": 8
+  },
+  {
+   "y1": 1917,
+   "y2": 1919,
+   "kosul": "mutareke = erken",
+   "t": "BİZ ERKEN KALKTIK: Avrupa vuruşurken İstanbul'da fenerler yandı",
+   "agirlik": 8
+  },
+  {
+   "y1": 1918,
+   "y2": 1919,
+   "kosul": "mutareke = galip",
+   "t": "GALİPLER ARASINDA BİR FES: Murahhaslarımız Paris yolunda",
+   "agirlik": 9
+  },
+  {
+   "y1": 1918,
+   "y2": 1919,
+   "kosul": "mutareke = mondros & tehcir = genel",
+   "t": "ÜÇ PAŞA BİR ALMAN GEMİSİYLE KAÇTI. Defterler sobada bulundu",
+   "agirlik": 8
+  },
+  {
+   "y1": 1919,
+   "y2": 1919,
+   "kosul": "tehcir = genel",
+   "t": "DİVAN-I HARB-İ ÖRFÎ: Tehcir evrakı okunuyor, salonda nefes işitilmiyor",
+   "agirlik": 7
+  },
+  {
+   "y1": 1919,
+   "y2": 1919,
+   "kosul": "mutareke = mondros",
+   "t": "İZMİR RIHTIMINDA BİR KURŞUN: Yunan taburu karaya çıktı",
+   "agirlik": 8
+  },
+  {
+   "y1": 1919,
+   "y2": 1919,
+   "kosul": "anadolu = direnis",
+   "t": "AMASYA'DAN TAMİM: Milletin istiklalini yine milletin azim ve kararı kurtaracaktır",
+   "agirlik": 9
+  },
+  {
+   "y1": 1919,
+   "y2": 1919,
+   "kosul": "anadolu = devlet",
+   "t": "HARBİYE'DEN GİZLİ EMİR: Anadolu'da silah toplanmayacak, dağıtılacak",
+   "agirlik": 8
+  },
+  {
+   "y1": 1919,
+   "y2": 1919,
+   "kosul": "anadolu = sessiz",
+   "t": "Erzurum'da kongre salonu bu yaz düğüne kiralandı",
+   "agirlik": 5
+  },
+  {
+   "y1": 1873,
+   "y2": 1907,
+   "kosul": "hazine < 12",
+   "t": "MEMURLARA MAAŞ: Mart maaşı ağustosa kaldı",
+   "agirlik": 3
+  },
+  {
+   "y1": 1908,
+   "y2": 1918,
+   "kosul": "hazine < 12",
+   "t": "MAAŞLAR YİNE GECİKTİ: Maliye kapısında kâtip kuyruğu",
+   "agirlik": 3
+  },
+  {
+   "y1": 1882,
+   "y2": 1914,
+   "kosul": "hazine > 70",
+   "t": "HAZİNEDE FAZLA: Maliye nazırı rakamı iki kere okuttu",
+   "agirlik": 3
+  },
+  {
+   "y1": 1882,
+   "y2": 1914,
+   "kosul": "sanayi >= 50",
+   "t": "FESHANE'DE YENİ TEZGÂHLAR: Kaputu da artık burada dokuyoruz",
+   "agirlik": 3
+  },
+  {
+   "y1": 1890,
+   "y2": 1908,
+   "kosul": "subay < 25 & istihbarat != jurnal",
+   "t": "Manastır'da zabitler maaşlarını sordu; telgraf makinesinin başından kalkmadılar",
+   "agirlik": 4
+  },
+  {
+   "y1": 1909,
+   "y2": 1914,
+   "kosul": "subay < 25",
+   "t": "KIŞLADA SİYASET: Harbiye nazırı zabitanın kulüplere girmesini üçüncü defa yasakladı",
+   "agirlik": 4
+  },
+  {
+   "y1": 1873,
+   "y2": 1919,
+   "kosul": "",
+   "t": "Ramazan geldi: Direklerarası dolu, iftar topu iki dakika erken atıldı",
+   "agirlik": 1
+  },
+  {
+   "y1": 1880,
+   "y2": 1914,
+   "kosul": "",
+   "t": "Payitaht'ta yangın: Tulumbacılar yetişti, su yetişmedi",
+   "agirlik": 1
+  },
+  {
+   "y1": 1873,
+   "y2": 1914,
+   "kosul": "",
+   "t": "Kış ağır geçti; Boğaz'da vapur seferleri sisten durdu",
+   "agirlik": 1
+  }
+ ]
+}

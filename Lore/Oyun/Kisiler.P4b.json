@@ -1,0 +1,12 @@
+{
+ "mabeyinci": {
+  "ad": "Başmabeyinci",
+  "unvan": "Saray, Mabeyn-i Hümayun",
+  "gorsel": null,
+  "tutum": 60,
+  "durum": "gorevde",
+  "savunur": "Haberin ve kararın önce saraydan geçmesini ister.",
+  "metin": "Padişaha çıkan her kâğıt önce onun elinden geçer. Adı değil makamı konuşur.",
+  "donem": [1873, 1919]
+ }
+}

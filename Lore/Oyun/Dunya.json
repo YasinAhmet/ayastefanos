@@ -1,0 +1,1540 @@
+{
+ "olaylar": [
+  {
+   "id": "d_viyana_borsa",
+   "y": 1873,
+   "m": 5,
+   "ad": "Viyana borsası çöktü",
+   "metin": "Avusturya payitahtında bankalar bir günde kapandı. Osmanlı tahviline alıcı bulmak artık daha pahalı.",
+   "kosul": "",
+   "etki": "borc +3; hazine -3",
+   "kayma": 0
+  },
+  {
+   "id": "d_uc_imparator",
+   "y": 1873,
+   "m": 10,
+   "ad": "Üç imparator anlaştı",
+   "metin": "Berlin, Viyana ve Petersburg birbirine danışma sözü verdi. Şark meselesi bundan böyle üç başkentte birlikte konuşulacak.",
+   "kosul": "",
+   "etki": "iliski AV -3; iliski RU +2",
+   "kayma": 0
+  },
+  {
+   "id": "d_disraeli",
+   "y": 1874,
+   "m": 2,
+   "ad": "Londra'da Disraeli kabinesi",
+   "metin": "Muhafazakârlar kazandı. Yeni başvekil Hindistan yolunu düşünüyor, o yol da bizim sulardan geçiyor.",
+   "kosul": "",
+   "etki": "iliski IN +5",
+   "kayma": 1
+  },
+  {
+   "id": "d_hersek_yangin",
+   "y": 1875,
+   "m": 7,
+   "ad": "Hersek ayaklandı",
+   "metin": "Nevesin köylüsü vergi tahsildarını kovdu. Karadağ sınırından silah ve gönüllü geçiyor.",
+   "kosul": "",
+   "etki": "asayis bosna -15; rumeli_ikmal -3",
+   "kayma": 0
+  },
+  {
+   "id": "d_suveys_hisse",
+   "y": 1875,
+   "m": 11,
+   "ad": "Süveyş hisseleri Londra'nın",
+   "metin": "Hıdiv, Kanal hisselerini İngiltere hükûmetine sattı. Londra artık Mısır'da alacaklı değil, ortaktır.",
+   "kosul": "",
+   "etki": "iliski IN +2; itibar -3",
+   "kayma": 0
+  },
+  {
+   "id": "d_andrassy",
+   "y": 1875,
+   "m": 12,
+   "ad": "Andrassy layihası",
+   "metin": "Viyana, Bosna ve Hersek için ıslahat maddeleri yazdı. Öteki başkentler altına imza koydu.",
+   "kosul": "",
+   "etki": "iliski AV -4; mesruiyet -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_reichstadt",
+   "y": 1876,
+   "m": 7,
+   "ad": "Reichstadt'ta gizli söz",
+   "metin": "Çar ile Avusturya imparatoru Rumeli'nin haritası üstünde konuştu. Ne konuştukları yazılmadı.",
+   "kosul": "",
+   "etki": "iliski AV -4; iliski RU -4",
+   "kayma": 0
+  },
+  {
+   "id": "d_gladstone_risale",
+   "y": 1876,
+   "m": 9,
+   "ad": "Gladstone'un risalesi",
+   "metin": "Bulgar köylerinde olanları anlatan risale Londra'da günde binlerce satılıyor. İngiliz kabinesi bize açıkça arka çıkamıyor.",
+   "kosul": "bulgar_1876 = kiyim",
+   "etki": "iliski IN -10; itibar -6",
+   "kayma": 0
+  },
+  {
+   "id": "d_londra_sessiz",
+   "y": 1876,
+   "m": 9,
+   "ad": "Londra tahvilden konuşuyor",
+   "metin": "Bulgar haberleri İngiliz gazetelerinde ikinci sayfada kaldı. Gladstone kürsüde Osmanlı tahvillerinden söz etti.",
+   "kosul": "bulgar_1876 != kiyim",
+   "etki": "iliski IN +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_budapeste",
+   "y": 1877,
+   "m": 1,
+   "ad": "Viyana tarafsız kalacak",
+   "metin": "Rusya harp ederse Avusturya kımıldamayacak. Karşılığı Bosna'dır.",
+   "kosul": "",
+   "etki": "iliski AV -5; rumeli_ikmal -3",
+   "kayma": 0
+  },
+  {
+   "id": "d_romanya_istiklal",
+   "y": 1877,
+   "m": 5,
+   "ad": "Bükreş istiklalini ilan etti",
+   "metin": "Romanya meclisi tâbiiyet bağını kopardı. Tuna köprüleri Rus askerine açıldı.",
+   "kosul": "",
+   "etki": "iliski RO -15",
+   "kayma": 0
+  },
+  {
+   "id": "d_leon13",
+   "y": 1878,
+   "m": 2,
+   "ad": "Roma'da yeni papa",
+   "metin": "XIII. Leo seçildi. Beyrut ve Halep'teki Katolik cemaatler tebrik heyeti hazırlıyor.",
+   "kosul": "",
+   "etki": "guven arap +1",
+   "kayma": 0
+  },
+  {
+   "id": "d_ikili_ittifak",
+   "y": 1879,
+   "m": 10,
+   "ad": "Berlin ile Viyana ittifak etti",
+   "metin": "Bismarck, Rusya'ya karşı Avusturya'yla imzaladı. Rusya yalnız kaldı; yalnız Rusya'nın gözü de boğazlarda.",
+   "kosul": "",
+   "etki": "iliski AL +3; iliski RU -2",
+   "kayma": 1
+  },
+  {
+   "id": "d_gladstone_kabine",
+   "y": 1880,
+   "m": 4,
+   "ad": "Gladstone yeniden başvekil",
+   "metin": "Seçimi risalesinin sahibi kazandı. Berlin'deki ıslahat sözleri Londra'dan sıkça hatırlatılacak.",
+   "kosul": "",
+   "etki": "iliski IN -7; itibar -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_car_suikast",
+   "y": 1881,
+   "m": 3,
+   "ad": "Çar Aleksandr öldürüldü",
+   "metin": "Petersburg'da atılan bomba çarı parçaladı. Oğlu sert adam; içeride ıslahat bitti, dışarıda harp hevesi de azaldı.",
+   "kosul": "",
+   "etki": "iliski RU +5",
+   "kayma": 0
+  },
+  {
+   "id": "d_tunus_fransiz",
+   "y": 1881,
+   "m": 5,
+   "ad": "Fransızlar Tunus'ta",
+   "metin": "Bey, Bardo sarayında asker çemberi altında himaye mukavelesini imzaladı. Trablus'taki vali takviye istiyor.",
+   "kosul": "",
+   "etki": "il tunus FR; iliski FR -10; itibar -5; guven arap -3",
+   "kayma": 0
+  },
+  {
+   "id": "d_uclu_ittifak",
+   "y": 1882,
+   "m": 5,
+   "ad": "İtalya, Berlin ile Viyana'ya katıldı",
+   "metin": "Tunus'u kaptıran Roma teselliyi ittifakta aradı. Trablus haritası çantasında duruyor.",
+   "kosul": "",
+   "etki": "iliski IT -3",
+   "kayma": 1
+  },
+  {
+   "id": "d_sirp_bulgar",
+   "y": 1885,
+   "m": 11,
+   "ad": "Sırp ile Bulgar vuruştu",
+   "metin": "Sırp kralı Bulgar birliğine harp açtı, Slivnitsa'da bozuldu. Viyana araya girdi.",
+   "kosul": "",
+   "etki": "iliski SR -3; iliski BU +3; asayis dogu_rumeli -5",
+   "kayma": 0
+  },
+  {
+   "id": "d_battenberg",
+   "y": 1886,
+   "m": 8,
+   "ad": "Sofya'da prens kaçırıldı",
+   "metin": "Rus yanlısı subaylar Prens Aleksandır'ı gece yarısı vapura bindirdi. Bulgaristan prenssiz, Petersburg öfkeli.",
+   "kosul": "",
+   "etki": "iliski BU +2; iliski RU -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_ferdinand",
+   "y": 1887,
+   "m": 7,
+   "ad": "Sofya'ya yeni prens",
+   "metin": "Koburglu Ferdinand seçildi. Rusya tanımıyor, İstanbul bekliyor, Sofya kendi yoluna gidiyor.",
+   "kosul": "",
+   "etki": "iliski BU +2",
+   "kayma": 1
+  },
+  {
+   "id": "d_uc_kayzer",
+   "y": 1888,
+   "m": 6,
+   "ad": "Almanya'da bir yılda üç kayzer",
+   "metin": "İhtiyar Wilhelm öldü, oğlu doksan dokuz gün dayandı. Tahtta şimdi yirmi dokuz yaşında, seyahate meraklı bir hükümdar var.",
+   "kosul": "",
+   "etki": "iliski AL +5",
+   "kayma": 0
+  },
+  {
+   "id": "d_kayzer_dost",
+   "y": 1889,
+   "m": 11,
+   "ad": "Kayzer Boğaz'da",
+   "metin": "Wilhelm yatıyla geldi, Yıldız'da ağırlandı. Yanındaki tüccarlar demiryolu haritalarına bakıp gitti.",
+   "kosul": "",
+   "etki": "iliski AL +5; hazine -3",
+   "kayma": 0
+  },
+  {
+   "id": "d_bismarck_istifa",
+   "y": 1890,
+   "m": 3,
+   "ad": "Bismarck çekildi",
+   "metin": "Genç Kayzer ihtiyar şansölyeyi evine yolladı. Berlin artık Şark'ı kemik saymıyor.",
+   "kosul": "",
+   "etki": "iliski AL +5",
+   "kayma": 0
+  },
+  {
+   "id": "d_kronstadt",
+   "y": 1891,
+   "m": 7,
+   "ad": "Fransız filosu Kronstadt'ta",
+   "metin": "Çar, cumhuriyetin marşını ayakta dinledi. Rusya parayı artık Paris'ten alacak.",
+   "kosul": "",
+   "etki": "iliski FR -2; iliski RU -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_fransiz_rus",
+   "y": 1894,
+   "m": 1,
+   "ad": "Paris ile Petersburg ittifak etti",
+   "metin": "Askerî mukavele onaylandı. Avrupa iki kampa ayrılıyor; bize ikisi de mektup yazıyor.",
+   "kosul": "",
+   "etki": "iliski AL +3; itibar +2",
+   "kayma": 1
+  },
+  {
+   "id": "d_nikola",
+   "y": 1894,
+   "m": 11,
+   "ad": "Yeni çar: II. Nikola",
+   "metin": "Aleksandr öldü, yerine yirmi altı yaşındaki oğlu geçti. Hariciye taziye ile tebriki aynı zarfa koydu.",
+   "kosul": "",
+   "etki": "iliski RU +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_salisbury_taksim",
+   "y": 1895,
+   "m": 8,
+   "ad": "Salisbury taksimden söz ediyor",
+   "metin": "İngiliz başvekili Alman sefirine Osmanlı'nın sonunu sordu. Berlin cevabı bize duyurdu.",
+   "kosul": "dogu_1895 = katliam | dogu_1895 = mudahale",
+   "etki": "iliski IN -8; iliski AL +4",
+   "kayma": 0
+  },
+  {
+   "id": "d_salisbury_soguk",
+   "y": 1895,
+   "m": 8,
+   "ad": "Salisbury Mısır'ı düşünüyor",
+   "metin": "İngiliz başvekili Akdeniz tertibini Kahire üzerine kurdu. Boğazlar için harp etmeye niyeti yok.",
+   "kosul": "dogu_1895 != katliam & dogu_1895 != mudahale",
+   "etki": "iliski IN -3",
+   "kayma": 0
+  },
+  {
+   "id": "d_adua",
+   "y": 1896,
+   "m": 3,
+   "ad": "İtalyanlar Habeş'te bozuldu",
+   "metin": "Adua'da bir Avrupa ordusu bir günde eridi. Roma'da kabine düştü; kaybedilen itibar için başka bir sahil aranacak.",
+   "kosul": "",
+   "etki": "iliski IT +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_girit_yunan",
+   "y": 1897,
+   "m": 2,
+   "ad": "Yunan askeri Girit'e çıktı",
+   "metin": "Albay Vassos iki bin askerle adaya ayak bastı. Büyük devletlerin gemileri limanı kesti.",
+   "kosul": "girit = osmanli",
+   "etki": "iliski YU -15; asayis girit -15",
+   "kayma": 0
+  },
+  {
+   "id": "d_viyana_petersburg",
+   "y": 1897,
+   "m": 5,
+   "ad": "Rumeli buzluğa kondu",
+   "metin": "Avusturya ile Rusya Makedonya'yı on yıl kımıldatmamaya söz verdi. Komiteler bu sözü okumadı.",
+   "kosul": "",
+   "etki": "iliski AV +3; iliski RU +3; rumeli_ikmal +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_fasoda",
+   "y": 1898,
+   "m": 9,
+   "ad": "Fransız ile İngiliz Nil'de karşılaştı",
+   "metin": "Faşoda'da bir avuç Fransız, Kitchener'in ordusunu buldu. Paris geri çekildi; Mısır davası kapandı gibi.",
+   "kosul": "",
+   "etki": "iliski FR +3",
+   "kayma": 1
+  },
+  {
+   "id": "d_boer",
+   "y": 1899,
+   "m": 10,
+   "ad": "İngiltere Transvaal'da harpte",
+   "metin": "Çiftçiler, imparatorluğun ordusunu siperden vuruyor. Londra bir süre başka yere asker ayıramaz.",
+   "kosul": "",
+   "etki": "iliski IN +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_humbert",
+   "y": 1900,
+   "m": 7,
+   "ad": "İtalya kralı vuruldu",
+   "metin": "Umberto Monza'da bir anarşistin kurşunuyla öldü. Oğlu genç; nazırları sömürge istiyor.",
+   "kosul": "",
+   "etki": "iliski IT -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_boxer",
+   "y": 1900,
+   "m": 8,
+   "ad": "Avrupa orduları Pekin'de",
+   "metin": "Sekiz devletin askeri Çin payitahtına girdi. Babıâli'de gazeteyi okuyan nazır haritayı katladı.",
+   "kosul": "",
+   "etki": "itibar -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_fransiz_italyan",
+   "y": 1902,
+   "m": 11,
+   "ad": "Roma ile Paris paylaştı",
+   "metin": "Fransa Trablus'a göz yumacak, İtalya Fas'a. İki sefir de bunu tekzip etti.",
+   "kosul": "",
+   "etki": "iliski IT -5; iliski FR -2",
+   "kayma": 1
+  },
+  {
+   "id": "d_belgrad_cinayet",
+   "y": 1903,
+   "m": 6,
+   "ad": "Belgrad'da kral öldürüldü",
+   "metin": "Subaylar geceleyin saraya girdi, kral ile kraliçeyi vurdu. Yeni hanedan yüzünü Petersburg'a döndü.",
+   "kosul": "",
+   "etki": "iliski SR -8; subay -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_rus_japon",
+   "y": 1904,
+   "m": 2,
+   "ad": "Japonya, Port Arthur'u vurdu",
+   "metin": "Rus filosu limanda bastırıldı. Çarın orduları Asya'nın öbür ucuna taşınıyor.",
+   "kosul": "",
+   "etki": "iliski RU +5; dogu_ikmal +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_entente",
+   "y": 1904,
+   "m": 4,
+   "ad": "Londra ile Paris uzlaştı",
+   "metin": "Mısır İngiltere'ye, Fas Fransa'ya bırakıldı. İkisini birbirine düşürerek geçen yirmi yıl bitti.",
+   "kosul": "",
+   "etki": "iliski IN -4; iliski FR -4; itibar -4",
+   "kayma": 0
+  },
+  {
+   "id": "d_tsusima",
+   "y": 1905,
+   "m": 5,
+   "ad": "Rus donanması Tsuşima'da battı",
+   "metin": "Bir Asya devleti Rusya'yı yendi. Kahvelerde harita satılıyor, mekteplerde fısıltı var.",
+   "kosul": "",
+   "etki": "iliski RU +4; subay -4; mesruiyet -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_rus_1905",
+   "y": 1905,
+   "m": 10,
+   "ad": "Petersburg'da umumi grev",
+   "metin": "Çar meclis vaat eden bir ferman imzaladı. Trenler durmuş, telgraf kesik.",
+   "kosul": "mesrutiyet != acik",
+   "etki": "iliski RU +3; mesruiyet -4",
+   "kayma": 0
+  },
+  {
+   "id": "d_rus_1905_b",
+   "y": 1905,
+   "m": 10,
+   "ad": "Çar da meclis açıyor",
+   "metin": "Petersburg'da grev çarı dize getirdi. Meclisi olan İstanbul bu haberi rahat okudu.",
+   "kosul": "mesrutiyet = acik",
+   "etki": "iliski RU +4; itibar +4",
+   "kayma": 0
+  },
+  {
+   "id": "d_cezire_konferans",
+   "y": 1906,
+   "m": 1,
+   "ad": "Fas için El-Cezire konferansı",
+   "metin": "Almanya yalnız kaldı, İngiltere Fransa'nın yanında oturdu. Kayzer dost arıyor.",
+   "kosul": "",
+   "etki": "iliski AL +4",
+   "kayma": 1
+  },
+  {
+   "id": "d_iran_mesrutiyet",
+   "y": 1906,
+   "m": 8,
+   "ad": "Tahran'da meşrutiyet",
+   "metin": "Şah tüccarın ve mollaların önünde meclise razı oldu. Haber sınırdan jurnalle değil katırla geldi.",
+   "kosul": "mesrutiyet != acik",
+   "etki": "mesruiyet -3; subay -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_londra_petersburg",
+   "y": 1907,
+   "m": 8,
+   "ad": "İngiltere ile Rusya anlaştı",
+   "metin": "İran ikiye ayrıldı, Asya davası kapandı. Londra'nın Boğaz'da Rusya'ya karşı durması için sebep kalmadı.",
+   "kosul": "",
+   "etki": "iliski IN -5; iliski RU -3; itibar -4",
+   "kayma": 0
+  },
+  {
+   "id": "d_reval",
+   "y": 1908,
+   "m": 6,
+   "ad": "Kral ile Çar Reval'de",
+   "metin": "Edward ile Nikola bir yatta Makedonya'yı konuştu. Selanik kışlasında bu haber emir gibi okundu.",
+   "kosul": "",
+   "etki": "subay -8; iliski IN -4; iliski RU -3",
+   "kayma": 0
+  },
+  {
+   "id": "d_bosna_ilhak",
+   "y": 1908,
+   "m": 10,
+   "ad": "Avusturya Bosna'yı ilhak etti",
+   "metin": "Viyana, otuz yıldır işgalinde tuttuğu vilayeti mülküne kattı. Tüccar Avusturya fesini boykot ediyor.",
+   "kosul": "",
+   "etki": "il bosna AV; iliski AV -15; iliski SR +8; mesruiyet -4",
+   "kayma": 0
+  },
+  {
+   "id": "d_bulgar_carlik",
+   "y": 1908,
+   "m": 10,
+   "ad": "Ferdinand kendini çar ilan etti",
+   "metin": "Bulgaristan tâbiiyet vergisini kesti, istiklalini Tırnova'da okuttu.",
+   "kosul": "dogu_rumeli != osmanli",
+   "etki": "iliski BU -10; itibar -4",
+   "kayma": 0
+  },
+  {
+   "id": "d_potsdam",
+   "y": 1910,
+   "m": 11,
+   "ad": "Kayzer ile Çar Potsdam'da",
+   "metin": "Rusya, Bağdat hattına itirazını İran karşılığında çekti. İki dost bizi bize sormadan konuştu.",
+   "kosul": "demiryolu = alman | demiryolu = ortak",
+   "etki": "iliski AL -3",
+   "kayma": 1
+  },
+  {
+   "id": "d_fas",
+   "y": 1911,
+   "m": 5,
+   "ad": "Fransız Fas'ta, Alman öfkeli",
+   "metin": "Fransız kolları Fas payitahtına girdi. Berlin karşılık istiyor.",
+   "kosul": "",
+   "etki": "iliski FR -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_agadir",
+   "y": 1911,
+   "m": 7,
+   "ad": "Agadir önünde bir Alman gambotu",
+   "metin": "Panter limana demirledi, borsalar düştü. İtalya sırasının geldiğini düşünüyor.",
+   "kosul": "",
+   "etki": "iliski IT -8; borc +2",
+   "kayma": 0
+  },
+  {
+   "id": "d_sirp_bulgar_ittifak",
+   "y": 1912,
+   "m": 3,
+   "ad": "Sofya ile Belgrad imzaladı",
+   "metin": "Gizli ekinde Makedonya'nın haritası var. Hariciye bunu bir ay sonra bir Paris gazetesinden öğrendi.",
+   "kosul": "balkan_ittifak != catlak",
+   "etki": "iliski SR -8; iliski BU -8; asayis uskup -6",
+   "kayma": 0
+  },
+  {
+   "id": "d_wilson",
+   "y": 1912,
+   "m": 11,
+   "ad": "Amerika'da Wilson seçildi",
+   "metin": "Bir üniversite hocası cumhurreisi oldu. Beyrut'taki Amerikan mektebi bayrak astı.",
+   "kosul": "",
+   "etki": "",
+   "kayma": 0
+  },
+  {
+   "id": "d_poincare",
+   "y": 1913,
+   "m": 1,
+   "ad": "Fransa'da Poincaré",
+   "metin": "Lorenli bir hukukçu cumhurreisi oldu. Paris askerlik müddetini uzatıyor.",
+   "kosul": "",
+   "etki": "iliski FR +2",
+   "kayma": 0
+  },
+  {
+   "id": "d_uc_yil_kanunu",
+   "y": 1913,
+   "m": 8,
+   "ad": "Avrupa asker sayıyor",
+   "metin": "Fransa askerliği üç yıla çıkardı, Almanya harp vergisi topluyor, Rusya demiryolu döşüyor.",
+   "kosul": "",
+   "etki": "borc +2",
+   "kayma": 1
+  },
+  {
+   "id": "d_zabern",
+   "y": 1913,
+   "m": 12,
+   "ad": "Almanya'da subay gölgesi",
+   "metin": "Alsas'ta bir teğmen halka hakaret etti, meclis itiraz etti, Kayzer subayını tuttu.",
+   "kosul": "",
+   "etki": "",
+   "kayma": 0
+  },
+  {
+   "id": "d_saraybosna",
+   "y": 1914,
+   "m": 6,
+   "ad": "Saraybosna'da iki kurşun",
+   "metin": "Avusturya veliahdı ile karısı Miljacka kıyısında vuruldu. Katil on dokuz yaşında bir talebe.",
+   "kosul": "",
+   "etki": "iliski AV +2",
+   "kayma": 0
+  },
+  {
+   "id": "d_ultimatom",
+   "y": 1914,
+   "m": 7,
+   "ad": "Viyana, Belgrad'a kırk sekiz saat verdi",
+   "metin": "On maddelik nota, cevap verilsin diye yazılmamış. Belgrad dokuzunu kabul etti. Tuna kıyısında topçu mevzie giriyor.",
+   "kosul": "",
+   "etki": "borc +3; hazine -4",
+   "kayma": 0
+  },
+  {
+   "id": "d_agustos",
+   "y": 1914,
+   "m": 8,
+   "ad": "Avrupa harbe girdi",
+   "metin": "Almanya bir haftada Rusya'ya, Fransa'ya ve Belçika'ya yürüdü; İngiltere cevap verdi. İstanbul'da bankalar altını saklıyor.",
+   "kosul": "",
+   "etki": "hazine -6; borc +3; iliski RU -3",
+   "kayma": 0
+  },
+  {
+   "id": "d_tannenberg",
+   "y": 1914,
+   "m": 8,
+   "ad": "Rus ordusu Tannenberg'de eridi",
+   "metin": "Hindenburg iki Rus ordusundan birini ormanda çevirdi. Almanya'nın sesi yükseldi.",
+   "kosul": "",
+   "etki": "iliski AL +2",
+   "kayma": 0
+  },
+  {
+   "id": "d_marne",
+   "y": 1914,
+   "m": 9,
+   "ad": "Almanlar Marne'da durdu",
+   "metin": "Paris'e kırk kilometre kala geri çekildiler. Kısa harp hesabı kapandı, siper kazılıyor.",
+   "kosul": "",
+   "etki": "borc +2",
+   "kayma": 0
+  },
+  {
+   "id": "d_ypres_gaz",
+   "y": 1915,
+   "m": 4,
+   "ad": "Ypres'te zehirli gaz",
+   "metin": "Sarı bir bulut siperlere indi. Harp kitaplarında adı yok.",
+   "kosul": "",
+   "etki": "",
+   "kayma": 0
+  },
+  {
+   "id": "d_italya_itilaf",
+   "y": 1915,
+   "m": 5,
+   "ad": "İtalya saf değiştirdi",
+   "metin": "Roma, eski müttefiki Avusturya'ya harp açtı. On İki Ada ve Antalya Londra'da pazarlık edildi.",
+   "kosul": "",
+   "etki": "iliski IT -10",
+   "kayma": 0
+  },
+  {
+   "id": "d_gorlice",
+   "y": 1915,
+   "m": 5,
+   "ad": "Rusya Lehistan'dan çekiliyor",
+   "metin": "Alman topçusu Gorlice'de cepheyi yardı. Kafkas'taki Rus takviyesi trenden indirilip batıya yollandı.",
+   "kosul": "ittifak = alman",
+   "etki": "dogu_ikmal +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_bulgar_girdi",
+   "y": 1915,
+   "m": 10,
+   "ad": "Bulgaristan harbe girdi",
+   "metin": "Sofya Almanya'nın yanında Sırbistan'a saldırdı. Belgrad düştü, Sırp ordusu karda Arnavutluk'a yürüyor.",
+   "kosul": "ittifak = alman",
+   "etki": "iliski BU +10; iliski SR -5; rumeli_ikmal +8",
+   "kayma": 0
+  },
+  {
+   "id": "d_bulgar_girdi_c",
+   "y": 1915,
+   "m": 10,
+   "ad": "Sofya harpte, İstanbul değil",
+   "metin": "Bulgaristan Sırbistan'a girdi. İki tarafın sefiri de aynı gün kapımızı çaldı.",
+   "kosul": "ittifak = tarafsiz | ittifak = yok",
+   "etki": "iliski BU -4; itibar +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_bulgar_girdi_b",
+   "y": 1915,
+   "m": 11,
+   "ad": "Bulgaristan Almanya'yı seçti",
+   "metin": "Ferdinand bizim safımıza bakmadan Berlin'le imzaladı. Meriç boyunda karakollar takviye edildi.",
+   "kosul": "ittifak = itilaf",
+   "etki": "iliski BU -15; asayis edirne -8; rumeli_ikmal -5",
+   "kayma": 0
+  },
+  {
+   "id": "d_verdun",
+   "y": 1916,
+   "m": 2,
+   "ad": "Verdun",
+   "metin": "Almanlar bir kaleyi değil bir milleti kanatmak istedi. İki taraf da saymayı bıraktı.",
+   "kosul": "",
+   "etki": "iliski FR -1",
+   "kayma": 0
+  },
+  {
+   "id": "d_jutland",
+   "y": 1916,
+   "m": 5,
+   "ad": "İki filo Jutland'da",
+   "metin": "Dretnotlar bir akşamüstü vuruştu. Almanlar daha az gemi kaybetti, limana döndü, bir daha çıkmadı.",
+   "kosul": "",
+   "etki": "",
+   "kayma": 0
+  },
+  {
+   "id": "d_brusilov",
+   "y": 1916,
+   "m": 6,
+   "ad": "Brusilov Avusturya'yı yardı",
+   "metin": "Galiçya'da yüz binler esir. Berlin müttefiklerinden tümen istiyor.",
+   "kosul": "",
+   "etki": "iliski AV -2; iliski AL -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_somme",
+   "y": 1916,
+   "m": 7,
+   "ad": "Somme",
+   "metin": "İngilizler bir günde altmış bin adam kaybetti. Köy adları haritaya geçti, köyler geçmedi.",
+   "kosul": "",
+   "etki": "",
+   "kayma": 0
+  },
+  {
+   "id": "d_romanya_girdi",
+   "y": 1916,
+   "m": 8,
+   "ad": "Romanya harbe girdi",
+   "metin": "Bükreş İtilaf'ı seçti; dört ay sonra başkentini kaybetti. Buğday ve petrol Tuna'dan akıyor.",
+   "kosul": "ittifak = alman",
+   "etki": "iliski RO -10; hazine +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_romanya_girdi_b",
+   "y": 1916,
+   "m": 8,
+   "ad": "Romanya harbe girdi",
+   "metin": "Bükreş İtilaf'ı seçti; dört ay sonra başkentini kaybetti. Karadeniz'de buğday gemisi kalmadı.",
+   "kosul": "ittifak != alman",
+   "etki": "hazine -3",
+   "kayma": 0
+  },
+  {
+   "id": "d_franz_josef",
+   "y": 1916,
+   "m": 11,
+   "ad": "Franz Josef öldü",
+   "metin": "Altmış sekiz yıl tahtta kalan imparator gitti. Viyana'da ekmek vesikayla.",
+   "kosul": "",
+   "etki": "iliski AV +2",
+   "kayma": 0
+  },
+  {
+   "id": "d_carlik_erken",
+   "y": 1916,
+   "m": 12,
+   "ad": "Rasputin öldürüldü, saray çatırdıyor",
+   "metin": "Doğu cephesi de çözülünce Petrograd'da nazır yerine nazır eskiyor. Garnizon ekmek kuyruğuna ateş etmiyor.",
+   "kosul": "sarikamis = zafer & bogaz != gecildi & bogaz != acik",
+   "etki": "iliski RU +4",
+   "kayma": 0
+  },
+  {
+   "id": "d_denizalti",
+   "y": 1917,
+   "m": 2,
+   "ad": "Sınırsız denizaltı harbi",
+   "metin": "Berlin her gemiyi batıracağını ilan etti. Amerikan sefiri pasaportlarını hazırlıyor.",
+   "kosul": "",
+   "etki": "",
+   "kayma": 0
+  },
+  {
+   "id": "d_carlik_subat",
+   "y": 1917,
+   "m": 3,
+   "ad": "Çar tahttan indi",
+   "metin": "Petrograd'da ekmek kuyruğu ihtilal oldu, garnizon halka katıldı. Nikola trende istifa imzaladı.",
+   "kosul": "bogaz != gecildi & bogaz != acik",
+   "etki": "iliski RU +15; dogu_ikmal +6; mesruiyet -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_amerika",
+   "y": 1917,
+   "m": 4,
+   "ad": "Amerika harbe girdi",
+   "metin": "Wilson, Almanya'ya harp ilan ettirdi. Kongrede İstanbul'un adı geçmedi.",
+   "kosul": "",
+   "etki": "iliski AL -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_carlik_subat_gec",
+   "y": 1917,
+   "m": 6,
+   "ad": "Çar tahttan indi",
+   "metin": "Boğaz'dan geçen silah ve buğday Petrograd'a üç ay kazandırdı. Yaz başında garnizon yine de halka katıldı.",
+   "kosul": "bogaz = gecildi | bogaz = acik",
+   "etki": "iliski RU +12; dogu_ikmal +4; mesruiyet -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_kerenski",
+   "y": 1917,
+   "m": 7,
+   "ad": "Kerenski taarruzu çöktü",
+   "metin": "Rus askeri siperini bırakıp köyüne yürüyor. Kafkas'ta subaylar kendi neferinden kaçıyor.",
+   "kosul": "bogaz != gecildi & bogaz != acik",
+   "etki": "dogu_ikmal +4",
+   "kayma": 0
+  },
+  {
+   "id": "d_caporetto",
+   "y": 1917,
+   "m": 10,
+   "ad": "İtalyanlar Caporetto'da bozuldu",
+   "metin": "Üç yüz bin esir. Roma kendi sınırını savunuyor.",
+   "kosul": "",
+   "etki": "iliski IT +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_ekim",
+   "y": 1917,
+   "m": 11,
+   "ad": "Petrograd'da Bolşevikler",
+   "metin": "Lenin iktidarı bir gecede aldı, ertesi gün barış istedi. Çarların gizli mukaveleleri gazeteye verildi: İstanbul da pazarlıkta.",
+   "kosul": "bogaz != gecildi & bogaz != acik",
+   "etki": "iliski RU +10; itibar +4; guven arap +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_wilson_14",
+   "y": 1918,
+   "m": 1,
+   "ad": "Wilson'un on dört maddesi",
+   "metin": "On ikinci madde bizim: Türk kısımlarına hâkimiyet, ötekilere muhtariyet. Herkes kendi maddesini ezberledi.",
+   "kosul": "",
+   "etki": "guven arap -4; guven ermeni -2; itibar +2",
+   "kayma": 0
+  },
+  {
+   "id": "d_ekim_gec",
+   "y": 1918,
+   "m": 2,
+   "ad": "Petrograd'da Bolşevikler",
+   "metin": "Kerenski kışı çıkaramadı. Lenin barış istedi, çarların gizli mukavelelerini bastırdı.",
+   "kosul": "bogaz = gecildi | bogaz = acik",
+   "etki": "iliski RU +10; itibar +4; guven arap +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_brest",
+   "y": 1918,
+   "m": 3,
+   "ad": "Brest-Litovsk imzalandı",
+   "metin": "Bolşevikler Lehistan'dan Ukrayna'ya kadar imza attı. Almanlar bütün tümenlerini batıya taşıyor.",
+   "kosul": "bogaz != gecildi & bogaz != acik",
+   "etki": "iliski RU +5; dogu_ikmal +5",
+   "kayma": 0
+  },
+  {
+   "id": "d_kayzer_taarruz",
+   "y": 1918,
+   "m": 3,
+   "ad": "Almanlar batıda son kozunu oynadı",
+   "metin": "Paris uzun menzilli topla dövülüyor. Berlin, bahar bitmeden harbi bitireceğini söylüyor.",
+   "kosul": "",
+   "etki": "iliski AL +2",
+   "kayma": 0
+  },
+  {
+   "id": "d_brest_gec",
+   "y": 1918,
+   "m": 6,
+   "ad": "Brest-Litovsk imzalandı",
+   "metin": "Rusya geç çekildi ama çekildi. Almanların batıda bekleyecek vakti kalmadı.",
+   "kosul": "bogaz = gecildi | bogaz = acik",
+   "etki": "iliski RU +5; dogu_ikmal +4",
+   "kayma": 0
+  },
+  {
+   "id": "d_grip",
+   "y": 1918,
+   "m": 6,
+   "ad": "İspanyol gribi",
+   "metin": "Gazeteler İspanya'dan başladığını yazdı, çünkü sansürsüz yazan oydu. Kışlalarda yarım koğuş yatıyor.",
+   "kosul": "",
+   "etki": "ordu -4; mesruiyet -2; nufus turk -1% @anadolu olum",
+   "kayma": 1
+  },
+  {
+   "id": "d_car_kursun",
+   "y": 1918,
+   "m": 7,
+   "ad": "Çar ailesi kurşuna dizildi",
+   "metin": "Haber Yekaterinburg'dan üç satırla geldi. Yıldız'da telgrafı okuyan kimse yorum yapmadı.",
+   "kosul": "",
+   "etki": "",
+   "kayma": 0
+  },
+  {
+   "id": "d_amiens",
+   "y": 1918,
+   "m": 8,
+   "ad": "Alman ordusunun kara günü",
+   "metin": "Amiens önünde tanklar cepheyi yardı, tümenler toplu teslim oldu. Berlin'e giden raporlar kısaldı.",
+   "kosul": "",
+   "etki": "iliski AL -3",
+   "kayma": 0
+  },
+  {
+   "id": "d_bulgar_cokus",
+   "y": 1918,
+   "m": 9,
+   "ad": "Bulgaristan silah bıraktı",
+   "metin": "Selanik cephesi yarıldı. Berlin treni artık Sofya'dan geçmiyor; İtilaf'ın Trakya yolu açık.",
+   "kosul": "ittifak = alman",
+   "etki": "rumeli_ikmal -20; hazine -5; iliski BU -5",
+   "kayma": 0
+  },
+  {
+   "id": "d_bulgar_cokus_b",
+   "y": 1918,
+   "m": 9,
+   "ad": "Bulgaristan silah bıraktı",
+   "metin": "Selanik cephesi yarıldı, Sofya mütareke istedi. Trakya hududunda karşımızda ordu kalmadı.",
+   "kosul": "ittifak != alman",
+   "etki": "rumeli_ikmal +10; itibar +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_avusturya_cokus",
+   "y": 1918,
+   "m": 11,
+   "ad": "Avusturya dağıldı",
+   "metin": "Prag, Budapeşte ve Zagreb ayrı ayrı bayrak çekti. Son imparator Schönbrunn'da bir kâğıt imzalayıp ormana gitti.",
+   "kosul": "",
+   "etki": "mesruiyet -2",
+   "kayma": 0
+  },
+  {
+   "id": "d_alman_mutareke",
+   "y": 1918,
+   "m": 11,
+   "ad": "On birinci ayın on birinci günü",
+   "metin": "Kayzer Hollanda'ya geçti, Almanya bir vagonda imzaladı. Avrupa'da toplar sustu.",
+   "kosul": "",
+   "etki": "iliski AL -5",
+   "kayma": 0
+  },
+  {
+   "id": "d_paris_konferans",
+   "y": 1919,
+   "m": 1,
+   "ad": "Paris'te masa kuruldu",
+   "metin": "Yirmi yedi devlet haritaların başına oturdu. Osmanlı'ya sıra en son gelecek.",
+   "kosul": "",
+   "etki": "",
+   "kayma": 0
+  },
+  {
+   "id": "d_irak_misir_1919",
+   "y": 1919,
+   "m": 3,
+   "ad": "Mısır ayaklandı",
+   "metin": "İngilizler Zaglul'ü Malta'ya sürdü, Kahire sokağa çıktı. Londra'nın askeri her yere yetmiyor.",
+   "kosul": "",
+   "etki": "iliski IN -2; guven arap +3",
+   "kayma": 0
+  },
+  {
+   "id": "d_versay",
+   "y": 1919,
+   "m": 6,
+   "ad": "Versay'da imza",
+   "metin": "Almanya bütün faturayı üstlendi. Aynı kalem bizim için yontuluyor.",
+   "kosul": "",
+   "etki": "itibar -2",
+   "kayma": 0
+  }
+ ],
+ "yillik": [
+  {
+   "id": "y_asar",
+   "ad": "Âşar ve ağnam toplandı",
+   "kosul": "",
+   "etki": "hazine +8"
+  },
+  {
+   "id": "y_hasat",
+   "ad": "Yolu açık vilayetlerin mahsulü limana indi",
+   "kosul": "demiryolu != yok",
+   "etki": "hazine +2"
+  },
+  {
+   "id": "y_sanayi1",
+   "ad": "Fabrika ve imalathane vergisi",
+   "kosul": "sanayi >= 30",
+   "etki": "hazine +2"
+  },
+  {
+   "id": "y_sanayi2",
+   "ad": "Yerli sanayi ithalatı kıstı",
+   "kosul": "sanayi >= 55",
+   "etki": "hazine +2; borc -1"
+  },
+  {
+   "id": "y_gumruk",
+   "ad": "Kapitülasyon: gümrüğü biz koyamıyoruz",
+   "kosul": "yil < 1914",
+   "etki": "hazine -2; sanayi -1"
+  },
+  {
+   "id": "y_kapit_kalkti",
+   "ad": "Kapitülasyonsuz gümrük",
+   "kosul": "yil >= 1915 & ittifak = alman & mutareke = yok",
+   "etki": "hazine +2; sanayi +1"
+  },
+  {
+   "id": "y_kapit_devam",
+   "ad": "Kapitülasyon harp boyunca gevşedi",
+   "kosul": "yil >= 1915 & ittifak != alman & mutareke = yok",
+   "etki": "sanayi +1"
+  },
+  {
+   "id": "y_kapit_dondu",
+   "ad": "Kapitülasyonlar geri geldi",
+   "kosul": "mutareke = mondros",
+   "etki": "hazine -3; sanayi -2"
+  },
+  {
+   "id": "y_tutun_devlet",
+   "ad": "Tütün inhisarı geliri",
+   "kosul": "tutun = devlet | tutun = milli",
+   "etki": "hazine +2"
+  },
+  {
+   "id": "y_tutun_reji",
+   "ad": "Reji hissesini ödedi, kolcu köylüyü vurdu",
+   "kosul": "tutun = reji",
+   "etki": "hazine +1; guven turk -1; asayis trabzon -2; asayis aydin -2"
+  },
+  {
+   "id": "y_tutun_sinirli",
+   "ad": "Kolcusuz Reji hissesini ödedi",
+   "kosul": "tutun = reji_sinirli",
+   "etki": "hazine +1"
+  },
+  {
+   "id": "y_faiz1",
+   "ad": "Tahvil kuponu ödendi",
+   "kosul": "borc >= 35 & borc < 65",
+   "etki": "hazine -2"
+  },
+  {
+   "id": "y_faiz2",
+   "ad": "Kupon ağır geldi",
+   "kosul": "borc >= 65",
+   "etki": "hazine -4"
+  },
+  {
+   "id": "y_faiz3",
+   "ad": "Kupon için yeni borç alındı",
+   "kosul": "borc >= 65 & hazine < 20",
+   "etki": "borc +2; itibar -1"
+  },
+  {
+   "id": "y_duyun",
+   "ad": "Düyun-u Umumiye tuz, pul ve ipeği topladı",
+   "kosul": "borc_idare = duyun",
+   "etki": "hazine -2; borc -3; itibar +1"
+  },
+  {
+   "id": "y_yerli_borc",
+   "ad": "Borç komisyonu taksiti bizim defterden ödedi",
+   "kosul": "borc_idare = yerli",
+   "etki": "hazine -1; borc -2; mesruiyet +1"
+  },
+  {
+   "id": "y_sert_borc",
+   "ad": "Yabancı komiserler gümrüğe oturdu",
+   "kosul": "borc_idare = sert",
+   "etki": "hazine -4; borc -4; mesruiyet -2"
+  },
+  {
+   "id": "y_iflas_itibar",
+   "ad": "Tahvil sahipleri unutmadı",
+   "kosul": "iflas = tek_tarafli & borc_idare = yok",
+   "etki": "itibar -1; borc +1"
+  },
+  {
+   "id": "y_ordu1",
+   "ad": "Ordunun tayını ve maaşı",
+   "kosul": "ordu >= 35 & ordu < 65",
+   "etki": "hazine -2"
+  },
+  {
+   "id": "y_ordu2",
+   "ad": "Büyük ordunun faturası",
+   "kosul": "ordu >= 65",
+   "etki": "hazine -4"
+  },
+  {
+   "id": "y_ordu_maassiz",
+   "ad": "Maaşı gecikmiş subay",
+   "kosul": "hazine < 15",
+   "etki": "ordu -2; subay -3"
+  },
+  {
+   "id": "y_don_denizde",
+   "ad": "Filo kömür yaktı",
+   "kosul": "donanma_hal = acikta",
+   "etki": "hazine -2"
+  },
+  {
+   "id": "y_don_halic",
+   "ad": "Haliç'te yosun tutan filo",
+   "kosul": "donanma_hal = halic",
+   "etki": "donanma -3; hazine -1"
+  },
+  {
+   "id": "y_don_kucuk",
+   "ad": "Küçük filo talimde",
+   "kosul": "donanma_hal = kucuk",
+   "etki": "donanma +2; hazine -1"
+  },
+  {
+   "id": "y_don_dretnot",
+   "ad": "Dretnot taksiti",
+   "kosul": "donanma_hal = dretnot",
+   "etki": "donanma +3; hazine -3; borc +1"
+  },
+  {
+   "id": "y_reform_tam",
+   "ad": "Manevra ve kurmay seyahati",
+   "kosul": "ordu_reformu = tam",
+   "etki": "ordu +2; subay +1; hazine -1"
+  },
+  {
+   "id": "y_reform_mektep",
+   "ad": "Harbiye yeni mezun verdi",
+   "kosul": "ordu_reformu = mektep",
+   "etki": "ordu +1"
+  },
+  {
+   "id": "y_ordu_kohne",
+   "ad": "Talimsiz geçen yıl",
+   "kosul": "ordu_reformu = kagitta & yil < 1909",
+   "etki": "ordu -1"
+  },
+  {
+   "id": "y_jurnal",
+   "ad": "Jurnal maaşları",
+   "kosul": "istihbarat = jurnal",
+   "etki": "hazine -1; subay -2; asayis istanbul +2"
+  },
+  {
+   "id": "y_meclis",
+   "ad": "Meclis bütçeyi konuştu",
+   "kosul": "mesrutiyet = acik",
+   "etki": "mesruiyet +1; hazine +1"
+  },
+  {
+   "id": "y_hamidiye",
+   "ad": "Alaylar otlağa ve köye el koydu",
+   "kosul": "dogu_siyaseti = hamidiye & yil < 1915",
+   "etki": "asayis van -3; asayis bitlis -3; guven ermeni -2; guven kurt +1"
+  },
+  {
+   "id": "y_dogu_jandarma",
+   "ad": "Karma jandarma yolları tuttu",
+   "kosul": "(dogu_siyaseti = jandarma | dogu_siyaseti = islahat) & yil < 1915",
+   "etki": "asayis van +3; asayis bitlis +3; guven ermeni +1; hazine -1"
+  },
+  {
+   "id": "y_dogu_ihmal",
+   "ad": "Doğuda söz var, memur yok",
+   "kosul": "dogu_siyaseti = ihmal & yil >= 1879 & yil < 1915",
+   "etki": "asayis van -1; asayis bitlis -1; guven ermeni -1"
+  },
+  {
+   "id": "y_makedonya_ates",
+   "ad": "Rumeli'de çete mevsimi",
+   "kosul": "(makedonya = ates | makedonya = mufettis) & balkan_sonuc = yok",
+   "etki": "asayis manastir -4; asayis selanik -3; asayis uskup -3; hazine -1"
+  },
+  {
+   "id": "y_makedonya_islah",
+   "ad": "Rumeli jandarması iş görüyor",
+   "kosul": "makedonya = islahat & balkan_sonuc = yok",
+   "etki": "asayis manastir +3; asayis selanik +2; guven bulgar +1"
+  },
+  {
+   "id": "y_muhacir_basibos",
+   "ad": "Muhacir köye sığmadı",
+   "kosul": "muhacir = basibos & yil < 1890",
+   "etki": "asayis hudavendigar -2; hazine -1"
+  },
+  {
+   "id": "y_muhacir_iskan",
+   "ad": "İskân edilen muhacir ilk vergisini verdi",
+   "kosul": "muhacir = iskan & yil >= 1882",
+   "etki": "hazine +1; asayis hudavendigar +1"
+  },
+  {
+   "id": "y_yemen",
+   "ad": "Yemen'e giden taburlar",
+   "kosul": "yemen = isyan",
+   "etki": "ordu -2; hazine -2"
+  },
+  {
+   "id": "y_hicaz_hatti",
+   "ad": "Hicaz hattının bakımı ve hacısı",
+   "kosul": "hicaz_hatti = iane",
+   "etki": "guney_ikmal +2; mesruiyet +1"
+  },
+  {
+   "id": "y_demiryolu_anadolu",
+   "ad": "Anadolu hattı şark ordusunu besliyor",
+   "kosul": "demiryolu = anadolu & yil < 1919",
+   "etki": "dogu_ikmal +2; hazine -1"
+  },
+  {
+   "id": "y_demiryolu_bagdat",
+   "ad": "Bağdat hattı kilometre teminatı istedi",
+   "kosul": "(demiryolu = alman | demiryolu = ortak | demiryolu = ingiliz) & yil >= 1899",
+   "etki": "guney_ikmal +2; hazine -1"
+  },
+  {
+   "id": "y_tehcir_iz",
+   "ad": "Boşalan köylerde tarla ekilmedi, tezgâh sustu",
+   "kosul": "tehcir = genel & yil < 1919",
+   "etki": "hazine -4; sanayi -4; itibar -4; dogu_ikmal -4"
+  },
+  {
+   "id": "y_kiyim_iz",
+   "ad": "1895 kışından kalan boş çarşılar",
+   "kosul": "dogu_1895 = katliam & yil < 1909",
+   "etki": "hazine -2; itibar -1; dogu_ikmal -1"
+  },
+  {
+   "id": "y_harp_yili",
+   "ad": "Harp yılı",
+   "kosul": "harp.buyuk = suruyor",
+   "etki": "hazine -4; borc +4; mesruiyet -2; sanayi -1"
+  },
+  {
+   "id": "y_harp_yili_i",
+   "ad": "Harp yılı, müttefik avansıyla",
+   "kosul": "harp.itilaf = suruyor",
+   "etki": "hazine -2; borc +4; mesruiyet -1"
+  },
+  {
+   "id": "y_tarafsiz_ticaret",
+   "ad": "Tarafsız bayrak ticareti",
+   "kosul": "ittifak = tarafsiz & harp.tarafsiz != suruyor & yil >= 1915",
+   "etki": "hazine +4; sanayi +1; ordu -1"
+  },
+  {
+   "id": "y_asayis_istanbul",
+   "ad": "Asayiş yerine geliyor: istanbul",
+   "kosul": "asayis.istanbul < 25",
+   "etki": "asayis istanbul +5"
+  },
+  {
+   "id": "y_asayis_selanik",
+   "ad": "Asayiş yerine geliyor: selanik",
+   "kosul": "asayis.selanik < 25",
+   "etki": "asayis selanik +5"
+  },
+  {
+   "id": "y_asayis_manastir",
+   "ad": "Asayiş yerine geliyor: manastir",
+   "kosul": "asayis.manastir < 25",
+   "etki": "asayis manastir +5"
+  },
+  {
+   "id": "y_asayis_van",
+   "ad": "Asayiş yerine geliyor: van",
+   "kosul": "asayis.van < 25",
+   "etki": "asayis van +5"
+  },
+  {
+   "id": "y_asayis_bitlis",
+   "ad": "Asayiş yerine geliyor: bitlis",
+   "kosul": "asayis.bitlis < 25",
+   "etki": "asayis bitlis +5"
+  },
+  {
+   "id": "y_asayis_erzurum",
+   "ad": "Asayiş yerine geliyor: erzurum",
+   "kosul": "asayis.erzurum < 25",
+   "etki": "asayis erzurum +5"
+  },
+  {
+   "id": "y_asayis_suriye",
+   "ad": "Asayiş yerine geliyor: suriye",
+   "kosul": "asayis.suriye < 25",
+   "etki": "asayis suriye +5"
+  },
+  {
+   "id": "y_asayis_yemen",
+   "ad": "Asayiş yerine geliyor: yemen",
+   "kosul": "asayis.yemen < 25",
+   "etki": "asayis yemen +5"
+  },
+  {
+   "id": "y_asayis_edirne",
+   "ad": "Asayiş yerine geliyor: edirne",
+   "kosul": "asayis.edirne < 25",
+   "etki": "asayis edirne +5"
+  },
+  {
+   "id": "y_asayis_aydin",
+   "ad": "Asayiş yerine geliyor: aydin",
+   "kosul": "asayis.aydin < 25",
+   "etki": "asayis aydin +5"
+  },
+  {
+   "id": "y_dip_hazine",
+   "ad": "Galata'dan avans bulundu",
+   "kosul": "hazine < 15",
+   "etki": "hazine +5"
+  },
+  {
+   "id": "y_tepe_hazine",
+   "ad": "Dolu kasa çabuk boşalır",
+   "kosul": "hazine > 80",
+   "etki": "hazine -6"
+  },
+  {
+   "id": "y_dip_borc",
+   "ad": "Yeni tahvil satışı",
+   "kosul": "borc < 15",
+   "etki": "borc +3"
+  },
+  {
+   "id": "y_tepe_borc",
+   "ad": "Alacaklılar indirim yaptı",
+   "kosul": "borc > 80",
+   "etki": "borc -4"
+  },
+  {
+   "id": "y_dip_ordu",
+   "ad": "Kur'a neferi kadroyu doldurdu",
+   "kosul": "ordu < 15",
+   "etki": "ordu +4"
+  },
+  {
+   "id": "y_tepe_ordu",
+   "ad": "Terhis ve gedikler",
+   "kosul": "ordu > 80",
+   "etki": "ordu -3"
+  },
+  {
+   "id": "y_dip_donanma",
+   "ad": "Tersane iki tekneyi yüzdürdü",
+   "kosul": "donanma < 15",
+   "etki": "donanma +3"
+  },
+  {
+   "id": "y_tepe_donanma",
+   "ad": "Gemiler havuza çekildi",
+   "kosul": "donanma > 80",
+   "etki": "donanma -3"
+  },
+  {
+   "id": "y_dip_mesruiyet",
+   "ad": "Halk beklemeye razı",
+   "kosul": "mesruiyet < 15",
+   "etki": "mesruiyet +5"
+  },
+  {
+   "id": "y_tepe_mesruiyet",
+   "ad": "Alışılan şevk söndü",
+   "kosul": "mesruiyet > 80",
+   "etki": "mesruiyet -4"
+  },
+  {
+   "id": "y_dip_itibar",
+   "ad": "Sefirler yeniden uğruyor",
+   "kosul": "itibar < 15",
+   "etki": "itibar +4"
+  },
+  {
+   "id": "y_tepe_itibar",
+   "ad": "Başkentler kıskandı",
+   "kosul": "itibar > 80",
+   "etki": "itibar -4"
+  },
+  {
+   "id": "y_dip_subay",
+   "ad": "Terfi listesi sinirleri yatıştırdı",
+   "kosul": "subay < 15",
+   "etki": "subay +4"
+  },
+  {
+   "id": "y_tepe_subay",
+   "ad": "Kışlada eski dertler",
+   "kosul": "subay > 80",
+   "etki": "subay -3"
+  },
+  {
+   "id": "y_dip_sanayi",
+   "ad": "Küçük tezgâhlar açıldı",
+   "kosul": "sanayi < 15",
+   "etki": "sanayi +3"
+  },
+  {
+   "id": "y_tepe_sanayi",
+   "ad": "Avrupa malı rekabeti",
+   "kosul": "sanayi > 80",
+   "etki": "sanayi -2"
+  },
+  {
+   "id": "y_dip_dogu_ikmal",
+   "ad": "Şark yolu temizlendi",
+   "kosul": "dogu_ikmal < 15",
+   "etki": "dogu_ikmal +4"
+  },
+  {
+   "id": "y_tepe_dogu_ikmal",
+   "ad": "Şark yolunu kış bozdu",
+   "kosul": "dogu_ikmal > 80",
+   "etki": "dogu_ikmal -3"
+  },
+  {
+   "id": "y_dip_guney_ikmal",
+   "ad": "Güney menzilleri toplandı",
+   "kosul": "guney_ikmal < 15",
+   "etki": "guney_ikmal +4"
+  },
+  {
+   "id": "y_tepe_guney_ikmal",
+   "ad": "Çöl menzilleri eskidi",
+   "kosul": "guney_ikmal > 80",
+   "etki": "guney_ikmal -3"
+  },
+  {
+   "id": "y_dip_rumeli_ikmal",
+   "ad": "Rumeli ambarları doldu",
+   "kosul": "rumeli_ikmal < 15",
+   "etki": "rumeli_ikmal +4"
+  },
+  {
+   "id": "y_tepe_rumeli_ikmal",
+   "ad": "Rumeli ambarları eskidi",
+   "kosul": "rumeli_ikmal > 80",
+   "etki": "rumeli_ikmal -3"
+  },
+  {
+   "id": "y_dip_g_ermeni",
+   "ad": "Ermeni ahalisi: zaman yarayı biraz kapattı",
+   "kosul": "guven.ermeni < 15 & tehcir != genel & dogu_1895 != katliam",
+   "etki": "guven ermeni +2"
+  },
+  {
+   "id": "y_tepe_g_ermeni",
+   "ad": "Ermeni ahalisi: beklenti büyüdü",
+   "kosul": "guven.ermeni > 80",
+   "etki": "guven ermeni -2"
+  },
+  {
+   "id": "y_dip_g_arap",
+   "ad": "Arap ahalisi: zaman yarayı biraz kapattı",
+   "kosul": "guven.arap < 15",
+   "etki": "guven arap +2"
+  },
+  {
+   "id": "y_tepe_g_arap",
+   "ad": "Arap ahalisi: beklenti büyüdü",
+   "kosul": "guven.arap > 80",
+   "etki": "guven arap -2"
+  },
+  {
+   "id": "y_dip_g_kurt",
+   "ad": "Kürt ahalisi: zaman yarayı biraz kapattı",
+   "kosul": "guven.kurt < 15",
+   "etki": "guven kurt +2"
+  },
+  {
+   "id": "y_tepe_g_kurt",
+   "ad": "Kürt ahalisi: beklenti büyüdü",
+   "kosul": "guven.kurt > 80",
+   "etki": "guven kurt -2"
+  },
+  {
+   "id": "y_dip_g_rum",
+   "ad": "Rum ahalisi: zaman yarayı biraz kapattı",
+   "kosul": "guven.rum < 15",
+   "etki": "guven rum +2"
+  },
+  {
+   "id": "y_tepe_g_rum",
+   "ad": "Rum ahalisi: beklenti büyüdü",
+   "kosul": "guven.rum > 80",
+   "etki": "guven rum -2"
+  },
+  {
+   "id": "y_dip_g_bulgar",
+   "ad": "Bulgar ahalisi: zaman yarayı biraz kapattı",
+   "kosul": "guven.bulgar < 15",
+   "etki": "guven bulgar +2"
+  },
+  {
+   "id": "y_tepe_g_bulgar",
+   "ad": "Bulgar ahalisi: beklenti büyüdü",
+   "kosul": "guven.bulgar > 80",
+   "etki": "guven bulgar -2"
+  },
+  {
+   "id": "y_dip_g_arnavut",
+   "ad": "Arnavut ahalisi: zaman yarayı biraz kapattı",
+   "kosul": "guven.arnavut < 15",
+   "etki": "guven arnavut +2"
+  },
+  {
+   "id": "y_tepe_g_arnavut",
+   "ad": "Arnavut ahalisi: beklenti büyüdü",
+   "kosul": "guven.arnavut > 80",
+   "etki": "guven arnavut -2"
+  },
+  {
+   "id": "y_dip_g_turk",
+   "ad": "Türk ahalisi: zaman yarayı biraz kapattı",
+   "kosul": "guven.turk < 15",
+   "etki": "guven turk +2"
+  },
+  {
+   "id": "y_tepe_g_turk",
+   "ad": "Türk ahalisi: beklenti büyüdü",
+   "kosul": "guven.turk > 80",
+   "etki": "guven turk -2"
+  },
+  {
+   "id": "y_dip_g_yahudi",
+   "ad": "Yahudi ahalisi: zaman yarayı biraz kapattı",
+   "kosul": "guven.yahudi < 15",
+   "etki": "guven yahudi +2"
+  },
+  {
+   "id": "y_tepe_g_yahudi",
+   "ad": "Yahudi ahalisi: beklenti büyüdü",
+   "kosul": "guven.yahudi > 80",
+   "etki": "guven yahudi -2"
+  }
+ ]
+}

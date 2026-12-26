@@ -1,0 +1,558 @@
+extends Control
+## Barış masası. Solda karşı murahhas ve koz kesesi, ortada antlaşma metni (madde madde), sağda haritada önizleme.
+## Kural içermez; `oyun.baris.masa/karar/imzala/kalk` sorgularını kullanır.
+## Protokol: signal kapandi · func kur(oyun, harita)
+
+signal kapandi
+
+const Tema := preload("res://oyun/arayuz/tema.gd")
+const Ses := preload("res://oyun/arayuz/ses.gd")
+const AYAR := "user://ipucu.cfg"
+const HARITA := "res://oyun/veri/harita.json"
+## Masada karşımızda oturanlar: [ad, sıfat, olası kişi kimlikleri]
+const MURAHHAS := {
+	"ayastefanos": ["Kont İgnatiyev", "Çar'ın murahhası", ["ignatiyev", "ignatyev", "ignatiev"]],
+	"berlin": ["Prens Bismarck", "Kongre reisi", ["bismarck", "salisbury"]],
+	"yunan97": ["Büyük devletlerin sefirleri", "Atina adına konuşuyorlar", []],
+	"usi": ["İtalyan murahhasları", "Uşi, Leman gölü kıyısı", ["giolitti"]],
+	"londra": ["Sir Edward Grey", "Sefirler konferansının reisi", ["grey"]],
+	"bukres": ["Balkan murahhasları", "Birbirlerine de güvenmiyorlar", []],
+	"hesap_maglup": ["Amiral Calthorpe", "İtilaf devletleri adına", ["calthorpe"]],
+	"hesap_galip": ["İtilaf murahhasları", "Bu defa onlar bekliyor", []],
+	"hesap_tarafsiz": ["Büyük devletlerin murahhasları", "Harbe girmeyenin hesabı", []],
+}
+const IPUCU := [
+	["Masada ne var?", "Karşı taraf maddelerini koydu. Dokunmadığınız madde kabul edilmiş sayılır; bedeli, sağdaki haritada görünür."],
+	["Kozunuzu harcayın", "Soldaki kese kozunuzdur: cephedeki hattan, itibardan ve dost devletlerden gelir. Bir maddeyi yumuşatmak az, reddetmek çok koz ister."],
+	["İmza ya da kapı", "Koz her şeye yetmez; neyi kurtaracağınızı seçin, sonra mührü basın. Masadan kalkarsanız harp ya da müdahale geri gelir."],
+]
+
+var oyun: Object
+var harita: Control
+var id := ""
+var _m: Dictionary = {}
+var _koz_sayi: Label
+var _koz_cubuk: ProgressBar
+var _not: Label
+var _maddeler: VBoxContainer
+var _kaydirma: ScrollContainer
+var _onizleme: Onizleme
+var _imza: Button
+var _ozet: Label
+var _bitti := false
+
+
+# ------------------------------------------------------------------ harita önizlemesi
+class Onizleme extends Control:
+	var iller: Dictionary = {}      # id -> [PackedVector2Array]
+	var etiketler: Dictionary = {}
+	var sahip: Dictionary = {}      # id -> bugünkü devlet
+	var yeni: Dictionary = {}       # id -> imzadan sonraki devlet
+	var vurgu: Array = []
+	var kutu := Rect2(15, 30, 32, 17)
+	var _z := 0.0
+
+	func _init(yol: String) -> void:
+		clip_contents = true
+		size_flags_vertical = Control.SIZE_EXPAND_FILL
+		size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		custom_minimum_size = Vector2(400, 330)
+		var v: Variant = JSON.parse_string(FileAccess.get_file_as_string(yol)) if FileAccess.file_exists(yol) else null
+		if not v is Dictionary:
+			return
+		var iller_v: Dictionary = (v as Dictionary).get("provinces", {})
+		for pid: Variant in iller_v:
+			var p: Dictionary = iller_v[pid]
+			var hepsi: Array = []
+			for poli: Array in p.get("polys", []):
+				var a := PackedVector2Array()
+				for n: Array in poli:
+					a.append(Vector2(float(n[0]), _merk(float(n[1]))))
+				hepsi.append(a)
+			iller[str(pid)] = hepsi
+			var l: Array = p.get("label", [0, 0])
+			etiketler[str(pid)] = Vector2(float(l[0]), _merk(float(l[1])))
+
+	static func _merk(enlem: float) -> float:
+		return -rad_to_deg(log(tan(PI / 4.0 + deg_to_rad(enlem) / 2.0)))
+
+	## Verilen illeri çerçeveye alır.
+	func cerceve(liste: Array) -> void:
+		var r := Rect2()
+		var ilk := true
+		for pid: Variant in liste:
+			for a: PackedVector2Array in iller.get(str(pid), []):
+				for n in a:
+					if ilk:
+						r = Rect2(n, Vector2.ZERO)
+						ilk = false
+					else:
+						r = r.expand(n)
+		if ilk:
+			r = Rect2(Vector2(19, _merk(43.0)), Vector2(26, _merk(33.0) - _merk(43.0)))
+		kutu = r.grow(clampf(maxf(r.size.x, r.size.y) * 0.22, 1.5, 4.0))
+
+	func _process(d: float) -> void:
+		_z += d
+		queue_redraw()
+
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Tema.DENIZ)
+		if kutu.size.x <= 0.0 or size.x < 10.0:
+			return
+		var o := minf(size.x / kutu.size.x, size.y / kutu.size.y)
+		var kay := size / 2.0 - kutu.get_center() * o
+		draw_set_transform(kay, 0.0, Vector2(o, o))
+		var nab := 0.5 + 0.5 * sin(_z * 4.0)
+		var gorunen := Rect2(-kay / o, size / o)
+		for pid: String in iller:
+			var es: String = str(sahip.get(pid, "OS"))
+			var ye: String = str(yeni.get(pid, es))
+			var renk: Color = Tema.devlet_rengi(ye)
+			if ye != es:
+				renk = renk.lerp(Tema.devlet_rengi(es), 0.35 * nab)
+			var vur: bool = vurgu.has(pid)
+			if vur:
+				renk = renk.lightened(0.18 + 0.22 * nab)
+			for a: PackedVector2Array in iller[pid]:
+				if a.size() < 3 or not gorunen.has_point(a[0]) and not gorunen.intersects(_kutu(a)):
+					continue
+				draw_colored_polygon(a, renk)
+				var c := a.duplicate()
+				c.append(a[0])
+				draw_polyline(c, Tema.KIRMIZI if vur or ye != es else Color(Tema.SINIR, 0.6), (2.6 if vur else (1.8 if ye != es else 0.9)) / o)
+		draw_set_transform(Vector2.ZERO)
+		var f: Font = Tema.yazi("kalin")
+		for pid: String in etiketler:
+			if vurgu.has(pid) or (yeni.has(pid) and str(yeni[pid]) != str(sahip.get(pid, "OS"))):
+				var p: Vector2 = (etiketler[pid] as Vector2) * o + kay
+				var ad: String = str(get_meta("adlar", {}).get(pid, pid))
+				draw_string_outline(f, p - Vector2(80, -5), ad, HORIZONTAL_ALIGNMENT_CENTER, 160, 15, 5, Tema.KAGIT)
+				draw_string(f, p - Vector2(80, -5), ad, HORIZONTAL_ALIGNMENT_CENTER, 160, 15, Tema.MUREKKEP)
+		draw_rect(Rect2(Vector2.ZERO, size), Tema.PIRINC_KOYU, false, 3.0)
+
+	static func _kutu(a: PackedVector2Array) -> Rect2:
+		var r := Rect2(a[0], Vector2.ZERO)
+		for n in a:
+			r = r.expand(n)
+		return r
+
+
+# ------------------------------------------------------------------ kuruluş
+func kur(p_oyun: Object, p_harita: Control = null) -> void:
+	oyun = p_oyun
+	harita = p_harita
+	theme = Tema.tema()
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var acik: Variant = oyun.get("acik_masa")
+	id = str(acik) if acik != null else ""
+	_m = _masa()
+	if _m.is_empty():
+		_kapat.call_deferred()
+		return
+	var perde := ColorRect.new()
+	perde.color = Tema.PERDE
+	perde.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(perde)
+	var cer := Tema.panel("mesin", 26)
+	cer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 26)
+	add_child(cer)
+	var ana := Tema.yatay(20)
+	cer.add_child(ana)
+	ana.add_child(_sol_kur())
+	ana.add_child(_belge_kur())
+	ana.add_child(_sag_kur())
+	_maddeleri_ciz()
+	Tema.belir(self, 0.35)
+	Ses.cal(self, "kagit")
+	var cf := ConfigFile.new()
+	if cf.load(AYAR) != OK or not bool(cf.get_value("ipucu", "baris", false)):
+		_ipucu.call_deferred(0)
+
+
+func _kapat() -> void:
+	kapandi.emit()
+
+
+func _masa() -> Dictionary:
+	var v: Variant = oyun.baris.masa(id)
+	return v if v is Dictionary else {}
+
+
+func _sol_kur() -> Control:
+	var v := Tema.dikey(12)
+	v.custom_minimum_size.x = 290
+	var mu: Array = MURAHHAS.get(id, [str(_m.get("karsi_ad", "Karşı murahhas")), "Karşı murahhas", []])
+	var t: Dictionary = (oyun.veri as Dictionary).get("kisiler", {})
+	var gorsel := ""
+	for a: Variant in [_m.get("murahhas", "")] + (mu[2] as Array):
+		if t.get(str(a)) is Dictionary and (t[str(a)] as Dictionary).get("gorsel") != null:
+			gorsel = str((t[str(a)] as Dictionary)["gorsel"])
+			break
+	if gorsel != "" and not gorsel.begins_with("res://"):
+		for kok: String in ["res://oyun/gorsel/portre/", "res://oyun/gorsel/", "res://game/assets/images/"]:
+			if ResourceLoader.exists(kok + gorsel) or FileAccess.file_exists(kok + gorsel):
+				gorsel = kok + gorsel
+				break
+	var ph := Tema.yatay(14)
+	ph.add_child(Tema.portre(gorsel, str(mu[0]), Vector2(116, 146)))
+	var pv := Tema.dikey(3)
+	pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pv.add_child(Tema.etiket("KARŞINIZDA", 14, Tema.SOLUK, "kalin"))
+	pv.add_child(Tema.etiket(str(mu[0]), 21, Tema.PIRINC_ACIK, "kalin", true))
+	pv.add_child(Tema.etiket(str(mu[1]), 16, Tema.SOLUK, "italik", true))
+	ph.add_child(pv)
+	v.add_child(ph)
+	v.add_child(Tema.ayrac())
+	v.add_child(Tema.etiket("KOZUNUZ", 14, Tema.SOLUK, "kalin"))
+	var kh := Tema.yatay(8)
+	_koz_sayi = Tema.etiket(str(_kalan()), 50, Tema.PIRINC_ACIK, "baslik")
+	kh.add_child(_koz_sayi)
+	var kt := Tema.etiket("/ %d" % int(_m.get("koz", 0)), 22, Tema.SOLUK)
+	kt.size_flags_vertical = Control.SIZE_SHRINK_END
+	kh.add_child(kt)
+	v.add_child(kh)
+	_koz_cubuk = Tema.cubuk(_kalan(), maxf(1.0, float(_m.get("koz", 1))), Tema.PIRINC, 14)
+	v.add_child(_koz_cubuk)
+	v.add_child(Tema.etiket("Cephenin durduğu yer, itibarınız ve dost devletler bu keseyi doldurdu. Harcanmayan koz bir işe yaramaz.", 16, Tema.SOLUK, "italik", true))
+	if str(_m.get("devrilme", "")) != "" and not _m.get("devrilme") is bool:
+		v.add_child(Tema.etiket("Masa devrilirse: " + str(_m["devrilme"]), 16, Tema.KIRMIZI_ACIK, "govde", true))
+	v.add_child(Tema.esnek())
+	_not = Tema.etiket("", 17, Tema.KIRMIZI_ACIK, "italik", true)
+	v.add_child(_not)
+	var y := Tema.dugme("Üç adımda barış masası", "sade", 15)
+	y.pressed.connect(_ipucu.bind(0))
+	v.add_child(y)
+	var k := Tema.dugme("Masadan kalk", "pirinc", 18)
+	k.tooltip_text = "İmza yok: harp sürer ya da büyük devletler araya girer."
+	k.pressed.connect(_kalk_sor)
+	v.add_child(k)
+	return v
+
+
+func _belge_kur() -> Control:
+	var b := Tema.belge("nota", 34)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.size_flags_stretch_ratio = 1.5
+	var v := Tema.dikey(8)
+	b.add_child(v)
+	var ba := Tema.baslik(str(_m.get("ad", "Barış")), 30, Tema.MUREKKEP, true)
+	ba.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(ba)
+	if str(_m.get("giris", "")) != "":
+		v.add_child(Tema.zengin("[i]%s[/i]" % str(_m["giris"]), 17, Tema.MUREKKEP_SOLUK))
+	v.add_child(Tema.ayrac(true))
+	_maddeler = Tema.dikey(12)
+	_kaydirma = Tema.kaydirma(_maddeler)
+	v.add_child(_kaydirma)
+	v.add_child(Tema.ayrac(true))
+	var alt := Tema.yatay(12)
+	_ozet = Tema.etiket("", 17, Tema.MUREKKEP_SOLUK, "italik", true)
+	alt.add_child(_ozet)
+	_imza = Tema.dugme("Mührü basın", "muhur", 23)
+	_imza.custom_minimum_size = Vector2(200, 56)
+	_imza.pressed.connect(_imzala)
+	alt.add_child(_imza)
+	v.add_child(alt)
+	return b
+
+
+func _sag_kur() -> Control:
+	var v := Tema.dikey(10)
+	v.custom_minimum_size.x = 420
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(Tema.etiket("İMZADAN SONRA HARİTA", 14, Tema.SOLUK, "kalin"))
+	_onizleme = Onizleme.new(HARITA)
+	var adlar := {}
+	for i: Variant in (oyun.veri as Dictionary).get("iller", []):
+		if i is Dictionary:
+			adlar[str((i as Dictionary).get("id", ""))] = str((i as Dictionary).get("ad", ""))
+	_onizleme.set_meta("adlar", adlar)
+	var hepsi: Array = []
+	for m: Variant in _m.get("maddeler", []):
+		for i: Variant in _illeri(m):
+			if not hepsi.has(i):
+				hepsi.append(i)
+	_onizleme.cerceve(hepsi)
+	for pid: String in _onizleme.iller:
+		var d: Variant = oyun.durum.deger("tutan." + pid)
+		_onizleme.sahip[pid] = str(d) if d != null else "OS"
+	v.add_child(_onizleme)
+	var g := HFlowContainer.new()
+	g.add_theme_constant_override("h_separation", 14)
+	var kodlar: Array = ["OS"]
+	for m: Variant in _m.get("maddeler", []):
+		for e: Variant in _etkiler(str((m as Dictionary).get("id", "")), "etki"):
+			if e is Dictionary and (e as Dictionary).get("t") == "il" and not kodlar.has(str((e as Dictionary).get("v", ""))):
+				kodlar.append(str((e as Dictionary).get("v", "")))
+	for kod: Variant in kodlar:
+		var h := Tema.yatay(5)
+		var c := ColorRect.new()
+		c.color = Tema.devlet_rengi(str(kod))
+		c.custom_minimum_size = Vector2(14, 14)
+		c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(c)
+		h.add_child(Tema.etiket(Tema.devlet_adi(str(kod)), 15, Tema.SOLUK))
+		g.add_child(h)
+	v.add_child(g)
+	v.add_child(Tema.etiket("Kırmızı çerçeveli iller bu imzayla el değiştirir. Bir maddenin üstüne gelin, yeri parlasın.", 15, Tema.SOLUK, "italik", true))
+	return v
+
+
+# ------------------------------------------------------------------ veri yardımcıları
+func _kalan() -> int:
+	return int(_m.get("kalan", _m.get("koz", 0)))
+
+
+## Derlenmiş veride maddenin etki listesi ("etki" | "yumusak_etki"); yalnız önizleme içindir.
+func _etkiler(madde: String, alan: String) -> Array:
+	var b: Variant = ((oyun.veri as Dictionary).get("barislar", {}) as Dictionary).get(id, {})
+	if b is Dictionary:
+		for m: Variant in (b as Dictionary).get("maddeler", []):
+			if m is Dictionary and str((m as Dictionary).get("id", "")) == madde:
+				var v: Variant = (m as Dictionary).get(alan, (m as Dictionary).get("yumusak", []) if alan == "yumusak_etki" else [])
+				return _duzle(v if v is Array else [])
+	return []
+
+
+func _duzle(l: Array) -> Array:
+	var out: Array = []
+	for e: Variant in l:
+		if not e is Dictionary:
+			continue
+		var s: Dictionary = e
+		if str(s.get("t", "")) == "eger":
+			if oyun.durum.tutar(s.get("k")):
+				out.append_array(_duzle(s.get("etki", [])))
+		else:
+			out.append(s)
+	return out
+
+
+func _illeri(m: Dictionary) -> Array:
+	var out: Array = []
+	for i: Variant in m.get("iller", []):
+		out.append(str(i))
+	for e: Variant in _etkiler(str(m.get("id", "")), "etki"):
+		if str((e as Dictionary).get("t", "")) == "il" and not out.has(str((e as Dictionary).get("id", ""))):
+			out.append(str((e as Dictionary).get("id", "")))
+	return out
+
+
+static func _durum(m: Dictionary) -> String:
+	var d := str(m.get("durum", "bekliyor"))
+	return "bekliyor" if d == "" else d
+
+
+# ------------------------------------------------------------------ maddeler
+func _maddeleri_ciz() -> void:
+	var kay := _kaydirma.scroll_vertical
+	Tema.temizle(_maddeler)
+	var ret := 0
+	var yum := 0
+	var no := 0
+	var yeni := {}
+	for v: Variant in _m.get("maddeler", []):
+		var m: Dictionary = v
+		no += 1
+		var d := _durum(m)
+		ret += 1 if d == "ret" else 0
+		yum += 1 if d == "yumusak" else 0
+		if d != "ret":
+			for e: Variant in _etkiler(str(m.get("id", "")), "yumusak_etki" if d == "yumusak" else "etki"):
+				if str((e as Dictionary).get("t", "")) == "il":
+					yeni[str((e as Dictionary).get("id", ""))] = str((e as Dictionary).get("v", ""))
+		_maddeler.add_child(_madde(no, m, d))
+	_onizleme.yeni = yeni
+	_ozet.text = "%d madde: %d kabul, %d yumuşak, %d ret." % [no, no - ret - yum, yum, ret]
+	_imza.disabled = not bool(_m.get("imzalanir", true))
+	_imza.tooltip_text = "Karşı taraf bu haliyle imzalamıyor." if _imza.disabled else "İmzadan sonra dönüş yoktur."
+	_kaydirma.set_deferred("scroll_vertical", kay)
+
+
+func _madde(no: int, m: Dictionary, d: String) -> Control:
+	var p := PanelContainer.new()
+	var renk: Color = Tema.YESIL if d == "ret" else (Tema.PIRINC_KOYU if d == "yumusak" else Color(Tema.KIRMIZI, 0.75))
+	var st := Tema.duz(Color(1, 0.98, 0.9, 0.35), renk, 2, 10)
+	st.set_border_width_all(0)
+	st.border_width_left = 5
+	p.add_theme_stylebox_override("panel", st)
+	p.mouse_entered.connect(func() -> void: _onizleme.vurgu = _illeri(m))
+	p.mouse_exited.connect(func() -> void: _onizleme.vurgu = [])
+	var v := Tema.dikey(5)
+	v.mouse_filter = Control.MOUSE_FILTER_PASS
+	p.add_child(v)
+	var u := Tema.yatay(10)
+	u.mouse_filter = Control.MOUSE_FILTER_PASS
+	var ad := str(m.get("ad", ""))
+	if d == "yumusak" and str(m.get("yumusak_ad", "")) != "":
+		ad = str(m["yumusak_ad"])
+	u.add_child(Tema.etiket("Madde %d.  %s" % [no, ad], 20, Tema.MUREKKEP if d != "ret" else Tema.MUREKKEP_SOLUK, "kalin", true))
+	var isr := float(m.get("israr", 0))
+	var il := Tema.etiket("ısrar: " + ("çok sert" if isr >= 30 else ("sert" if isr >= 18 else "gevşek")), 15, Tema.KIRMIZI if isr >= 30 else Tema.MUREKKEP_SOLUK, "italik")
+	il.tooltip_text = "Karşı tarafın bu maddedeki ısrarı: %d" % int(isr)
+	il.mouse_filter = Control.MOUSE_FILTER_PASS
+	u.add_child(il)
+	v.add_child(u)
+	if d == "ret":
+		v.add_child(Tema.etiket("Çizildi: bu madde metinden çıktı.", 16, Tema.YESIL.darkened(0.15), "italik", true))
+	elif str(m.get("metin", "")) != "":
+		v.add_child(Tema.zengin(str(m["metin"]), 17, Tema.MUREKKEP_SOLUK))
+	var h := Tema.yatay(8)
+	h.mouse_filter = Control.MOUSE_FILTER_PASS
+	var mid := str(m.get("id", ""))
+	h.add_child(_karar_dugmesi("Kabul", mid, "kabul", d in ["kabul", "bekliyor"], 0, d))
+	if m.get("bedel_yumusat") != null and (str(m.get("yumusak_ad", "")) != "" or float(m.get("bedel_yumusat", 0)) > 0):
+		var y := _karar_dugmesi("Yumuşat", mid, "yumusat", d == "yumusak", int(m.get("bedel_yumusat", 0)), d)
+		y.tooltip_text = "Yerine: %s" % str(m.get("yumusak_ad", "daha hafif bir metin"))
+		h.add_child(y)
+	h.add_child(_karar_dugmesi("Reddet", mid, "reddet", d == "ret", int(m.get("bedel_ret", m.get("bedel_reddet", 0))), d))
+	v.add_child(h)
+	return p
+
+
+func _karar_dugmesi(ad: String, mid: String, karar: String, secili: bool, bedel: int, durum: String) -> Button:
+	var b := Tema.dugme(("● " if secili else "") + ad + ("  −%d koz" % bedel if bedel > 0 else ""), "muhur" if secili else "kagit", 16)
+	var iade := 0
+	for v: Variant in _m.get("maddeler", []):
+		if str((v as Dictionary).get("id", "")) == mid:
+			iade = int((v as Dictionary).get("bedel_yumusat", 0)) if durum == "yumusak" else (int((v as Dictionary).get("bedel_ret", 0)) if durum == "ret" else 0)
+	if not secili and bedel > _kalan() + iade:
+		b.modulate.a = 0.55
+		b.tooltip_text = "Koz yetmiyor: %d gerekir, %d var." % [bedel, _kalan() + iade]
+	b.pressed.connect(_karar.bind(mid, karar))
+	return b
+
+
+func _karar(mid: String, karar: String) -> void:
+	if _bitti:
+		return
+	var eski := _kalan()
+	var oldu: bool = bool(oyun.baris.karar(mid, karar))
+	_m = _masa()
+	if not oldu:
+		_not.text = "Kozunuz buna yetmiyor. Başka bir maddeden vazgeçin."
+		Tema.titre(_koz_sayi)
+		Ses.cal(self, "ret")
+		return
+	_not.text = ""
+	Ses.cal(self, "kalem")
+	Tema.say(_koz_sayi, eski, _kalan())
+	Tema.cubuk_ayarla(_koz_cubuk, _kalan())
+	_maddeleri_ciz.call_deferred()
+
+
+# ------------------------------------------------------------------ imza ve kalkış
+func _imzala() -> void:
+	if _bitti:
+		return
+	_bitti = true
+	_imza.disabled = true
+	var ad := str(_m.get("ad", "Barış"))
+	var r: Variant = oyun.baris.imzala()
+	var s: Dictionary = r if r is Dictionary else {}
+	if str(s.get("hata", "")) != "" and s.get("hata") != null:
+		_bitti = false
+		_imza.disabled = false
+		_not.text = str(s["hata"])
+		return
+	Ses.cal(self, "muhur")
+	var mh := Tema.muhur("آ", 190)
+	add_child(mh)
+	mh.position = _imza.global_position - global_position + Vector2(10, -150)
+	Tema.muhur_bas(mh)
+	var tw := create_tween()
+	tw.tween_interval(1.1)
+	tw.tween_callback(_sonuc.bind(ad + " imzalandı", s))
+
+
+func _kalk_sor() -> void:
+	if _bitti:
+		return
+	var v := _pencere(620)
+	v.add_child(Tema.baslik("Masadan kalkıyor musunuz?", 27, Tema.MUREKKEP))
+	v.add_child(Tema.zengin("Kalemi bırakıp çıkarsanız bu maddelerin hiçbiri imzalanmaz. Ama ordu yeniden yürür ya da büyük devletler kendi metinlerini getirir. Bir sonraki masa daha ağır olabilir.", 19))
+	var h := Tema.yatay(10)
+	var a := Tema.dugme("Otur, konuş", "kagit", 18)
+	a.pressed.connect(_pencere_kapat.bind(v))
+	h.add_child(a)
+	h.add_child(Tema.esnek())
+	var b := Tema.dugme("Kalk ve çık", "muhur", 18)
+	b.pressed.connect(func() -> void:
+		_bitti = true
+		_pencere_kapat(v)
+		var r: Variant = oyun.baris.kalk()
+		_sonuc("Masa devrildi", r if r is Dictionary else {}))
+	h.add_child(b)
+	v.add_child(h)
+
+
+func _sonuc(bas: String, s: Dictionary) -> void:
+	var v := _pencere(720)
+	v.add_child(Tema.baslik(bas, 29, Tema.MUREKKEP, true))
+	var metin := ""
+	for k: String in ["metin", "sonuc", "ad"]:
+		if metin == "" and s.get(k) is String:
+			metin = str(s[k])
+	if metin != "":
+		v.add_child(Tema.zengin(metin, 20))
+	var dok := Tema.dikey(4)
+	for m: Variant in _m.get("maddeler", []):
+		var d := _durum(m)
+		if bas == "Masa devrildi":
+			continue
+		var ad := str((m as Dictionary).get("ad", ""))
+		if d == "yumusak" and str((m as Dictionary).get("yumusak_ad", "")) != "":
+			ad = str((m as Dictionary)["yumusak_ad"])
+		dok.add_child(Tema.etiket(("✕ geri çevrildi: " if d == "ret" else ("◐ yumuşatıldı: " if d == "yumusak" else "● kabul edildi: ")) + ad, 17, Tema.YESIL.darkened(0.15) if d == "ret" else (Tema.MUREKKEP if d == "yumusak" else Tema.KIRMIZI), "govde", true))
+	v.add_child(dok)
+	var b := Tema.dugme("Devam ▸", "muhur", 21)
+	b.pressed.connect(_kapat)
+	v.add_child(b)
+	b.grab_focus()
+
+
+func _pencere(gen: float) -> VBoxContainer:
+	var p := ColorRect.new()
+	p.color = Tema.PERDE
+	p.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(p)
+	var o := CenterContainer.new()
+	o.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	p.add_child(o)
+	var b := Tema.belge("mektup", 36)
+	b.custom_minimum_size.x = gen
+	o.add_child(b)
+	var v := Tema.dikey(12)
+	b.add_child(v)
+	v.set_meta("perde", p)
+	Tema.belir(p, 0.22)
+	return v
+
+
+func _pencere_kapat(v: Node) -> void:
+	Tema.kaybol(v.get_meta("perde"), 0.18, true)
+
+
+func _ipucu(i: int) -> void:
+	var cf := ConfigFile.new()
+	cf.load(AYAR)
+	cf.set_value("ipucu", "baris", true)
+	cf.save(AYAR)
+	if i >= IPUCU.size():
+		return
+	var v := _pencere(620)
+	v.add_child(Tema.etiket("%d / %d" % [i + 1, IPUCU.size()], 15, Tema.MUREKKEP_SOLUK))
+	v.add_child(Tema.baslik(str(IPUCU[i][0]), 26, Tema.MUREKKEP))
+	v.add_child(Tema.zengin(str(IPUCU[i][1]), 20))
+	var h := Tema.yatay(10)
+	var g := Tema.dugme("Atla", "kagit")
+	g.pressed.connect(_pencere_kapat.bind(v))
+	h.add_child(g)
+	h.add_child(Tema.esnek())
+	var d := Tema.dugme("Anladım" if i == IPUCU.size() - 1 else "Sonraki ▸", "muhur")
+	d.pressed.connect(func() -> void:
+		_pencere_kapat(v)
+		_ipucu(i + 1))
+	h.add_child(d)
+	v.add_child(h)

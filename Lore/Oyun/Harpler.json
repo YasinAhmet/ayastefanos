@@ -1,0 +1,1942 @@
+{
+ "harpler": {
+  "rus93": {
+   "ad": "93 Harbi",
+   "dusman": "RU",
+   "ay": 1,
+   "siddet": 1,
+   "tk": 1,
+   "tkb": 0.25,
+   "cepheler": [
+    "tuna",
+    "kafkas93"
+   ],
+   "agirlik": {
+    "tuna": 0.7,
+    "kafkas93": 0.3
+   },
+   "baris": "ayastefanos",
+   "azami_tur": 10,
+   "ordu_ref": 45,
+   "sevk": [
+    [
+     2,
+     "o5",
+     "tuna",
+     1
+    ]
+   ],
+   "katilim": []
+  },
+  "yunan97": {
+   "ad": "Teselya Harbi",
+   "dusman": "YU",
+   "ay": 0.25,
+   "siddet": 0.1,
+   "tk": 0.3,
+   "tkb": 0.25,
+   "cepheler": [
+    "teselya"
+   ],
+   "agirlik": {
+    "teselya": 1
+   },
+   "baris": "yunan97",
+   "azami_tur": 6,
+   "ordu_ref": 45,
+   "sevk": [],
+   "katilim": []
+  },
+  "trablus": {
+   "ad": "Trablusgarp Harbi",
+   "dusman": "IT",
+   "ay": 2,
+   "siddet": 0.25,
+   "tk": 0.05,
+   "tkb": 0.25,
+   "cepheler": [
+    "trablus"
+   ],
+   "agirlik": {
+    "trablus": 1
+   },
+   "baris": "usi",
+   "azami_tur": 7,
+   "ordu_ref": 45,
+   "sevk": [],
+   "katilim": []
+  },
+  "balkan": {
+   "ad": "Balkan Harbi",
+   "dusman": "BU",
+   "ay": 0.5,
+   "siddet": 0.9,
+   "tk": 0.55,
+   "tkb": 0.25,
+   "cepheler": [
+    "trakya",
+    "makedonya",
+    "arnavutluk"
+   ],
+   "agirlik": {
+    "trakya": 0.45,
+    "makedonya": 0.4,
+    "arnavutluk": 0.15
+   },
+   "baris": "londra",
+   "azami_tur": 8,
+   "ordu_ref": 38,
+   "sevk": [],
+   "katilim": []
+  },
+  "buyuk": {
+   "ad": "Harb-i Umumî",
+   "dusman": "IN",
+   "ay": 4,
+   "siddet": 1.25,
+   "tk": 1.5,
+   "tkb": 0.1,
+   "cepheler": [
+    "kafkas",
+    "canakkale",
+    "irak",
+    "filistin",
+    "hicaz"
+   ],
+   "agirlik": {
+    "kafkas": 0.25,
+    "canakkale": 0.25,
+    "irak": 0.2,
+    "filistin": 0.2,
+    "hicaz": 0.1
+   },
+   "baris": "hesap_maglup",
+   "azami_tur": 12,
+   "ordu_ref": 45,
+   "epok": [
+    1914,
+    11
+   ],
+   "sevk": [
+    [
+     1,
+     "o1",
+     "canakkale",
+     0
+    ],
+    [
+     4,
+     "o2",
+     "kafkas",
+     1
+    ]
+   ],
+   "katilim": [
+    {
+     "tur": 3,
+     "id": "o6",
+     "guc": 9,
+     "moral": 12
+    },
+    {
+     "tur": 5,
+     "id": "o8",
+     "guc": 9,
+     "moral": 12
+    }
+   ]
+  },
+  "itilaf": {
+   "ad": "Harb-i Umumî (İtilaf safında)",
+   "dusman": "BU",
+   "ay": 4,
+   "siddet": 1.25,
+   "tk": 1.5,
+   "tkb": 0.1,
+   "cepheler": [
+    "trakya15",
+    "selanik16"
+   ],
+   "agirlik": {
+    "trakya15": 0.65,
+    "selanik16": 0.35
+   },
+   "baris": "hesap_galip",
+   "azami_tur": 9,
+   "ordu_ref": 45,
+   "epok": [
+    1915,
+    11
+   ],
+   "sevk": [],
+   "katilim": []
+  },
+  "tarafsiz": {
+   "ad": "Harp kapıda (silahlı tarafsızlık bozuldu)",
+   "dusman": "IN",
+   "ay": 4,
+   "siddet": 1.25,
+   "tk": 1.5,
+   "tkb": 0.1,
+   "cepheler": [
+    "canakkale",
+    "kafkas"
+   ],
+   "agirlik": {
+    "canakkale": 0.5,
+    "kafkas": 0.5
+   },
+   "baris": "hesap_tarafsiz",
+   "azami_tur": 8,
+   "ordu_ref": 50,
+   "epok": [
+    1916,
+    3
+   ],
+   "sevk": [],
+   "katilim": []
+  }
+ },
+ "cepheler": {
+  "tuna@rus93": {
+   "id": "tuna",
+   "ad": "Tuna ve Balkan",
+   "harp": "rus93",
+   "dusman": "RU",
+   "bas": 5,
+   "ikmal": 50,
+   "uzama": 0.08,
+   "derin": 0.25,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "rumeli",
+   "payitaht": true,
+   "uzak": 0,
+   "duraklar": [
+    {
+     "ad": "Çatalca–Ayastefanos",
+     "arazi": "siper",
+     "iller": []
+    },
+    {
+     "ad": "Edirne",
+     "arazi": "kale",
+     "iller": [
+      "edirne",
+      "tekfurdagi"
+     ],
+     "kale": {
+      "omur": 1,
+      "garnizon": 8,
+      "bag": 0.1
+     }
+    },
+    {
+     "ad": "Filibe–Balkan güneyi",
+     "arazi": "ova",
+     "iller": [
+      "dogu_rumeli"
+     ]
+    },
+    {
+     "ad": "Şıpka–Balkan geçitleri",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Plevne–Lom",
+     "arazi": "kale",
+     "iller": [
+      "tuna"
+     ],
+     "kale": {
+      "omur": 5,
+      "garnizon": 20,
+      "bag": 0.35
+     }
+    },
+    {
+     "ad": "Tuna hattı",
+     "arazi": "nehir",
+     "iller": [
+      "dobruca"
+     ]
+    },
+    {
+     "ad": "Eflak kıyısı",
+     "arazi": "ova",
+     "iller": []
+    }
+   ],
+   "takvim": [
+    [
+     60,
+     "S",
+     0
+    ],
+    [
+     85,
+     "S",
+     0
+    ],
+    [
+     155,
+     "T",
+     0
+    ],
+    [
+     205,
+     "T",
+     0
+    ],
+    [
+     130,
+     "T",
+     0
+    ],
+    [
+     135,
+     "T",
+     0
+    ],
+    [
+     105,
+     "S",
+     0
+    ],
+    [
+     115,
+     "S",
+     0
+    ],
+    [
+     270,
+     "T",
+     1
+    ],
+    [
+     340,
+     "T",
+     1
+    ]
+   ],
+   "konum": [
+    25.6,
+    43.0
+   ],
+   "il_dusman": {}
+  },
+  "kafkas93@rus93": {
+   "id": "kafkas93",
+   "ad": "Kafkas",
+   "harp": "rus93",
+   "dusman": "RU",
+   "bas": 3,
+   "ikmal": 42,
+   "uzama": 0.12,
+   "derin": 0.2,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "dogu",
+   "payitaht": false,
+   "uzak": 1,
+   "duraklar": [
+    {
+     "ad": "Erzincan–Bayburt",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Erzurum–Deveboynu",
+     "arazi": "kale",
+     "iller": [
+      "erzurum"
+     ],
+     "kale": {
+      "omur": 3,
+      "garnizon": 8,
+      "bag": 0.25
+     }
+    },
+    {
+     "ad": "Kars",
+     "arazi": "kale",
+     "iller": [
+      "kars"
+     ],
+     "kale": {
+      "omur": 1,
+      "garnizon": 8,
+      "bag": 0.2
+     }
+    },
+    {
+     "ad": "Ardahan–Bayazıt hududu",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Gümrü–Ahıska",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Tiflis yolu",
+     "arazi": "dag",
+     "iller": [
+      "kafkasya"
+     ]
+    }
+   ],
+   "takvim": [
+    [
+     30,
+     "S",
+     0
+    ],
+    [
+     62,
+     "T",
+     0
+    ],
+    [
+     33,
+     "T",
+     0
+    ],
+    [
+     28,
+     "S",
+     0
+    ],
+    [
+     30,
+     "S",
+     0
+    ],
+    [
+     36,
+     "S",
+     0
+    ],
+    [
+     50,
+     "T",
+     0
+    ],
+    [
+     112,
+     "T",
+     1
+    ],
+    [
+     20,
+     "T",
+     1
+    ],
+    [
+     18,
+     "S",
+     1
+    ]
+   ],
+   "konum": [
+    42.8,
+    40.6
+   ],
+   "il_dusman": {}
+  },
+  "teselya@yunan97": {
+   "id": "teselya",
+   "ad": "Teselya",
+   "harp": "yunan97",
+   "dusman": "YU",
+   "bas": 1,
+   "ikmal": 62,
+   "uzama": 0.06,
+   "derin": 0.05,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "rumeli",
+   "payitaht": false,
+   "uzak": 0,
+   "duraklar": [
+    {
+     "ad": "Serfiçe–Selanik yolu",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Alasonya–Milona",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Yenişehir",
+     "arazi": "ova",
+     "iller": [
+      "teselya"
+     ]
+    },
+    {
+     "ad": "Farsala–Velestin",
+     "arazi": "ova",
+     "iller": []
+    },
+    {
+     "ad": "Dömeke",
+     "arazi": "tepe",
+     "iller": []
+    },
+    {
+     "ad": "Lamia–Furka",
+     "arazi": "dag",
+     "iller": []
+    }
+   ],
+   "takvim": [
+    [
+     28,
+     "T",
+     0
+    ],
+    [
+     22,
+     "S",
+     0
+    ],
+    [
+     20,
+     "S",
+     0
+    ],
+    [
+     17,
+     "S",
+     0
+    ],
+    [
+     16,
+     "S",
+     0
+    ],
+    [
+     18,
+     "S",
+     0
+    ]
+   ],
+   "konum": [
+    22.2,
+    39.8
+   ],
+   "il_dusman": {}
+  },
+  "trablus@trablus": {
+   "id": "trablus",
+   "ad": "Trablusgarp",
+   "harp": "trablus",
+   "dusman": "IT",
+   "bas": 3,
+   "ikmal": 34,
+   "uzama": 0.35,
+   "derin": 0.4,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "deniz",
+   "payitaht": false,
+   "uzak": 0,
+   "duraklar": [
+    {
+     "ad": "Fizan–Kufra",
+     "arazi": "col",
+     "iller": []
+    },
+    {
+     "ad": "İç vahalar",
+     "arazi": "col",
+     "iller": [
+      "trablusgarp"
+     ]
+    },
+    {
+     "ad": "Derne–Aziziye siperleri",
+     "arazi": "siper",
+     "iller": []
+    },
+    {
+     "ad": "Kıyı kasabaları",
+     "arazi": "ova",
+     "iller": []
+    },
+    {
+     "ad": "Rıhtım: köprübaşı atıldı",
+     "arazi": "deniz",
+     "iller": []
+    }
+   ],
+   "takvim": [
+    [
+     22,
+     "T",
+     0
+    ],
+    [
+     14,
+     "T",
+     0
+    ],
+    [
+     13,
+     "T",
+     0
+    ],
+    [
+     14,
+     "S",
+     0
+    ],
+    [
+     15,
+     "T",
+     0
+    ],
+    [
+     16,
+     "T",
+     0
+    ],
+    [
+     17,
+     "S",
+     0
+    ]
+   ],
+   "konum": [
+    15.5,
+    32.0
+   ],
+   "il_dusman": {}
+  },
+  "trakya@balkan": {
+   "id": "trakya",
+   "ad": "Trakya (Şark Ordusu)",
+   "harp": "balkan",
+   "dusman": "BU",
+   "bas": 4,
+   "ikmal": 42,
+   "uzama": 0.12,
+   "derin": 0.08,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "rumeli",
+   "payitaht": true,
+   "uzak": 0,
+   "duraklar": [
+    {
+     "ad": "Çatalca–Bolayır",
+     "arazi": "siper",
+     "iller": []
+    },
+    {
+     "ad": "Çorlu–Tekfurdağı",
+     "arazi": "ova",
+     "iller": [
+      "tekfurdagi"
+     ]
+    },
+    {
+     "ad": "Lüleburgaz–Pınarhisar",
+     "arazi": "nehir",
+     "iller": []
+    },
+    {
+     "ad": "Kırkkilise–Edirne",
+     "arazi": "kale",
+     "iller": [
+      "edirne",
+      "gumulcine"
+     ],
+     "kale": {
+      "omur": 9,
+      "garnizon": 13,
+      "bag": 0.2
+     }
+    },
+    {
+     "ad": "Meriç–Tunca hududu",
+     "arazi": "tepe",
+     "iller": []
+    },
+    {
+     "ad": "Filibe yolu",
+     "arazi": "dag",
+     "iller": [
+      "dogu_rumeli"
+     ]
+    },
+    {
+     "ad": "Sofya yolu",
+     "arazi": "dag",
+     "iller": [
+      "tuna"
+     ]
+    }
+   ],
+   "takvim": [
+    [
+     66,
+     "T",
+     0
+    ],
+    [
+     72,
+     "T",
+     0
+    ],
+    [
+     66,
+     "T",
+     0
+    ],
+    [
+     50,
+     "T",
+     1
+    ],
+    [
+     44,
+     "S",
+     1
+    ],
+    [
+     48,
+     "S",
+     1
+    ],
+    [
+     54,
+     "S",
+     1
+    ],
+    [
+     56,
+     "S",
+     0
+    ]
+   ],
+   "konum": [
+    27.0,
+    41.7
+   ],
+   "il_dusman": {}
+  },
+  "makedonya@balkan": {
+   "id": "makedonya",
+   "ad": "Makedonya (Garp Ordusu)",
+   "harp": "balkan",
+   "dusman": "SR",
+   "bas": 4,
+   "ikmal": 40,
+   "uzama": 0.08,
+   "derin": 0.08,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "rumeli",
+   "payitaht": false,
+   "uzak": 0,
+   "duraklar": [
+    {
+     "ad": "Arnavutluk dağları",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Manastır–Kesriye",
+     "arazi": "tepe",
+     "iller": [
+      "manastir",
+      "kesriye"
+     ]
+    },
+    {
+     "ad": "Selanik–Vardar",
+     "arazi": "ova",
+     "iller": [
+      "selanik",
+      "serez"
+     ]
+    },
+    {
+     "ad": "Üsküp–Kumanova",
+     "arazi": "tepe",
+     "iller": [
+      "uskup"
+     ]
+    },
+    {
+     "ad": "Kosova hududu",
+     "arazi": "tepe",
+     "iller": [
+      "kosova"
+     ]
+    },
+    {
+     "ad": "Niş yolu",
+     "arazi": "tepe",
+     "iller": [
+      "nis"
+     ]
+    }
+   ],
+   "takvim": [
+    [
+     82,
+     "T",
+     0
+    ],
+    [
+     86,
+     "T",
+     0
+    ],
+    [
+     74,
+     "T",
+     0
+    ],
+    [
+     50,
+     "T",
+     1
+    ],
+    [
+     40,
+     "S",
+     1
+    ],
+    [
+     40,
+     "S",
+     1
+    ],
+    [
+     42,
+     "S",
+     1
+    ],
+    [
+     42,
+     "S",
+     0
+    ]
+   ],
+   "konum": [
+    21.6,
+    41.8
+   ],
+   "il_dusman": {
+    "kesriye": "YU",
+    "selanik": "YU",
+    "serez": "BU"
+   }
+  },
+  "arnavutluk@balkan": {
+   "id": "arnavutluk",
+   "ad": "Arnavutluk kaleleri",
+   "harp": "balkan",
+   "dusman": "YU",
+   "bas": 2,
+   "ikmal": 34,
+   "uzama": 0.1,
+   "derin": 0.08,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "rumeli",
+   "payitaht": false,
+   "uzak": 0,
+   "duraklar": [
+    {
+     "ad": "Avlonya–Berat",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Yanya–İşkodra",
+     "arazi": "kale",
+     "iller": [
+      "yanya",
+      "iskodra"
+     ],
+     "kale": {
+      "omur": 9,
+      "garnizon": 10,
+      "bag": 0.3
+     }
+    },
+    {
+     "ad": "Narda–Taraboş hududu",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Preveze–Bar",
+     "arazi": "tepe",
+     "iller": []
+    },
+    {
+     "ad": "Çetine–Agrinyo",
+     "arazi": "dag",
+     "iller": []
+    }
+   ],
+   "takvim": [
+    [
+     26,
+     "T",
+     0
+    ],
+    [
+     34,
+     "T",
+     0
+    ],
+    [
+     36,
+     "T",
+     0
+    ],
+    [
+     36,
+     "T",
+     1
+    ],
+    [
+     30,
+     "S",
+     1
+    ],
+    [
+     36,
+     "T",
+     1
+    ],
+    [
+     42,
+     "T",
+     1
+    ],
+    [
+     44,
+     "T",
+     0
+    ]
+   ],
+   "konum": [
+    20.0,
+    40.8
+   ],
+   "il_dusman": {
+    "yanya": "YU",
+    "iskodra": "SR"
+   }
+  },
+  "kafkas@buyuk": {
+   "id": "kafkas",
+   "ad": "Kafkas",
+   "harp": "buyuk",
+   "dusman": "RU",
+   "bas": 3,
+   "ikmal": 34,
+   "uzama": 0.06,
+   "derin": 0.2,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "dogu",
+   "payitaht": false,
+   "uzak": 1,
+   "duraklar": [
+    {
+     "ad": "Sivas–Kızılırmak",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Erzincan–Trabzon",
+     "arazi": "dag",
+     "iller": [
+      "trabzon"
+     ]
+    },
+    {
+     "ad": "Erzurum–Van",
+     "arazi": "kale",
+     "iller": [
+      "erzurum",
+      "van",
+      "bitlis"
+     ]
+    },
+    {
+     "ad": "Köprüköy hududu",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Sarıkamış–Kars",
+     "arazi": "kale",
+     "iller": [
+      "kars"
+     ]
+    },
+    {
+     "ad": "Ardahan–Batum",
+     "arazi": "dag",
+     "iller": [
+      "batum"
+     ]
+    },
+    {
+     "ad": "Tiflis–Bakü",
+     "arazi": "dag",
+     "iller": [
+      "kafkasya"
+     ]
+    }
+   ],
+   "takvim": [
+    [
+     42,
+     "T",
+     1
+    ],
+    [
+     44,
+     "T",
+     0
+    ],
+    [
+     42,
+     "S",
+     0
+    ],
+    [
+     62,
+     "T",
+     1
+    ],
+    [
+     56,
+     "T",
+     0
+    ],
+    [
+     52,
+     "T",
+     0
+    ],
+    [
+     46,
+     "S",
+     1
+    ],
+    [
+     24,
+     "S",
+     0
+    ],
+    [
+     16,
+     "S",
+     0
+    ],
+    [
+     6,
+     "S",
+     1
+    ],
+    [
+     7,
+     "S",
+     0
+    ],
+    [
+     9,
+     "S",
+     0
+    ]
+   ],
+   "konum": [
+    42.2,
+    40.2
+   ],
+   "il_dusman": {}
+  },
+  "canakkale@buyuk": {
+   "id": "canakkale",
+   "ad": "Çanakkale",
+   "harp": "buyuk",
+   "dusman": "IN",
+   "bas": 4,
+   "ikmal": 62,
+   "uzama": 0.06,
+   "derin": 0.08,
+   "sid": 2.2,
+   "ac": 1,
+   "kap": 4,
+   "bolge": "rumeli",
+   "payitaht": true,
+   "uzak": 0,
+   "duraklar": [
+    {
+     "ad": "Marmara: filo payitaht önünde",
+     "arazi": "deniz",
+     "iller": []
+    },
+    {
+     "ad": "Bolayır–Kilitbahir",
+     "arazi": "tepe",
+     "iller": []
+    },
+    {
+     "ad": "Conkbayırı–Alçıtepe",
+     "arazi": "tepe",
+     "iller": []
+    },
+    {
+     "ad": "Kıyı siperleri",
+     "arazi": "siper",
+     "iller": []
+    },
+    {
+     "ad": "Boğaz ağzı: tabya ve mayın",
+     "arazi": "siper",
+     "iller": []
+    },
+    {
+     "ad": "Adalar",
+     "arazi": "deniz",
+     "iller": [
+      "ege_adalari"
+     ]
+    }
+   ],
+   "takvim": [
+    [
+     0,
+     "S",
+     0
+    ],
+    [
+     112,
+     "T",
+     0
+    ],
+    [
+     104,
+     "T",
+     0
+    ],
+    [
+     40,
+     "S",
+     1
+    ]
+   ],
+   "konum": [
+    26.3,
+    40.2
+   ],
+   "il_dusman": {
+    "ege_adalari": "YU"
+   },
+   "acilis_baski": 55
+  },
+  "irak@buyuk": {
+   "id": "irak",
+   "ad": "Irak",
+   "harp": "buyuk",
+   "dusman": "IN",
+   "bas": 5,
+   "ikmal": 30,
+   "uzama": 0.1,
+   "derin": 0.08,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "guney",
+   "payitaht": false,
+   "uzak": 1,
+   "duraklar": [
+    {
+     "ad": "Musul önü",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Samarra",
+     "arazi": "ova",
+     "iller": []
+    },
+    {
+     "ad": "Bağdat–Selmanıpak",
+     "arazi": "nehir",
+     "iller": [
+      "bagdat"
+     ]
+    },
+    {
+     "ad": "Kut",
+     "arazi": "nehir",
+     "iller": []
+    },
+    {
+     "ad": "Kurna–Amara",
+     "arazi": "nehir",
+     "iller": []
+    },
+    {
+     "ad": "Basra–Fav",
+     "arazi": "ova",
+     "iller": [
+      "basra"
+     ]
+    },
+    {
+     "ad": "Ahvaz",
+     "arazi": "col",
+     "iller": []
+    }
+   ],
+   "takvim": [
+    [
+     21,
+     "T",
+     0
+    ],
+    [
+     14,
+     "T",
+     0
+    ],
+    [
+     17,
+     "T",
+     0
+    ],
+    [
+     18,
+     "S",
+     0
+    ],
+    [
+     16,
+     "S",
+     0
+    ],
+    [
+     20,
+     "S",
+     0
+    ],
+    [
+     36,
+     "T",
+     0
+    ],
+    [
+     25,
+     "T",
+     0
+    ],
+    [
+     24,
+     "S",
+     0
+    ],
+    [
+     24,
+     "S",
+     0
+    ],
+    [
+     24,
+     "S",
+     0
+    ],
+    [
+     20,
+     "T",
+     0
+    ]
+   ],
+   "konum": [
+    45.0,
+    32.8
+   ],
+   "il_dusman": {}
+  },
+  "filistin@buyuk": {
+   "id": "filistin",
+   "ad": "Sina ve Filistin",
+   "harp": "buyuk",
+   "dusman": "IN",
+   "bas": 4,
+   "ikmal": 38,
+   "uzama": 0.03,
+   "derin": 0.45,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "guney",
+   "payitaht": false,
+   "uzak": 0,
+   "duraklar": [
+    {
+     "ad": "Halep–Amanos",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Şam–Humus",
+     "arazi": "ova",
+     "iller": [
+      "suriye",
+      "beyrut"
+     ]
+    },
+    {
+     "ad": "Nablus–Şeria",
+     "arazi": "tepe",
+     "iller": []
+    },
+    {
+     "ad": "Gazze–Birüssebi",
+     "arazi": "siper",
+     "iller": [
+      "kudus"
+     ]
+    },
+    {
+     "ad": "el-Ariş–Sina",
+     "arazi": "col",
+     "iller": []
+    },
+    {
+     "ad": "Kanal boyu",
+     "arazi": "siper",
+     "iller": []
+    },
+    {
+     "ad": "Kahire yolu",
+     "arazi": "ova",
+     "iller": [
+      "misir"
+     ]
+    }
+   ],
+   "takvim": [
+    [
+     34,
+     "S",
+     0
+    ],
+    [
+     36,
+     "S",
+     0
+    ],
+    [
+     34,
+     "S",
+     0
+    ],
+    [
+     36,
+     "S",
+     0
+    ],
+    [
+     38,
+     "S",
+     0
+    ],
+    [
+     42,
+     "S",
+     0
+    ],
+    [
+     50,
+     "T",
+     0
+    ],
+    [
+     28,
+     "T",
+     0
+    ],
+    [
+     40,
+     "S",
+     0
+    ],
+    [
+     80,
+     "T",
+     0
+    ],
+    [
+     36,
+     "T",
+     0
+    ],
+    [
+     160,
+     "T",
+     0
+    ]
+   ],
+   "konum": [
+    34.4,
+    31.3
+   ],
+   "il_dusman": {}
+  },
+  "hicaz@buyuk": {
+   "id": "hicaz",
+   "ad": "Hicaz",
+   "harp": "buyuk",
+   "dusman": "AR",
+   "bas": 4,
+   "ikmal": 30,
+   "uzama": 0.25,
+   "derin": 0.08,
+   "sid": 1,
+   "ac": 4,
+   "kap": 0,
+   "bolge": "guney",
+   "payitaht": false,
+   "uzak": 1,
+   "duraklar": [
+    {
+     "ad": "Maan–Tebük",
+     "arazi": "col",
+     "iller": []
+    },
+    {
+     "ad": "Medain Salih hattı",
+     "arazi": "col",
+     "iller": []
+    },
+    {
+     "ad": "Medine",
+     "arazi": "kale",
+     "iller": [
+      "hicaz"
+     ],
+     "kale": {
+      "omur": 9,
+      "garnizon": 8,
+      "bag": 0.4
+     }
+    },
+    {
+     "ad": "Rabiğ–Bedir",
+     "arazi": "col",
+     "iller": []
+    },
+    {
+     "ad": "Mekke–Taif–Cidde",
+     "arazi": "ova",
+     "iller": []
+    }
+   ],
+   "takvim": [
+    [
+     0,
+     "S",
+     0
+    ],
+    [
+     0,
+     "S",
+     0
+    ],
+    [
+     0,
+     "S",
+     0
+    ],
+    [
+     0,
+     "S",
+     0
+    ],
+    [
+     25,
+     "T",
+     0
+    ],
+    [
+     24,
+     "T",
+     0
+    ],
+    [
+     12,
+     "T",
+     0
+    ],
+    [
+     11,
+     "S",
+     0
+    ],
+    [
+     12,
+     "T",
+     0
+    ],
+    [
+     12,
+     "S",
+     0
+    ],
+    [
+     13,
+     "S",
+     0
+    ],
+    [
+     14,
+     "T",
+     0
+    ]
+   ],
+   "konum": [
+    39.2,
+    24.5
+   ],
+   "il_dusman": {},
+   "ac_olgu": [
+    "hicaz",
+    "isyan"
+   ]
+  },
+  "trakya15@itilaf": {
+   "id": "trakya15",
+   "ad": "Trakya",
+   "harp": "itilaf",
+   "dusman": "BU",
+   "bas": 3,
+   "ikmal": 52,
+   "uzama": 0.08,
+   "derin": 0.35,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "rumeli",
+   "payitaht": true,
+   "uzak": 0,
+   "duraklar": [
+    {
+     "ad": "Çatalca",
+     "arazi": "siper",
+     "iller": []
+    },
+    {
+     "ad": "Çorlu–Tekfurdağı",
+     "arazi": "ova",
+     "iller": [
+      "tekfurdagi"
+     ]
+    },
+    {
+     "ad": "Edirne",
+     "arazi": "kale",
+     "iller": [
+      "edirne"
+     ],
+     "kale": {
+      "omur": 3,
+      "garnizon": 12,
+      "bag": 0.3
+     }
+    },
+    {
+     "ad": "Meriç",
+     "arazi": "nehir",
+     "iller": []
+    },
+    {
+     "ad": "Gümülcine",
+     "arazi": "tepe",
+     "iller": [
+      "gumulcine"
+     ]
+    },
+    {
+     "ad": "Filibe",
+     "arazi": "dag",
+     "iller": [
+      "dogu_rumeli"
+     ]
+    },
+    {
+     "ad": "Sofya",
+     "arazi": "dag",
+     "iller": [
+      "tuna"
+     ]
+    }
+   ],
+   "takvim": [
+    [
+     64,
+     "T",
+     1
+    ],
+    [
+     58,
+     "T",
+     0
+    ],
+    [
+     48,
+     "S",
+     0
+    ],
+    [
+     44,
+     "S",
+     1
+    ],
+    [
+     46,
+     "T",
+     0
+    ],
+    [
+     42,
+     "S",
+     0
+    ],
+    [
+     40,
+     "S",
+     1
+    ],
+    [
+     34,
+     "S",
+     0
+    ],
+    [
+     14,
+     "S",
+     0
+    ]
+   ],
+   "konum": [
+    26.4,
+    41.6
+   ],
+   "il_dusman": {}
+  },
+  "selanik16@itilaf": {
+   "id": "selanik16",
+   "ad": "Selanik ve Vardar",
+   "harp": "itilaf",
+   "dusman": "BU",
+   "bas": 1,
+   "ikmal": 46,
+   "uzama": 0.08,
+   "derin": 0.1,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "rumeli",
+   "payitaht": false,
+   "uzak": 0,
+   "duraklar": [
+    {
+     "ad": "Selanik çevresi",
+     "arazi": "siper",
+     "iller": []
+    },
+    {
+     "ad": "Vardar–Struma",
+     "arazi": "nehir",
+     "iller": []
+    },
+    {
+     "ad": "Dobropolje",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Üsküp",
+     "arazi": "tepe",
+     "iller": [
+      "uskup",
+      "manastir"
+     ]
+    },
+    {
+     "ad": "Niş",
+     "arazi": "tepe",
+     "iller": [
+      "nis"
+     ]
+    }
+   ],
+   "takvim": [
+    [
+     30,
+     "S",
+     1
+    ],
+    [
+     28,
+     "T",
+     0
+    ],
+    [
+     28,
+     "S",
+     0
+    ],
+    [
+     27,
+     "S",
+     1
+    ],
+    [
+     26,
+     "S",
+     0
+    ],
+    [
+     25,
+     "S",
+     0
+    ],
+    [
+     24,
+     "S",
+     1
+    ],
+    [
+     20,
+     "S",
+     0
+    ],
+    [
+     10,
+     "S",
+     0
+    ]
+   ],
+   "konum": [
+    22.6,
+    41.0
+   ],
+   "il_dusman": {}
+  },
+  "canakkale@tarafsiz": {
+   "id": "canakkale",
+   "ad": "Çanakkale",
+   "harp": "tarafsiz",
+   "dusman": "IN",
+   "bas": 4,
+   "ikmal": 62,
+   "uzama": 0.06,
+   "derin": 0.08,
+   "sid": 2.2,
+   "ac": 0,
+   "kap": 3,
+   "bolge": "rumeli",
+   "payitaht": true,
+   "uzak": 0,
+   "duraklar": [
+    {
+     "ad": "Marmara: filo payitaht önünde",
+     "arazi": "deniz",
+     "iller": []
+    },
+    {
+     "ad": "Bolayır–Kilitbahir",
+     "arazi": "tepe",
+     "iller": []
+    },
+    {
+     "ad": "Conkbayırı–Alçıtepe",
+     "arazi": "tepe",
+     "iller": []
+    },
+    {
+     "ad": "Kıyı siperleri",
+     "arazi": "siper",
+     "iller": []
+    },
+    {
+     "ad": "Boğaz ağzı: tabya ve mayın",
+     "arazi": "siper",
+     "iller": []
+    },
+    {
+     "ad": "Adalar",
+     "arazi": "deniz",
+     "iller": [
+      "ege_adalari"
+     ]
+    }
+   ],
+   "takvim": [
+    [
+     100,
+     "T",
+     0
+    ],
+    [
+     84,
+     "T",
+     0
+    ],
+    [
+     34,
+     "S",
+     1
+    ]
+   ],
+   "konum": [
+    26.3,
+    40.2
+   ],
+   "il_dusman": {
+    "ege_adalari": "YU"
+   }
+  },
+  "kafkas@tarafsiz": {
+   "id": "kafkas",
+   "ad": "Kafkas",
+   "harp": "tarafsiz",
+   "dusman": "RU",
+   "bas": 3,
+   "ikmal": 34,
+   "uzama": 0.06,
+   "derin": 0.2,
+   "sid": 1,
+   "ac": 0,
+   "kap": 0,
+   "bolge": "dogu",
+   "payitaht": false,
+   "uzak": 1,
+   "duraklar": [
+    {
+     "ad": "Sivas–Kızılırmak",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Erzincan–Trabzon",
+     "arazi": "dag",
+     "iller": [
+      "trabzon"
+     ]
+    },
+    {
+     "ad": "Erzurum–Van",
+     "arazi": "kale",
+     "iller": [
+      "erzurum",
+      "van",
+      "bitlis"
+     ]
+    },
+    {
+     "ad": "Köprüköy hududu",
+     "arazi": "dag",
+     "iller": []
+    },
+    {
+     "ad": "Sarıkamış–Kars",
+     "arazi": "kale",
+     "iller": [
+      "kars"
+     ]
+    },
+    {
+     "ad": "Ardahan–Batum",
+     "arazi": "dag",
+     "iller": [
+      "batum"
+     ]
+    },
+    {
+     "ad": "Tiflis–Bakü",
+     "arazi": "dag",
+     "iller": [
+      "kafkasya"
+     ]
+    }
+   ],
+   "takvim": [
+    [
+     56,
+     "T",
+     0
+    ],
+    [
+     52,
+     "T",
+     0
+    ],
+    [
+     46,
+     "S",
+     1
+    ],
+    [
+     24,
+     "S",
+     0
+    ],
+    [
+     16,
+     "S",
+     0
+    ],
+    [
+     6,
+     "S",
+     1
+    ],
+    [
+     7,
+     "S",
+     0
+    ],
+    [
+     9,
+     "S",
+     0
+    ]
+   ],
+   "konum": [
+    42.2,
+    40.2
+   ],
+   "il_dusman": {}
+  }
+ }
+}
